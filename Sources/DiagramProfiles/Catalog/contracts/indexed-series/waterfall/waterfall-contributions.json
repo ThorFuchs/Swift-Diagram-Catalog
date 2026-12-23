@@ -1,0 +1,165 @@
+{
+  "type": "indexed-series/waterfall/waterfall-contributions",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Components are non-additive or there is no reconciliation sequence."
+    ],
+    "purpose": "Explain how signed intermediate contributions reconcile an initial total to a final total.",
+    "recommendWhen": [
+      "Explain how signed intermediate contributions reconcile an initial total to a final total."
+    ],
+    "relations": [
+      "floating segment length",
+      "signed change",
+      "reconciliation"
+    ]
+  },
+  "constraints": [
+    "Explicit step order; for consecutive change rows next start equals prior end.",
+    "Totals are anchored to zero; closing total equals accumulated end. Use same additive unit."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "end",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "start",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "step",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "Caller prepares verified running totals and step roles. Source waterfall is adjacent D3; independent Plot interval-bar composition, not native waterfall API.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "description": "Running total after contribution",
+          "type": "number"
+        },
+        "kind": {
+          "description": "Change or total",
+          "minLength": 1,
+          "type": "string"
+        },
+        "start": {
+          "description": "Running total before contribution",
+          "type": "number"
+        },
+        "step": {
+          "description": "Unique ordered contribution label",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "start",
+        "end",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "showZeroRule; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "end": 10,
+        "kind": "total",
+        "start": 0,
+        "step": "Opening"
+      },
+      {
+        "end": 17,
+        "kind": "change",
+        "start": 10,
+        "step": "Service"
+      },
+      {
+        "end": 14,
+        "kind": "change",
+        "start": 17,
+        "step": "Returns"
+      },
+      {
+        "end": 14,
+        "kind": "total",
+        "start": 0,
+        "step": "Closing"
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showZeroRule": true
+    }
+  }
+}

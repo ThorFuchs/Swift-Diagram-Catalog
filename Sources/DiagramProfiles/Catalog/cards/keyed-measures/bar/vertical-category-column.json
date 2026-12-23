@@ -1,0 +1,47 @@
+{
+  "type": "keyed-measures/bar/vertical-category-column",
+  "answers": [
+    "Which category is larger, and by how much?",
+    "How do a few ordered stages compare?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how measured values are distributed",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Rank many categories or show long names",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Follow a value over a continuous range",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Compare subgroups within the categories",
+      "instead": "keyed-measures/bar/grouped-column"
+    }
+  ],
+  "reading": "Every column is one named category, and its length from zero is the value. The order of the columns is a choice, not a number line.",
+  "emphasizes": [
+    "Differences between categories",
+    "The largest and the smallest"
+  ],
+  "hides": [
+    "The spread behind each total or mean",
+    "How many cases a value rests on"
+  ],
+  "misuse": [
+    "Starting the axis above zero, which exaggerates differences",
+    "Showing means without their spread as if they were single values",
+    "Drawing ranges of a number as if they were categories"
+  ],
+  "related": [
+    "keyed-measures/bar/horizontal-ranked-bar",
+    "keyed-measures/bar/grouped-column",
+    "keyed-measures/dot/category-dot",
+    "sample-populations/histogram/sample-frequency-histogram"
+  ],
+  "caption": "{category A} is ahead of {category B} by {difference}.",
+  "example": "Revenue per region."
+}

@@ -1,0 +1,85 @@
+{
+  "type": "indexed-series/funnel/ordered-stage-funnel",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare magnitudes across an explicitly ordered sequence of stages.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Honor explicit order and nonnegative widths. Do not infer conversion."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "stage",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "order": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "order",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "order": [
+        "A",
+        "B"
+      ],
+      "unit": "items"
+    },
+    "data": [
+      {
+        "stage": "A",
+        "value": 12
+      },
+      {
+        "stage": "B",
+        "value": 8
+      }
+    ],
+    "parameters": {}
+  }
+}

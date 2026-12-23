@@ -1,0 +1,155 @@
+{
+  "type": "keyed-measures/bullet/target-bullet",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Metrics with incommensurate units on one axis."
+    ],
+    "purpose": "Compare actual measure with a target and optional reference capacity.",
+    "recommendWhen": [
+      "Compare actual measure with a target and optional reference capacity."
+    ],
+    "relations": [
+      "common-baseline length",
+      "target attainment"
+    ]
+  },
+  "constraints": [
+    "Actual and target use the same local unit; shared axis requires common unit.",
+    "Capacity is positive and bounds actual and target."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "actual",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "capacity",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "target",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "capacity": "showCapacity",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "description": "Actual value",
+          "minimum": 0,
+          "type": "number"
+        },
+        "capacity": {
+          "description": "Reference range upper limit",
+          "minimum": 0,
+          "type": "number"
+        },
+        "category": {
+          "description": "Metric label",
+          "minLength": 1,
+          "type": "string"
+        },
+        "target": {
+          "description": "Target value",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "actual",
+        "target",
+        "capacity"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showCapacity": {
+        "default": true,
+        "description": "showCapacity; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "actual": 61,
+        "capacity": 100,
+        "category": "Intake",
+        "target": 75
+      },
+      {
+        "actual": 82,
+        "capacity": 100,
+        "category": "Review",
+        "target": 80
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showCapacity": true
+    }
+  }
+}

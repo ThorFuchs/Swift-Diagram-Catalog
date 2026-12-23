@@ -1,0 +1,72 @@
+{
+  "type": "indexed-series/timeline/ordered-event-timeline",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Locate dated or ordinal events in meaningful order.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Ordered ordinal positions. Preserve tied input order."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "number"
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "label"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "domain": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "domain"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "domain": "ordinal"
+    },
+    "data": [
+      {
+        "index": 1,
+        "label": "A"
+      },
+      {
+        "index": 2,
+        "label": "B"
+      }
+    ],
+    "parameters": {}
+  }
+}

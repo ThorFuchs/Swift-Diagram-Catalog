@@ -1,0 +1,96 @@
+{
+  "type": "sample-populations/histogram/repeated-histograms",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare frequency distributions across groups via repetition.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Require common increasing bins, identical boundaries and nonnegative counts."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "number"
+        },
+        "group": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "hi": {
+          "type": "number"
+        },
+        "lo": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "group",
+        "lo",
+        "hi",
+        "count"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "closure": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "closure"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "closure": "left"
+    },
+    "data": [
+      {
+        "count": 2,
+        "group": "A",
+        "hi": 1,
+        "lo": 0
+      },
+      {
+        "count": 6,
+        "group": "A",
+        "hi": 2,
+        "lo": 1
+      },
+      {
+        "count": 3,
+        "group": "B",
+        "hi": 1,
+        "lo": 0
+      },
+      {
+        "count": 4,
+        "group": "B",
+        "hi": 2,
+        "lo": 1
+      }
+    ],
+    "parameters": {}
+  }
+}

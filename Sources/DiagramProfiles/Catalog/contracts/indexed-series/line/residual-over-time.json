@@ -1,0 +1,145 @@
+{
+  "type": "indexed-series/line/residual-over-time",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "No matched reference estimate or residual interpretation exists."
+    ],
+    "purpose": "Diagnose signed deviations from an explicit fitted or reference value over ordered observations.",
+    "recommendWhen": [
+      "Diagnose signed deviations from an explicit fitted or reference value over ordered observations."
+    ],
+    "relations": [
+      "time order",
+      "signed residual",
+      "zero reference"
+    ]
+  },
+  "constraints": [
+    "Each observed/fitted pair shares unit and coordinate.",
+    "Residual definition observed minus fitted; declare model and training/evaluation relationship."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "fitted",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "observed",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller provides normalized role data.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "fitted": {
+          "description": "Model predicted value",
+          "type": "number"
+        },
+        "observed": {
+          "description": "Observed value",
+          "type": "number"
+        },
+        "x": {
+          "description": "Ordered coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "observed",
+        "fitted"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "model": {
+        "description": "Declared model",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "model"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "fitted": 4,
+        "observed": 5,
+        "x": 0
+      },
+      {
+        "fitted": 5,
+        "observed": 4,
+        "x": 1
+      },
+      {
+        "fitted": 7,
+        "observed": 8,
+        "x": 2
+      },
+      {
+        "fitted": 6,
+        "observed": 6,
+        "x": 3
+      }
+    ],
+    "context": {
+      "model": "declared synthetic reference",
+      "unit": "score"
+    },
+    "parameters": {}
+  }
+}

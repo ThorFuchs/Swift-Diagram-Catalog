@@ -1,0 +1,219 @@
+{
+  "type": "role-structured/categorical-flow/prepared-parallel-sets",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A graph with arbitrary links, losses or feedback requires a different flow contract."
+    ],
+    "purpose": "Compare categorical paths through ordered stages with conserved flow width.",
+    "recommendWhen": [
+      "Compare categorical paths through ordered stages with conserved flow width."
+    ],
+    "relations": [
+      "ordered stages",
+      "category membership",
+      "conserved path width"
+    ]
+  },
+  "constraints": [
+    "Each path has one row for every ordered stage; common weight across stages.",
+    "upper-lower equals path weight in all stages; per-stage bands disjoint and category segments contiguous.",
+    "No inferred causal transfer or missing-flow normalization. Category labels/ordering supplied."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "path",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "stage",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "layout",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Host builds conserved categorical band geometry; Plot renders ordered interval ribbons. Not a native Sankey or parallel-sets layout.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Category at stage",
+          "minLength": 1,
+          "type": "string"
+        },
+        "lower": {
+          "description": "Lower layout coordinate",
+          "minimum": 0,
+          "type": "number"
+        },
+        "path": {
+          "description": "Stable path ID",
+          "minLength": 1,
+          "type": "string"
+        },
+        "stage": {
+          "description": "Stage ordinal",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "upper": {
+          "description": "Upper layout coordinate",
+          "minimum": 0,
+          "type": "number"
+        },
+        "weight": {
+          "description": "Path weight",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "path",
+        "stage",
+        "category",
+        "weight",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "layout": {
+        "description": "Declared layout",
+        "minLength": 1,
+        "type": "string"
+      },
+      "stagePolicy": {
+        "description": "Declared stagePolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "weightUnit": {
+        "description": "Declared weightUnit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "weightUnit",
+      "layout",
+      "stagePolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "Origin A",
+        "lower": 0,
+        "path": "p1",
+        "stage": 0,
+        "upper": 4,
+        "weight": 4
+      },
+      {
+        "category": "Mode X",
+        "lower": 2,
+        "path": "p1",
+        "stage": 1,
+        "upper": 6,
+        "weight": 4
+      },
+      {
+        "category": "Result L",
+        "lower": 0,
+        "path": "p1",
+        "stage": 2,
+        "upper": 4,
+        "weight": 4
+      },
+      {
+        "category": "Origin B",
+        "lower": 4,
+        "path": "p2",
+        "stage": 0,
+        "upper": 6,
+        "weight": 2
+      },
+      {
+        "category": "Mode X",
+        "lower": 0,
+        "path": "p2",
+        "stage": 1,
+        "upper": 2,
+        "weight": 2
+      },
+      {
+        "category": "Result M",
+        "lower": 4,
+        "path": "p2",
+        "stage": 2,
+        "upper": 6,
+        "weight": 2
+      }
+    ],
+    "context": {
+      "layout": "externally prepared conserved categorical bands",
+      "stagePolicy": "ordered complete paths",
+      "weightUnit": "observations"
+    },
+    "parameters": {}
+  }
+}

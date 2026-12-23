@@ -1,0 +1,194 @@
+{
+  "type": "indexed-grids/raster-grid/continuous-grid-heatmap",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Values represent point samples that need a declared interpolation model."
+    ],
+    "purpose": "Show values over a grid with explicit numeric cell extent.",
+    "recommendWhen": [
+      "Show values over a grid with explicit numeric cell extent."
+    ],
+    "relations": [
+      "spatial intervals",
+      "color magnitude"
+    ]
+  },
+  "constraints": [
+    "Positive non-overlapping cell extents; declared grid shape and axis units.",
+    "Missing cells distinct from zero."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "valueUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x2",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y1",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y2",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "Cell value",
+          "type": "number"
+        },
+        "x1": {
+          "description": "Left bound",
+          "type": "number"
+        },
+        "x2": {
+          "description": "Right bound",
+          "type": "number"
+        },
+        "y1": {
+          "description": "Lower bound",
+          "type": "number"
+        },
+        "y2": {
+          "description": "Upper bound",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x1",
+        "x2",
+        "y1",
+        "y2",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "valueUnit": {
+        "description": "Explicit valueUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "valueUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "value": 2,
+        "x1": 0,
+        "x2": 1,
+        "y1": 0,
+        "y2": 1
+      },
+      {
+        "value": 4,
+        "x1": 1,
+        "x2": 2,
+        "y1": 0,
+        "y2": 1
+      },
+      {
+        "value": 5,
+        "x1": 0,
+        "x2": 1,
+        "y1": 1,
+        "y2": 2
+      },
+      {
+        "value": 9,
+        "x1": 1,
+        "x2": 2,
+        "y1": 1,
+        "y2": 2
+      }
+    ],
+    "context": {
+      "valueUnit": "count",
+      "xUnit": "meters",
+      "yUnit": "meters"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

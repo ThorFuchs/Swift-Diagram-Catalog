@@ -1,0 +1,145 @@
+{
+  "type": "sample-populations/histogram/variable-width-density-histogram",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Equal-width count histogram is sufficient or denominators are undefined."
+    ],
+    "purpose": "Represent probability mass by rectangle area even when interval widths vary.",
+    "recommendWhen": [
+      "Represent probability mass by rectangle area even when interval widths vary."
+    ],
+    "relations": [
+      "interval width",
+      "probability mass",
+      "density height"
+    ]
+  },
+  "constraints": [
+    "Non-overlapping ordered bins; width strictly positive.",
+    "Masses sum to one for exhaustive bins; height equals mass divided by width."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "hi",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "lo",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "mass",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "Caller specifies bins and mass; density conversion explicit.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "hi": {
+          "description": "Upper edge",
+          "type": "number"
+        },
+        "lo": {
+          "description": "Lower edge",
+          "type": "number"
+        },
+        "mass": {
+          "description": "Fraction of total observations",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "lo",
+        "hi",
+        "mass"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "showZeroRule; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "hi": 1,
+        "lo": 0,
+        "mass": 0.25
+      },
+      {
+        "hi": 3,
+        "lo": 1,
+        "mass": 0.5
+      },
+      {
+        "hi": 4,
+        "lo": 3,
+        "mass": 0.25
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showZeroRule": true
+    }
+  }
+}

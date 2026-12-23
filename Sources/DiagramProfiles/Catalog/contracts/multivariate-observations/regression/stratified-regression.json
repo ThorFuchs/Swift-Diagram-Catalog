@@ -1,0 +1,156 @@
+{
+  "type": "multivariate-observations/regression/stratified-regression",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A linear fit or subgroup split is not scientifically appropriate."
+    ],
+    "purpose": "Contrast fitted associations across subgroups and detect aggregation effects.",
+    "recommendWhen": [
+      "Contrast fitted associations across subgroups and detect aggregation effects."
+    ],
+    "relations": [
+      "association",
+      "conditional trend",
+      "group"
+    ]
+  },
+  "constraints": [
+    "At least two distinct predictor values in each fitted group.",
+    "Fit describes association, not causality."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "regression": "showRegression",
+    "width": "width"
+  },
+  "derivationBoundary": "Linear regression is an explicit estimator, not a generic inference; confirm confidence and grouping policy.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Stratum",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Predictor",
+          "type": "number"
+        },
+        "y": {
+          "description": "Response",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "group"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showRegression": {
+        "default": true,
+        "description": "showRegression; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "A",
+        "x": 1,
+        "y": 4
+      },
+      {
+        "group": "A",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "group": "B",
+        "x": 5,
+        "y": 9
+      },
+      {
+        "group": "B",
+        "x": 6,
+        "y": 8
+      }
+    ],
+    "context": {
+      "xUnit": "index",
+      "yUnit": "score"
+    },
+    "parameters": {
+      "showRegression": true
+    }
+  }
+}

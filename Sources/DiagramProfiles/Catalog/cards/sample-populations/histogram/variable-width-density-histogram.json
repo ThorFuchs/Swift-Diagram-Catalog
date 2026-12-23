@@ -1,0 +1,34 @@
+{
+  "type": "sample-populations/histogram/variable-width-density-histogram",
+  "answers": [
+    "How dense are the values, when the bins differ in width?"
+  ],
+  "notFor": [
+    {
+      "need": "Show bins of equal width",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Show the count of each age or income bracket as such",
+      "instead": "keyed-measures/bar/vertical-category-column"
+    }
+  ],
+  "reading": "The area of a bar is its share of all values. The height is the density: share divided by width.",
+  "emphasizes": [
+    "Where values are concentrated, whatever the bin width"
+  ],
+  "hides": [
+    "The share per bin, which has to be judged as an area"
+  ],
+  "misuse": [
+    "Labelling the height as a count or a share",
+    "Including an open last bin such as \"100 and more\" with an invented width"
+  ],
+  "related": [
+    "sample-populations/histogram/sample-frequency-histogram",
+    "sample-populations/histogram/prebinned-frequency",
+    "sample-populations/density/overlapping-density-curves"
+  ],
+  "caption": "Between {lower} and {upper}, {values} are most densely spaced.",
+  "example": "Incomes in official brackets of growing width."
+}

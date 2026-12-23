@@ -1,0 +1,178 @@
+{
+  "type": "geography/geo-vector/geographic-vector-arrows",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Geodesic bearings or displacement distance need physical projection-aware calculation not qualified here."
+    ],
+    "purpose": "Indicate local direction and magnitude for georeferenced vector observations.",
+    "recommendWhen": [
+      "Indicate local direction and magnitude for georeferenced vector observations."
+    ],
+    "relations": [
+      "geographic location",
+      "direction",
+      "magnitude"
+    ]
+  },
+  "constraints": [
+    "Direction within [0,360); magnitude common unit.",
+    "Projection rotation and local vector orientation require explicit host correction; fixture is schematic and not geodesic."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "direction",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "magnitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "magnitudeUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "vectorScale": "vectorScale",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "description": "Clockwise angle from north in degrees",
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "type": "number"
+        },
+        "lat": {
+          "description": "Latitude in decimal degrees",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "description": "Longitude in decimal degrees",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "magnitude": {
+          "description": "Vector magnitude",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "lon",
+        "lat",
+        "direction",
+        "magnitude"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "coordinateSystem": {
+        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "directionConvention": {
+        "description": "Explicit directionConvention identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "magnitudeUnit": {
+        "description": "Explicit magnitudeUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "coordinateSystem",
+      "directionConvention",
+      "magnitudeUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "vectorScale": {
+        "default": 1,
+        "description": "vectorScale; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "direction": 45,
+        "lat": 49,
+        "lon": 1,
+        "magnitude": 4
+      },
+      {
+        "direction": 180,
+        "lat": 50,
+        "lon": 4,
+        "magnitude": 7
+      },
+      {
+        "direction": 300,
+        "lat": 48,
+        "lon": 6,
+        "magnitude": 3
+      }
+    ],
+    "context": {
+      "coordinateSystem": "WGS84 longitude latitude",
+      "directionConvention": "clockwise from north",
+      "magnitudeUnit": "m/s"
+    },
+    "parameters": {
+      "vectorScale": 1
+    }
+  }
+}

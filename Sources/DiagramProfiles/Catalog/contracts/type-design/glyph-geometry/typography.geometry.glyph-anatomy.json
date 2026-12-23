@@ -1,0 +1,113 @@
+{
+  "type": "type-design/glyph-geometry/typography.geometry.glyph-anatomy",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The font only labels another diagram (that is document style).",
+      "The face cannot be identified by hash and index."
+    ],
+    "purpose": "One glyph of an exact face with ascender, cap height, x-height, baseline and descender guides.",
+    "recommendWhen": [
+      "The exact face itself is the subject of the graphic."
+    ],
+    "relations": [
+      "Exact face identity (reference, SHA-256, face index) to the glyphs it maps for declared Unicode scalars."
+    ]
+  },
+  "constraints": [
+    "The face is identified by ref, SHA-256 and face index; the provider must hold exactly those bytes.",
+    "Scalars are data in request order; no substitution from another face."
+  ],
+  "roles": [
+    {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "glyph",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "codepoints": "showCodepoints",
+    "emSize": "emSize"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "font": {
+        "additionalProperties": false,
+        "properties": {
+          "faceIndex": {
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+        ],
+        "type": "object"
+      },
+      "glyph": {
+        "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "font",
+      "glyph"
+    ],
+    "title": "typography.geometry.glyph-anatomy data",
+    "type": "object"
+  },
+  "parameterSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "emSize": {
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      },
+      "showCodepoints": {
+        "type": "boolean"
+      }
+    },
+    "required": [],
+    "title": "typography.geometry.glyph-anatomy properties",
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "font": {
+        "faceIndex": 0,
+        "ref": "sans.source",
+        "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      "glyph": "U+0067"
+    },
+    "parameters": {
+      "emSize": 320,
+      "showCodepoints": true
+    }
+  }
+}

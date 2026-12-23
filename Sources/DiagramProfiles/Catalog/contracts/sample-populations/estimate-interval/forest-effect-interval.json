@@ -1,0 +1,99 @@
+{
+  "type": "sample-populations/estimate-interval/forest-effect-interval",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare effect estimates and stated uncertainty intervals against a no-effect reference.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Require lower <= estimate <= upper. Preserve interval type and level. Never infer uncertainty."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "estimate": {
+          "type": "number"
+        },
+        "groupID": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "groupID",
+        "lower",
+        "estimate",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "interval": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "level": {
+        "type": "number"
+      },
+      "reference": {
+        "type": "number"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "interval",
+      "level",
+      "unit",
+      "reference"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "interval": "confidence",
+      "level": 0.95,
+      "reference": 0,
+      "unit": "ms"
+    },
+    "data": [
+      {
+        "estimate": 2,
+        "groupID": 1,
+        "lower": 1,
+        "upper": 3
+      },
+      {
+        "estimate": 4,
+        "groupID": 2,
+        "lower": 2,
+        "upper": 5
+      }
+    ],
+    "parameters": {}
+  }
+}

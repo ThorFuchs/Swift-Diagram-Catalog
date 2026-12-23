@@ -1,0 +1,156 @@
+{
+  "type": "keyed-measures/unit/waffle-composition",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Exact continuous proportions with very small components."
+    ],
+    "purpose": "Show part-to-whole in an equal-area finite grid of unit cells.",
+    "recommendWhen": [
+      "Show part-to-whole in an equal-area finite grid of unit cells."
+    ],
+    "relations": [
+      "part-to-whole",
+      "unit count",
+      "equal area"
+    ]
+  },
+  "constraints": [
+    "Each grid cell unique and exactly one component.",
+    "Declared grid is completely allocated; approximation/rounding explicit."
+  ],
+  "roles": [
+    {
+      "kind": "layout",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller allocates discrete equal units with explicit grid-size and rounding policy.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "description": "Column index",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "component": {
+          "description": "Assigned component",
+          "minLength": 1,
+          "type": "string"
+        },
+        "row": {
+          "description": "Row index",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "column",
+        "row",
+        "component"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "allocation": {
+        "description": "Explicit allocation identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "rounding": {
+        "description": "Explicit rounding identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "allocation",
+      "rounding"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "column": 0,
+        "component": "A",
+        "row": 0
+      },
+      {
+        "column": 1,
+        "component": "A",
+        "row": 0
+      },
+      {
+        "column": 0,
+        "component": "A",
+        "row": 1
+      },
+      {
+        "column": 1,
+        "component": "B",
+        "row": 1
+      }
+    ],
+    "context": {
+      "allocation": "four equal units",
+      "rounding": "largest remainder with stable order"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

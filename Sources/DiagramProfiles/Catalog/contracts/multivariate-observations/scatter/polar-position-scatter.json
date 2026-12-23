@@ -1,0 +1,77 @@
+{
+  "type": "multivariate-observations/scatter/polar-position-scatter",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Show paired radial and angular observations in a declared polar domain.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Degrees in [0,360), radius >= 0. Preserve direction and origin."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "angle": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "angle",
+        "radius"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "zero": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "zero",
+      "direction"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "direction": "clockwise",
+      "zero": "north"
+    },
+    "data": [
+      {
+        "angle": 45,
+        "radius": 3
+      },
+      {
+        "angle": 315,
+        "radius": 5
+      }
+    ],
+    "parameters": {}
+  }
+}

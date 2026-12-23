@@ -1,0 +1,163 @@
+{
+  "type": "sample-populations/hexbin/grouped-hexbin-overlap",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Total magnitude or majority category is primary objective."
+    ],
+    "purpose": "Compare spatial concentration of distinct populations within a common projected grid.",
+    "recommendWhen": [
+      "Compare spatial concentration of distinct populations within a common projected grid."
+    ],
+    "relations": [
+      "spatial binning",
+      "group membership",
+      "independent counts"
+    ]
+  },
+  "constraints": [
+    "Identical view and bin width for every group.",
+    "Groups are separately reduced; overlapping symbols do not imply total count."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [
+    "binWidth"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit grouping and bin count transform.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Nominal population",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Independent coordinate",
+          "type": "number"
+        },
+        "y": {
+          "description": "Dependent coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "group"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "binWidth": {
+        "default": 24,
+        "description": "binWidth; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "A",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "group": "B",
+        "x": 0.1,
+        "y": 1.1
+      },
+      {
+        "group": "A",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "group": "B",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "group": "A",
+        "x": 2.1,
+        "y": 3.2
+      }
+    ],
+    "context": {
+      "xUnit": "score",
+      "yUnit": "score"
+    },
+    "parameters": {
+      "binWidth": 24
+    }
+  }
+}

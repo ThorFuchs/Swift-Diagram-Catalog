@@ -1,0 +1,148 @@
+{
+  "type": "geography/geo-density/geographic-density-contours",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "True geographic area rate or exposure-adjusted density is required."
+    ],
+    "purpose": "Reveal geographic concentrations of event locations under a declared projection.",
+    "recommendWhen": [
+      "Reveal geographic concentrations of event locations under a declared projection."
+    ],
+    "relations": [
+      "location",
+      "spatial concentration",
+      "smoothed density"
+    ]
+  },
+  "constraints": [
+    "Projection and bandwidth in screen coordinates fixed; not physical population density.",
+    "Only location events with common observation intensity."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "bandwidth"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Projected density runtime compatibility and physical meaning require qualification.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "description": "Latitude in decimal degrees",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "description": "Longitude in decimal degrees",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        }
+      },
+      "required": [
+        "lon",
+        "lat"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "coordinateSystem": {
+        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "estimator": {
+        "description": "Explicit estimator identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "coordinateSystem",
+      "estimator"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "bandwidth": {
+        "default": 20,
+        "description": "bandwidth; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lat": 49,
+        "lon": 1
+      },
+      {
+        "lat": 49.1,
+        "lon": 1.1
+      },
+      {
+        "lat": 50,
+        "lon": 2
+      },
+      {
+        "lat": 48,
+        "lon": 4
+      },
+      {
+        "lat": 48.2,
+        "lon": 4.1
+      }
+    ],
+    "context": {
+      "coordinateSystem": "WGS84 longitude latitude",
+      "estimator": "projected KDE"
+    },
+    "parameters": {
+      "bandwidth": 20
+    }
+  }
+}

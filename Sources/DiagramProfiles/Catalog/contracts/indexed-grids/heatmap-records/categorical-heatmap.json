@@ -1,0 +1,148 @@
+{
+  "type": "indexed-grids/heatmap-records/categorical-heatmap",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "An ordered numeric grid with physical spacing needs a continuous coordinate contract."
+    ],
+    "purpose": "Compare an aggregate over pairs of categorical identities.",
+    "recommendWhen": [
+      "Compare an aggregate over pairs of categorical identities."
+    ],
+    "relations": [
+      "two-dimensional category",
+      "color magnitude"
+    ]
+  },
+  "constraints": [
+    "One record per row/column pair; duplicates rejected or explicitly reduced.",
+    "Missing cells are absent, never silently zero."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "description": "Column category",
+          "minLength": 1,
+          "type": "string"
+        },
+        "row": {
+          "description": "Row category",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Cell measure",
+          "type": "number"
+        }
+      },
+      "required": [
+        "row",
+        "column",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "column": "N",
+        "row": "A",
+        "value": 5
+      },
+      {
+        "column": "S",
+        "row": "A",
+        "value": 2
+      },
+      {
+        "column": "N",
+        "row": "B",
+        "value": 8
+      },
+      {
+        "column": "S",
+        "row": "B",
+        "value": 3
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

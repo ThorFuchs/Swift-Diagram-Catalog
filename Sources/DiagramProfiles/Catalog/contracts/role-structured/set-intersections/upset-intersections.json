@@ -1,0 +1,194 @@
+{
+  "type": "role-structured/set-intersections/upset-intersections",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only total size per set is available or combinations are not exclusive."
+    ],
+    "purpose": "Compare cardinalities of exact set-membership combinations and identify each combination.",
+    "recommendWhen": [
+      "Compare cardinalities of exact set-membership combinations and identify each combination."
+    ],
+    "relations": [
+      "intersection cardinality",
+      "binary membership",
+      "aligned category"
+    ]
+  },
+  "constraints": [
+    "One row for every intersection/set pair; included is 0 or 1; count identical within each intersection.",
+    "Exact combinations are mutually exclusive and counts share a universe; distinct membership vectors."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "included",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "intersection",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "set",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "dotRadius": "dotRadius",
+    "height": "height",
+    "marginalTotals": "showMarginalTotals",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller derives exact intersection counts; aligned composite Plot instances require host layout/ARIA; no monolithic UpSet mark.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "Cardinality of combination",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "included": {
+          "description": "Binary membership",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "intersection": {
+          "description": "Stable exact combination identifier",
+          "minLength": 1,
+          "type": "string"
+        },
+        "set": {
+          "description": "Set identity",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "intersection",
+        "set",
+        "included",
+        "count"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "universe": {
+        "description": "Explicit universe identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "universe"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "dotRadius": {
+        "default": 5,
+        "description": "dotRadius; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showMarginalTotals": {
+        "default": false,
+        "description": "Include a separate aligned set size view.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "count": 7,
+        "included": 1,
+        "intersection": "A only",
+        "set": "A"
+      },
+      {
+        "count": 7,
+        "included": 0,
+        "intersection": "A only",
+        "set": "B"
+      },
+      {
+        "count": 4,
+        "included": 1,
+        "intersection": "A+B",
+        "set": "A"
+      },
+      {
+        "count": 4,
+        "included": 1,
+        "intersection": "A+B",
+        "set": "B"
+      },
+      {
+        "count": 5,
+        "included": 0,
+        "intersection": "B only",
+        "set": "A"
+      },
+      {
+        "count": 5,
+        "included": 1,
+        "intersection": "B only",
+        "set": "B"
+      }
+    ],
+    "context": {
+      "unit": "element count",
+      "universe": "declared unique elements"
+    },
+    "parameters": {
+      "dotRadius": 5,
+      "showMarginalTotals": false
+    }
+  }
+}

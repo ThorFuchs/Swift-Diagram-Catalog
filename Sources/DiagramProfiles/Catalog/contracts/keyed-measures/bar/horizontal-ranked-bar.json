@@ -1,0 +1,166 @@
+{
+  "type": "keyed-measures/bar/horizontal-ranked-bar",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Non-comparable units.",
+      "Composition needs a common total rather than an independent comparison."
+    ],
+    "purpose": "Rank discrete categories by comparable magnitudes while keeping category labels legible.",
+    "recommendWhen": [
+      "Compare many categories or long category labels.",
+      "Communicate a ranking rather than an ordered progression."
+    ],
+    "relations": [
+      "common-baseline length",
+      "ranking",
+      "magnitude difference"
+    ]
+  },
+  "constraints": [
+    "Exactly one row per category; no implicit aggregation.",
+    "All values share the same unit; zero baseline; negative values are allowed if semantically meaningful.",
+    "Ranking tie policy: preserve declared input order within equal values."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "order"
+  ],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Stable nonempty category label; also identifies the category in this normalized fixture.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable magnitude in a declared common unit.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "categoryOrder": {
+        "description": "Declared category order, used as tie order if ranking.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "unit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "categoryOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "order": {
+        "default": "descending",
+        "description": "Direction of ranking.",
+        "enum": [
+          "descending",
+          "ascending"
+        ],
+        "type": "string"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "Show common zero baseline.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "Research",
+        "value": 27
+      },
+      {
+        "category": "Design",
+        "value": 18
+      },
+      {
+        "category": "Delivery",
+        "value": 34
+      }
+    ],
+    "context": {
+      "categoryOrder": [
+        "Research",
+        "Design",
+        "Delivery"
+      ],
+      "unit": "count"
+    },
+    "parameters": {
+      "order": "descending"
+    }
+  }
+}

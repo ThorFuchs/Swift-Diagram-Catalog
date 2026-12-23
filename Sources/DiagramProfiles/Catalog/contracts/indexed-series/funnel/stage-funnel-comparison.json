@@ -1,0 +1,91 @@
+{
+  "type": "indexed-series/funnel/stage-funnel-comparison",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare observed stage values to a reference funnel.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Require nonnegative widths and shared baseline and scale."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "target": {
+          "type": "number"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "stage",
+        "value",
+        "target"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "order": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "order",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "order": [
+        "A",
+        "B"
+      ],
+      "unit": "items"
+    },
+    "data": [
+      {
+        "stage": "A",
+        "target": 13,
+        "value": 12
+      },
+      {
+        "stage": "B",
+        "target": 7,
+        "value": 8
+      }
+    ],
+    "parameters": {}
+  }
+}

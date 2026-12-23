@@ -1,0 +1,166 @@
+{
+  "type": "indexed-series/area/rank-ribbon",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Transition topology requires conserved flow edges rather than continuous bands."
+    ],
+    "purpose": "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position.",
+    "recommendWhen": [
+      "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position."
+    ],
+    "relations": [
+      "rank path",
+      "band extent",
+      "ordered association"
+    ]
+  },
+  "constraints": [
+    "Unique x/series pair; lower <= upper.",
+    "Caller declares whether thickness is quantitative or constant rank width."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "opacity": "opacity",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller computes ordered ribbon boundaries and crossing policy.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lower": {
+          "description": "Lower position",
+          "type": "number"
+        },
+        "series": {
+          "description": "Ribbon identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "upper": {
+          "description": "Upper position",
+          "type": "number"
+        },
+        "x": {
+          "description": "Ordered coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "series",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "opacity": {
+        "default": 0.7,
+        "description": "opacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lower": 0,
+        "series": "A",
+        "upper": 1,
+        "x": 0
+      },
+      {
+        "lower": 1,
+        "series": "A",
+        "upper": 2,
+        "x": 1
+      },
+      {
+        "lower": 1,
+        "series": "B",
+        "upper": 2,
+        "x": 0
+      },
+      {
+        "lower": 0,
+        "series": "B",
+        "upper": 1,
+        "x": 1
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "opacity": 0.7
+    }
+  }
+}

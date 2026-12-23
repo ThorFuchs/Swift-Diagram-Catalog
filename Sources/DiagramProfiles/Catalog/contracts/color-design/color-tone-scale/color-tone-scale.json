@@ -1,0 +1,169 @@
+{
+  "type": "color-design/color-tone-scale/color-tone-scale",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The colours have no order; use a palette."
+    ],
+    "purpose": "Show the numbered steps of one colour family.",
+    "recommendWhen": [
+      "A scale such as 100 to 900 is documented."
+    ],
+    "relations": [
+      "Each index has one colour; indices increase."
+    ]
+  },
+  "constraints": [
+    "Index values increase from row to row."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "index",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labelFields": "labelFields",
+    "orientation": "orientation",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "index": {
+          "description": "Number of the step.",
+          "type": "number"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 512,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "indexMeaning": {
+        "description": "What the numbers mean; no lightness is concluded from them.",
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "scaleName": {
+        "description": "Name of the colour family.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "scaleName",
+      "indexMeaning"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "index",
+          "hex"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "index",
+            "name",
+            "hex",
+            "rgb"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "orientation": {
+        "default": "horizontal",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#EAF1F8",
+        "index": 100
+      },
+      {
+        "color": "#679DCC",
+        "index": 300
+      },
+      {
+        "color": "#1F5287",
+        "index": 500
+      },
+      {
+        "color": "#143357",
+        "index": 700
+      }
+    ],
+    "context": {
+      "indexMeaning": "Author-defined levels",
+      "scaleName": "Ocean"
+    },
+    "parameters": {}
+  }
+}

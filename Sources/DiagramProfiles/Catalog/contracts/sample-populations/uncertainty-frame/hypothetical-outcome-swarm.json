@@ -1,0 +1,154 @@
+{
+  "type": "sample-populations/uncertainty-frame/hypothetical-outcome-swarm",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A fixed population distribution or known deterministic outcomes are the only available data."
+    ],
+    "purpose": "Show plausible repeated outcome samples rather than a single deterministic uncertainty band.",
+    "recommendWhen": [
+      "Show plausible repeated outcome samples rather than a single deterministic uncertainty band."
+    ],
+    "relations": [
+      "outcome sample",
+      "frame identity",
+      "uncertainty"
+    ]
+  },
+  "constraints": [
+    "Each frame has the same declared sample size and population/model.",
+    "Only compare frames from equivalent model; reproducibility and static accessible frame alternatives needed."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "frame",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "frameIndex"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller prepares plausible outcome samples; host owns animation, reduced motion and accessible static alternatives. Sketch renders one frame only.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "frame": {
+          "description": "Sample realization index",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "value": {
+          "description": "One simulated outcome",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "framePolicy": {
+        "description": "Declared framePolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "model": {
+        "description": "Declared model",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "model",
+      "framePolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "frameIndex": {
+        "default": 0,
+        "minimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "frame": 0,
+        "value": 1
+      },
+      {
+        "frame": 0,
+        "value": 1.1
+      },
+      {
+        "frame": 0,
+        "value": 3
+      },
+      {
+        "frame": 1,
+        "value": 2
+      },
+      {
+        "frame": 1,
+        "value": 2.1
+      },
+      {
+        "frame": 1,
+        "value": 4
+      }
+    ],
+    "context": {
+      "framePolicy": "one selected frame",
+      "model": "declared independent draws",
+      "unit": "synthetic outcome"
+    },
+    "parameters": {
+      "frameIndex": 0
+    }
+  }
+}

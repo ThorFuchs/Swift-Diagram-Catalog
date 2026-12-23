@@ -1,0 +1,127 @@
+{
+  "type": "trees/tree/tidy-tree",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Multiple parents, cycles, or branch-length metrics are essential."
+    ],
+    "purpose": "Show rooted hierarchy as parent–child links with branching depth.",
+    "recommendWhen": [
+      "Show rooted hierarchy as parent–child links with branching depth."
+    ],
+    "relations": [
+      "ancestry",
+      "depth",
+      "branching"
+    ]
+  },
+  "constraints": [
+    "Unique paths; exactly one root and explicit ancestor paths.",
+    "Literal slash in labels must be escaped upstream; no cycles or multiple parents."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "path",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labels": "showLabels",
+    "width": "width"
+  },
+  "derivationBoundary": "Path normalization and tree validation belong to caller; Plot tree layout explicit.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Slash-separated path from unique root",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "pathDelimiter": {
+        "description": "Explicit pathDelimiter identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "rootIdentity": {
+        "description": "Explicit rootIdentity identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "pathDelimiter",
+      "rootIdentity"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "showLabels; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "path": "root"
+      },
+      {
+        "path": "root/A"
+      },
+      {
+        "path": "root/B"
+      },
+      {
+        "path": "root/A/a"
+      },
+      {
+        "path": "root/A/b"
+      }
+    ],
+    "context": {
+      "pathDelimiter": "/",
+      "rootIdentity": "root"
+    },
+    "parameters": {
+      "showLabels": true
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "type": "indexed-series/rank-change/rank-bump-series",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Actual distances between quantitative values matter."
+    ],
+    "purpose": "Reveal rank changes across more than two ordered stages while preserving entity identity.",
+    "recommendWhen": [
+      "Reveal rank changes across more than two ordered stages while preserving entity identity."
+    ],
+    "relations": [
+      "rank",
+      "ordered stage",
+      "trajectory"
+    ]
+  },
+  "constraints": [
+    "Ranks positive; one rank per entity and stage; tie policy explicit.",
+    "Missing entity/stage requires gap semantics; rank distance not magnitude difference."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "entity",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "rank",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "stage",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "markers": "showMarkers",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller computes ranks under declared tie and missing policy.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "entity": {
+          "description": "Stable entity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "rank": {
+          "description": "One-based ordinal rank",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "stage": {
+          "description": "Ordered stage index",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stage",
+        "entity",
+        "rank"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "rankPolicy": {
+        "description": "Explicit rankPolicy identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "stageOrder": {
+        "description": "Explicit stageOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "rankPolicy",
+      "stageOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showMarkers": {
+        "default": true,
+        "description": "showMarkers; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "entity": "A",
+        "rank": 1,
+        "stage": 0
+      },
+      {
+        "entity": "B",
+        "rank": 2,
+        "stage": 0
+      },
+      {
+        "entity": "C",
+        "rank": 3,
+        "stage": 0
+      },
+      {
+        "entity": "A",
+        "rank": 2,
+        "stage": 1
+      },
+      {
+        "entity": "B",
+        "rank": 1,
+        "stage": 1
+      },
+      {
+        "entity": "C",
+        "rank": 3,
+        "stage": 1
+      },
+      {
+        "entity": "A",
+        "rank": 3,
+        "stage": 2
+      },
+      {
+        "entity": "B",
+        "rank": 1,
+        "stage": 2
+      },
+      {
+        "entity": "C",
+        "rank": 2,
+        "stage": 2
+      }
+    ],
+    "context": {
+      "rankPolicy": "unique ranks",
+      "stageOrder": "ascending"
+    },
+    "parameters": {
+      "showMarkers": true
+    }
+  }
+}

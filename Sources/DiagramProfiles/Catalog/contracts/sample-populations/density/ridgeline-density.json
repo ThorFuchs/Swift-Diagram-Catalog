@@ -1,0 +1,175 @@
+{
+  "type": "sample-populations/density/ridgeline-density",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Precise comparison of individual samples or independently normalized heights is required."
+    ],
+    "purpose": "Compare shapes of many aligned sample distributions as vertically separated density curves.",
+    "recommendWhen": [
+      "Compare shapes of many aligned sample distributions as vertically separated density curves."
+    ],
+    "relations": [
+      "distribution shape",
+      "ordered groups",
+      "relative peaks"
+    ]
+  },
+  "constraints": [
+    "Common evaluation domain and density estimator; each curve ordered by x.",
+    "Prepared density values nonnegative; overlap policy must preserve comparison."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "density",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "densityUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "curveOverlap": "curveOverlap",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller provides comparable density curves; this independent sketch uses separated facets before overlap qualification.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "density": {
+          "description": "Prepared probability density",
+          "minimum": 0,
+          "type": "number"
+        },
+        "group": {
+          "description": "Distribution identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Common evaluation coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "group",
+        "density"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "densityUnit": {
+        "description": "Explicit densityUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "estimator": {
+        "description": "Explicit estimator identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "densityUnit",
+      "estimator"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "curveOverlap": {
+        "default": 0,
+        "description": "curveOverlap; numeric drawing or estimator setting.",
+        "minimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "density": 0,
+        "group": "A",
+        "x": 0
+      },
+      {
+        "density": 0.7,
+        "group": "A",
+        "x": 1
+      },
+      {
+        "density": 0,
+        "group": "A",
+        "x": 2
+      },
+      {
+        "density": 0,
+        "group": "B",
+        "x": 0
+      },
+      {
+        "density": 0.4,
+        "group": "B",
+        "x": 1
+      },
+      {
+        "density": 0.3,
+        "group": "B",
+        "x": 2
+      }
+    ],
+    "context": {
+      "densityUnit": "1/score",
+      "estimator": "declared bandwidth",
+      "xUnit": "score"
+    },
+    "parameters": {
+      "curveOverlap": 0
+    }
+  }
+}

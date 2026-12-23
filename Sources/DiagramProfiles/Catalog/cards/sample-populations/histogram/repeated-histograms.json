@@ -1,0 +1,35 @@
+{
+  "type": "sample-populations/histogram/repeated-histograms",
+  "answers": [
+    "How do many groups differ in their distribution?",
+    "Which group has a different shape?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare two groups exactly",
+      "instead": "sample-populations/histogram/overlapping-frequency-histogram"
+    },
+    {
+      "need": "Compare many groups by median and spread alone",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    }
+  ],
+  "reading": "One small histogram per group, all with the same bins and axes. Compare the shapes from panel to panel.",
+  "emphasizes": [
+    "The shape of each group",
+    "The group that stands out"
+  ],
+  "hides": [
+    "Small differences between distant panels"
+  ],
+  "misuse": [
+    "Giving each panel its own axis, which makes the shapes incomparable"
+  ],
+  "related": [
+    "sample-populations/histogram/overlapping-frequency-histogram",
+    "sample-populations/density/ridgeline-density",
+    "sample-populations/box/grouped-sample-boxplot"
+  ],
+  "caption": "All {groups} peak around {value}, except {group}.",
+  "example": "Journey times on twelve routes."
+}

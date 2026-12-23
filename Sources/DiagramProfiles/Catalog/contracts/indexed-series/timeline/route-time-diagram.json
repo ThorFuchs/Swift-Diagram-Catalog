@@ -1,0 +1,175 @@
+{
+  "type": "indexed-series/timeline/route-time-diagram",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Geographic trajectories without a shared scalar route-distance coordinate."
+    ],
+    "purpose": "Compare travel trajectories versus time along a declared ordered spatial path.",
+    "recommendWhen": [
+      "Compare travel trajectories versus time along a declared ordered spatial path."
+    ],
+    "relations": [
+      "time-distance slope",
+      "intersection",
+      "route progress"
+    ]
+  },
+  "constraints": [
+    "Time strictly increasing per trip; common route-distance origin and unit.",
+    "Path direction and transfers are not inferred from lines."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "distance",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "distanceUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "minute",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "timeUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "trip",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "stops": "showStops",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "distance": {
+          "description": "Distance along common route",
+          "minimum": 0,
+          "type": "number"
+        },
+        "minute": {
+          "description": "Elapsed minute",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trip": {
+          "description": "Journey identity",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "trip",
+        "minute",
+        "distance"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "distanceUnit": {
+        "description": "Explicit distanceUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "routeIdentity": {
+        "description": "Explicit routeIdentity identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "timeUnit": {
+        "description": "Explicit timeUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "timeUnit",
+      "distanceUnit",
+      "routeIdentity"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showStops": {
+        "default": true,
+        "description": "showStops; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "distance": 0,
+        "minute": 0,
+        "trip": "A"
+      },
+      {
+        "distance": 10,
+        "minute": 15,
+        "trip": "A"
+      },
+      {
+        "distance": 20,
+        "minute": 30,
+        "trip": "A"
+      },
+      {
+        "distance": 0,
+        "minute": 5,
+        "trip": "B"
+      },
+      {
+        "distance": 10,
+        "minute": 20,
+        "trip": "B"
+      },
+      {
+        "distance": 20,
+        "minute": 35,
+        "trip": "B"
+      }
+    ],
+    "context": {
+      "distanceUnit": "km",
+      "routeIdentity": "synthetic route A",
+      "timeUnit": "minutes"
+    },
+    "parameters": {
+      "showStops": true
+    }
+  }
+}

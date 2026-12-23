@@ -1,0 +1,135 @@
+{
+  "type": "sample-populations/hexbin/hexbin-size",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Exact individual positions or comparable geographic area are required."
+    ],
+    "purpose": "Aggregate nearby points and show the magnitude of the resulting local counts.",
+    "recommendWhen": [
+      "Aggregate nearby points and show the magnitude of the resulting local counts."
+    ],
+    "relations": [
+      "spatial binning",
+      "count",
+      "symbol area"
+    ]
+  },
+  "constraints": [
+    "Coordinates share fixed comparable scale domains for comparison.",
+    "Counts are per screen-space hexbin; do not infer real-world area density."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "binWidth"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit screen-space bin count transform; binWidth and extent must be fixed for comparison.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "description": "Independent quantitative value",
+          "type": "number"
+        },
+        "y": {
+          "description": "Dependent quantitative value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "binWidth": {
+        "default": 18,
+        "description": "binWidth; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 1.1,
+        "y": 1.1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 2.4
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "binWidth": 18
+    }
+  }
+}

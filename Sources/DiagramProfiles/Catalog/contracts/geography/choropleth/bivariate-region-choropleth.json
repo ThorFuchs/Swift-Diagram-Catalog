@@ -1,0 +1,285 @@
+{
+  "type": "geography/choropleth/bivariate-region-choropleth",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Fine continuous comparison or more than two independent variables are required."
+    ],
+    "purpose": "Reveal combinations of two separately classified region measures in a two-dimensional color legend.",
+    "recommendWhen": [
+      "Reveal combinations of two separately classified region measures in a two-dimensional color legend."
+    ],
+    "relations": [
+      "region identity",
+      "paired ordinal classes",
+      "bivariate color"
+    ]
+  },
+  "constraints": [
+    "Classification breakpoints and two-axis palette explicitly declared; stable region join.",
+    "WGS84 polygon rings must be valid and closed, with explicit winding and antimeridian policy; MultiPolygon adapter pending."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "a",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "b",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "geometry",
+      "name": "geometry",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "region",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "regionBorders": "showRegionBorders",
+    "width": "width"
+  },
+  "derivationBoundary": "Adjacent D3 bivariate example plus native Plot geo primitive; caller provides classified data, valid geometry and paired legend. Sketch is incomplete without bivariate legend.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "description": "First class index",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "b": {
+          "description": "Second class index",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "geometry": {
+          "additionalProperties": false,
+          "properties": {
+            "coordinates": {
+              "items": {
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "maximum": 180,
+                      "minimum": -180,
+                      "type": "number"
+                    },
+                    {
+                      "maximum": 90,
+                      "minimum": -90,
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "type": {
+              "const": "Polygon"
+            }
+          },
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "type": "object"
+        },
+        "region": {
+          "description": "Region identity",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "region",
+        "geometry",
+        "a",
+        "b"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "classA": {
+        "description": "Explicit classA identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "classB": {
+        "description": "Explicit classB identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "coordinateSystem": {
+        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "coordinateSystem",
+      "classA",
+      "classB"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showRegionBorders": {
+        "default": true,
+        "description": "showRegionBorders; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "a": 0,
+        "b": 1,
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                -5,
+                45
+              ],
+              [
+                -5,
+                48
+              ],
+              [
+                0,
+                48
+              ],
+              [
+                0,
+                45
+              ],
+              [
+                -5,
+                45
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "region": "A"
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                0,
+                45
+              ],
+              [
+                0,
+                48
+              ],
+              [
+                5,
+                48
+              ],
+              [
+                5,
+                45
+              ],
+              [
+                0,
+                45
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "region": "B"
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                5,
+                45
+              ],
+              [
+                5,
+                48
+              ],
+              [
+                10,
+                48
+              ],
+              [
+                10,
+                45
+              ],
+              [
+                5,
+                45
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "region": "C"
+      }
+    ],
+    "context": {
+      "classA": "declared low,high",
+      "classB": "declared low,high",
+      "coordinateSystem": "WGS84"
+    },
+    "parameters": {
+      "showRegionBorders": true
+    }
+  }
+}

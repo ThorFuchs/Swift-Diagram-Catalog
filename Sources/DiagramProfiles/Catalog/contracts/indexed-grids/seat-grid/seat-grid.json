@@ -1,0 +1,83 @@
+{
+  "type": "indexed-grids/seat-grid/seat-grid",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Show seat states and spatial adjacency including aisle gaps.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Keep aisle positions empty. Unique integer coordinates."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "type": "number"
+        },
+        "row": {
+          "type": "number"
+        },
+        "state": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "row",
+        "column",
+        "state"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "aisles": {
+        "items": {
+          "type": "number"
+        },
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "aisles"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "aisles": [
+        2
+      ]
+    },
+    "data": [
+      {
+        "column": 1,
+        "row": 1,
+        "state": "free"
+      },
+      {
+        "column": 3,
+        "row": 1,
+        "state": "taken"
+      }
+    ],
+    "parameters": {}
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "type": "keyed-measures/bar/vertical-category-column",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Long labels or many categories where horizontal ranking is clearer.",
+      "Continuous values that imply interpolation."
+    ],
+    "purpose": "Compare discrete categories or externally ordered stages on a horizontal domain.",
+    "recommendWhen": [
+      "Few categories or naturally ordered discrete stages.",
+      "Category order conveys context."
+    ],
+    "relations": [
+      "common-baseline length",
+      "categorical magnitude",
+      "domain order"
+    ]
+  },
+  "constraints": [
+    "Exactly one row per category; no implicit aggregation.",
+    "All values share a unit; zero baseline.",
+    "Input category order is the declared default; not automatically ranked."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "order"
+  ],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Stable nonempty category label; also identifies the category in this normalized fixture.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable magnitude in a declared common unit.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "categoryOrder": {
+        "description": "Declared category order, used as tie order if ranking.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "unit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "categoryOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "order": {
+        "default": "input",
+        "description": "Category ordering.",
+        "enum": [
+          "input",
+          "ascending",
+          "descending"
+        ],
+        "type": "string"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "Display zero line.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "Research",
+        "value": 27
+      },
+      {
+        "category": "Design",
+        "value": 18
+      },
+      {
+        "category": "Delivery",
+        "value": 34
+      }
+    ],
+    "context": {
+      "categoryOrder": [
+        "Research",
+        "Design",
+        "Delivery"
+      ],
+      "unit": "count"
+    },
+    "parameters": {
+      "order": "input"
+    }
+  }
+}

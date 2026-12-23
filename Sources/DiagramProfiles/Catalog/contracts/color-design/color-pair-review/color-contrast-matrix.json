@@ -1,0 +1,171 @@
+{
+  "type": "color-design/color-pair-review/color-contrast-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A whole design has to be certified; a ratio of two colours is not that."
+    ],
+    "purpose": "Show the contrast ratio of foreground colours on background colours.",
+    "recommendWhen": [
+      "Text colours are chosen for given backgrounds."
+    ],
+    "relations": [
+      "Every foreground meets every background.",
+      "The ratio is that of WCAG 2.2."
+    ]
+  },
+  "constraints": [
+    "At least one foreground and one background.",
+    "Each name appears once per use.",
+    "At most 64 pairs, and at most 12 as cards."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "use",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [
+    "criterion",
+    "textSize"
+  ],
+  "presentation": {
+    "height": "height",
+    "layout": "layout",
+    "width": "width"
+  },
+  "derivationBoundary": "wcag22-contrast-ratio",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "use": {
+          "description": "Whether the colour is used in front or behind. A colour used as both has two rows.",
+          "enum": [
+            "foreground",
+            "background"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "color",
+        "use"
+      ],
+      "type": "object"
+    },
+    "maxItems": 512,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "criterion": {
+        "default": "none",
+        "description": "The WCAG 2.2 level for text that each pair is checked against.",
+        "enum": [
+          "none",
+          "AA",
+          "AAA"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "default": 680,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "layout": {
+        "default": "matrix",
+        "description": "A matrix, or one card per pair.",
+        "enum": [
+          "matrix",
+          "pairCards"
+        ],
+        "type": "string"
+      },
+      "textSize": {
+        "default": "normal",
+        "description": "The size of text the criterion is read for.",
+        "enum": [
+          "normal",
+          "large"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 900,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#171F26",
+        "name": "Ink",
+        "use": "foreground"
+      },
+      {
+        "color": "#1F5287",
+        "name": "Ocean Blue",
+        "use": "foreground"
+      },
+      {
+        "color": "#FAFAF5",
+        "name": "Paper",
+        "use": "foreground"
+      },
+      {
+        "color": "#FAFAF5",
+        "name": "Paper",
+        "use": "background"
+      },
+      {
+        "color": "#D8C6AA",
+        "name": "Sand",
+        "use": "background"
+      },
+      {
+        "color": "#143357",
+        "name": "Deep Blue",
+        "use": "background"
+      }
+    ],
+    "parameters": {
+      "criterion": "AA"
+    }
+  }
+}

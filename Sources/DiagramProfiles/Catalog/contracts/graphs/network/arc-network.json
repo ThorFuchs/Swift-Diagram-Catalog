@@ -1,0 +1,161 @@
+{
+  "type": "graphs/network/arc-network",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Node order is arbitrary or direction/isolated nodes are essential."
+    ],
+    "purpose": "Expose relationships between entities along a fixed linear ordering.",
+    "recommendWhen": [
+      "Expose relationships between entities along a fixed linear ordering."
+    ],
+    "relations": [
+      "incidence",
+      "span",
+      "ordered endpoints"
+    ]
+  },
+  "constraints": [
+    "Each node has one fixed ordinal; no conflicting identities.",
+    "Distinct endpoint positions; arcs are not directed in this specimen."
+  ],
+  "roles": [
+    {
+      "kind": "layout",
+      "name": "a",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "layout",
+      "name": "b",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "strokeOpacity": "strokeOpacity",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller defines node order; independent illustrative arc samples, no graph layout.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "description": "Source ordinal",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "b": {
+          "description": "Target ordinal",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source": {
+          "description": "Source identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "target": {
+          "description": "Target identity",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "a",
+        "b"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "layout": {
+        "description": "Explicit layout identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "layout"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "strokeOpacity": {
+        "default": 0.8,
+        "description": "strokeOpacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "a": 0,
+        "b": 1,
+        "source": "A",
+        "target": "B"
+      },
+      {
+        "a": 0,
+        "b": 3,
+        "source": "A",
+        "target": "D"
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "source": "B",
+        "target": "C"
+      }
+    ],
+    "context": {
+      "layout": "ordinal endpoints"
+    },
+    "parameters": {
+      "strokeOpacity": 0.8
+    }
+  }
+}

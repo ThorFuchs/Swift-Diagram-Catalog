@@ -1,0 +1,82 @@
+{
+  "type": "indexed-series/line/weighted-series-path",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Trace ordered movement or response while encoding a second measure along the path.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Strictly increasing x. Nonnegative weights on vertices. Specify segment mapping."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "weight": {
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "weight"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "segmentWeight": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "segmentWeight"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "segmentWeight": "source"
+    },
+    "data": [
+      {
+        "weight": 3,
+        "x": 1,
+        "y": 2
+      },
+      {
+        "weight": 1,
+        "x": 2,
+        "y": 3
+      },
+      {
+        "weight": 4,
+        "x": 3,
+        "y": 1
+      }
+    ],
+    "parameters": {}
+  }
+}

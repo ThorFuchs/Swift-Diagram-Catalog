@@ -1,0 +1,189 @@
+{
+  "type": "keyed-measures/bar/grouped-column",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Primary goal is proportional composition.",
+      "Missing subgroup values are ambiguous."
+    ],
+    "purpose": "Compare subgroup quantities side by side within each discrete category.",
+    "recommendWhen": [
+      "Absolute subgroup comparisons matter.",
+      "Common unit and manageable subgroup count."
+    ],
+    "relations": [
+      "common baseline",
+      "within-category subgroup comparison",
+      "between-category comparison"
+    ]
+  },
+  "constraints": [
+    "Unique (category, segment) pair; require complete category-by-segment grid or explicit missing-data rejection.",
+    "Comparable units; zero baseline; explicit category and segment order."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "segment",
+      "order": "segmentOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Stable nonempty category label; also identifies the category in this normalized fixture.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "segment": {
+          "description": "Stable series or subgroup identity.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable magnitude in a declared common unit.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "segment",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "categoryOrder": {
+        "description": "Declared category order, used as tie order if ranking.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "segmentOrder": {
+        "description": "Declared component or subgroup display order.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "unit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "categoryOrder",
+      "segmentOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Show legend for segment color.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "North",
+        "segment": "Direct",
+        "value": 14
+      },
+      {
+        "category": "North",
+        "segment": "Partner",
+        "value": 9
+      },
+      {
+        "category": "South",
+        "segment": "Direct",
+        "value": 11
+      },
+      {
+        "category": "South",
+        "segment": "Partner",
+        "value": 17
+      }
+    ],
+    "context": {
+      "categoryOrder": [
+        "North",
+        "South"
+      ],
+      "segmentOrder": [
+        "Direct",
+        "Partner"
+      ],
+      "unit": "count"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "type": "color-design/color-usage/color-proportion-strip",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Shares of data categories are compared; use a part-to-whole chart."
+    ],
+    "purpose": "Show how much of a whole each colour takes.",
+    "recommendWhen": [
+      "A usage guideline such as 60/30/10 is stated."
+    ],
+    "relations": [
+      "Each weight is a share of the declared whole.",
+      "What is left over is drawn as such."
+    ]
+  },
+  "constraints": [
+    "Each colour name appears once.",
+    "The weights add up to at most the whole; the rest is shown and never spread over the colours."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labelFields": "labelFields",
+    "orientation": "orientation",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "weight": {
+          "description": "Amount of the colour, in the units of the whole.",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "color",
+        "weight"
+      ],
+      "type": "object"
+    },
+    "maxItems": 512,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "basis": {
+        "description": "Where the shares come from, such as a brand guideline.",
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "whole": {
+        "description": "The amount that counts as 100 percent.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [
+      "whole",
+      "basis"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "name",
+          "share"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "name",
+            "hex",
+            "rgb",
+            "share",
+            "count"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "orientation": {
+        "default": "horizontal",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#FAFAF5",
+        "name": "Paper",
+        "weight": 60
+      },
+      {
+        "color": "#1F5287",
+        "name": "Ocean Blue",
+        "weight": 25
+      },
+      {
+        "color": "#C17B60",
+        "name": "Terracotta",
+        "weight": 10
+      }
+    ],
+    "context": {
+      "basis": "Illustrative usage target",
+      "whole": 100
+    },
+    "parameters": {}
+  }
+}

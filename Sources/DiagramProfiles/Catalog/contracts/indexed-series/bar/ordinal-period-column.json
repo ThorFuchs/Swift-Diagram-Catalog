@@ -1,0 +1,142 @@
+{
+  "type": "indexed-series/bar/ordinal-period-column",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Different elapsed durations or irregular temporal spacing are semantically important; choose temporal-period-column."
+    ],
+    "purpose": "Compare a measure in equally spaced named periods without encoding elapsed duration.",
+    "recommendWhen": [
+      "Compare a measure in equally spaced named periods without encoding elapsed duration."
+    ],
+    "relations": [
+      "ordinal period order",
+      "common-baseline magnitude"
+    ]
+  },
+  "constraints": [
+    "One row per named period; explicit chronological order.",
+    "Equal display widths intentionally do not represent exact elapsed duration."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "description": "Ordered period label",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable period measure",
+          "type": "number"
+        }
+      },
+      "required": [
+        "period",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "periodMeaning": {
+        "description": "Explicit periodMeaning identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "periodOrder": {
+        "description": "Explicit periodOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "periodOrder",
+      "periodMeaning"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "showZeroRule; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "period": "Jan",
+        "value": 9
+      },
+      {
+        "period": "Feb",
+        "value": 13
+      },
+      {
+        "period": "Mar",
+        "value": 11
+      }
+    ],
+    "context": {
+      "periodMeaning": "named periods",
+      "periodOrder": "Jan,Feb,Mar",
+      "unit": "count"
+    },
+    "parameters": {
+      "showZeroRule": true
+    }
+  }
+}

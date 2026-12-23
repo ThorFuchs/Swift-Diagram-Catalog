@@ -1,0 +1,187 @@
+{
+  "type": "geography/map/geographic-route-line",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Road-following navigation, physical travel duration, or planar interpolation is needed."
+    ],
+    "purpose": "Trace ordered geographic waypoints with explicit geodesic segment interpretation.",
+    "recommendWhen": [
+      "Trace ordered geographic waypoints with explicit geodesic segment interpretation."
+    ],
+    "relations": [
+      "geographic location",
+      "ordered route",
+      "path"
+    ]
+  },
+  "constraints": [
+    "Unique ordered waypoint per route; declare geodesic interpolation, projection and antimeridian policy.",
+    "Route follows supplied coordinates and does not infer a road/network route."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "order",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "route",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "waypoints": "showWaypoints",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "description": "WGS84 latitude",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "description": "WGS84 longitude",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "order": {
+          "description": "Waypoint ordinal",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "route": {
+          "description": "Route identity",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "route",
+        "order",
+        "lon",
+        "lat"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "antimeridian": {
+        "description": "Explicit antimeridian identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "coordinateSystem": {
+        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "segmentModel": {
+        "description": "Explicit segmentModel identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "coordinateSystem",
+      "segmentModel",
+      "antimeridian"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showWaypoints": {
+        "default": true,
+        "description": "showWaypoints; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lat": 45,
+        "lon": -10,
+        "order": 0,
+        "route": "A"
+      },
+      {
+        "lat": 51,
+        "lon": 15,
+        "order": 1,
+        "route": "A"
+      },
+      {
+        "lat": 39,
+        "lon": 30,
+        "order": 2,
+        "route": "A"
+      },
+      {
+        "lat": 20,
+        "lon": 0,
+        "order": 0,
+        "route": "B"
+      },
+      {
+        "lat": 25,
+        "lon": 30,
+        "order": 1,
+        "route": "B"
+      }
+    ],
+    "context": {
+      "antimeridian": "projection clipping",
+      "coordinateSystem": "WGS84",
+      "segmentModel": "great-circle"
+    },
+    "parameters": {
+      "showWaypoints": true
+    }
+  }
+}

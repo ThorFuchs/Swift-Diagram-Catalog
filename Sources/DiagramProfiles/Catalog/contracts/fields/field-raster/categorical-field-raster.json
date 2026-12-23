@@ -1,0 +1,163 @@
+{
+  "type": "fields/field-raster/categorical-field-raster",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Values represent continuous scalar quantities or actual administratively defined boundaries."
+    ],
+    "purpose": "Show the regions assigned to nominal classes on a sampled domain.",
+    "recommendWhen": [
+      "Show the regions assigned to nominal classes on a sampled domain."
+    ],
+    "relations": [
+      "categorical identity",
+      "spatial neighborhood",
+      "partition"
+    ]
+  },
+  "constraints": [
+    "Coordinates finite; declared domain and class palette.",
+    "Categorical interpolation must use nearest/explicit classification, not numerical averaging."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "class",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "samples": "showSamples",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller provides discrete samples and explicit class assignment policy.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "description": "Nominal class",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Sample position x",
+          "type": "number"
+        },
+        "y": {
+          "description": "Sample position y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "class"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "classification": {
+        "description": "Explicit classification identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "classification"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showSamples": {
+        "default": true,
+        "description": "showSamples; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "class": "A",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "class": "B",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "class": "A",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "class": "C",
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "context": {
+      "classification": "nearest sample",
+      "xUnit": "m",
+      "yUnit": "m"
+    },
+    "parameters": {
+      "showSamples": true
+    }
+  }
+}

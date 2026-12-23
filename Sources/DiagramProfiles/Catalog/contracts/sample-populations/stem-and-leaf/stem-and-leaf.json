@@ -1,0 +1,135 @@
+{
+  "type": "sample-populations/stem-and-leaf/stem-and-leaf",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Large sample size or a continuous density approximation is primary."
+    ],
+    "purpose": "Preserve exact observed values while revealing a numeric distribution.",
+    "recommendWhen": [
+      "Preserve exact observed values while revealing a numeric distribution."
+    ],
+    "relations": [
+      "numeric stem",
+      "digit leaf",
+      "frequency"
+    ]
+  },
+  "constraints": [
+    "One row per observation; retain repeated leaves; decimal base 10 in this draft.",
+    "Stem and leaf represent stem*10+leaf times declared leaf unit; signed samples are out of scope."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "leaf",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "stem",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller provides normalized role data.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "leaf": {
+          "description": "Decimal leaf digit",
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stem": {
+          "description": "Nonnegative integer stem",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stem",
+        "leaf"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "leafUnit": {
+        "description": "Declared leafUnit",
+        "minLength": 1,
+        "type": "string"
+      },
+      "radix": {
+        "description": "Declared radix",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "leafUnit",
+      "radix"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "leaf": 2,
+        "stem": 1
+      },
+      {
+        "leaf": 4,
+        "stem": 1
+      },
+      {
+        "leaf": 4,
+        "stem": 1
+      },
+      {
+        "leaf": 0,
+        "stem": 2
+      },
+      {
+        "leaf": 5,
+        "stem": 2
+      }
+    ],
+    "context": {
+      "leafUnit": "1",
+      "radix": "10"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "type": "color-design/color-hue-wheel/color-hue-wheel",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Perceived differences matter; HSL hue is not perceptually even."
+    ],
+    "purpose": "Place colours on a wheel by their hue.",
+    "recommendWhen": [
+      "The spread of hues in a palette is checked."
+    ],
+    "relations": [
+      "The angle is the HSL hue of the sRGB colour.",
+      "Colours without a hue are listed apart."
+    ]
+  },
+  "constraints": [
+    "Each colour name appears once.",
+    "Relations name two different colours of the data."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [
+    "radialPolicy"
+  ],
+  "presentation": {
+    "height": "height",
+    "hueGuide": "showHueGuide",
+    "labelFields": "labelFields",
+    "neutralPolicy": "neutralPolicy",
+    "width": "width"
+  },
+  "derivationBoundary": "hsl-coordinates",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 512,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "relations": {
+        "description": "Relations between two colours, as lines with a label.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "description": "Name of one colour.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "label": {
+              "description": "What relates them.",
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "to": {
+              "description": "Name of the other.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "label"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 480,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "name"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "name",
+            "hex",
+            "rgb",
+            "hue"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "neutralPolicy": {
+        "default": "separateList",
+        "description": "Where colours without a hue go.",
+        "enum": [
+          "center",
+          "separateList"
+        ],
+        "type": "string"
+      },
+      "radialPolicy": {
+        "default": "constantRing",
+        "description": "What the distance from the centre means: nothing, or the HSL saturation.",
+        "enum": [
+          "constantRing",
+          "saturation"
+        ],
+        "type": "string"
+      },
+      "showHueGuide": {
+        "default": true,
+        "description": "Draw a ring of hues as a guide.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 480,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#1F5287",
+        "name": "Ocean Blue"
+      },
+      {
+        "color": "#379D99",
+        "name": "Teal"
+      },
+      {
+        "color": "#D9AC54",
+        "name": "Golden"
+      },
+      {
+        "color": "#C17B60",
+        "name": "Terracotta"
+      },
+      {
+        "color": "#8171AD",
+        "name": "Violet"
+      }
+    ],
+    "context": {
+      "relations": [
+        {
+          "from": "Ocean Blue",
+          "label": "Brand contrast",
+          "to": "Golden"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,749 @@
+{
+  "preparations": {
+    "civil-temporal-structure/calendar-date/calendar.day-card": {
+      "kind": "none"
+    },
+    "civil-temporal-structure/calendar-date/calendar.day-folio": {
+      "kind": "none"
+    },
+    "civil-temporal-structure/calendar-period-grid/calendar.half-year": {
+      "kind": "none"
+    },
+    "civil-temporal-structure/calendar-period-grid/calendar.month-folio": {
+      "kind": "none"
+    },
+    "civil-temporal-structure/calendar-period-grid/calendar.month-grid": {
+      "kind": "none"
+    },
+    "civil-temporal-structure/calendar-period-grid/calendar.multi-month": {
+      "kind": "none"
+    },
+    "civil-temporal-structure/calendar-period-grid/calendar.quarter": {
+      "kind": "none"
+    },
+    "civil-temporal-structure/calendar-period-grid/calendar.week-grid": {
+      "kind": "none"
+    },
+    "civil-temporal-structure/calendar-period-grid/calendar.year": {
+      "kind": "none"
+    },
+    "civil-temporal-structure/calendar-period-strip/calendar.week-strip": {
+      "kind": "none"
+    },
+    "color-design/color-gradient/color-gradient-bar": {
+      "kind": "none"
+    },
+    "color-design/color-gradient/color-gradient-samples": {
+      "kind": "domain",
+      "note": "interpolation"
+    },
+    "color-design/color-grid/direct-color-grid": {
+      "kind": "none"
+    },
+    "color-design/color-hue-wheel/color-hue-spectrum": {
+      "kind": "domain",
+      "note": "hsl-sampling"
+    },
+    "color-design/color-hue-wheel/color-hue-wheel": {
+      "kind": "domain",
+      "note": "hsl-coordinates"
+    },
+    "color-design/color-pair-review/color-contrast-matrix": {
+      "kind": "domain",
+      "note": "wcag22-contrast-ratio"
+    },
+    "color-design/color-role-system/color-role-board": {
+      "kind": "none"
+    },
+    "color-design/color-role-system/color-theme-matrix": {
+      "kind": "none"
+    },
+    "color-design/color-table/color-table": {
+      "kind": "none"
+    },
+    "color-design/color-tone-scale/color-tone-scale": {
+      "kind": "none"
+    },
+    "color-design/color-usage/color-proportion-strip": {
+      "kind": "none"
+    },
+    "color-design/color-vision-preview/color-vision-preview": {
+      "kind": "domain",
+      "note": "machado-2009-simulation"
+    },
+    "color-design/image-derived-color/image-palette": {
+      "kind": "domain",
+      "note": "color-extraction"
+    },
+    "color-design/palette/color-palette": {
+      "kind": "none"
+    },
+    "color-design/swatch/color-swatch": {
+      "kind": "none"
+    },
+    "fields/contour/sampled-contours": {
+      "kind": "geometric",
+      "note": "contour"
+    },
+    "fields/field-raster/categorical-field-raster": {
+      "kind": "domain",
+      "note": "field samples"
+    },
+    "fields/field-raster/sampled-field-raster": {
+      "kind": "domain",
+      "note": "field samples"
+    },
+    "fields/function-curve/sampled-function-curve": {
+      "kind": "domain",
+      "note": "function samples"
+    },
+    "fields/tessellation/delaunay-neighborhood": {
+      "kind": "geometric",
+      "note": "tessellation"
+    },
+    "fields/tessellation/group-convex-hull": {
+      "kind": "geometric",
+      "note": "hull"
+    },
+    "fields/tessellation/planar-voronoi": {
+      "kind": "geometric",
+      "note": "tessellation"
+    },
+    "fields/vector-field/vector-field": {
+      "kind": "none"
+    },
+    "geography/choropleth/bivariate-region-choropleth": {
+      "kind": "domain",
+      "note": "region join"
+    },
+    "geography/choropleth/grid-choropleth": {
+      "kind": "domain",
+      "note": "region join"
+    },
+    "geography/choropleth/region-choropleth": {
+      "kind": "domain",
+      "note": "region join"
+    },
+    "geography/geo-density/geographic-density-contours": {
+      "kind": "domain",
+      "note": "projection"
+    },
+    "geography/geo-density/geographic-hexbin": {
+      "kind": "domain",
+      "note": "projection"
+    },
+    "geography/geo-extent/geographic-bounding-boxes": {
+      "kind": "domain",
+      "note": "extent"
+    },
+    "geography/geo-field/geographic-grid-contours": {
+      "kind": "domain",
+      "note": "projection"
+    },
+    "geography/geo-field/geographic-grid-raster": {
+      "kind": "domain",
+      "note": "projection"
+    },
+    "geography/geo-tessellation/projected-voronoi-map": {
+      "kind": "domain",
+      "note": "projection"
+    },
+    "geography/geo-vector/geographic-valued-route": {
+      "kind": "domain",
+      "note": "projection"
+    },
+    "geography/geo-vector/geographic-vector-arrows": {
+      "kind": "none"
+    },
+    "geography/map/geographic-point-map": {
+      "kind": "none"
+    },
+    "geography/map/geographic-route-line": {
+      "kind": "none"
+    },
+    "geography/symbol-map/geographic-spike-map": {
+      "kind": "none"
+    },
+    "geography/symbol-map/proportional-symbol-map": {
+      "kind": "none"
+    },
+    "graphs/flow-network/prepared-sankey": {
+      "kind": "geometric",
+      "note": "flow layout"
+    },
+    "graphs/network/arc-network": {
+      "kind": "geometric",
+      "note": "node order"
+    },
+    "graphs/network/prepared-directed-network": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/network/weighted-adjacency-matrix": {
+      "kind": "tabular",
+      "operations": [
+        "complete"
+      ]
+    },
+    "indexed-grids/heatmap-records/categorical-heatmap": {
+      "kind": "none"
+    },
+    "indexed-grids/heatmap-records/temporal-heatmap": {
+      "kind": "none"
+    },
+    "indexed-grids/raster-grid/continuous-grid-heatmap": {
+      "kind": "none"
+    },
+    "indexed-grids/scatter/ordinal-bubble-matrix": {
+      "kind": "none"
+    },
+    "indexed-grids/tensor-heatmap/correlation-matrix": {
+      "kind": "statistical",
+      "operations": [
+        "correlation"
+      ]
+    },
+    "indexed-series/area/centered-streamgraph": {
+      "kind": "none"
+    },
+    "indexed-series/area/gapped-area": {
+      "kind": "none"
+    },
+    "indexed-series/area/overlapping-area-series": {
+      "kind": "none"
+    },
+    "indexed-series/area/rank-ribbon": {
+      "kind": "tabular",
+      "operations": [
+        "rank",
+        "cumulative"
+      ]
+    },
+    "indexed-series/area/stacked-absolute-area": {
+      "kind": "none"
+    },
+    "indexed-series/area/stacked-proportion-area": {
+      "kind": "tabular",
+      "operations": [
+        "share"
+      ]
+    },
+    "indexed-series/area/wiggle-streamgraph": {
+      "kind": "geometric",
+      "note": "stack offset"
+    },
+    "indexed-series/area/zero-baseline-area": {
+      "kind": "none"
+    },
+    "indexed-series/bar/ordinal-period-column": {
+      "kind": "none"
+    },
+    "indexed-series/connected-scatter/connected-scatter": {
+      "kind": "none"
+    },
+    "indexed-series/difference/difference-area": {
+      "kind": "none"
+    },
+    "indexed-series/difference/line-with-band": {
+      "kind": "statistical",
+      "operations": [
+        "window",
+        "interval"
+      ],
+      "note": "one of: window, interval"
+    },
+    "indexed-series/directional/directional-line-profile": {
+      "kind": "none"
+    },
+    "indexed-series/financial/ohlc-candlestick": {
+      "kind": "none"
+    },
+    "indexed-series/financial/renko-price-chart": {
+      "kind": "tabular",
+      "operations": [
+        "sequence"
+      ]
+    },
+    "indexed-series/horizon/folded-horizon-series": {
+      "kind": "geometric",
+      "note": "band folding"
+    },
+    "indexed-series/index/relative-index-line": {
+      "kind": "tabular",
+      "operations": [
+        "ratio"
+      ]
+    },
+    "indexed-series/line/cumulative-sum-line": {
+      "kind": "tabular",
+      "operations": [
+        "cumulative"
+      ]
+    },
+    "indexed-series/line/gapped-line": {
+      "kind": "none"
+    },
+    "indexed-series/line/numeric-line": {
+      "kind": "none"
+    },
+    "indexed-series/line/numeric-multiseries-line": {
+      "kind": "none"
+    },
+    "indexed-series/line/residual-over-time": {
+      "kind": "tabular",
+      "operations": [
+        "difference"
+      ]
+    },
+    "indexed-series/line/seasonal-cycle-plot": {
+      "kind": "tabular",
+      "operations": [
+        "date-part"
+      ]
+    },
+    "indexed-series/line/series-with-reference": {
+      "kind": "tabular",
+      "operations": [
+        "window"
+      ]
+    },
+    "indexed-series/model-diagnostic/roc-curve": {
+      "kind": "tabular",
+      "operations": [
+        "sort",
+        "cumulative",
+        "share"
+      ]
+    },
+    "indexed-series/rank-change/rank-bump-series": {
+      "kind": "tabular",
+      "operations": [
+        "rank"
+      ]
+    },
+    "indexed-series/rank-change/slope-comparison": {
+      "kind": "none"
+    },
+    "indexed-series/rank-frames/ranked-bar-sequence": {
+      "kind": "tabular",
+      "operations": [
+        "rank"
+      ]
+    },
+    "indexed-series/sequence-logo/frequency-sequence-logo": {
+      "kind": "tabular",
+      "operations": [
+        "count",
+        "share"
+      ]
+    },
+    "indexed-series/signal-ridge/ordered-signal-ridgeline": {
+      "kind": "none"
+    },
+    "indexed-series/tensor-heatmap/diverging-value-stripes": {
+      "kind": "none"
+    },
+    "indexed-series/timeline/interval-timeline": {
+      "kind": "none"
+    },
+    "indexed-series/timeline/route-time-diagram": {
+      "kind": "none"
+    },
+    "indexed-series/timeline/temporal-period-column": {
+      "kind": "none"
+    },
+    "indexed-series/waterfall/waterfall-contributions": {
+      "kind": "tabular",
+      "operations": [
+        "cumulative"
+      ]
+    },
+    "keyed-measures/bar/diverging-bar": {
+      "kind": "none"
+    },
+    "keyed-measures/bar/diverging-stacked-bar": {
+      "kind": "none"
+    },
+    "keyed-measures/bar/grouped-column": {
+      "kind": "none"
+    },
+    "keyed-measures/bar/horizontal-ranked-bar": {
+      "kind": "none"
+    },
+    "keyed-measures/bar/horizontal-stacked-composition": {
+      "kind": "none"
+    },
+    "keyed-measures/bar/horizontal-stacked-proportion": {
+      "kind": "tabular",
+      "operations": [
+        "share"
+      ]
+    },
+    "keyed-measures/bar/overlapping-category-bars": {
+      "kind": "none"
+    },
+    "keyed-measures/bar/population-pyramid": {
+      "kind": "none"
+    },
+    "keyed-measures/bar/stacked-absolute-column": {
+      "kind": "geometric",
+      "note": "stack"
+    },
+    "keyed-measures/bar/stacked-proportion-column": {
+      "kind": "tabular",
+      "operations": [
+        "share"
+      ]
+    },
+    "keyed-measures/bar/vertical-category-column": {
+      "kind": "none"
+    },
+    "keyed-measures/bullet/target-bullet": {
+      "kind": "none"
+    },
+    "keyed-measures/composition/concentric-ring-composition": {
+      "kind": "tabular",
+      "operations": [
+        "share"
+      ]
+    },
+    "keyed-measures/composition/radial-part-to-whole": {
+      "kind": "tabular",
+      "operations": [
+        "share"
+      ]
+    },
+    "keyed-measures/dot/category-change-arrow": {
+      "kind": "tabular",
+      "operations": [
+        "pivot"
+      ]
+    },
+    "keyed-measures/dot/category-dot": {
+      "kind": "none"
+    },
+    "keyed-measures/dot/category-range-comparison": {
+      "kind": "none"
+    },
+    "keyed-measures/dot/lollipop-comparison": {
+      "kind": "none"
+    },
+    "keyed-measures/dot/point-interval-estimate": {
+      "kind": "statistical",
+      "operations": [
+        "interval"
+      ]
+    },
+    "keyed-measures/marimekko/marimekko": {
+      "kind": "tabular",
+      "operations": [
+        "share",
+        "cumulative"
+      ]
+    },
+    "keyed-measures/polar-area/radial-rose-area": {
+      "kind": "geometric",
+      "note": "polar sectors"
+    },
+    "keyed-measures/seat-layout/prepared-semicircular-seat-map": {
+      "kind": "geometric",
+      "note": "seat layout"
+    },
+    "keyed-measures/unit-subset/count-proportion-unit-strip": {
+      "kind": "tabular",
+      "operations": [
+        "count",
+        "share"
+      ]
+    },
+    "keyed-measures/unit/isotype-unit": {
+      "kind": "tabular",
+      "operations": [
+        "allocate"
+      ]
+    },
+    "keyed-measures/unit/waffle-composition": {
+      "kind": "tabular",
+      "operations": [
+        "allocate"
+      ]
+    },
+    "multivariate-observations/parallel-coordinates/parallel-coordinate-profile": {
+      "kind": "tabular",
+      "operations": [
+        "unpivot",
+        "normalize"
+      ]
+    },
+    "multivariate-observations/radar/radar-profile": {
+      "kind": "tabular",
+      "operations": [
+        "unpivot",
+        "normalize"
+      ]
+    },
+    "multivariate-observations/regression/regression-interval-scatter": {
+      "kind": "statistical",
+      "operations": [
+        "regression"
+      ]
+    },
+    "multivariate-observations/regression/stratified-regression": {
+      "kind": "statistical",
+      "operations": [
+        "regression"
+      ]
+    },
+    "multivariate-observations/scatter-matrix/scatterplot-matrix": {
+      "kind": "tabular",
+      "operations": [
+        "unpivot"
+      ]
+    },
+    "multivariate-observations/scatter/diverging-color-scatter": {
+      "kind": "none"
+    },
+    "multivariate-observations/scatter/grouped-scatter": {
+      "kind": "none"
+    },
+    "multivariate-observations/scatter/image-scatter": {
+      "kind": "none"
+    },
+    "multivariate-observations/scatter/proportional-area-bubble": {
+      "kind": "none"
+    },
+    "multivariate-observations/scatter/quadrant-reference-scatter": {
+      "kind": "none"
+    },
+    "multivariate-observations/scatter/xy-scatter": {
+      "kind": "none"
+    },
+    "multivariate-observations/ternary/ternary-composition": {
+      "kind": "tabular",
+      "operations": [
+        "share"
+      ]
+    },
+    "multivariate-observations/vector-arrows/paired-displacement-arrows": {
+      "kind": "none"
+    },
+    "role-structured/categorical-flow/prepared-parallel-sets": {
+      "kind": "geometric",
+      "note": "flow layout"
+    },
+    "role-structured/set-intersections/upset-intersections": {
+      "kind": "tabular",
+      "operations": [
+        "group",
+        "count"
+      ]
+    },
+    "sample-populations/box/grouped-sample-boxplot": {
+      "kind": "statistical",
+      "operations": [
+        "quantile"
+      ]
+    },
+    "sample-populations/density/beeswarm": {
+      "kind": "none"
+    },
+    "sample-populations/density/bivariate-density-contours": {
+      "kind": "statistical",
+      "operations": [
+        "density"
+      ]
+    },
+    "sample-populations/density/image-beeswarm": {
+      "kind": "geometric",
+      "note": "packing"
+    },
+    "sample-populations/density/overlapping-density-curves": {
+      "kind": "statistical",
+      "operations": [
+        "density"
+      ]
+    },
+    "sample-populations/density/raincloud-distribution": {
+      "kind": "statistical",
+      "operations": [
+        "quantile",
+        "density"
+      ]
+    },
+    "sample-populations/density/ridgeline-density": {
+      "kind": "statistical",
+      "operations": [
+        "density"
+      ]
+    },
+    "sample-populations/density/weighted-density-contours": {
+      "kind": "statistical",
+      "operations": [
+        "density"
+      ]
+    },
+    "sample-populations/directional/directional-frequency-rose": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count"
+      ]
+    },
+    "sample-populations/dot/grouped-strip-with-summary": {
+      "kind": "statistical",
+      "operations": [
+        "quantile",
+        "mean"
+      ],
+      "note": "one of: quantile, mean"
+    },
+    "sample-populations/dot/ordinal-strip-plot": {
+      "kind": "none"
+    },
+    "sample-populations/hexbin/bivariate-hexbin": {
+      "kind": "geometric",
+      "note": "hexbin"
+    },
+    "sample-populations/hexbin/grouped-hexbin-overlap": {
+      "kind": "geometric",
+      "note": "hexbin"
+    },
+    "sample-populations/hexbin/hexbin-count": {
+      "kind": "geometric",
+      "note": "hexbin"
+    },
+    "sample-populations/hexbin/hexbin-size": {
+      "kind": "geometric",
+      "note": "hexbin"
+    },
+    "sample-populations/histogram/barcode-distribution": {
+      "kind": "none"
+    },
+    "sample-populations/histogram/cumulative-distribution": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count",
+        "cumulative"
+      ]
+    },
+    "sample-populations/histogram/empirical-cdf": {
+      "kind": "tabular",
+      "operations": [
+        "count",
+        "cumulative",
+        "share"
+      ]
+    },
+    "sample-populations/histogram/overlapping-frequency-histogram": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count"
+      ]
+    },
+    "sample-populations/histogram/prebinned-frequency": {
+      "kind": "none"
+    },
+    "sample-populations/histogram/relative-frequency-histogram": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count",
+        "share"
+      ]
+    },
+    "sample-populations/histogram/sample-frequency-histogram": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count"
+      ]
+    },
+    "sample-populations/histogram/stacked-frequency-histogram": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count"
+      ]
+    },
+    "sample-populations/histogram/variable-width-density-histogram": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count",
+        "share"
+      ]
+    },
+    "sample-populations/model-diagnostic/empirical-theoretical-density": {
+      "kind": "statistical",
+      "operations": [
+        "density",
+        "fit"
+      ]
+    },
+    "sample-populations/quantile/quantile-quantile": {
+      "kind": "statistical",
+      "operations": [
+        "quantile"
+      ]
+    },
+    "sample-populations/scatter/rectangular-binned-bubble": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count"
+      ]
+    },
+    "sample-populations/stem-and-leaf/stem-and-leaf": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "rank"
+      ]
+    },
+    "sample-populations/uncertainty-frame/hypothetical-outcome-swarm": {
+      "kind": "statistical",
+      "operations": [
+        "sampling"
+      ]
+    },
+    "sample-populations/unit/stacked-observation-dots": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "rank"
+      ]
+    },
+    "trees/hierarchy-layout/prepared-circle-packing": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
+    "trees/hierarchy-layout/prepared-icicle": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
+    "trees/hierarchy-layout/prepared-treemap": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
+    "trees/tree/cluster-dendrogram": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
+    "trees/tree/indented-tree": {
+      "kind": "geometric",
+      "note": "tree order"
+    },
+    "trees/tree/tidy-tree": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
+    "type-design/glyph-geometry/typography.geometry.glyph-anatomy": {
+      "kind": "none"
+    },
+    "type-design/glyph-repertoire/typography.repertoire.glyph-grid": {
+      "kind": "none"
+    }
+  }
+}

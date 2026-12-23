@@ -1,0 +1,208 @@
+{
+  "type": "geography/geo-field/geographic-grid-contours",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Raw point event density or a raster with unknown coordinate system."
+    ],
+    "purpose": "Show scalar threshold regions and transitions over a regular geographic grid.",
+    "recommendWhen": [
+      "Show scalar threshold regions and transitions over a regular geographic grid."
+    ],
+    "relations": [
+      "longitude/latitude grid",
+      "scalar field",
+      "threshold topology"
+    ]
+  },
+  "constraints": [
+    "Rectangular complete row-major grid; unique row/column and declared width 4 height 3 in fixture.",
+    "Cell-center sampling with extent interpreted as outer edges; row zero north. No implicit GeoTIFF reprojection or missing-value fill.",
+    "One field unit, fixed color scale; numerical interpolation and contour topology not yet qualified."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Host decodes geospatial raster/irregular samples, validates grid geometry and declares resampling. Plot uses grid and projection.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "description": "Grid column",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "row": {
+          "description": "Grid row",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "value": {
+          "description": "Scalar observation",
+          "type": "number"
+        }
+      },
+      "required": [
+        "column",
+        "row",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "crs": {
+        "description": "Declared crs",
+        "minLength": 1,
+        "type": "string"
+      },
+      "gridConvention": {
+        "description": "Declared gridConvention",
+        "minLength": 1,
+        "type": "string"
+      },
+      "missingPolicy": {
+        "description": "Declared missingPolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "projection": {
+        "description": "Declared projection",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "crs",
+      "unit",
+      "gridConvention",
+      "missingPolicy",
+      "projection"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "column": 0,
+        "row": 0,
+        "value": 1
+      },
+      {
+        "column": 1,
+        "row": 0,
+        "value": 2
+      },
+      {
+        "column": 2,
+        "row": 0,
+        "value": 4
+      },
+      {
+        "column": 3,
+        "row": 0,
+        "value": 3
+      },
+      {
+        "column": 0,
+        "row": 1,
+        "value": 2
+      },
+      {
+        "column": 1,
+        "row": 1,
+        "value": 5
+      },
+      {
+        "column": 2,
+        "row": 1,
+        "value": 7
+      },
+      {
+        "column": 3,
+        "row": 1,
+        "value": 5
+      },
+      {
+        "column": 0,
+        "row": 2,
+        "value": 1
+      },
+      {
+        "column": 1,
+        "row": 2,
+        "value": 3
+      },
+      {
+        "column": 2,
+        "row": 2,
+        "value": 6
+      },
+      {
+        "column": 3,
+        "row": 2,
+        "value": 2
+      }
+    ],
+    "context": {
+      "crs": "WGS84 longitude/latitude",
+      "gridConvention": "cell centers, north-to-south",
+      "missingPolicy": "reject missing grid cells",
+      "projection": "equal-earth",
+      "unit": "synthetic scalar"
+    },
+    "parameters": {}
+  }
+}

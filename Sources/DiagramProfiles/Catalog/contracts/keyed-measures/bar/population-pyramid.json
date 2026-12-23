@@ -1,0 +1,167 @@
+{
+  "type": "keyed-measures/bar/population-pyramid",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "More than two cohorts or no natural paired comparison."
+    ],
+    "purpose": "Compare two cohorts across the same ordered strata using mirrored bars.",
+    "recommendWhen": [
+      "Compare two cohorts across the same ordered strata using mirrored bars."
+    ],
+    "relations": [
+      "paired magnitude",
+      "ordered strata",
+      "symmetry"
+    ]
+  },
+  "constraints": [
+    "Exactly two cohorts; left/right assignment explicit.",
+    "Nonnegative values mapped to signed display positions only; balanced axis domain."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "side",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "stratum",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "Nonnegative cohort magnitude",
+          "minimum": 0,
+          "type": "number"
+        },
+        "side": {
+          "description": "Assigned mirror side; cohort identity declared in context.",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "type": "string"
+        },
+        "stratum": {
+          "description": "Ordered stratum",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "stratum",
+        "side",
+        "count"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "leftCohort": {
+        "description": "Explicit leftCohort identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "rightCohort": {
+        "description": "Explicit rightCohort identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "leftCohort",
+      "rightCohort"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "showZeroRule; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "count": 4,
+        "side": "left",
+        "stratum": "young"
+      },
+      {
+        "count": 6,
+        "side": "right",
+        "stratum": "young"
+      },
+      {
+        "count": 3,
+        "side": "left",
+        "stratum": "older"
+      },
+      {
+        "count": 2,
+        "side": "right",
+        "stratum": "older"
+      }
+    ],
+    "context": {
+      "leftCohort": "left",
+      "rightCohort": "right",
+      "unit": "count"
+    },
+    "parameters": {
+      "showZeroRule": true
+    }
+  }
+}

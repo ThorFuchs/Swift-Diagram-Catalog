@@ -1,0 +1,137 @@
+{
+  "type": "keyed-measures/unit/isotype-unit",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Magnitude requires continuous values or many thousands of symbols."
+    ],
+    "purpose": "Show a finite quantity as repeated identical symbols for intuitive counting.",
+    "recommendWhen": [
+      "Show a finite quantity as repeated identical symbols for intuitive counting."
+    ],
+    "relations": [
+      "unit count",
+      "group magnitude"
+    ]
+  },
+  "constraints": [
+    "A fixed unit weight across groups; glyph positions contiguous.",
+    "Fractional glyphs excluded in this draft."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "position",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "glyphSize": "glyphSize",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller expands counts to unit slots under an explicit rounding policy.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Group",
+          "minLength": 1,
+          "type": "string"
+        },
+        "position": {
+          "description": "Zero-based glyph slot",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "category",
+        "position"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unitPerGlyph": {
+        "description": "Explicit unitPerGlyph identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unitPerGlyph"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "glyphSize": {
+        "default": 18,
+        "description": "glyphSize; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "A",
+        "position": 0
+      },
+      {
+        "category": "A",
+        "position": 1
+      },
+      {
+        "category": "B",
+        "position": 0
+      },
+      {
+        "category": "B",
+        "position": 1
+      },
+      {
+        "category": "B",
+        "position": 2
+      }
+    ],
+    "context": {
+      "unitPerGlyph": "1 item"
+    },
+    "parameters": {
+      "glyphSize": 18
+    }
+  }
+}

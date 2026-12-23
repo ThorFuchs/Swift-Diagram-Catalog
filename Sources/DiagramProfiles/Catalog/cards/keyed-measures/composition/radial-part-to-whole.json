@@ -1,0 +1,46 @@
+{
+  "type": "keyed-measures/composition/radial-part-to-whole",
+  "answers": [
+    "Which parts make up the whole, and does one dominate?",
+    "Is a part more or less than a half or a quarter?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare parts of similar size",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Compare several wholes",
+      "instead": "keyed-measures/bar/stacked-proportion-column"
+    },
+    {
+      "need": "Show more than about five parts",
+      "instead": "keyed-measures/bar/horizontal-stacked-composition"
+    },
+    {
+      "need": "Show answers where several choices were possible",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "The full circle is 100 percent. Every sector's angle is its share. A hole in the middle changes nothing about that.",
+  "emphasizes": [
+    "The whole",
+    "A dominant part and simple fractions"
+  ],
+  "hides": [
+    "Small differences between parts",
+    "The absolute size of the whole"
+  ],
+  "misuse": [
+    "Showing shares that don't add up to one whole",
+    "Placing two pies side by side to show change",
+    "Tilting it, which enlarges the front"
+  ],
+  "related": [
+    "keyed-measures/bar/horizontal-stacked-composition",
+    "keyed-measures/unit/waffle-composition",
+    "keyed-measures/bar/stacked-proportion-column"
+  ],
+  "caption": "{part} accounts for {share} of {whole}.",
+  "example": "Votes cast in one election, by party."
+}

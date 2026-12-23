@@ -1,0 +1,143 @@
+{
+  "type": "geography/geo-density/geographic-hexbin",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Population rates or true equal-area geographically bounded aggregations are required."
+    ],
+    "purpose": "Aggregate projected geographic observations into visible spatial bins.",
+    "recommendWhen": [
+      "Aggregate projected geographic observations into visible spatial bins."
+    ],
+    "relations": [
+      "geographic neighborhood",
+      "local point count"
+    ]
+  },
+  "constraints": [
+    "Same projection, viewport and binWidth required for comparison.",
+    "Counts per screen-space bin do not constitute area-normalized geographic density."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "binWidth"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit projection and screen-space aggregation; runtime projection compatibility needs qualification.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "description": "WGS84 latitude",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "description": "WGS84 longitude",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        }
+      },
+      "required": [
+        "lon",
+        "lat"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "coordinateSystem": {
+        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "coordinateSystem",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "binWidth": {
+        "default": 18,
+        "description": "binWidth; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lat": 49,
+        "lon": 0
+      },
+      {
+        "lat": 49.2,
+        "lon": 0.2
+      },
+      {
+        "lat": 50,
+        "lon": 1
+      },
+      {
+        "lat": 47,
+        "lon": 5
+      }
+    ],
+    "context": {
+      "coordinateSystem": "WGS84 longitude latitude",
+      "unit": "count"
+    },
+    "parameters": {
+      "binWidth": 18
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "type": "indexed-series/signal-ridge/ordered-signal-ridgeline",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Estimated probability density or independent per-lane normalization."
+    ],
+    "purpose": "Compare repeated measured profiles without interpreting their shapes as probability densities.",
+    "recommendWhen": [
+      "Compare repeated measured profiles without interpreting their shapes as probability densities."
+    ],
+    "relations": [
+      "ordered position",
+      "signal amplitude",
+      "group baseline"
+    ]
+  },
+  "constraints": [
+    "Common independent sample positions and measurement unit; unique positions per profile and declared lane order.",
+    "Fixed additive lane spacing, common amplitude scale; overlap and occlusion disclosed.",
+    "No density fitting, normalization or probability inference."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "amplitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "amplitudeUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "lane",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "positionUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "profile",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "laneSpacing": "laneSpacing",
+    "width": "width"
+  },
+  "derivationBoundary": "Host supplies ordered aligned measurements and common display offset; no density estimator.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "amplitude": {
+          "description": "Measured signal",
+          "type": "number"
+        },
+        "lane": {
+          "description": "Declared group order",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "position": {
+          "description": "Independent ordered coordinate",
+          "type": "number"
+        },
+        "profile": {
+          "description": "Profile identity",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile",
+        "lane",
+        "position",
+        "amplitude"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "amplitudeUnit": {
+        "description": "Declared amplitudeUnit",
+        "minLength": 1,
+        "type": "string"
+      },
+      "offsetPolicy": {
+        "description": "Declared offsetPolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "positionUnit": {
+        "description": "Declared positionUnit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "positionUnit",
+      "amplitudeUnit",
+      "offsetPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "laneSpacing": {
+        "default": 0.9,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "amplitude": 0,
+        "lane": 0,
+        "position": 0,
+        "profile": "A"
+      },
+      {
+        "amplitude": 1.3,
+        "lane": 0,
+        "position": 1,
+        "profile": "A"
+      },
+      {
+        "amplitude": 0.2,
+        "lane": 0,
+        "position": 2,
+        "profile": "A"
+      },
+      {
+        "amplitude": 0.2,
+        "lane": 1,
+        "position": 0,
+        "profile": "B"
+      },
+      {
+        "amplitude": 0.7,
+        "lane": 1,
+        "position": 1,
+        "profile": "B"
+      },
+      {
+        "amplitude": 0.1,
+        "lane": 1,
+        "position": 2,
+        "profile": "B"
+      },
+      {
+        "amplitude": 0,
+        "lane": 2,
+        "position": 0,
+        "profile": "C"
+      },
+      {
+        "amplitude": 1.1,
+        "lane": 2,
+        "position": 1,
+        "profile": "C"
+      },
+      {
+        "amplitude": 0.4,
+        "lane": 2,
+        "position": 2,
+        "profile": "C"
+      }
+    ],
+    "context": {
+      "amplitudeUnit": "volts",
+      "offsetPolicy": "common-additive-baseline",
+      "positionUnit": "seconds"
+    },
+    "parameters": {
+      "laneSpacing": 0.9
+    }
+  }
+}

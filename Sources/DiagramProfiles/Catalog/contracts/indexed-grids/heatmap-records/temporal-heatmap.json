@@ -1,0 +1,177 @@
+{
+  "type": "indexed-grids/heatmap-records/temporal-heatmap",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Civil-day arithmetic or event scheduling should use the native calendar engine."
+    ],
+    "purpose": "Expose periodic variation across time slots and grouped periods.",
+    "recommendWhen": [
+      "Expose periodic variation across time slots and grouped periods."
+    ],
+    "relations": [
+      "temporal cycle",
+      "cross-period comparison",
+      "color"
+    ]
+  },
+  "constraints": [
+    "Declare period/slot meaning, order, calendar and timezone.",
+    "Unique period/slot pair; missing is distinct from zero."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "slot",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "description": "Ordered period identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "slot": {
+          "description": "Ordered slot number",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "value": {
+          "description": "Measure",
+          "type": "number"
+        }
+      },
+      "required": [
+        "period",
+        "slot",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "calendar": {
+        "description": "Explicit calendar identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "periodMeaning": {
+        "description": "Explicit periodMeaning identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "slotMeaning": {
+        "description": "Explicit slotMeaning identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "timeZone": {
+        "description": "Explicit timeZone identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "calendar",
+      "timeZone",
+      "periodMeaning",
+      "slotMeaning"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "period": "week-01",
+        "slot": 1,
+        "value": 3
+      },
+      {
+        "period": "week-01",
+        "slot": 2,
+        "value": 4
+      },
+      {
+        "period": "week-02",
+        "slot": 1,
+        "value": 7
+      },
+      {
+        "period": "week-02",
+        "slot": 2,
+        "value": 2
+      }
+    ],
+    "context": {
+      "calendar": "gregorian",
+      "periodMeaning": "ISO week",
+      "slotMeaning": "weekday index",
+      "timeZone": "UTC",
+      "unit": "count"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "type": "color-design/color-hue-wheel/color-hue-spectrum",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Physical light is meant; this is not a wavelength spectrum."
+    ],
+    "purpose": "Show a sweep of hues at one saturation and lightness.",
+    "recommendWhen": [
+      "A range of hues is the subject."
+    ],
+    "relations": [
+      "The sweep starts at one hue and runs a signed angle."
+    ]
+  },
+  "constraints": [
+    "The sweep is not zero degrees long.",
+    "The layout \"swatchStrip\" needs a sampleCount."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "lightness",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "saturation",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "spanDegrees",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "startHue",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "sampleCount"
+  ],
+  "presentation": {
+    "height": "height",
+    "hueGuide": "showHueGuide",
+    "labelFields": "labelFields",
+    "layout": "layout",
+    "width": "width"
+  },
+  "derivationBoundary": "hsl-sampling",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "lightness": {
+        "description": "HSL lightness of every colour.",
+        "exclusiveMaximum": 1,
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "saturation": {
+        "description": "HSL saturation of every colour.",
+        "exclusiveMinimum": 0,
+        "maximum": 1,
+        "type": "number"
+      },
+      "spanDegrees": {
+        "description": "Signed angle of the sweep in degrees.",
+        "maximum": 360,
+        "minimum": -360,
+        "type": "number"
+      },
+      "startHue": {
+        "description": "First hue in degrees (HSL of sRGB).",
+        "exclusiveMaximum": 360,
+        "minimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [
+      "startHue",
+      "spanDegrees",
+      "saturation",
+      "lightness"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "hue"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "hue",
+            "hex",
+            "rgb"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "layout": {
+        "description": "How the sweep is drawn; without it, a strip of separate colours or a continuous ring.",
+        "enum": [
+          "swatchStrip",
+          "ring",
+          "rainbowArc"
+        ],
+        "type": "string"
+      },
+      "sampleCount": {
+        "description": "Number of separate colours, evenly spaced. A full turn leaves out the repeated last hue. Without it the sweep is continuous.",
+        "maximum": 360,
+        "minimum": 2,
+        "type": "integer"
+      },
+      "showHueGuide": {
+        "default": false,
+        "description": "Mark hue angles as a guide.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "lightness": 0.5,
+      "saturation": 0.7,
+      "spanDegrees": 360,
+      "startHue": 0
+    },
+    "parameters": {
+      "layout": "ring",
+      "sampleCount": 12
+    }
+  }
+}

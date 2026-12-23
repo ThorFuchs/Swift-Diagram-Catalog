@@ -1,0 +1,89 @@
+{
+  "type": "indexed-series/bar/radial-seasonal-bars",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare indexed magnitudes across a cyclical seasonal domain.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "One value per phase. Preserve cyclic order and a common radial baseline."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "type": "number"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "phase",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "cycle": {
+        "type": "number"
+      },
+      "firstPhase": {
+        "type": "number"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "cycle",
+      "firstPhase",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "cycle": 4,
+      "firstPhase": 1,
+      "unit": "items"
+    },
+    "data": [
+      {
+        "phase": 1,
+        "value": 2
+      },
+      {
+        "phase": 2,
+        "value": 4
+      },
+      {
+        "phase": 3,
+        "value": 3
+      },
+      {
+        "phase": 4,
+        "value": 1
+      }
+    ],
+    "parameters": {}
+  }
+}

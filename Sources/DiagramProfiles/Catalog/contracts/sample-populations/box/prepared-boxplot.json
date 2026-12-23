@@ -1,0 +1,102 @@
+{
+  "type": "sample-populations/box/prepared-boxplot",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare prepared quartile and whisker summaries, without implying raw-sample computation.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Require nondecreasing prepared five-number summaries. Preserve whisker policy."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "high": {
+          "type": "number"
+        },
+        "low": {
+          "type": "number"
+        },
+        "median": {
+          "type": "number"
+        },
+        "q1": {
+          "type": "number"
+        },
+        "q3": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "group",
+        "low",
+        "q1",
+        "median",
+        "q3",
+        "high"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "whiskers": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "whiskers",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "unit": "ms",
+      "whiskers": "min-max"
+    },
+    "data": [
+      {
+        "group": "A",
+        "high": 8,
+        "low": 1,
+        "median": 4,
+        "q1": 2,
+        "q3": 5
+      },
+      {
+        "group": "B",
+        "high": 9,
+        "low": 2,
+        "median": 4,
+        "q1": 3,
+        "q3": 6
+      }
+    ],
+    "parameters": {}
+  }
+}

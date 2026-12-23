@@ -1,0 +1,129 @@
+{
+  "type": "keyed-measures/dot/lollipop-comparison",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "No meaningful reference baseline or many observations per category."
+    ],
+    "purpose": "Compare independent category values by endpoint position anchored to zero.",
+    "recommendWhen": [
+      "Compare independent category values by endpoint position anchored to zero."
+    ],
+    "relations": [
+      "common baseline",
+      "endpoint position",
+      "magnitude"
+    ]
+  },
+  "constraints": [
+    "One value per category; common unit and meaningful zero reference."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "dotRadius": "dotRadius",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Stable category identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "dotRadius": {
+        "default": 5,
+        "description": "dotRadius; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "Alpha",
+        "value": 3
+      },
+      {
+        "category": "Beta",
+        "value": 8
+      },
+      {
+        "category": "Gamma",
+        "value": 5
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "dotRadius": 5
+    }
+  }
+}

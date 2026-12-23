@@ -1,0 +1,85 @@
+{
+  "type": "multivariate-observations/scatter/text-scatter",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Locate labeled observations primarily by their paired coordinate values.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Require nonempty labels. Diagnose collisions without moving anchors."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "label"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "axisUnits": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "axisUnits"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "axisUnits": [
+        "s",
+        "m"
+      ]
+    },
+    "data": [
+      {
+        "label": "A",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "label": "B",
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "parameters": {}
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "type": "keyed-measures/marimekko/marimekko",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Components overlap, populations have unrelated denominators, or precise length comparison is needed."
+    ],
+    "purpose": "Compare relative sizes of category populations and composition within them.",
+    "recommendWhen": [
+      "Compare relative sizes of category populations and composition within them."
+    ],
+    "relations": [
+      "width=whole magnitude",
+      "height=conditional fraction",
+      "area=joint share"
+    ]
+  },
+  "constraints": [
+    "Each group's x-width is its share of a common total.",
+    "Each column partitions [0,1] with non-overlapping parts."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "x2",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "y1",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "y2",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller derives cumulative shares and conditional partitions.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "description": "Part identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "group": {
+          "description": "Whole identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x1": {
+          "description": "Left cumulative share",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "x2": {
+          "description": "Right cumulative share",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "y1": {
+          "description": "Lower cumulative conditional share",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "y2": {
+          "description": "Upper cumulative conditional share",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "x1",
+        "x2",
+        "y1",
+        "y2",
+        "group",
+        "component"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "component": "X",
+        "group": "A",
+        "x1": 0,
+        "x2": 0.4,
+        "y1": 0,
+        "y2": 0.25
+      },
+      {
+        "component": "Y",
+        "group": "A",
+        "x1": 0,
+        "x2": 0.4,
+        "y1": 0.25,
+        "y2": 1
+      },
+      {
+        "component": "X",
+        "group": "B",
+        "x1": 0.4,
+        "x2": 1,
+        "y1": 0,
+        "y2": 0.7
+      },
+      {
+        "component": "Y",
+        "group": "B",
+        "x1": 0.4,
+        "x2": 1,
+        "y1": 0.7,
+        "y2": 1
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

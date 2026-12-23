@@ -1,0 +1,155 @@
+{
+  "type": "indexed-series/area/zero-baseline-area",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Arbitrary baseline or signed deviation that needs distinct encoding.",
+      "Data are unrelated categories."
+    ],
+    "purpose": "Show the magnitude of an ordered nonnegative series against zero.",
+    "recommendWhen": [
+      "Visual emphasis on extent from meaningful zero."
+    ],
+    "relations": [
+      "level",
+      "filled extent",
+      "ordered variation"
+    ]
+  },
+  "constraints": [
+    "Strictly increasing x; no duplicate x; comparable y unit and meaningful zero.",
+    "No hidden interpolation beyond declared curve; area under curve is not an integral claim unless separately defined."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [
+    "curve"
+  ],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "description": "Independent numeric domain value; not row index.",
+          "type": "number"
+        },
+        "y": {
+          "description": "Established nonnegative magnitude.",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "xUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "curve": {
+        "default": "linear",
+        "description": "Interpolation.",
+        "enum": [
+          "linear",
+          "step"
+        ],
+        "type": "string"
+      },
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "x": 1,
+        "y": 13
+      },
+      {
+        "x": 2,
+        "y": 17
+      },
+      {
+        "x": 3,
+        "y": 14
+      },
+      {
+        "x": 4,
+        "y": 23
+      },
+      {
+        "x": 5,
+        "y": 29
+      }
+    ],
+    "context": {
+      "xUnit": "day-index",
+      "yUnit": "count"
+    },
+    "parameters": {}
+  }
+}

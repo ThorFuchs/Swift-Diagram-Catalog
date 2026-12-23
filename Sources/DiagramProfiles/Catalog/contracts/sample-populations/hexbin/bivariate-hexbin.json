@@ -1,0 +1,170 @@
+{
+  "type": "sample-populations/hexbin/bivariate-hexbin",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Groups must be separately counted rather than represented by a local mode."
+    ],
+    "purpose": "Show local sample concentration together with a categorical majority within each spatial bin.",
+    "recommendWhen": [
+      "Show local sample concentration together with a categorical majority within each spatial bin."
+    ],
+    "relations": [
+      "position",
+      "bin count area",
+      "local mode"
+    ]
+  },
+  "constraints": [
+    "Fixed screen domain and bin width for comparison.",
+    "Count controls size; categorical mode controls fill; ties need explicit reducer policy."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "class",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [
+    "binWidth"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit bin count and categorical mode transform; tie policy requires verification.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "description": "Nominal group",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Independent coordinate",
+          "type": "number"
+        },
+        "y": {
+          "description": "Dependent coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "class"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "modeTiePolicy": {
+        "description": "Explicit modeTiePolicy identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "modeTiePolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "binWidth": {
+        "default": 24,
+        "description": "binWidth; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "class": "A",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "class": "A",
+        "x": 0.1,
+        "y": 1.1
+      },
+      {
+        "class": "B",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "class": "B",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "class": "A",
+        "x": 2.1,
+        "y": 3.2
+      }
+    ],
+    "context": {
+      "modeTiePolicy": "declare before render",
+      "xUnit": "score",
+      "yUnit": "score"
+    },
+    "parameters": {
+      "binWidth": 24
+    }
+  }
+}

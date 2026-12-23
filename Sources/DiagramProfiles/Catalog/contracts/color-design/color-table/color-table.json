@@ -1,0 +1,134 @@
+{
+  "type": "color-design/color-table/color-table",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The overall impression of a palette matters more than its codes."
+    ],
+    "purpose": "List colours with their names and codes for reference.",
+    "recommendWhen": [
+      "Exact codes have to be read or copied."
+    ],
+    "relations": [
+      "One row per colour, in the given order."
+    ]
+  },
+  "constraints": [
+    "Rows keep their order."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "fields": "fields",
+    "height": "height",
+    "pageSize": "pageSize",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 512,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "fields": {
+        "default": [
+          "name",
+          "swatch",
+          "hex",
+          "rgb"
+        ],
+        "description": "The columns of the table, in this order.",
+        "items": {
+          "enum": [
+            "name",
+            "swatch",
+            "hex",
+            "rgb"
+          ],
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pageSize": {
+        "description": "Rows per page; without it, all rows are on one page.",
+        "maximum": 512,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#1F5287",
+        "name": "Ocean Blue"
+      },
+      {
+        "color": "#FAFAF5",
+        "name": "Paper"
+      },
+      {
+        "color": "#171F26",
+        "name": "Ink"
+      },
+      {
+        "color": "#A3B29A",
+        "name": "Sage"
+      }
+    ],
+    "parameters": {}
+  }
+}

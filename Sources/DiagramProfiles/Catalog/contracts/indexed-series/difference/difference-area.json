@@ -1,0 +1,143 @@
+{
+  "type": "indexed-series/difference/difference-area",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Comparing unrelated units or sparse unaligned series."
+    ],
+    "purpose": "Show where one aligned series is above or below a reference series.",
+    "recommendWhen": [
+      "Show where one aligned series is above or below a reference series."
+    ],
+    "relations": [
+      "signed deviation",
+      "crossing",
+      "interval between curves"
+    ]
+  },
+  "constraints": [
+    "Aligned, increasing x; values share unit.",
+    "Reference semantics must be declared; interpolation policy fixed."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "actual",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "reference",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "reference": "showReference",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "description": "Observed value",
+          "type": "number"
+        },
+        "reference": {
+          "description": "Reference value",
+          "type": "number"
+        },
+        "x": {
+          "description": "Shared ordered coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "actual",
+        "reference"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showReference": {
+        "default": true,
+        "description": "showReference; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "actual": 3,
+        "reference": 4,
+        "x": 0
+      },
+      {
+        "actual": 5,
+        "reference": 4,
+        "x": 1
+      },
+      {
+        "actual": 2,
+        "reference": 4,
+        "x": 2
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showReference": true
+    }
+  }
+}

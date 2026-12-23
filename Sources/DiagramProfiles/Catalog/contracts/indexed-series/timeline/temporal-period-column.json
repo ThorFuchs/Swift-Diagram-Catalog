@@ -1,0 +1,153 @@
+{
+  "type": "indexed-series/timeline/temporal-period-column",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Periods are nominal labels or durations cannot be compared."
+    ],
+    "purpose": "Compare interval-specific magnitudes while retaining their actual time extent.",
+    "recommendWhen": [
+      "Compare interval-specific magnitudes while retaining their actual time extent."
+    ],
+    "relations": [
+      "interval extent",
+      "magnitude",
+      "temporal order"
+    ]
+  },
+  "constraints": [
+    "ISO civil dates; explicit UTC visualization conversion for fixture.",
+    "Periods do not overlap; end exceeds start."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "description": "Exclusive period end",
+          "format": "date",
+          "type": "string"
+        },
+        "start": {
+          "description": "Inclusive period start",
+          "format": "date",
+          "type": "string"
+        },
+        "value": {
+          "description": "Period measure",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "calendar": {
+        "description": "Explicit calendar identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "timeZone": {
+        "description": "Explicit timeZone identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "calendar",
+      "timeZone"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "showZeroRule; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "end": "2026-02-01",
+        "start": "2026-01-01",
+        "value": 9
+      },
+      {
+        "end": "2026-03-01",
+        "start": "2026-02-01",
+        "value": 13
+      }
+    ],
+    "context": {
+      "calendar": "gregorian",
+      "timeZone": "UTC",
+      "unit": "count"
+    },
+    "parameters": {
+      "showZeroRule": true
+    }
+  }
+}

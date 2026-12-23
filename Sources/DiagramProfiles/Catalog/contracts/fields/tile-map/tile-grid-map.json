@@ -1,0 +1,84 @@
+{
+  "type": "fields/tile-map/tile-grid-map",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare region values using equally prominent schematic tiles with approximate spatial adjacency.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Unique region and cell. Preserve the supplied schematic arrangement."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "type": "number"
+        },
+        "region": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "row": {
+          "type": "number"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "region",
+        "row",
+        "column",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "unit": "items"
+    },
+    "data": [
+      {
+        "column": 1,
+        "region": "A",
+        "row": 1,
+        "value": 4
+      },
+      {
+        "column": 2,
+        "region": "B",
+        "row": 1,
+        "value": 9
+      }
+    ],
+    "parameters": {}
+  }
+}

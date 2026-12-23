@@ -1,0 +1,209 @@
+{
+  "type": "color-design/color-role-system/color-theme-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "There is one theme; use a role board."
+    ],
+    "purpose": "Compare the colours of the same roles across themes.",
+    "recommendWhen": [
+      "Themes such as light and dark are checked against each other."
+    ],
+    "relations": [
+      "One colour per role and theme."
+    ]
+  },
+  "constraints": [
+    "Exactly one row for every role in every theme; a missing colour is a row with null.",
+    "roleOrder and modeOrder list the roles and themes of the data."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "mode",
+      "order": "modeOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "role",
+      "order": "roleOrder",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labelFields": "labelFields",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour of the role in this theme, as sRGB #RRGGBB; null states that it has none yet.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mode": {
+          "description": "Name of the theme.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "description": "Name of the role.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "mode",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 512,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "modeOrder": {
+        "description": "The themes in display order.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 16,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "roleOrder": {
+        "description": "The roles in display order.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "roleOrder",
+      "modeOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "role",
+          "hex"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "role",
+            "name",
+            "hex",
+            "rgb"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#1F5287",
+        "mode": "Light",
+        "role": "Primary"
+      },
+      {
+        "color": "#FAFAF5",
+        "mode": "Light",
+        "role": "Surface"
+      },
+      {
+        "color": "#171F26",
+        "mode": "Light",
+        "role": "On Surface"
+      },
+      {
+        "color": "#679DCC",
+        "mode": "Dark",
+        "role": "Primary"
+      },
+      {
+        "color": "#171F26",
+        "mode": "Dark",
+        "role": "Surface"
+      },
+      {
+        "color": "#FAFAF5",
+        "mode": "Dark",
+        "role": "On Surface"
+      }
+    ],
+    "context": {
+      "modeOrder": [
+        "Light",
+        "Dark"
+      ],
+      "roleOrder": [
+        "Primary",
+        "Surface",
+        "On Surface"
+      ]
+    },
+    "parameters": {}
+  }
+}

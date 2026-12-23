@@ -1,0 +1,149 @@
+{
+  "type": "keyed-measures/bar/diverging-stacked-bar",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Negative signs do not represent meaningful opposing quantities."
+    ],
+    "purpose": "Compare signed component magnitudes around a shared zero reference.",
+    "recommendWhen": [
+      "Compare signed component magnitudes around a shared zero reference."
+    ],
+    "relations": [
+      "signed length",
+      "component identity",
+      "net contrast"
+    ]
+  },
+  "constraints": [
+    "Common units; signed values may stack only on their own side of zero.",
+    "One row per category/component."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Compared category",
+          "minLength": 1,
+          "type": "string"
+        },
+        "component": {
+          "description": "Component",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Signed magnitude",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "component",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "showZeroRule; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "A",
+        "component": "loss",
+        "value": -2
+      },
+      {
+        "category": "A",
+        "component": "gain",
+        "value": 4
+      },
+      {
+        "category": "B",
+        "component": "loss",
+        "value": -3
+      },
+      {
+        "category": "B",
+        "component": "gain",
+        "value": 2
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showZeroRule": true
+    }
+  }
+}

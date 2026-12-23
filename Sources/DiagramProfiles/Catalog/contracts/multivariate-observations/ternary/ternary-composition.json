@@ -1,0 +1,173 @@
+{
+  "type": "multivariate-observations/ternary/ternary-composition",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Three unconstrained measurements or a fourth part are essential."
+    ],
+    "purpose": "Compare mixtures of three nonnegative parts constrained to a common total.",
+    "recommendWhen": [
+      "Compare mixtures of three nonnegative parts constrained to a common total."
+    ],
+    "relations": [
+      "barycentric position",
+      "three shares",
+      "simplex"
+    ]
+  },
+  "constraints": [
+    "Nonnegative shares sum to one within declared tolerance; vertex identities and denominator fixed.",
+    "Distance in projected simplex not automatically compositional statistical distance."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "a",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "b",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "c",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "id",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller validates simplex membership; independent Cartesian barycentric geometry. Vertex labels and ternary grid need runtime qualification.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "description": "Part A",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "b": {
+          "description": "Part B",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "c": {
+          "description": "Part C",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "id": {
+          "description": "Mixture identity",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "a",
+        "b",
+        "c"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "denominator": {
+        "description": "Declared denominator",
+        "minLength": 1,
+        "type": "string"
+      },
+      "partA": {
+        "description": "Declared partA",
+        "minLength": 1,
+        "type": "string"
+      },
+      "partB": {
+        "description": "Declared partB",
+        "minLength": 1,
+        "type": "string"
+      },
+      "partC": {
+        "description": "Declared partC",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "partA",
+      "partB",
+      "partC",
+      "denominator"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "a": 0.5,
+        "b": 0.3,
+        "c": 0.2,
+        "id": "M1"
+      },
+      {
+        "a": 0.2,
+        "b": 0.25,
+        "c": 0.55,
+        "id": "M2"
+      },
+      {
+        "a": 0.1,
+        "b": 0.7,
+        "c": 0.2,
+        "id": "M3"
+      }
+    ],
+    "context": {
+      "denominator": "sum of three parts",
+      "partA": "A",
+      "partB": "B",
+      "partC": "C"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "type": "sample-populations/density/image-beeswarm",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Images obscure fine comparisons or are untrusted remote assets."
+    ],
+    "purpose": "Show individual positioned observations with an identifying image while avoiding overlap.",
+    "recommendWhen": [
+      "Show individual positioned observations with an identifying image while avoiding overlap."
+    ],
+    "relations": [
+      "sample position",
+      "individual identity",
+      "display displacement"
+    ]
+  },
+  "constraints": [
+    "One row per sample; retain ties.",
+    "Host resolves trusted local image references and enforces size; displaced axis has no quantitative meaning."
+  ],
+  "roles": [
+    {
+      "kind": "asset",
+      "name": "glyph",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "radius": "radius",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller provides normalized role data.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "glyph": {
+          "description": "Trusted image reference",
+          "minLength": 1,
+          "type": "string"
+        },
+        "label": {
+          "description": "Image identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Observed coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "label",
+        "glyph"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "assetPolicy": {
+        "description": "Declared assetPolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "assetPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "radius": {
+        "default": 10,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "glyph": "a",
+        "label": "A",
+        "value": 1
+      },
+      {
+        "glyph": "b",
+        "label": "B",
+        "value": 1.05
+      },
+      {
+        "glyph": "c",
+        "label": "C",
+        "value": 2
+      }
+    ],
+    "context": {
+      "assetPolicy": "local trusted glyphs",
+      "unit": "seconds"
+    },
+    "parameters": {
+      "radius": 10
+    }
+  }
+}

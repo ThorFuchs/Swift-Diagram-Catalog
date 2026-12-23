@@ -1,0 +1,138 @@
+{
+  "type": "sample-populations/density/beeswarm",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Precise values on two quantitative axes are required."
+    ],
+    "purpose": "Make individual samples and their local concentration visible without overplotting.",
+    "recommendWhen": [
+      "Make individual samples and their local concentration visible without overplotting."
+    ],
+    "relations": [
+      "quantitative position",
+      "individual identity",
+      "local density"
+    ]
+  },
+  "constraints": [
+    "Retain all repeated samples.",
+    "Dodge dimension is visual separation only and carries no numeric meaning."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "radius": "radius",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Comparable sample group",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Observed value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "group"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "radius": {
+        "default": 4,
+        "description": "radius; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "A",
+        "value": 1
+      },
+      {
+        "group": "A",
+        "value": 1
+      },
+      {
+        "group": "A",
+        "value": 2
+      },
+      {
+        "group": "B",
+        "value": 1.5
+      },
+      {
+        "group": "B",
+        "value": 3
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "radius": 4
+    }
+  }
+}

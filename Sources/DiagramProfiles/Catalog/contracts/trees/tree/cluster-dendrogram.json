@@ -1,0 +1,200 @@
+{
+  "type": "trees/tree/cluster-dendrogram",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Actual linkage distance must be encoded but is not supplied."
+    ],
+    "purpose": "Show rooted clustering with aligned leaves and branching topology.",
+    "recommendWhen": [
+      "Show rooted clustering with aligned leaves and branching topology."
+    ],
+    "relations": [
+      "cluster membership",
+      "ancestry",
+      "leaf alignment"
+    ]
+  },
+  "constraints": [
+    "One root, one parent per non-root and no cycles.",
+    "Leaves have common layout x; distance is not a linkage metric unless declared."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "child",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "x1",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "x2",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "y1",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "y2",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "endpointDots": "showEndpointDots",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller provides aligned, validated cluster layout; no clustering inferred.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "child": {
+          "description": "Child identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "parent": {
+          "description": "Parent identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x1": {
+          "description": "Parent layout x",
+          "type": "number"
+        },
+        "x2": {
+          "description": "Child layout x",
+          "type": "number"
+        },
+        "y1": {
+          "description": "Parent layout y",
+          "type": "number"
+        },
+        "y2": {
+          "description": "Child layout y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "parent",
+        "child",
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "branchMeaning": {
+        "description": "Explicit branchMeaning identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "layout": {
+        "description": "Explicit layout identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "layout",
+      "branchMeaning"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showEndpointDots": {
+        "default": true,
+        "description": "showEndpointDots; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "child": "A",
+        "parent": "root",
+        "x1": 0,
+        "x2": 1,
+        "y1": 1,
+        "y2": 0.5
+      },
+      {
+        "child": "B",
+        "parent": "root",
+        "x1": 0,
+        "x2": 2,
+        "y1": 1,
+        "y2": 1.5
+      },
+      {
+        "child": "a",
+        "parent": "A",
+        "x1": 1,
+        "x2": 2,
+        "y1": 0.5,
+        "y2": 0
+      },
+      {
+        "child": "b",
+        "parent": "A",
+        "x1": 1,
+        "x2": 2,
+        "y1": 0.5,
+        "y2": 1
+      }
+    ],
+    "context": {
+      "branchMeaning": "topological depth",
+      "layout": "aligned-leaf"
+    },
+    "parameters": {
+      "showEndpointDots": true
+    }
+  }
+}

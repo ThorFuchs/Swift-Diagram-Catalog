@@ -1,0 +1,134 @@
+{
+  "type": "sample-populations/unit/stacked-observation-dots",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Counts are too large to represent individually."
+    ],
+    "purpose": "Show the multiplicity of individual observations by stacking their glyphs.",
+    "recommendWhen": [
+      "Show the multiplicity of individual observations by stacking their glyphs."
+    ],
+    "relations": [
+      "count",
+      "discrete multiplicity",
+      "distribution"
+    ]
+  },
+  "constraints": [
+    "Each glyph represents one equal unit.",
+    "Stack levels are contiguous starting at zero within each bin."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "bin",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "layout",
+      "name": "level",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "dotRadius": "dotRadius",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller derives bins and stack positions; no hidden count or binning.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "bin": {
+          "description": "Discrete value or predeclared bin",
+          "minLength": 1,
+          "type": "string"
+        },
+        "level": {
+          "description": "Zero-based stack position",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bin",
+        "level"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "dotRadius": {
+        "default": 5,
+        "description": "dotRadius; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "bin": "2",
+        "level": 0
+      },
+      {
+        "bin": "2",
+        "level": 1
+      },
+      {
+        "bin": "3",
+        "level": 0
+      },
+      {
+        "bin": "4",
+        "level": 0
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "dotRadius": 5
+    }
+  }
+}

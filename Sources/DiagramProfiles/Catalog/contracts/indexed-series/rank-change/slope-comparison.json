@@ -1,0 +1,156 @@
+{
+  "type": "indexed-series/rank-change/slope-comparison",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "More than two stages with meaningful intermediate trajectory."
+    ],
+    "purpose": "Compare change between exactly two ordered states for identifiable entities.",
+    "recommendWhen": [
+      "Compare change between exactly two ordered states for identifiable entities."
+    ],
+    "relations": [
+      "paired position",
+      "slope",
+      "rank change"
+    ]
+  },
+  "constraints": [
+    "Exactly two states per entity and a common value unit.",
+    "Order of states must be explicit and identical."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "entity",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "stage",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "markers": "showMarkers",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "entity": {
+          "description": "Stable identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "stage": {
+          "description": "One of two ordered stages",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "entity",
+        "stage",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "stageOrder": {
+        "description": "Explicit stageOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "stageOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showMarkers": {
+        "default": true,
+        "description": "showMarkers; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "entity": "A",
+        "stage": "before",
+        "value": 3
+      },
+      {
+        "entity": "A",
+        "stage": "after",
+        "value": 5
+      },
+      {
+        "entity": "B",
+        "stage": "before",
+        "value": 6
+      },
+      {
+        "entity": "B",
+        "stage": "after",
+        "value": 4
+      }
+    ],
+    "context": {
+      "stageOrder": "before,after",
+      "unit": "score"
+    },
+    "parameters": {
+      "showMarkers": true
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "type": "indexed-series/line/series-with-reference",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Reference is not defined or should be visually encoded as uncertainty."
+    ],
+    "purpose": "Compare observed evolution with an independently defined plan or trend.",
+    "recommendWhen": [
+      "Compare observed evolution with an independently defined plan or trend."
+    ],
+    "relations": [
+      "time order",
+      "trajectory",
+      "deviation from benchmark"
+    ]
+  },
+  "constraints": [
+    "Same x grid, common unit, explicit method and provenance of reference.",
+    "Do not infer the benchmark from the display."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "actual",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "reference",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "reference": "showReference",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies target/trend including moving window policy if applicable.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "description": "Observed value",
+          "type": "number"
+        },
+        "reference": {
+          "description": "Prepared reference value",
+          "type": "number"
+        },
+        "x": {
+          "description": "Ordered coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "actual",
+        "reference"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "referenceMethod": {
+        "description": "Explicit referenceMethod identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "referenceMethod"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showReference": {
+        "default": true,
+        "description": "showReference; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "actual": 10,
+        "reference": 10,
+        "x": 0
+      },
+      {
+        "actual": 8,
+        "reference": 7,
+        "x": 1
+      },
+      {
+        "actual": 5,
+        "reference": 4,
+        "x": 2
+      }
+    ],
+    "context": {
+      "referenceMethod": "declared plan",
+      "unit": "count"
+    },
+    "parameters": {
+      "showReference": true
+    }
+  }
+}

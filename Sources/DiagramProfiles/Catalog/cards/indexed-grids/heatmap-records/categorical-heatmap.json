@@ -1,0 +1,42 @@
+{
+  "type": "indexed-grids/heatmap-records/categorical-heatmap",
+  "answers": [
+    "Which combinations of two characteristics stand out?",
+    "Is there a pattern across rows or columns?"
+  ],
+  "notFor": [
+    {
+      "need": "Read or compare exact values",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Show measurements over two numeric axes",
+      "instead": "indexed-grids/raster-grid/continuous-grid-heatmap"
+    },
+    {
+      "need": "Compare a few subgroups precisely",
+      "instead": "keyed-measures/bar/grouped-column"
+    }
+  ],
+  "reading": "Every cell is one combination, and its colour is the value on the scale beside it. An empty cell has no data, which is not zero.",
+  "emphasizes": [
+    "Patterns, clusters and outliers in many combinations"
+  ],
+  "hides": [
+    "Exact values and small differences",
+    "How many cases a cell rests on"
+  ],
+  "misuse": [
+    "Drawing missing combinations in the colour of zero",
+    "Using a scale with a midpoint for values without a meaningful middle",
+    "Ordering rows alphabetically where another order would show the pattern"
+  ],
+  "related": [
+    "indexed-grids/heatmap-records/temporal-heatmap",
+    "indexed-grids/raster-grid/continuous-grid-heatmap",
+    "indexed-grids/scatter/ordinal-bubble-matrix",
+    "keyed-measures/bar/grouped-column"
+  ],
+  "caption": "{measure} is highest for {row} and {column}.",
+  "example": "Orders by weekday and region."
+}

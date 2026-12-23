@@ -1,0 +1,36 @@
+{
+  "type": "sample-populations/histogram/barcode-distribution",
+  "answers": [
+    "Where exactly do the values lie?",
+    "Are there clusters, gaps or rounded values?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how often each value occurs",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Show thousands of values",
+      "instead": "sample-populations/density/overlapping-density-curves"
+    }
+  ],
+  "reading": "Every value is one thin line at its place. Dense lines are frequent ranges. The height of a line means nothing.",
+  "emphasizes": [
+    "Exact positions",
+    "Gaps, outliers and suspicious regularity"
+  ],
+  "hides": [
+    "Repeated values, whose lines coincide"
+  ],
+  "misuse": [
+    "Reading the height of the lines",
+    "Calling the number of visible lines the number of values"
+  ],
+  "related": [
+    "sample-populations/histogram/sample-frequency-histogram",
+    "sample-populations/density/beeswarm",
+    "sample-populations/dot/ordinal-strip-plot"
+  ],
+  "caption": "{values} cluster around {value}, with none between {lower} and {upper}.",
+  "example": "Times of day at which a sensor reported an error."
+}

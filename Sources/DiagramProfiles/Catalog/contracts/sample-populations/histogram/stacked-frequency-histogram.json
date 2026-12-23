@@ -1,0 +1,165 @@
+{
+  "type": "sample-populations/histogram/stacked-frequency-histogram",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Individual group shapes are more important than totals."
+    ],
+    "purpose": "Show overall frequency and category contributions within common bins.",
+    "recommendWhen": [
+      "Show overall frequency and category contributions within common bins."
+    ],
+    "relations": [
+      "bin interval",
+      "count",
+      "part-to-whole"
+    ]
+  },
+  "constraints": [
+    "Shared disjoint equal-width bins; hi > lo.",
+    "Each observation belongs to one component and bin."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "hi",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "lo",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "Caller supplies aligned counts; no implicit bins.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "description": "Disjoint sample group",
+          "minLength": 1,
+          "type": "string"
+        },
+        "count": {
+          "description": "Frequency",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hi": {
+          "description": "Exclusive bin edge",
+          "type": "number"
+        },
+        "lo": {
+          "description": "Inclusive bin edge",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lo",
+        "hi",
+        "component",
+        "count"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "showZeroRule; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "component": "A",
+        "count": 3,
+        "hi": 1,
+        "lo": 0
+      },
+      {
+        "component": "B",
+        "count": 2,
+        "hi": 1,
+        "lo": 0
+      },
+      {
+        "component": "A",
+        "count": 4,
+        "hi": 2,
+        "lo": 1
+      },
+      {
+        "component": "B",
+        "count": 5,
+        "hi": 2,
+        "lo": 1
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showZeroRule": true
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "type": "geography/symbol-map/proportional-symbol-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Area rates by geographic regions or exact location density are required."
+    ],
+    "purpose": "Encode comparable site-level magnitude at geographic positions.",
+    "recommendWhen": [
+      "Encode comparable site-level magnitude at geographic positions."
+    ],
+    "relations": [
+      "geographic location",
+      "symbol area",
+      "magnitude"
+    ]
+  },
+  "constraints": [
+    "WGS84 longitude/latitude; magnitude is nonnegative and common unit.",
+    "Symbol area proportional to magnitude; projection explicit; overlap does not imply area density."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "magnitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "projection"
+  ],
+  "presentation": {
+    "height": "height",
+    "symbolOpacity": "symbolOpacity",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "description": "Latitude in decimal degrees",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "description": "Longitude in decimal degrees",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "magnitude": {
+          "description": "Nonnegative measure",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "lon",
+        "lat",
+        "magnitude"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "coordinateSystem": {
+        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "coordinateSystem",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "projection": {
+        "default": "equal-earth",
+        "description": "projection; chosen presentation mode.",
+        "enum": [
+          "equal-earth",
+          "mercator",
+          "orthographic"
+        ],
+        "type": "string"
+      },
+      "symbolOpacity": {
+        "default": 0.65,
+        "description": "symbolOpacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lat": 48,
+        "lon": -5,
+        "magnitude": 4
+      },
+      {
+        "lat": 51,
+        "lon": 12,
+        "magnitude": 9
+      },
+      {
+        "lat": 44,
+        "lon": 20,
+        "magnitude": 16
+      }
+    ],
+    "context": {
+      "coordinateSystem": "WGS84 longitude latitude",
+      "unit": "count"
+    },
+    "parameters": {
+      "projection": "equal-earth",
+      "symbolOpacity": 0.65
+    }
+  }
+}

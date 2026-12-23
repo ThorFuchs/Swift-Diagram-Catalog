@@ -1,0 +1,160 @@
+{
+  "type": "indexed-series/financial/renko-price-chart",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Elapsed time, OHLC wicks or trading signals are the primary task."
+    ],
+    "purpose": "Expose price changes sampled by fixed price movement instead of clock intervals.",
+    "recommendWhen": [
+      "Expose price changes sampled by fixed price movement instead of clock intervals."
+    ],
+    "relations": [
+      "event sequence",
+      "price interval",
+      "direction"
+    ]
+  },
+  "constraints": [
+    "Unique consecutive index; each brick has absolute size equal to declared threshold.",
+    "Reversal rule and price basis explicit; sequence does not encode elapsed time."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "brick",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "close",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "open",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller computes brick sequence under explicit threshold and reversal model; no trading recommendation or real market data.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "brick": {
+          "description": "Prepared event ordinal",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "close": {
+          "description": "Brick closing level",
+          "type": "number"
+        },
+        "open": {
+          "description": "Brick opening level",
+          "type": "number"
+        }
+      },
+      "required": [
+        "brick",
+        "open",
+        "close"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "brickSize": {
+        "description": "Declared brickSize",
+        "minLength": 1,
+        "type": "string"
+      },
+      "priceBasis": {
+        "description": "Declared priceBasis",
+        "minLength": 1,
+        "type": "string"
+      },
+      "reversalRule": {
+        "description": "Declared reversalRule",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "brickSize",
+      "reversalRule",
+      "priceBasis"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "brick": 0,
+        "close": 12,
+        "open": 10
+      },
+      {
+        "brick": 1,
+        "close": 14,
+        "open": 12
+      },
+      {
+        "brick": 2,
+        "close": 12,
+        "open": 14
+      },
+      {
+        "brick": 3,
+        "close": 10,
+        "open": 12
+      }
+    ],
+    "context": {
+      "brickSize": "2",
+      "priceBasis": "prepared synthetic price",
+      "reversalRule": "one-brick illustration",
+      "unit": "currency units"
+    },
+    "parameters": {}
+  }
+}

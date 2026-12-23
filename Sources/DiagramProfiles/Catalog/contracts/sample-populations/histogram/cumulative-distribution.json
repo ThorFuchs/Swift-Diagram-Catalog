@@ -1,0 +1,133 @@
+{
+  "type": "sample-populations/histogram/cumulative-distribution",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Local frequency per bin is the intended comparison."
+    ],
+    "purpose": "Read fraction or count at or below a threshold.",
+    "recommendWhen": [
+      "Read fraction or count at or below a threshold."
+    ],
+    "relations": [
+      "ordered threshold",
+      "monotone accumulated frequency"
+    ]
+  },
+  "constraints": [
+    "Thresholds increase; cumulative fractions never decrease.",
+    "Population and normalization denominator fixed."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "fraction",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "threshold",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "markers": "showMarkers",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller computes ECDF or cumulative bin counts; boundary conventions must be explicit.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "fraction": {
+          "description": "Cumulative fraction",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "threshold": {
+          "description": "Upper inclusive threshold",
+          "type": "number"
+        }
+      },
+      "required": [
+        "threshold",
+        "fraction"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showMarkers": {
+        "default": true,
+        "description": "showMarkers; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "fraction": 0,
+        "threshold": 0
+      },
+      {
+        "fraction": 0.25,
+        "threshold": 2
+      },
+      {
+        "fraction": 0.6,
+        "threshold": 4
+      },
+      {
+        "fraction": 1,
+        "threshold": 6
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showMarkers": true
+    }
+  }
+}

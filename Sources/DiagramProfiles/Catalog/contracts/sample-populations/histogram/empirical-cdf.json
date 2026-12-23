@@ -1,0 +1,142 @@
+{
+  "type": "sample-populations/histogram/empirical-cdf",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Local density or binned frequencies are the intended comparison."
+    ],
+    "purpose": "Read and compare exact sample fractions at or below thresholds, with no arbitrary bin edges.",
+    "recommendWhen": [
+      "Read and compare exact sample fractions at or below thresholds, with no arbitrary bin edges."
+    ],
+    "relations": [
+      "sample order",
+      "cumulative fraction",
+      "group comparison"
+    ]
+  },
+  "constraints": [
+    "Each row is one observation; repeated values retained.",
+    "Normalize separately by group, merge tied values, right-continuous step convention; show finite support."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Raw samples; illustrative derivation only; efficient tied-rank implementation and endpoint support pending.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Sample population",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Observed sample",
+          "type": "number"
+        }
+      },
+      "required": [
+        "group",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      },
+      "weightPolicy": {
+        "description": "Declared weightPolicy",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "weightPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "A",
+        "value": 1
+      },
+      {
+        "group": "A",
+        "value": 1
+      },
+      {
+        "group": "A",
+        "value": 3
+      },
+      {
+        "group": "A",
+        "value": 5
+      },
+      {
+        "group": "B",
+        "value": 2
+      },
+      {
+        "group": "B",
+        "value": 4
+      },
+      {
+        "group": "B",
+        "value": 6
+      }
+    ],
+    "context": {
+      "unit": "declared sample unit",
+      "weightPolicy": "one row one observation"
+    },
+    "parameters": {}
+  }
+}

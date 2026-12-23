@@ -1,0 +1,163 @@
+{
+  "type": "sample-populations/dot/grouped-strip-with-summary",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A summary-only estimate with sampling uncertainty; use point interval."
+    ],
+    "purpose": "Compare individual observations across groups while emphasizing an explicit central summary.",
+    "recommendWhen": [
+      "Compare individual observations across groups while emphasizing an explicit central summary."
+    ],
+    "relations": [
+      "individual samples",
+      "within-group dispersion",
+      "summary comparator"
+    ]
+  },
+  "constraints": [
+    "Retain sample identities and repeats. Common unit; nonempty groups.",
+    "Median and mean require an explicit choice; ordering and optional ranges are presentation features."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "range": "showRange",
+    "width": "width"
+  },
+  "derivationBoundary": "Plot group reducer; raw sample records supplied.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Sample population",
+          "minLength": 1,
+          "type": "string"
+        },
+        "sample": {
+          "description": "Observation identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Measured value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "group",
+        "sample",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "description": "Declared summary",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "summary"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showRange": {
+        "default": false,
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "Bench A",
+        "sample": "a1",
+        "value": 2
+      },
+      {
+        "group": "Bench A",
+        "sample": "a2",
+        "value": 5
+      },
+      {
+        "group": "Bench A",
+        "sample": "a3",
+        "value": 6
+      },
+      {
+        "group": "Bench B",
+        "sample": "b1",
+        "value": 1
+      },
+      {
+        "group": "Bench B",
+        "sample": "b2",
+        "value": 2
+      },
+      {
+        "group": "Bench B",
+        "sample": "b3",
+        "value": 9
+      }
+    ],
+    "context": {
+      "summary": "median",
+      "unit": "milliseconds"
+    },
+    "parameters": {
+      "showRange": false
+    }
+  }
+}

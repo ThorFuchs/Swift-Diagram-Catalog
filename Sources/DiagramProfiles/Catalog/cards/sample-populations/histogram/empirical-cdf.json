@@ -1,0 +1,37 @@
+{
+  "type": "sample-populations/histogram/empirical-cdf",
+  "answers": [
+    "Which share of the sample lies at or below a value?",
+    "Does one group have consistently lower values than another?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the shape to a general audience",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "See which range is the most frequent",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    }
+  ],
+  "reading": "The line steps up at every value, by its share of the group. A group whose line lies further left has the lower values.",
+  "emphasizes": [
+    "Exact shares and quantiles, without choosing bins",
+    "Shifts between groups along the whole range"
+  ],
+  "hides": [
+    "Peaks and gaps, which are hard to see as slopes"
+  ],
+  "misuse": [
+    "Smoothing the steps",
+    "Extending the line beyond the smallest and largest value as if more had been measured"
+  ],
+  "related": [
+    "sample-populations/histogram/cumulative-distribution",
+    "sample-populations/quantile/quantile-quantile",
+    "sample-populations/histogram/sample-frequency-histogram",
+    "sample-populations/box/grouped-sample-boxplot"
+  ],
+  "caption": "Half of {group A} are below {value}; {group B} reach this share only at {value}.",
+  "example": "Response times before and after an update."
+}

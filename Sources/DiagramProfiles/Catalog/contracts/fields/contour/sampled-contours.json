@@ -1,0 +1,204 @@
+{
+  "type": "fields/contour/sampled-contours",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Samples lack defensible interpolation or discrete categories are intended."
+    ],
+    "purpose": "Expose equal-value boundaries of a sampled scalar field.",
+    "recommendWhen": [
+      "Expose equal-value boundaries of a sampled scalar field."
+    ],
+    "relations": [
+      "isoline",
+      "field gradient",
+      "spatial continuity"
+    ]
+  },
+  "constraints": [
+    "Distinct regular-grid samples; declared spacing, extent and interpolation.",
+    "Thresholds ordered and expressed in scalar units; contours are model-dependent."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "valueUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [
+    "thresholdCount"
+  ],
+  "presentation": {
+    "filledContours": "showFilledContours",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies sampled field and interpolation policy; arbitrary function execution excluded.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "Scalar sample",
+          "type": "number"
+        },
+        "x": {
+          "description": "Sample x coordinate",
+          "type": "number"
+        },
+        "y": {
+          "description": "Sample y coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "sampling": {
+        "description": "Explicit sampling identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "valueUnit": {
+        "description": "Explicit valueUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "valueUnit",
+      "sampling"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showFilledContours": {
+        "default": false,
+        "description": "showFilledContours; presentation option.",
+        "type": "boolean"
+      },
+      "thresholdCount": {
+        "default": 3,
+        "description": "thresholdCount; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "value": 0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "value": 1,
+        "x": 1,
+        "y": 0
+      },
+      {
+        "value": 2,
+        "x": 2,
+        "y": 0
+      },
+      {
+        "value": 1,
+        "x": 0,
+        "y": 1
+      },
+      {
+        "value": 2,
+        "x": 1,
+        "y": 1
+      },
+      {
+        "value": 3,
+        "x": 2,
+        "y": 1
+      },
+      {
+        "value": 2,
+        "x": 0,
+        "y": 2
+      },
+      {
+        "value": 3,
+        "x": 1,
+        "y": 2
+      },
+      {
+        "value": 4,
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "context": {
+      "sampling": "regular grid",
+      "valueUnit": "score",
+      "xUnit": "m",
+      "yUnit": "m"
+    },
+    "parameters": {
+      "showFilledContours": false,
+      "thresholdCount": 3
+    }
+  }
+}
