@@ -1,0 +1,166 @@
+{
+  "type": "sample-populations/density/weighted-density-contours",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Weights lack a meaningful additive interpretation."
+    ],
+    "purpose": "Show concentration of a weighted observation measure rather than raw sample count.",
+    "recommendWhen": [
+      "Show concentration of a weighted observation measure rather than raw sample count."
+    ],
+    "relations": [
+      "weighted concentration",
+      "mode",
+      "density gradient"
+    ]
+  },
+  "constraints": [
+    "Weights nonnegative with positive total; comparable weight unit.",
+    "Fixed projection/scale and bandwidth across comparisons; no physical density claim."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [
+    "bandwidth"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Screen-space weighted KDE; estimator validity and normalization to be qualified.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "weight": {
+          "description": "Nonnegative event weight",
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "description": "Independent coordinate",
+          "type": "number"
+        },
+        "y": {
+          "description": "Dependent coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "weight"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "weightUnit": {
+        "description": "Explicit weightUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "weightUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "bandwidth": {
+        "default": 22,
+        "description": "bandwidth; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "weight": 1,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "weight": 3,
+        "x": 0.1,
+        "y": 0.2
+      },
+      {
+        "weight": 4,
+        "x": 2,
+        "y": 1.5
+      },
+      {
+        "weight": 2,
+        "x": 2.1,
+        "y": 1.6
+      }
+    ],
+    "context": {
+      "weightUnit": "count",
+      "xUnit": "score",
+      "yUnit": "score"
+    },
+    "parameters": {
+      "bandwidth": 22
+    }
+  }
+}

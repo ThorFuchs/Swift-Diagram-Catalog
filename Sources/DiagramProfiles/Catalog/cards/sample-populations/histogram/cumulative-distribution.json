@@ -1,0 +1,40 @@
+{
+  "type": "sample-populations/histogram/cumulative-distribution",
+  "answers": [
+    "Which share or number lies at or below a threshold?",
+    "At which value is half of everything reached?"
+  ],
+  "notFor": [
+    {
+      "need": "See which range is the most frequent",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Work with every single value and no bins",
+      "instead": "sample-populations/histogram/empirical-cdf"
+    },
+    {
+      "need": "Add up amounts over time",
+      "instead": "indexed-series/line/cumulative-sum-line"
+    }
+  ],
+  "reading": "The curve never falls. Go up from a threshold and read the share at or below it. Steep parts hold many values.",
+  "emphasizes": [
+    "Shares below thresholds",
+    "Median and quantiles"
+  ],
+  "hides": [
+    "Peaks, which only show as steeper parts"
+  ],
+  "misuse": [
+    "Reading the height as the frequency of one value",
+    "Leaving open whether a threshold belongs to the share below it"
+  ],
+  "related": [
+    "sample-populations/histogram/empirical-cdf",
+    "sample-populations/histogram/sample-frequency-histogram",
+    "sample-populations/quantile/quantile-quantile"
+  ],
+  "caption": "{share} of {values} are at most {threshold}.",
+  "example": "Share of deliveries that arrive within a given number of days."
+}

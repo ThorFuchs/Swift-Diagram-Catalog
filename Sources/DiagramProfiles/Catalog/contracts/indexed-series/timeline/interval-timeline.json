@@ -1,0 +1,146 @@
+{
+  "type": "indexed-series/timeline/interval-timeline",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The native calendar engine is required for recurrence, layout or calendar arithmetic."
+    ],
+    "purpose": "Show when named events or activities begin and end, including overlaps.",
+    "recommendWhen": [
+      "Show when named events or activities begin and end, including overlaps."
+    ],
+    "relations": [
+      "start/end",
+      "duration",
+      "overlap"
+    ]
+  },
+  "constraints": [
+    "Start precedes end; calendar and timezone declared.",
+    "Intervals may overlap on distinct lanes."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "showGrid",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "description": "Exclusive end",
+          "format": "date",
+          "type": "string"
+        },
+        "label": {
+          "description": "Interval identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "start": {
+          "description": "Inclusive start",
+          "format": "date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "calendar": {
+        "description": "Explicit calendar identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "timeZone": {
+        "description": "Explicit timeZone identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "calendar",
+      "timeZone"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showGrid": {
+        "default": true,
+        "description": "showGrid; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "end": "2026-01-12",
+        "label": "Survey",
+        "start": "2026-01-02"
+      },
+      {
+        "end": "2026-01-28",
+        "label": "Build",
+        "start": "2026-01-08"
+      }
+    ],
+    "context": {
+      "calendar": "gregorian",
+      "timeZone": "UTC"
+    },
+    "parameters": {
+      "showGrid": true
+    }
+  }
+}

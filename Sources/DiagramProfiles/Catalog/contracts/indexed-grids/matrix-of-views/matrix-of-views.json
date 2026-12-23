@@ -1,0 +1,89 @@
+{
+  "type": "indexed-grids/matrix-of-views/matrix-of-views",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare child charts at indexed row/column intersections.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Unique cells, common scale, finite equal-length arrays. Bound composition depth to one."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "row": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "row",
+        "column",
+        "values"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "child": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "child"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "child": "sparkline"
+    },
+    "data": [
+      {
+        "column": "A",
+        "row": "R",
+        "values": [
+          1,
+          3
+        ]
+      },
+      {
+        "column": "B",
+        "row": "R",
+        "values": [
+          2,
+          4
+        ]
+      }
+    ],
+    "parameters": {}
+  }
+}

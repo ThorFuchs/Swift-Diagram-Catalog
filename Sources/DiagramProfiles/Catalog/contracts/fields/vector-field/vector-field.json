@@ -1,0 +1,180 @@
+{
+  "type": "fields/vector-field/vector-field",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Geographic bearings require projection-aware direction."
+    ],
+    "purpose": "Show direction and magnitude of a vector field on a sampled domain.",
+    "recommendWhen": [
+      "Show direction and magnitude of a vector field on a sampled domain."
+    ],
+    "relations": [
+      "position",
+      "direction",
+      "length"
+    ]
+  },
+  "constraints": [
+    "Vector components use common physical unit; direction shown with comparable axes.",
+    "Zero vector handled explicitly, no inferred interpolation."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "u",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "vectorUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "v",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "vectorUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "vectorScale": "vectorScale",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "u": {
+          "description": "Vector x component",
+          "type": "number"
+        },
+        "v": {
+          "description": "Vector y component",
+          "type": "number"
+        },
+        "x": {
+          "description": "Sample x coordinate",
+          "type": "number"
+        },
+        "y": {
+          "description": "Sample y coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "u",
+        "v"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "vectorUnit": {
+        "description": "Explicit vectorUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "vectorUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "vectorScale": {
+        "default": 1,
+        "description": "vectorScale; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "u": 1,
+        "v": 1,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "u": 0,
+        "v": 2,
+        "x": 1,
+        "y": 0
+      },
+      {
+        "u": -1,
+        "v": 1,
+        "x": 0,
+        "y": 1
+      },
+      {
+        "u": -2,
+        "v": 0,
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "context": {
+      "vectorUnit": "m/s",
+      "xUnit": "m",
+      "yUnit": "m"
+    },
+    "parameters": {
+      "vectorScale": 1
+    }
+  }
+}

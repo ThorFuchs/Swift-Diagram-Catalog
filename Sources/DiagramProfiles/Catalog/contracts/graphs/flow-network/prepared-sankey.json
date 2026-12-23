@@ -1,0 +1,391 @@
+{
+  "type": "graphs/flow-network/prepared-sankey",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only unweighted connectivity is known.",
+      "Full individual category paths are the data authority; consider Parallel Sets.",
+      "Flows are cyclic, incomparable or unbalanced without an explicit loss/gain model."
+    ],
+    "purpose": "Expose the distribution, joining and branching of a measurable directed flow through a network.",
+    "recommendWhen": [
+      "Weighted edges represent a common measurable flow.",
+      "The topology is a directed acyclic graph and internal balances can be declared."
+    ],
+    "relations": [
+      "Directed graph incidence",
+      "Edge width proportional to positive edge weight",
+      "Shared flow unit and conservation at internal nodes",
+      "Node position from external layout"
+    ]
+  },
+  "constraints": [
+    "Node IDs unique; edge IDs resolve exactly one source and target; no directed cycle in this initial specimen.",
+    "Each edge has exactly two ordered endpoint samples with identical positive weight and endpoint IDs.",
+    "Ribbon endpoint thickness upper-lower equals its edge weight; endpoints lie on the appropriate node sides and within its vertical interval.",
+    "Endpoint intervals at a node do not overlap and account for its total incident weight on that side. Internal incoming and outgoing totals equal; source/sink roles explicit.",
+    "Layout is external. No inferred causal connection, conservation correction, missing edges or loss/gain."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "edge",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "lower",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "point",
+      "required": false,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "role",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "upper",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "weight",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "layout",
+      "name": "x",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "x0",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "x1",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "y0",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "y1",
+      "required": false,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Graph validation, flow balancing, layout and collision handling are upstream responsibilities (e.g. D3 Sankey adapter). Plot renders prepared geometry only; no native layout claim.",
+  "dataSchema": {
+    "items": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "node",
+              "type": "string"
+            },
+            "node": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "role": {
+              "enum": [
+                "source",
+                "internal",
+                "sink"
+              ],
+              "type": "string"
+            },
+            "x0": {
+              "type": "number"
+            },
+            "x1": {
+              "type": "number"
+            },
+            "y0": {
+              "type": "number"
+            },
+            "y1": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "node",
+            "role",
+            "x0",
+            "x1",
+            "y0",
+            "y1"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "edge": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "ribbon",
+              "type": "string"
+            },
+            "lower": {
+              "type": "number"
+            },
+            "point": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "target": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "upper": {
+              "type": "number"
+            },
+            "weight": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "edge",
+            "source",
+            "target",
+            "weight",
+            "point",
+            "x",
+            "lower",
+            "upper"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "conservation": {
+        "const": "internal-nodes-balanced",
+        "type": "string"
+      },
+      "layout": {
+        "const": "prepared-dag",
+        "type": "string"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "widthScale": {
+        "const": "one-coordinate-unit-per-flow-unit",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "layout",
+      "conservation",
+      "widthScale"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "maximum": 1200,
+        "minimum": 120,
+        "type": "integer"
+      },
+      "width": {
+        "maximum": 1600,
+        "minimum": 240,
+        "type": "integer"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "kind": "node",
+        "node": "Supply",
+        "role": "source",
+        "x0": 0,
+        "x1": 0.1,
+        "y0": 0,
+        "y1": 6
+      },
+      {
+        "kind": "node",
+        "node": "Hub",
+        "role": "internal",
+        "x0": 0.45,
+        "x1": 0.55,
+        "y0": 0,
+        "y1": 6
+      },
+      {
+        "kind": "node",
+        "node": "A",
+        "role": "sink",
+        "x0": 0.9,
+        "x1": 1,
+        "y0": 0,
+        "y1": 4
+      },
+      {
+        "kind": "node",
+        "node": "B",
+        "role": "sink",
+        "x0": 0.9,
+        "x1": 1,
+        "y0": 5,
+        "y1": 7
+      },
+      {
+        "edge": "e0",
+        "kind": "ribbon",
+        "lower": 0,
+        "point": 0,
+        "source": "Supply",
+        "target": "Hub",
+        "upper": 6,
+        "weight": 6,
+        "x": 0.1
+      },
+      {
+        "edge": "e0",
+        "kind": "ribbon",
+        "lower": 0,
+        "point": 1,
+        "source": "Supply",
+        "target": "Hub",
+        "upper": 6,
+        "weight": 6,
+        "x": 0.45
+      },
+      {
+        "edge": "e1",
+        "kind": "ribbon",
+        "lower": 0,
+        "point": 0,
+        "source": "Hub",
+        "target": "A",
+        "upper": 4,
+        "weight": 4,
+        "x": 0.55
+      },
+      {
+        "edge": "e1",
+        "kind": "ribbon",
+        "lower": 0,
+        "point": 1,
+        "source": "Hub",
+        "target": "A",
+        "upper": 4,
+        "weight": 4,
+        "x": 0.9
+      },
+      {
+        "edge": "e2",
+        "kind": "ribbon",
+        "lower": 4,
+        "point": 0,
+        "source": "Hub",
+        "target": "B",
+        "upper": 6,
+        "weight": 2,
+        "x": 0.55
+      },
+      {
+        "edge": "e2",
+        "kind": "ribbon",
+        "lower": 5,
+        "point": 1,
+        "source": "Hub",
+        "target": "B",
+        "upper": 7,
+        "weight": 2,
+        "x": 0.9
+      }
+    ],
+    "context": {
+      "conservation": "internal-nodes-balanced",
+      "layout": "prepared-dag",
+      "unit": "synthetic volume units",
+      "widthScale": "one-coordinate-unit-per-flow-unit"
+    },
+    "parameters": {}
+  }
+}

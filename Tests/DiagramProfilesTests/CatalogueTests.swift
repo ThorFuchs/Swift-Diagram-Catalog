@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import JSON
+import Testing
+@testable import DiagramProfiles
+
+@Suite("Bundled catalogue")
+struct CatalogueTests {
+    static let shared = Result { try DiagramCatalogue.bundled() }
+    let catalogue: DiagramCatalogue
+
+    init() throws { catalogue = try Self.shared.get() }
+
+    /// The files below a folder of the catalogue, as type keys.
+    private func files(_ folder: String) throws -> Set<String> {
+        let root = try #require(Bundle.module.url(forResource: "Catalog", withExtension: nil)).appending(path: folder)
+        let paths = try #require(FileManager.default.enumerator(atPath: root.path)).compactMap { $0 as? String }
+        return Set(paths.filter { $0.hasSuffix(".json") }.map { String($0.dropLast(5)) })
+    }
+
+    @Test func typesAreUnique() {
+        let types = catalogue.types
+        #expect(types.count >= 348)
+        #expect(Set(types).count == types.count)
+        #expect(types.allSatisfy { catalogue.profile($0)?.purpose.isEmpty == false })
+    }
+
+    /// A file for a type that doesn't exist would never be loaded.
+    @Test func everyFileBelongsToAType() throws {
+        #expect(try files("contracts") == Set(catalogue.contracts.keys.map(\.description)))
+        #expect(try files("cards") == Set(catalogue.cards.keys.map(\.description)))
+        #expect(catalogue.contracts.allSatisfy { $0 == $1.type })
+        #expect(catalogue.cards.allSatisfy { $0 == $1.type })
+        #expect(catalogue.preparations.keys.allSatisfy { catalogue.contracts[$0] != nil })
+    }
+
+    /// One case per contract, so that they run in parallel.
+    @Test(arguments: (try? shared.get().contracts.keys.map(\.description).sorted()) ?? [])
+    func exampleMeetsItsContract(type: String) throws {
+        let contract = try #require(DiagramType(type).flatMap { catalogue.contracts[$0] })
+        let example = contract.example
+        let found = try contract.validator().violations(data: example.data, context: example.context, parameters: example.parameters)
+        #expect(found.isEmpty, "\(found)")
+    }
+
+    @Test func rolesAndOptionsExist() {
+        for contract in catalogue.contracts.values {
+            // A schema can offer its parameters in several variants.
+            let variants = [contract.parameterSchema] + (contract.parameterSchema["anyOf"]?.arrayValue ?? [])
+            for name in contract.options + contract.presentation.values {
+                #expect(variants.contains { $0["properties"]?[name] != nil }, "\(contract.type): \(name)")
+            }
+            #expect(Set(contract.roles.map(\.name)).count == contract.roles.count)
+        }
+    }
+
+    @Test func violationsNameTheSpot() throws {
+        let type = try #require(DiagramType("keyed-measures/bar/grouped-column"))
+        let validator = try #require(catalogue.contracts[type]).validator()
+        let context: JSON = ["unit": "EUR", "categoryOrder": ["North"], "segmentOrder": ["Direct"]]
+        let good: JSON = [["category": "North", "segment": "Direct", "value": 55]]
+        #expect(try validator.violations(data: good, context: context).isEmpty)
+        let bad: JSON = [["category": "North", "segment": "Direct", "value": "55"]]
+        let found = try validator.violations(data: bad, context: context)
+        #expect(found.contains { $0.part == .data && $0.pointer == "/0/value" && $0.keyword == "type" }, "\(found)")
+        #expect(try validator.violations(data: good).contains { $0.part == .context })
+    }
+
+    @Test func cardsAreCompleteAndPointToOtherTypes() {
+        let types = Set(catalogue.types)
+        for card in catalogue.cards.values {
+            #expect(!card.answers.isEmpty && !card.notFor.isEmpty && !card.emphasizes.isEmpty && !card.hides.isEmpty
+                && !card.misuse.isEmpty && !card.related.isEmpty, "\(card.type)")
+            #expect(card.answers.allSatisfy { $0.hasSuffix("?") }, "\(card.type)")
+            let others = card.related + card.notFor.compactMap(\.instead)
+            #expect(others.allSatisfy { types.contains($0) && $0 != card.type }, "\(card.type)")
+            #expect(Set(card.related).count == card.related.count, "\(card.type)")
+        }
+    }
+
+    /// The same bars, different diagrams.
+    @Test func histogramAndColumnsAreDifferentDiagrams() throws {
+        let histogram = try #require(DiagramType("sample-populations/histogram/sample-frequency-histogram"))
+        let columns = try #require(DiagramType("keyed-measures/bar/vertical-category-column"))
+        #expect(catalogue.preparations[histogram] == Preparation(kind: .tabular, operations: ["bin", "count"]))
+        #expect(catalogue.preparations[columns] == Preparation(kind: .none))
+        #expect(catalogue.cards[histogram]?.notFor.contains { $0.instead == columns } == true)
+        #expect(catalogue.cards[columns]?.notFor.contains { $0.instead == histogram } == true)
+    }
+
+    @Test func operationsBelongToComputedKinds() {
+        for (type, preparation) in catalogue.preparations {
+            #expect(preparation.operations.isEmpty != [.tabular, .statistical].contains(preparation.kind), "\(type)")
+        }
+    }
+
+    @Test func typeKeys() {
+        #expect(DiagramType("a/b/c")?.description == "a/b/c")
+        for text in ["a/b", "a/b/c/d", "a//c", ""] { #expect(DiagramType(text) == nil) }
+    }
+}

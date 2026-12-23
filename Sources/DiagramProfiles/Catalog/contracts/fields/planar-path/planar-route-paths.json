@@ -1,0 +1,90 @@
+{
+  "type": "fields/planar-path/planar-route-paths",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Trace supplied routes through a planar reference frame.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Group by route and preserve sequence. Keep aspect ratio. No geographic inference."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "route": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sequence": {
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "route",
+        "sequence",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "frame": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "frame"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "frame": "cartesian"
+    },
+    "data": [
+      {
+        "route": "L",
+        "sequence": 0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "route": "L",
+        "sequence": 1,
+        "x": 1,
+        "y": 2
+      },
+      {
+        "route": "L",
+        "sequence": 2,
+        "x": 3,
+        "y": 2
+      }
+    ],
+    "parameters": {}
+  }
+}

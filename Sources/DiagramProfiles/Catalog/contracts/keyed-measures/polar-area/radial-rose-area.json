@@ -1,0 +1,157 @@
+{
+  "type": "keyed-measures/polar-area/radial-rose-area",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Categories are unordered or precise length comparison is the main objective."
+    ],
+    "purpose": "Compare magnitudes across equally sized angular sectors with area proportional to value.",
+    "recommendWhen": [
+      "Compare magnitudes across equally sized angular sectors with area proportional to value."
+    ],
+    "relations": [
+      "cyclic category",
+      "sector area",
+      "magnitude"
+    ]
+  },
+  "constraints": [
+    "Unique contiguous angular sectors and common units; at least three categories.",
+    "Equal angle, radius proportional to square root of magnitude; zero values occupy no area."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "sector",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "Independent equal-angle planar sector geometry; physical area is approximated by polygon sampling.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Sector label",
+          "minLength": 1,
+          "type": "string"
+        },
+        "sector": {
+          "description": "Zero-based sector ordinal",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "value": {
+          "description": "Nonnegative magnitude",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "sector",
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "sectorOrder": {
+        "description": "Explicit sectorOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "sectorOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "North",
+        "sector": 0,
+        "value": 4
+      },
+      {
+        "category": "East",
+        "sector": 1,
+        "value": 9
+      },
+      {
+        "category": "South",
+        "sector": 2,
+        "value": 2
+      },
+      {
+        "category": "West",
+        "sector": 3,
+        "value": 6
+      }
+    ],
+    "context": {
+      "sectorOrder": "North,East,South,West",
+      "unit": "count"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

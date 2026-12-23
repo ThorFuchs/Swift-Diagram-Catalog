@@ -1,0 +1,167 @@
+{
+  "type": "multivariate-observations/radar/radar-profile",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Dimensions have no meaningful common normalization or exact comparison dominates."
+    ],
+    "purpose": "Compare normalized profiles across explicitly ordered dimensions arranged around a common center.",
+    "recommendWhen": [
+      "Compare normalized profiles across explicitly ordered dimensions arranged around a common center."
+    ],
+    "relations": [
+      "radial magnitude",
+      "cyclic ordering",
+      "profile shape"
+    ]
+  },
+  "constraints": [
+    "At least three dimensions, same ordered axis set for every profile.",
+    "Values normalized on common meaningful 0–1 scale; labels and normalization domain explicit."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "axis",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "markers": "showMarkers",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies normalized values and axis order; illustrative 3-axis coordinate construction only.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "axis": {
+          "description": "Zero-based dimension ordinal",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "series": {
+          "description": "Profile identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Normalized dimension value",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "axis",
+        "series",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "axisOrder": {
+        "description": "Explicit axisOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "normalization": {
+        "description": "Explicit normalization identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "axisOrder",
+      "normalization"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showMarkers": {
+        "default": true,
+        "description": "showMarkers; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "axis": 0,
+        "series": "A",
+        "value": 0.4
+      },
+      {
+        "axis": 1,
+        "series": "A",
+        "value": 0.8
+      },
+      {
+        "axis": 2,
+        "series": "A",
+        "value": 0.6
+      },
+      {
+        "axis": 0,
+        "series": "B",
+        "value": 0.7
+      },
+      {
+        "axis": 1,
+        "series": "B",
+        "value": 0.5
+      },
+      {
+        "axis": 2,
+        "series": "B",
+        "value": 0.9
+      }
+    ],
+    "context": {
+      "axisOrder": "0: speed; 1: quality; 2: reliability",
+      "normalization": "share of independently declared reference"
+    },
+    "parameters": {
+      "showMarkers": true
+    }
+  }
+}

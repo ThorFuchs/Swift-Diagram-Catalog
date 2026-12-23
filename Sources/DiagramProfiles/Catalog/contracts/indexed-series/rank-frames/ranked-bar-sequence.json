@@ -1,0 +1,181 @@
+{
+  "type": "indexed-series/rank-frames/ranked-bar-sequence",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Simultaneous trajectory comparison is primary; use rank bump or numeric multiseries line."
+    ],
+    "purpose": "Show rank and magnitude changes across explicitly selected temporal frames.",
+    "recommendWhen": [
+      "Show rank and magnitude changes across explicitly selected temporal frames."
+    ],
+    "relations": [
+      "persistent identity",
+      "ordered frames",
+      "rank and magnitude"
+    ]
+  },
+  "constraints": [
+    "Each frame has one value per identity; complete identity set for draft; absent and zero distinct.",
+    "Fixed common quantitative domain across frames; descending rank and deterministic identity tie-break.",
+    "Host owns frame changes and reduced-motion behavior; sketch renders one frame only."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "frame",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "id",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "frame"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Host frame selection and optional animation; Plot renders individual static frames.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "frame": {
+          "description": "Ordered frame index",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "description": "Entity identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable nonnegative magnitude",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame",
+        "id",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "frameSemantics": {
+        "description": "Declared frameSemantics",
+        "minLength": 1,
+        "type": "string"
+      },
+      "missingPolicy": {
+        "description": "Declared missingPolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "tiePolicy": {
+        "description": "Declared tiePolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "frameSemantics",
+      "tiePolicy",
+      "missingPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "frame": {
+        "default": 1,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "frame": 0,
+        "id": "Cedar",
+        "value": 6
+      },
+      {
+        "frame": 0,
+        "id": "Birch",
+        "value": 3
+      },
+      {
+        "frame": 0,
+        "id": "Pine",
+        "value": 4
+      },
+      {
+        "frame": 1,
+        "id": "Cedar",
+        "value": 5
+      },
+      {
+        "frame": 1,
+        "id": "Birch",
+        "value": 9
+      },
+      {
+        "frame": 1,
+        "id": "Pine",
+        "value": 4
+      }
+    ],
+    "context": {
+      "frameSemantics": "ordered snapshots",
+      "missingPolicy": "complete identity set",
+      "tiePolicy": "identity ascending",
+      "unit": "units"
+    },
+    "parameters": {
+      "frame": 1
+    }
+  }
+}

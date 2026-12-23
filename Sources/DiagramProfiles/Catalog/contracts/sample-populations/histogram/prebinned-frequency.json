@@ -1,0 +1,160 @@
+{
+  "type": "sample-populations/histogram/prebinned-frequency",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Unequal widths unless density rather than count is encoded.",
+      "Raw records require a separately declared binning contract."
+    ],
+    "purpose": "Show frequency over supplied ordered, equally wide measurement bins.",
+    "recommendWhen": [
+      "Bin boundaries and counts are already established."
+    ],
+    "relations": [
+      "bin interval",
+      "frequency",
+      "distribution shape"
+    ]
+  },
+  "constraints": [
+    "lower < upper; sorted contiguous disjoint equal-width bins; unit consistent.",
+    "Half-open bins except last bin may include final upper edge; provenance must specify closure.",
+    "Counts are established inputs, not computed."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "Prepared count in bin.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "lower": {
+          "description": "Lower bin boundary.",
+          "type": "number"
+        },
+        "upper": {
+          "description": "Upper bin boundary.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lower",
+        "upper",
+        "count"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "binClosure": {
+        "const": "left-closed-right-open-last-closed",
+        "description": "Requested bin membership convention, including right edge of final bin."
+      },
+      "unit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "binClosure"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "count": 3,
+        "lower": 0,
+        "upper": 10
+      },
+      {
+        "count": 9,
+        "lower": 10,
+        "upper": 20
+      },
+      {
+        "count": 16,
+        "lower": 20,
+        "upper": 30
+      },
+      {
+        "count": 7,
+        "lower": 30,
+        "upper": 40
+      },
+      {
+        "count": 2,
+        "lower": 40,
+        "upper": 50
+      }
+    ],
+    "context": {
+      "binClosure": "left-closed-right-open-last-closed",
+      "unit": "ms"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "indexed-series/area/zero-baseline-area",
+  "answers": [
+    "How does a quantity develop, and how large is it compared with zero?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare several series",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Show values where zero has no meaning, such as temperature",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show values above and below a reference",
+      "instead": "indexed-series/difference/difference-area"
+    }
+  ],
+  "reading": "The filled height above zero is the value at each point. The area itself is only a total if the axis is time and the value a rate.",
+  "emphasizes": [
+    "The size of the quantity and its rises and falls"
+  ],
+  "hides": [
+    "Small changes at a high level, since the axis has to start at zero"
+  ],
+  "misuse": [
+    "Starting the axis above zero",
+    "Overlaying several filled series that cover each other",
+    "Reading the area as a total without checking the unit"
+  ],
+  "related": [
+    "indexed-series/line/numeric-line",
+    "indexed-series/area/stacked-absolute-area",
+    "indexed-series/timeline/temporal-period-column"
+  ],
+  "caption": "{measure} rises from {value} to {value} between {start} and {end}.",
+  "example": "Electricity use of a building over a day."
+}

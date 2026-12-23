@@ -1,0 +1,153 @@
+{
+  "type": "multivariate-observations/scatter/image-scatter",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Images obscure precision or asset rights are unclear."
+    ],
+    "purpose": "Locate individually recognizable entities in a quantitative coordinate plane.",
+    "recommendWhen": [
+      "Locate individually recognizable entities in a quantitative coordinate plane."
+    ],
+    "relations": [
+      "position",
+      "identity",
+      "association"
+    ]
+  },
+  "constraints": [
+    "Each asset identifier resolves to a trusted local asset; no arbitrary URLs.",
+    "Image dimensions are constant unless an additional size role is declared."
+  ],
+  "roles": [
+    {
+      "kind": "asset",
+      "name": "asset",
+      "required": true
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "imageSize": "imageSize",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "description": "Host-approved image asset key",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Independent quantitative value",
+          "type": "number"
+        },
+        "y": {
+          "description": "Dependent quantitative value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "asset"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "assetPolicy": {
+        "description": "Explicit assetPolicy identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "assetPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "imageSize": {
+        "default": 24,
+        "description": "imageSize; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "asset": "tile-a",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "asset": "tile-b",
+        "x": 3,
+        "y": 5
+      }
+    ],
+    "context": {
+      "assetPolicy": "host-local-only",
+      "xUnit": "seconds",
+      "yUnit": "score"
+    },
+    "parameters": {
+      "imageSize": 24
+    }
+  }
+}

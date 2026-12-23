@@ -1,0 +1,188 @@
+{
+  "type": "trees/tree/indented-tree",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Branching geometry or quantitative link weights matter more than labels."
+    ],
+    "purpose": "Reveal ancestry and depth in a readable ordered outline.",
+    "recommendWhen": [
+      "Reveal ancestry and depth in a readable ordered outline."
+    ],
+    "relations": [
+      "hierarchical indentation",
+      "preorder",
+      "identity"
+    ]
+  },
+  "constraints": [
+    "Root depth zero; parent precedes children; depth increments by one.",
+    "Unique ID and preorder, no cycles."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "depth",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labels": "showLabels",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies validated preorder and depth.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "description": "Hierarchy depth",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "label": {
+          "description": "Node label",
+          "minLength": 1,
+          "type": "string"
+        },
+        "node": {
+          "description": "Unique node ID",
+          "minLength": 1,
+          "type": "string"
+        },
+        "parent": {
+          "description": "Parent ID or root sentinel",
+          "minLength": 1,
+          "type": "string"
+        },
+        "row": {
+          "description": "Preorder row",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "node",
+        "parent",
+        "depth",
+        "row",
+        "label"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "rootSentinel": {
+        "description": "Explicit rootSentinel identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "rowOrder": {
+        "description": "Explicit rowOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "rootSentinel",
+      "rowOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "showLabels; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "depth": 0,
+        "label": "Project",
+        "node": "root",
+        "parent": "ROOT",
+        "row": 0
+      },
+      {
+        "depth": 1,
+        "label": "Design",
+        "node": "a",
+        "parent": "root",
+        "row": 1
+      },
+      {
+        "depth": 2,
+        "label": "Sketches",
+        "node": "b",
+        "parent": "a",
+        "row": 2
+      },
+      {
+        "depth": 1,
+        "label": "Build",
+        "node": "c",
+        "parent": "root",
+        "row": 3
+      }
+    ],
+    "context": {
+      "rootSentinel": "ROOT",
+      "rowOrder": "preorder"
+    },
+    "parameters": {
+      "showLabels": true
+    }
+  }
+}

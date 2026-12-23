@@ -1,0 +1,180 @@
+{
+  "type": "keyed-measures/seat-layout/prepared-semicircular-seat-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Need precise comparison of counts across many similarly sized groups; use bars."
+    ],
+    "purpose": "Compare unit seat allocation in a semicircular arrangement while retaining one visible glyph per seat.",
+    "recommendWhen": [
+      "Compare unit seat allocation in a semicircular arrangement while retaining one visible glyph per seat."
+    ],
+    "relations": [
+      "seat identity",
+      "group membership",
+      "unit count"
+    ]
+  },
+  "constraints": [
+    "One seat one glyph and unique positions; external allocation matches total per group.",
+    "Semicircular geometry and spacing validated; equal dot area, no overlapping glyphs.",
+    "Declared ordering does not imply numeric ideology or actual seat location."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "seat",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "layout",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Host allocates counts to unique prepared seats; Plot renders equal-sized dots.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Group membership",
+          "minLength": 1,
+          "type": "string"
+        },
+        "seat": {
+          "description": "Unique seat identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Prepared x coordinate",
+          "type": "number"
+        },
+        "y": {
+          "description": "Prepared y coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "seat",
+        "group",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "layout": {
+        "description": "Declared layout",
+        "minLength": 1,
+        "type": "string"
+      },
+      "ordering": {
+        "description": "Declared ordering",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "layout",
+      "unit",
+      "ordering"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "A",
+        "seat": "s1",
+        "x": -0.8,
+        "y": 0.2
+      },
+      {
+        "group": "A",
+        "seat": "s2",
+        "x": -0.5,
+        "y": 0.6
+      },
+      {
+        "group": "A",
+        "seat": "s3",
+        "x": 0,
+        "y": 0.8
+      },
+      {
+        "group": "B",
+        "seat": "s4",
+        "x": 0.5,
+        "y": 0.6
+      },
+      {
+        "group": "B",
+        "seat": "s5",
+        "x": 0.8,
+        "y": 0.2
+      },
+      {
+        "group": "C",
+        "seat": "s6",
+        "x": 0,
+        "y": 0.4
+      }
+    ],
+    "context": {
+      "layout": "external semicircular arrangement",
+      "ordering": "declared group order",
+      "unit": "seat"
+    },
+    "parameters": {}
+  }
+}

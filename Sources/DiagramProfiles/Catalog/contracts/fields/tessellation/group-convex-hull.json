@@ -1,0 +1,175 @@
+{
+  "type": "fields/tessellation/group-convex-hull",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Concave boundaries or actual observed territories are required."
+    ],
+    "purpose": "Compare the enclosing convex extents of samples by group.",
+    "recommendWhen": [
+      "Compare the enclosing convex extents of samples by group."
+    ],
+    "relations": [
+      "planar extent",
+      "group membership",
+      "overlap"
+    ]
+  },
+  "constraints": [
+    "At least three unique noncollinear sites per hull; comparable Cartesian scale.",
+    "Convex boundary includes unsampled space and is not a confidence region."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "opacity": "opacity",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit convex hull construction within groups.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Nominal group",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Position x",
+          "type": "number"
+        },
+        "y": {
+          "description": "Position y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "group"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "metric": {
+        "description": "Explicit metric identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "metric"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "opacity": {
+        "default": 0.18,
+        "description": "opacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "A",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "group": "A",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "group": "A",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "group": "B",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "group": "B",
+        "x": 3,
+        "y": 1
+      },
+      {
+        "group": "B",
+        "x": 2,
+        "y": 3
+      }
+    ],
+    "context": {
+      "metric": "planar",
+      "xUnit": "m",
+      "yUnit": "m"
+    },
+    "parameters": {
+      "opacity": 0.18
+    }
+  }
+}

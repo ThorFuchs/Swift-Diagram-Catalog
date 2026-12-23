@@ -1,0 +1,85 @@
+{
+  "type": "indexed-series/state-timing/state-timing-traces",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare state transitions and durations across aligned traces.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Intervals must be positive, half-open and disjoint per trace."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "type": "number"
+        },
+        "start": {
+          "type": "number"
+        },
+        "state": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "trace": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "trace",
+        "start",
+        "end",
+        "state"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "unit": "s"
+    },
+    "data": [
+      {
+        "end": 2,
+        "start": 0,
+        "state": "on",
+        "trace": "A"
+      },
+      {
+        "end": 3,
+        "start": 2,
+        "state": "off",
+        "trace": "A"
+      }
+    ],
+    "parameters": {}
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "type": "multivariate-observations/scatter/grouped-scatter",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Groups imply continuous magnitude rather than nominal membership."
+    ],
+    "purpose": "Compare quantitative relationships across nominal subgroups.",
+    "recommendWhen": [
+      "Compare quantitative relationships across nominal subgroups."
+    ],
+    "relations": [
+      "position",
+      "categorical membership",
+      "association"
+    ]
+  },
+  "constraints": [
+    "All x and y values use consistent axis units.",
+    "Groups are nominal, not ordinal."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "symbolEncoding": "symbolEncoding",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Nominal subgroup",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Independent quantitative value",
+          "type": "number"
+        },
+        "y": {
+          "description": "Dependent quantitative value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "group"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "symbolEncoding": {
+        "default": true,
+        "description": "symbolEncoding; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "A",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "group": "A",
+        "x": 2,
+        "y": 5
+      },
+      {
+        "group": "B",
+        "x": 1,
+        "y": 6
+      },
+      {
+        "group": "B",
+        "x": 3,
+        "y": 8
+      }
+    ],
+    "context": {
+      "xUnit": "seconds",
+      "yUnit": "count"
+    },
+    "parameters": {
+      "symbolEncoding": true
+    }
+  }
+}

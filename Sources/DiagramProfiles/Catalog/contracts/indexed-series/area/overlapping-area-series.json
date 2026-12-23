@@ -1,0 +1,161 @@
+{
+  "type": "indexed-series/area/overlapping-area-series",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Disjoint components should sum to a shared total; use a stack."
+    ],
+    "purpose": "Compare magnitudes as separate areas without adding their totals.",
+    "recommendWhen": [
+      "Compare magnitudes as separate areas without adding their totals."
+    ],
+    "relations": [
+      "shared baseline",
+      "independent series",
+      "overlap"
+    ]
+  },
+  "constraints": [
+    "One observation per x and series; ordered coordinates.",
+    "All magnitudes use common units and a meaningful zero; overlapping areas are not additive."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "opacity": "opacity",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "series": {
+          "description": "Independent series identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Magnitude",
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "description": "Ordered independent coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "series",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "opacity": {
+        "default": 0.38,
+        "description": "opacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "series": "A",
+        "value": 3,
+        "x": 0
+      },
+      {
+        "series": "A",
+        "value": 7,
+        "x": 1
+      },
+      {
+        "series": "A",
+        "value": 5,
+        "x": 2
+      },
+      {
+        "series": "B",
+        "value": 5,
+        "x": 0
+      },
+      {
+        "series": "B",
+        "value": 3,
+        "x": 1
+      },
+      {
+        "series": "B",
+        "value": 6,
+        "x": 2
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "opacity": 0.38
+    }
+  }
+}

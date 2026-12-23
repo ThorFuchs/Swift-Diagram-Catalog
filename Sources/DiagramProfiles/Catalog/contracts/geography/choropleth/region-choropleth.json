@@ -1,0 +1,238 @@
+{
+  "type": "geography/choropleth/region-choropleth",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Raw counts correlated with region population or unequal areas would mislead."
+    ],
+    "purpose": "Encode a comparable regional rate over geographic boundary geometry.",
+    "recommendWhen": [
+      "Encode a comparable regional rate over geographic boundary geometry."
+    ],
+    "relations": [
+      "region membership",
+      "color magnitude",
+      "geographic extent"
+    ]
+  },
+  "constraints": [
+    "WGS84 polygon rings must be closed, non-self-intersecting, consistently wound for the selected renderer; hole containment and antimeridian policy explicit.",
+    "Each stable region identity has exactly one joined statistic and a common denominator; absent is not zero.",
+    "Polygon only in this draft; MultiPolygon and the native Place/GeoPath carrier need a future explicit adapter."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "geometry",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "region",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller owns topology validation, winding, coordinate conversion and stable region-statistic join. No implicit geospatial data download.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "geometry": {
+          "additionalProperties": false,
+          "properties": {
+            "coordinates": {
+              "items": {
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "maximum": 180,
+                      "minimum": -180,
+                      "type": "number"
+                    },
+                    {
+                      "maximum": 90,
+                      "minimum": -90,
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "minItems": 4,
+                "type": "array"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "type": {
+              "const": "Polygon"
+            }
+          },
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "type": "object"
+        },
+        "region": {
+          "description": "Stable feature identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable regional rate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "region",
+        "geometry",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "coordinateSystem": {
+        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "denominator": {
+        "description": "Explicit denominator identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "coordinateSystem",
+      "denominator"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                -5,
+                45
+              ],
+              [
+                -5,
+                48
+              ],
+              [
+                0,
+                48
+              ],
+              [
+                0,
+                45
+              ],
+              [
+                -5,
+                45
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "region": "A",
+        "value": 3
+      },
+      {
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                0,
+                45
+              ],
+              [
+                0,
+                48
+              ],
+              [
+                5,
+                48
+              ],
+              [
+                5,
+                45
+              ],
+              [
+                0,
+                45
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "region": "B",
+        "value": 7
+      }
+    ],
+    "context": {
+      "coordinateSystem": "WGS84 longitude latitude",
+      "denominator": "population",
+      "unit": "per 1000"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

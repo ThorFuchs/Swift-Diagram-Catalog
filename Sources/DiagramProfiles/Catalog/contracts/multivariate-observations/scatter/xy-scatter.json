@@ -1,0 +1,156 @@
+{
+  "type": "multivariate-observations/scatter/xy-scatter",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A connected path would imply meaningful ordering not present in the data.",
+      "Point association is interpreted as causality."
+    ],
+    "purpose": "Reveal relationship, clusters and outliers between paired quantitative observations.",
+    "recommendWhen": [
+      "Both axes are quantitative and observations have corresponding values."
+    ],
+    "relations": [
+      "paired positions",
+      "association",
+      "dispersion"
+    ]
+  },
+  "constraints": [
+    "Both coordinates present for each observation; duplicates may represent repeated observations.",
+    "Comparable values within each axis; units may differ between axes.",
+    "No hidden fitting or aggregation."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "pointRadius": "pointRadius",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "description": "Established quantitative x coordinate.",
+          "type": "number"
+        },
+        "y": {
+          "description": "Established quantitative y coordinate.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "xUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pointRadius": {
+        "default": 4,
+        "description": "Constant point radius in pixels.",
+        "maximum": 20,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "x": 3,
+        "y": 9
+      },
+      {
+        "x": 7,
+        "y": 13
+      },
+      {
+        "x": 9,
+        "y": 11
+      },
+      {
+        "x": 12,
+        "y": 18
+      },
+      {
+        "x": 16,
+        "y": 20
+      },
+      {
+        "x": 20,
+        "y": 25
+      }
+    ],
+    "context": {
+      "xUnit": "cm",
+      "yUnit": "kg"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "type": "keyed-measures/dot/category-change-arrow",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Unmatched populations or more than two ordered periods are required."
+    ],
+    "purpose": "Compare paired before and after measures across named categories, emphasizing direction of change.",
+    "recommendWhen": [
+      "Compare paired before and after measures across named categories, emphasizing direction of change."
+    ],
+    "relations": [
+      "matched category",
+      "endpoints",
+      "signed displacement"
+    ]
+  },
+  "constraints": [
+    "Exactly one pair per category; both measures share unit and scale.",
+    "Direction follows earlier to later; zero change explicitly marked."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "after",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "before",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller provides normalized role data.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "description": "Later measure",
+          "type": "number"
+        },
+        "before": {
+          "description": "Earlier measure",
+          "type": "number"
+        },
+        "category": {
+          "description": "Stable category",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "before",
+        "after"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "earlier": {
+        "description": "Declared earlier",
+        "minLength": 1,
+        "type": "string"
+      },
+      "later": {
+        "description": "Declared later",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "earlier",
+      "later"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "after": 5,
+        "before": 8,
+        "category": "A"
+      },
+      {
+        "after": 7,
+        "before": 4,
+        "category": "B"
+      },
+      {
+        "after": 6,
+        "before": 6,
+        "category": "C"
+      }
+    ],
+    "context": {
+      "earlier": "baseline",
+      "later": "comparison",
+      "unit": "count"
+    },
+    "parameters": {}
+  }
+}

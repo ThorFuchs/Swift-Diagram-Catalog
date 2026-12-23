@@ -1,0 +1,45 @@
+{
+  "type": "keyed-measures/bar/stacked-absolute-column",
+  "answers": [
+    "How large is each total, and what is it made of?",
+    "Which part drives the difference between the totals?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare every part across the categories",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Compare shares, whatever the totals",
+      "instead": "keyed-measures/bar/stacked-proportion-column"
+    },
+    {
+      "need": "Show averages or rates, which don't add up",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Show negative parts",
+      "instead": "keyed-measures/bar/diverging-stacked-bar"
+    }
+  ],
+  "reading": "The full height is the total. Only the lowest part starts at zero, so only it compares exactly across columns.",
+  "emphasizes": [
+    "Totals",
+    "The lowest part"
+  ],
+  "hides": [
+    "Changes in the upper parts, which float"
+  ],
+  "misuse": [
+    "Stacking averages, rates or overlapping groups",
+    "Stacking so many parts that none can be told apart"
+  ],
+  "related": [
+    "keyed-measures/bar/grouped-column",
+    "keyed-measures/bar/stacked-proportion-column",
+    "keyed-measures/bar/horizontal-stacked-composition",
+    "indexed-series/area/stacked-absolute-area"
+  ],
+  "caption": "{category} has the highest total, mainly through {part}.",
+  "example": "Energy use per building, by source."
+}

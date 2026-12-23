@@ -1,0 +1,80 @@
+{
+  "type": "indexed-series/bar/consecutive-period-change",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare period magnitudes and annotate changes between observed periods.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Adjacent periods only. Annotate signed absolute differences after the first period."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "type": "number"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "period",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "stride": {
+        "type": "number"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "stride",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "stride": 1,
+      "unit": "items"
+    },
+    "data": [
+      {
+        "period": 1,
+        "value": 2
+      },
+      {
+        "period": 2,
+        "value": 5
+      },
+      {
+        "period": 3,
+        "value": 4
+      }
+    ],
+    "parameters": {}
+  }
+}

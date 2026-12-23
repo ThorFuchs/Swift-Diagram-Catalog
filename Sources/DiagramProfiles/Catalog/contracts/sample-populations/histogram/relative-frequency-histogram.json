@@ -1,0 +1,168 @@
+{
+  "type": "sample-populations/histogram/relative-frequency-histogram",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Absolute sample count or unequal bin widths carry crucial meaning."
+    ],
+    "purpose": "Compare shapes of groups of different sample sizes using within-group probability mass per bin.",
+    "recommendWhen": [
+      "Compare shapes of groups of different sample sizes using within-group probability mass per bin."
+    ],
+    "relations": [
+      "aligned intervals",
+      "normalized probability mass",
+      "distribution shape"
+    ]
+  },
+  "constraints": [
+    "Equal width disjoint common bins; each group's fractions sum to one.",
+    "All groups use same interval closure and denominator convention."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "fraction",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "hi",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "lo",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "opacity": "opacity",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller produces normalized masses using common bin definitions.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "fraction": {
+          "description": "Within-group mass",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "group": {
+          "description": "Population identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "hi": {
+          "description": "Exclusive bin end",
+          "type": "number"
+        },
+        "lo": {
+          "description": "Inclusive bin start",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lo",
+        "hi",
+        "group",
+        "fraction"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "opacity": {
+        "default": 0.42,
+        "description": "opacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "fraction": 0.4,
+        "group": "A",
+        "hi": 1,
+        "lo": 0
+      },
+      {
+        "fraction": 0.6,
+        "group": "A",
+        "hi": 2,
+        "lo": 1
+      },
+      {
+        "fraction": 0.7,
+        "group": "B",
+        "hi": 1,
+        "lo": 0
+      },
+      {
+        "fraction": 0.3,
+        "group": "B",
+        "hi": 2,
+        "lo": 1
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "opacity": 0.42
+    }
+  }
+}

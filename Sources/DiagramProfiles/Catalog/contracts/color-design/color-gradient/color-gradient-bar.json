@@ -1,0 +1,165 @@
+{
+  "type": "color-design/color-gradient/color-gradient-bar",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Separate steps are needed; use gradient samples."
+    ],
+    "purpose": "Show a continuous gradient with its stops.",
+    "recommendWhen": [
+      "A gradient itself is the subject."
+    ],
+    "relations": [
+      "Colours between two stops are mixed by the declared interpolation."
+    ]
+  },
+  "constraints": [
+    "Stops are in order, and no two share a position.",
+    "The first stop is at 0 and the last at 1."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "interpolation"
+  ],
+  "presentation": {
+    "height": "height",
+    "orientation": "orientation",
+    "stops": "showStops",
+    "tickPositions": "tickPositions",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour, shown at the stop.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "position": {
+          "description": "Place of the stop, from 0 to 1.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "position",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 64,
+    "minItems": 2,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "interpolation": {
+        "default": "srgb-encoded",
+        "description": "How colours between the stops are mixed: in encoded sRGB, as SVG and CSS do, or in linear light.",
+        "enum": [
+          "srgb-encoded",
+          "srgb-linear"
+        ],
+        "type": "string"
+      },
+      "orientation": {
+        "default": "horizontal",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ],
+        "type": "string"
+      },
+      "showStops": {
+        "default": true,
+        "description": "Mark the stops.",
+        "type": "boolean"
+      },
+      "tickPositions": {
+        "default": [
+          0,
+          0.5,
+          1
+        ],
+        "description": "Places that get a tick, in increasing order.",
+        "items": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "maxItems": 256,
+        "type": "array"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#143357",
+        "name": "Deep Blue",
+        "position": 0
+      },
+      {
+        "color": "#679DCC",
+        "name": "Sky",
+        "position": 0.4
+      },
+      {
+        "color": "#A3B29A",
+        "name": "Sage",
+        "position": 0.75
+      },
+      {
+        "color": "#D8C6AA",
+        "name": "Sand",
+        "position": 1
+      }
+    ],
+    "parameters": {}
+  }
+}

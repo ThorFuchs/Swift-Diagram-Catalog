@@ -1,0 +1,46 @@
+{
+  "type": "indexed-series/line/numeric-multiseries-line",
+  "answers": [
+    "How do several series develop compared with each other?",
+    "When do they cross, diverge or converge?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare series in different units or of very different size",
+      "instead": "indexed-series/index/relative-index-line"
+    },
+    {
+      "need": "Tell more than about five series apart",
+      "instead": "indexed-series/line/faceted-series"
+    },
+    {
+      "need": "Show what the series add up to",
+      "instead": "indexed-series/area/stacked-absolute-area"
+    },
+    {
+      "need": "Compare unordered categories",
+      "instead": "keyed-measures/bar/grouped-column"
+    }
+  ],
+  "reading": "Each line is one series along the shared axis. Slope is change. A line between two points suggests a course that wasn't measured.",
+  "emphasizes": [
+    "Trends, crossings and turning points"
+  ],
+  "hides": [
+    "The sum of the series",
+    "How often was actually measured"
+  ],
+  "misuse": [
+    "Giving two series two different axes, whose crossing means nothing",
+    "Bridging gaps in the data with a line",
+    "Cutting the axis without saying so"
+  ],
+  "related": [
+    "indexed-series/line/numeric-line",
+    "indexed-series/line/faceted-series",
+    "indexed-series/index/relative-index-line",
+    "indexed-series/rank-change/slope-comparison"
+  ],
+  "caption": "{series A} overtakes {series B} in {period}.",
+  "example": "Monthly visitors of three websites."
+}

@@ -1,0 +1,187 @@
+{
+  "type": "indexed-series/line/numeric-multiseries-line",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Series require incompatible units; use independent panels rather than misleading shared scale."
+    ],
+    "purpose": "Compare trajectories of multiple series on a shared independent domain.",
+    "recommendWhen": [
+      "Multiple comparable trends with shared axis meaning."
+    ],
+    "relations": [
+      "series identity",
+      "relative level",
+      "trajectory comparison"
+    ]
+  },
+  "constraints": [
+    "Unique (series, x); increasing x within each series; at least two observations per series.",
+    "Common independent domain meaning and comparable y unit.",
+    "No implicit gap filling or resampling; shared domain alignment may be incomplete but gaps are not silently imputed."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "series",
+      "order": "seriesOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "series": {
+          "description": "Stable series or subgroup identity.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Independent numeric domain value; not row index.",
+          "type": "number"
+        },
+        "y": {
+          "description": "Established quantitative y coordinate.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "series",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 4,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "seriesOrder": {
+        "description": "Declared stable series order for visual encoding; does not assert stack order where a special offset determines it.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "xUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "seriesOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Show series legend.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "series": "Amber",
+        "x": 1,
+        "y": 6
+      },
+      {
+        "series": "Amber",
+        "x": 2,
+        "y": 9
+      },
+      {
+        "series": "Amber",
+        "x": 3,
+        "y": 8
+      },
+      {
+        "series": "Slate",
+        "x": 1,
+        "y": 11
+      },
+      {
+        "series": "Slate",
+        "x": 2,
+        "y": 10
+      },
+      {
+        "series": "Slate",
+        "x": 3,
+        "y": 14
+      }
+    ],
+    "context": {
+      "seriesOrder": [
+        "Amber",
+        "Slate"
+      ],
+      "xUnit": "day-index",
+      "yUnit": "count"
+    },
+    "parameters": {}
+  }
+}

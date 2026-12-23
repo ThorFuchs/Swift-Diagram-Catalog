@@ -1,0 +1,159 @@
+{
+  "type": "sample-populations/model-diagnostic/empirical-theoretical-density",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A quantile test, hypothesis test or unstandardized raw comparison is primary."
+    ],
+    "purpose": "Compare a prepared observed density with a reference probability model on the same standardized domain.",
+    "recommendWhen": [
+      "Compare a prepared observed density with a reference probability model on the same standardized domain."
+    ],
+    "relations": [
+      "density shape",
+      "reference model",
+      "deviation"
+    ]
+  },
+  "constraints": [
+    "Common increasing standardized x; comparable density units; common evaluation support.",
+    "State empirical bandwidth/model fit and model parameters; finite grid quadrature and tails explicit."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "empirical",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "reference",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies comparable sampled densities and fit parameters; no implicit fitting.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "empirical": {
+          "description": "Estimated density",
+          "minimum": 0,
+          "type": "number"
+        },
+        "reference": {
+          "description": "Model density",
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "description": "Standardized value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "empirical",
+        "reference"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "estimator": {
+        "description": "Declared estimator",
+        "minLength": 1,
+        "type": "string"
+      },
+      "referenceModel": {
+        "description": "Declared referenceModel",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "referenceModel",
+      "estimator"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "empirical": 0.06,
+        "reference": 0.054,
+        "x": -2
+      },
+      {
+        "empirical": 0.22,
+        "reference": 0.242,
+        "x": -1
+      },
+      {
+        "empirical": 0.48,
+        "reference": 0.399,
+        "x": 0
+      },
+      {
+        "empirical": 0.19,
+        "reference": 0.242,
+        "x": 1
+      },
+      {
+        "empirical": 0.05,
+        "reference": 0.054,
+        "x": 2
+      }
+    ],
+    "context": {
+      "estimator": "synthetic prepared KDE",
+      "referenceModel": "standard normal",
+      "unit": "density per standard unit"
+    },
+    "parameters": {}
+  }
+}

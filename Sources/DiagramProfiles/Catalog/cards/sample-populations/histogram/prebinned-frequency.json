@@ -1,0 +1,37 @@
+{
+  "type": "sample-populations/histogram/prebinned-frequency",
+  "answers": [
+    "How are the values distributed, when only counts per bin are known?",
+    "Which range is the most frequent?"
+  ],
+  "notFor": [
+    {
+      "need": "Count raw values into bins",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Show bins of unequal width",
+      "instead": "sample-populations/histogram/variable-width-density-histogram"
+    }
+  ],
+  "reading": "Reads like any histogram. The bins and their counts were fixed by whoever published the data.",
+  "emphasizes": [
+    "The shape of the distribution",
+    "The most frequent range"
+  ],
+  "hides": [
+    "The values within a bin",
+    "Who chose the bins and why"
+  ],
+  "misuse": [
+    "Drawing age groups of different width with bare counts, which exaggerates the wide ones",
+    "Leaving out empty bins, which closes gaps in the number line"
+  ],
+  "related": [
+    "sample-populations/histogram/sample-frequency-histogram",
+    "sample-populations/histogram/variable-width-density-histogram",
+    "sample-populations/histogram/repeated-histograms"
+  ],
+  "caption": "{count} of {total} {values} fall between {lower} and {upper}.",
+  "example": "Response times from a monitoring system that only stores counts per 10 ms."
+}

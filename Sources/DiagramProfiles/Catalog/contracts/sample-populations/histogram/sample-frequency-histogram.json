@@ -1,0 +1,165 @@
+{
+  "type": "sample-populations/histogram/sample-frequency-histogram",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Bins chosen implicitly or observations outside declared domain.",
+      "Unequal-width bins with undifferentiated counts."
+    ],
+    "purpose": "Describe the frequency distribution of raw quantitative samples using explicit bin thresholds.",
+    "recommendWhen": [
+      "Raw numeric samples and intended bin thresholds are available."
+    ],
+    "relations": [
+      "bin interval",
+      "sample frequency",
+      "distribution shape"
+    ]
+  },
+  "constraints": [
+    "At least one sample; repeated values count separately; non-finite or missing observations rejected.",
+    "Thresholds strictly increasing, equally spaced, include all samples; endpoints/closure explicitly qualified.",
+    "Bin counts require declared aggregation, distinct from prepared histogram."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "thresholds"
+  ],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit bin-count derivation requested; domain, edge inclusion, and count semantics require qualification before runtime.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "Observed sample in declared unit.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "binClosure": {
+        "const": "left-closed-right-open-last-closed",
+        "description": "Requested bin membership convention, including right edge of final bin."
+      },
+      "unit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "binClosure"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "thresholds": {
+        "description": "Declared complete bin edges, including extent.",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "type": "array"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "thresholds"
+    ],
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "value": 5
+      },
+      {
+        "value": 9
+      },
+      {
+        "value": 12
+      },
+      {
+        "value": 17
+      },
+      {
+        "value": 18
+      },
+      {
+        "value": 21
+      },
+      {
+        "value": 24
+      },
+      {
+        "value": 24
+      },
+      {
+        "value": 26
+      },
+      {
+        "value": 29
+      },
+      {
+        "value": 35
+      }
+    ],
+    "context": {
+      "binClosure": "left-closed-right-open-last-closed",
+      "unit": "ms"
+    },
+    "parameters": {
+      "thresholds": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ]
+    }
+  }
+}

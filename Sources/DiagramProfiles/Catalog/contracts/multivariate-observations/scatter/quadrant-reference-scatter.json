@@ -1,0 +1,171 @@
+{
+  "type": "multivariate-observations/scatter/quadrant-reference-scatter",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Reference thresholds are arbitrary or lack interpretation."
+    ],
+    "purpose": "Classify observations by relation to independent x and y reference thresholds.",
+    "recommendWhen": [
+      "Classify observations by relation to independent x and y reference thresholds."
+    ],
+    "relations": [
+      "bivariate position",
+      "threshold membership",
+      "four quadrants"
+    ]
+  },
+  "constraints": [
+    "Reference thresholds fixed and documented, with explicit axis units and equality policies.",
+    "Quadrants communicate sign relative to threshold, not causal classification."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "dotRadius": "dotRadius",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Observation group",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "First quantitative coordinate",
+          "type": "number"
+        },
+        "y": {
+          "description": "Second quantitative coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "group"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "xReference": {
+        "description": "Explicit xReference identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yReference": {
+        "description": "Explicit yReference identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "xReference",
+      "yReference"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "dotRadius": {
+        "default": 4,
+        "description": "dotRadius; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "A",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "group": "A",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "group": "B",
+        "x": 3,
+        "y": 8
+      },
+      {
+        "group": "B",
+        "x": 9,
+        "y": 9
+      }
+    ],
+    "context": {
+      "xReference": "5",
+      "xUnit": "score",
+      "yReference": "5",
+      "yUnit": "score"
+    },
+    "parameters": {
+      "dotRadius": 4
+    }
+  }
+}

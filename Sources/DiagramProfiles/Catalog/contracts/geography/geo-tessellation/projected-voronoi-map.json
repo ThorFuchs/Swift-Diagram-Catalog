@@ -1,0 +1,163 @@
+{
+  "type": "geography/geo-tessellation/projected-voronoi-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Use true spherical regions or road-network accessibility for those respective tasks."
+    ],
+    "purpose": "Show nearest-site regions under the declared display-space metric of a geographic projection.",
+    "recommendWhen": [
+      "Show nearest-site regions under the declared display-space metric of a geographic projection."
+    ],
+    "relations": [
+      "projected distance",
+      "geographic site",
+      "nearest region"
+    ]
+  },
+  "constraints": [
+    "Distinct sites after projection; fixed projection, viewport and clip.",
+    "Metric is Euclidean distance after projection, not great-circle, driving time or actual service area.",
+    "Projection changes may change nearest membership."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "site",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Plot computes display-space partition. Native Geo must supply true spherical or network-distance regions separately.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "description": "Latitude",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "description": "Longitude",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "site": {
+          "description": "Unique site",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "site",
+        "lon",
+        "lat"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "clip": {
+        "description": "Declared clip",
+        "minLength": 1,
+        "type": "string"
+      },
+      "crs": {
+        "description": "Declared crs",
+        "minLength": 1,
+        "type": "string"
+      },
+      "distanceMetric": {
+        "description": "Declared distanceMetric",
+        "minLength": 1,
+        "type": "string"
+      },
+      "projection": {
+        "description": "Declared projection",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "crs",
+      "distanceMetric",
+      "projection",
+      "clip"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lat": 20,
+        "lon": -42,
+        "site": "A"
+      },
+      {
+        "lat": 52,
+        "lon": -10,
+        "site": "B"
+      },
+      {
+        "lat": 30,
+        "lon": 23,
+        "site": "C"
+      },
+      {
+        "lat": -12,
+        "lon": 8,
+        "site": "D"
+      }
+    ],
+    "context": {
+      "clip": "sphere",
+      "crs": "WGS84 longitude/latitude",
+      "distanceMetric": "projected screen Euclidean",
+      "projection": "equal-earth"
+    },
+    "parameters": {}
+  }
+}

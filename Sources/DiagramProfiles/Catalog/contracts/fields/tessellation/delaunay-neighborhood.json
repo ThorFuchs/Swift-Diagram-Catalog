@@ -1,0 +1,151 @@
+{
+  "type": "fields/tessellation/delaunay-neighborhood",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Actual graph incidence or geodesic neighborhoods required."
+    ],
+    "purpose": "Reveal local point adjacency defined by Delaunay triangulation.",
+    "recommendWhen": [
+      "Reveal local point adjacency defined by Delaunay triangulation."
+    ],
+    "relations": [
+      "geometric neighborhood",
+      "adjacency",
+      "point distribution"
+    ]
+  },
+  "constraints": [
+    "At least three unique non-collinear sites; Cartesian coordinate metric explicit.",
+    "Links are computed geometric neighbors, not observed network edges."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "sites": "showSites",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit planar Delaunay transform only.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "description": "Independent quantitative value",
+          "type": "number"
+        },
+        "y": {
+          "description": "Dependent quantitative value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "metric": {
+        "description": "Explicit metric identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "metric"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showSites": {
+        "default": true,
+        "description": "showSites; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 4
+      }
+    ],
+    "context": {
+      "metric": "planar Euclidean",
+      "xUnit": "m",
+      "yUnit": "m"
+    },
+    "parameters": {
+      "showSites": true
+    }
+  }
+}

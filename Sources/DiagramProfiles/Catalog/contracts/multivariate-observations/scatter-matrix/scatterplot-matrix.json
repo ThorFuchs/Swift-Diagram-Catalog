@@ -1,0 +1,178 @@
+{
+  "type": "multivariate-observations/scatter-matrix/scatterplot-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "One pair or rank correlation only; use scatter or correlation matrix."
+    ],
+    "purpose": "Inspect pairwise associations among several quantitative variables for the same observations.",
+    "recommendWhen": [
+      "Inspect pairwise associations among several quantitative variables for the same observations."
+    ],
+    "relations": [
+      "paired observations",
+      "variable-pair cell",
+      "consistent per-variable domain"
+    ]
+  },
+  "constraints": [
+    "One value per identity and dimension; numeric dimensions, at least two; complete observations for this draft.",
+    "Per-dimension min/max normalization fixed across all cells; reject constant domain or declare handling.",
+    "Off-diagonal only; diagonal summary is another composition choice. Missing data must not silently change pair populations."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "dimension",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "id",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Host role alignment and per-variable scale normalization; Plot facets render the pairs.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "description": "Measurement role",
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "description": "Observation identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Observed numeric value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "dimension",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "diagonalPolicy": {
+        "description": "Declared diagonalPolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "dimensionDomains": {
+        "description": "Declared dimensionDomains",
+        "minLength": 1,
+        "type": "string"
+      },
+      "missingPolicy": {
+        "description": "Declared missingPolicy",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "dimensionDomains",
+      "missingPolicy",
+      "diagonalPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "dimension": "Heat",
+        "id": "a",
+        "value": 10
+      },
+      {
+        "dimension": "Output",
+        "id": "a",
+        "value": 3
+      },
+      {
+        "dimension": "Load",
+        "id": "a",
+        "value": 7
+      },
+      {
+        "dimension": "Heat",
+        "id": "b",
+        "value": 20
+      },
+      {
+        "dimension": "Output",
+        "id": "b",
+        "value": 4
+      },
+      {
+        "dimension": "Load",
+        "id": "b",
+        "value": 9
+      },
+      {
+        "dimension": "Heat",
+        "id": "c",
+        "value": 15
+      },
+      {
+        "dimension": "Output",
+        "id": "c",
+        "value": 7
+      },
+      {
+        "dimension": "Load",
+        "id": "c",
+        "value": 5
+      }
+    ],
+    "context": {
+      "diagonalPolicy": "blank",
+      "dimensionDomains": "min-max per selected variable",
+      "missingPolicy": "complete records only"
+    },
+    "parameters": {}
+  }
+}

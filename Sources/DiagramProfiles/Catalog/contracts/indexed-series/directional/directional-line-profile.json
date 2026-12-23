@@ -1,0 +1,139 @@
+{
+  "type": "indexed-series/directional/directional-line-profile",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Area proportional encoding or unordered heterogeneous radar axes are needed."
+    ],
+    "purpose": "Show quantitative radial magnitude across true cyclic bearings.",
+    "recommendWhen": [
+      "Show quantitative radial magnitude across true cyclic bearings."
+    ],
+    "relations": [
+      "physical bearing",
+      "radial distance",
+      "cyclic profile"
+    ]
+  },
+  "constraints": [
+    "Unique ordered bearings; explicit circular wrap closure; no nominal axis normalization.",
+    "Nonnegative magnitude, common meaningful zero; missing sectors break path rather than imply continuity."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "bearing",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "magnitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies comparable directional magnitudes; explicit polar projection and compass guides pending.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "bearing": {
+          "description": "Physical angle in degrees",
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "type": "number"
+        },
+        "magnitude": {
+          "description": "Comparable magnitude",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "bearing",
+        "magnitude"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "bearingConvention": {
+        "description": "Declared bearingConvention",
+        "minLength": 1,
+        "type": "string"
+      },
+      "missingPolicy": {
+        "description": "Declared missingPolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "bearingConvention",
+      "missingPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "bearing": 0,
+        "magnitude": 3
+      },
+      {
+        "bearing": 90,
+        "magnitude": 7
+      },
+      {
+        "bearing": 180,
+        "magnitude": 4
+      },
+      {
+        "bearing": 270,
+        "magnitude": 6
+      }
+    ],
+    "context": {
+      "bearingConvention": "north clockwise degrees",
+      "missingPolicy": "no missing values in fixture",
+      "unit": "speed"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "type": "indexed-series/model-diagnostic/roc-curve",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Precision/recall, calibration or costs rather than discrimination are primary."
+    ],
+    "purpose": "Compare true-positive and false-positive rates over classifier thresholds.",
+    "recommendWhen": [
+      "Compare true-positive and false-positive rates over classifier thresholds."
+    ],
+    "relations": [
+      "false-positive rate",
+      "true-positive rate",
+      "threshold order",
+      "chance reference"
+    ]
+  },
+  "constraints": [
+    "Rates use the same evaluation population and binary labels; both nondecreasing by threshold order.",
+    "Handle ties, class definition and missing rates explicitly; AUC not inferred by rendering."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "fpr",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "order",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "tpr",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller derives ROC points; adjacent source exposes rate computation, not a native Plot chart.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "fpr": {
+          "description": "False-positive fraction",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "order": {
+          "description": "Threshold ordinal",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tpr": {
+          "description": "True-positive fraction",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "order",
+        "fpr",
+        "tpr"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "population": {
+        "description": "Declared population",
+        "minLength": 1,
+        "type": "string"
+      },
+      "positiveLabel": {
+        "description": "Declared positiveLabel",
+        "minLength": 1,
+        "type": "string"
+      },
+      "thresholdOrder": {
+        "description": "Declared thresholdOrder",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "population",
+      "positiveLabel",
+      "thresholdOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "fpr": 0,
+        "order": 0,
+        "tpr": 0
+      },
+      {
+        "fpr": 0.1,
+        "order": 1,
+        "tpr": 0.55
+      },
+      {
+        "fpr": 0.3,
+        "order": 2,
+        "tpr": 0.8
+      },
+      {
+        "fpr": 0.6,
+        "order": 3,
+        "tpr": 0.92
+      },
+      {
+        "fpr": 1,
+        "order": 4,
+        "tpr": 1
+      }
+    ],
+    "context": {
+      "population": "synthetic held-out population",
+      "positiveLabel": "positive",
+      "thresholdOrder": "descending"
+    },
+    "parameters": {}
+  }
+}

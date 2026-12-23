@@ -1,0 +1,287 @@
+{
+  "type": "sample-populations/density/raincloud-distribution",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only a summary is available and raw observations cannot be established.",
+      "Density estimator and bandwidth cannot be stated.",
+      "Different measurement populations or units are silently combined."
+    ],
+    "purpose": "Compare a distribution's estimated shape, individual observations and robust summary on a shared measurement axis.",
+    "recommendWhen": [
+      "Sample-level variability and distribution shape both matter.",
+      "A distribution summary alone would hide sample observations."
+    ],
+    "relations": [
+      "Unilateral density profile over the common measurement domain",
+      "Individual sample identity and measured position",
+      "Quartiles and median on the same measurement axis",
+      "Vertical lane offset is layout, not a sample measurement"
+    ]
+  },
+  "constraints": [
+    "Sample IDs unique and complete; density and summary refer to exactly the same population and unit.",
+    "Density x values strictly increasing; nonnegative density; normalization, bandwidth and grid integration tolerance declared by provider.",
+    "Exactly one summary; q1 <= median <= q3; stated quantile convention applies to supplied sample.",
+    "All components share the measurement x scale; density height alone is quantitative on its lane, sample y displacement and summary lane position are layout.",
+    "This first specimen uses one group; group/facet composition is a separate extension."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "density",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "id",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "median",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "q1",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "q3",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Estimator and quantiles are prepared externally; no implicit distribution fitting, arbitrary expressions or sample reconstruction.",
+  "dataSchema": {
+    "items": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "const": "sample",
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "density": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "kind": {
+              "const": "density",
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "x",
+            "density"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "summary",
+              "type": "string"
+            },
+            "median": {
+              "type": "number"
+            },
+            "q1": {
+              "type": "number"
+            },
+            "q3": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "q1",
+            "median",
+            "q3"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "bandwidth": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "estimator": {
+        "const": "triangular-kernel",
+        "type": "string"
+      },
+      "lanePolicy": {
+        "const": "density-above-summary-and-samples-below",
+        "type": "string"
+      },
+      "quartileConvention": {
+        "const": "type-7",
+        "type": "string"
+      },
+      "samplePolicy": {
+        "const": "same-complete-population",
+        "type": "string"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "estimator",
+      "bandwidth",
+      "quartileConvention",
+      "samplePolicy",
+      "lanePolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "maximum": 1200,
+        "minimum": 120,
+        "type": "integer"
+      },
+      "width": {
+        "maximum": 1600,
+        "minimum": 240,
+        "type": "integer"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "id": "s1",
+        "kind": "sample",
+        "value": -1
+      },
+      {
+        "id": "s2",
+        "kind": "sample",
+        "value": 0
+      },
+      {
+        "id": "s3",
+        "kind": "sample",
+        "value": 0
+      },
+      {
+        "id": "s4",
+        "kind": "sample",
+        "value": 1
+      },
+      {
+        "density": 0,
+        "kind": "density",
+        "x": -2
+      },
+      {
+        "density": 0.25,
+        "kind": "density",
+        "x": -1
+      },
+      {
+        "density": 0.5,
+        "kind": "density",
+        "x": 0
+      },
+      {
+        "density": 0.25,
+        "kind": "density",
+        "x": 1
+      },
+      {
+        "density": 0,
+        "kind": "density",
+        "x": 2
+      },
+      {
+        "kind": "summary",
+        "median": 0,
+        "q1": -0.25,
+        "q3": 0.25
+      }
+    ],
+    "context": {
+      "bandwidth": 1,
+      "estimator": "triangular-kernel",
+      "lanePolicy": "density-above-summary-and-samples-below",
+      "quartileConvention": "type-7",
+      "samplePolicy": "same-complete-population",
+      "unit": "synthetic measurement units"
+    },
+    "parameters": {}
+  }
+}

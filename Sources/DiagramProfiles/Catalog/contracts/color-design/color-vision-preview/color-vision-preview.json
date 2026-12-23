@@ -1,0 +1,192 @@
+{
+  "type": "color-design/color-vision-preview/color-vision-preview",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A medical statement or a certificate is needed."
+    ],
+    "purpose": "Preview colours as people with a colour vision deficiency may see them.",
+    "recommendWhen": [
+      "A palette is checked for colours that become alike."
+    ],
+    "relations": [
+      "The same colours, once as given and once per simulation."
+    ]
+  },
+  "constraints": [
+    "Each colour name appears once."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [
+    "simulations"
+  ],
+  "presentation": {
+    "height": "height",
+    "labelFields": "labelFields",
+    "layout": "layout",
+    "width": "width"
+  },
+  "derivationBoundary": "machado-2009-simulation",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 16,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "name",
+          "mode"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "name",
+            "hex",
+            "mode",
+            "severity"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "layout": {
+        "default": "rows",
+        "description": "One row or one column per simulation.",
+        "enum": [
+          "rows",
+          "columns"
+        ],
+        "type": "string"
+      },
+      "simulations": {
+        "default": [
+          {
+            "kind": "protan",
+            "severity": 1
+          },
+          {
+            "kind": "deutan",
+            "severity": 1
+          },
+          {
+            "kind": "tritan",
+            "severity": 1
+          }
+        ],
+        "description": "The simulated deficiencies, after the original colours.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "description": "Red, green or blue weakness.",
+              "enum": [
+                "protan",
+                "deutan",
+                "tritan"
+              ],
+              "type": "string"
+            },
+            "severity": {
+              "description": "From 0.1 (slight) to 1 (complete), in the steps the model has.",
+              "enum": [
+                0.1,
+                0.2,
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.9,
+                1
+              ],
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "severity"
+          ],
+          "type": "object"
+        },
+        "maxItems": 11,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#1F5287",
+        "name": "Ocean Blue"
+      },
+      {
+        "color": "#C17B60",
+        "name": "Terracotta"
+      },
+      {
+        "color": "#A3B29A",
+        "name": "Sage"
+      },
+      {
+        "color": "#D9AC54",
+        "name": "Golden"
+      }
+    ],
+    "parameters": {}
+  }
+}

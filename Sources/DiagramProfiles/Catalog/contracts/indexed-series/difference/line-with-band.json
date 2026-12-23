@@ -1,0 +1,167 @@
+{
+  "type": "indexed-series/difference/line-with-band",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only one bound exists or the central value need not be within the band."
+    ],
+    "purpose": "Reveal central values together with a range or uncertainty envelope.",
+    "recommendWhen": [
+      "Reveal central values together with a range or uncertainty envelope."
+    ],
+    "relations": [
+      "ordered trend",
+      "band width",
+      "bounds"
+    ]
+  },
+  "constraints": [
+    "Unique ordered x; lower <= center <= upper.",
+    "Band meaning, estimation method and unit explicit; do not imply confidence by default."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "center",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "bandOpacity": "bandOpacity",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller prepares center and bounds; no hidden rolling or confidence calculation.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "description": "Central value",
+          "type": "number"
+        },
+        "lower": {
+          "description": "Lower bound",
+          "type": "number"
+        },
+        "upper": {
+          "description": "Upper bound",
+          "type": "number"
+        },
+        "x": {
+          "description": "Ordered coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "center",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "bandMeaning": {
+        "description": "Explicit bandMeaning identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "bandMeaning"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "bandOpacity": {
+        "default": 0.45,
+        "description": "bandOpacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "center": 4,
+        "lower": 3,
+        "upper": 6,
+        "x": 0
+      },
+      {
+        "center": 5,
+        "lower": 2,
+        "upper": 7,
+        "x": 1
+      },
+      {
+        "center": 6,
+        "lower": 5,
+        "upper": 8,
+        "x": 2
+      }
+    ],
+    "context": {
+      "bandMeaning": "observed min/max",
+      "unit": "score"
+    },
+    "parameters": {
+      "bandOpacity": 0.45
+    }
+  }
+}

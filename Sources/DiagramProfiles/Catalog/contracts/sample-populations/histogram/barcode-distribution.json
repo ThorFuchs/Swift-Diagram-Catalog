@@ -1,0 +1,139 @@
+{
+  "type": "sample-populations/histogram/barcode-distribution",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Exact multiplicity or a density estimate is essential."
+    ],
+    "purpose": "Reveal exact sample locations and local concentrations without choosing bins.",
+    "recommendWhen": [
+      "Reveal exact sample locations and local concentrations without choosing bins."
+    ],
+    "relations": [
+      "position",
+      "multiplicity",
+      "density impression"
+    ]
+  },
+  "constraints": [
+    "Retain observations; coincident ticks overplot and must not imply unique values.",
+    "Do not treat tick height as magnitude."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "tickOpacity": "tickOpacity",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Optional cohort identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Sample position",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "group"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "tickOpacity": {
+        "default": 0.8,
+        "description": "tickOpacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "A",
+        "value": 1
+      },
+      {
+        "group": "A",
+        "value": 1.2
+      },
+      {
+        "group": "A",
+        "value": 2
+      },
+      {
+        "group": "B",
+        "value": 1.5
+      },
+      {
+        "group": "B",
+        "value": 3
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "tickOpacity": 0.8
+    }
+  }
+}

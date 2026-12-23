@@ -1,0 +1,83 @@
+{
+  "type": "keyed-measures/polar-area/directional-frequency-rose",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare prepared frequencies or weights by direction and optional component.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Clockwise from north. Enforce equal disjoint bins, nonnegative weights and the declared radial encoding."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "endDeg": {
+          "type": "number"
+        },
+        "startDeg": {
+          "type": "number"
+        },
+        "weight": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "startDeg",
+        "endDeg",
+        "weight"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "encoding": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "encoding",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "encoding": "radius",
+      "unit": "count"
+    },
+    "data": [
+      {
+        "endDeg": 90,
+        "startDeg": 0,
+        "weight": 3
+      },
+      {
+        "endDeg": 180,
+        "startDeg": 90,
+        "weight": 4
+      }
+    ],
+    "parameters": {}
+  }
+}

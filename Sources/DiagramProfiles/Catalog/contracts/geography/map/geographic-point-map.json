@@ -1,0 +1,166 @@
+{
+  "type": "geography/map/geographic-point-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Full-featured cartographic base, topology or native GeoPath contract is needed."
+    ],
+    "purpose": "Locate named places in geographic space without implying quantitative symbol magnitude.",
+    "recommendWhen": [
+      "Locate named places in geographic space without implying quantitative symbol magnitude."
+    ],
+    "relations": [
+      "location",
+      "identity",
+      "spatial distribution"
+    ]
+  },
+  "constraints": [
+    "Geographic coordinates are WGS84; geographic projection and clipping explicit.",
+    "Labels identify points; centroids require declared derivation."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "projection"
+  ],
+  "presentation": {
+    "height": "height",
+    "labels": "showLabels",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "Place identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "lat": {
+          "description": "Latitude in decimal degrees",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "description": "Longitude in decimal degrees",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        }
+      },
+      "required": [
+        "lon",
+        "lat",
+        "label"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "centroidPolicy": {
+        "description": "Explicit centroidPolicy identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "coordinateSystem": {
+        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "coordinateSystem",
+      "centroidPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "projection": {
+        "default": "equal-earth",
+        "description": "projection; chosen presentation mode.",
+        "enum": [
+          "equal-earth",
+          "mercator",
+          "orthographic"
+        ],
+        "type": "string"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "showLabels; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "West",
+        "lat": 45,
+        "lon": -8
+      },
+      {
+        "label": "East",
+        "lat": 52,
+        "lon": 11
+      },
+      {
+        "label": "South",
+        "lat": 42,
+        "lon": 2
+      }
+    ],
+    "context": {
+      "centroidPolicy": "not applicable",
+      "coordinateSystem": "WGS84 longitude latitude"
+    },
+    "parameters": {
+      "projection": "equal-earth",
+      "showLabels": true
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "type": "indexed-series/connected-scatter/connected-scatter",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Order is meaningless or x itself is the sole independent variable."
+    ],
+    "purpose": "Show the path of a bivariate state evolving through an ordered sequence.",
+    "recommendWhen": [
+      "Show the path of a bivariate state evolving through an ordered sequence."
+    ],
+    "relations": [
+      "bivariate position",
+      "trajectory",
+      "sequence"
+    ]
+  },
+  "constraints": [
+    "Unique explicit sequence index; sort by index, not x.",
+    "State dimensions use fixed units; connecting segments imply ordered succession only."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "order",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "markers": "showMarkers",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "description": "Increasing sequence index",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "x": {
+          "description": "First state dimension",
+          "type": "number"
+        },
+        "y": {
+          "description": "Second state dimension",
+          "type": "number"
+        }
+      },
+      "required": [
+        "order",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "orderMeaning": {
+        "description": "Explicit orderMeaning identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "orderMeaning"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showMarkers": {
+        "default": true,
+        "description": "showMarkers; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "order": 0,
+        "x": 2,
+        "y": 3
+      },
+      {
+        "order": 1,
+        "x": 4,
+        "y": 5
+      },
+      {
+        "order": 2,
+        "x": 1,
+        "y": 6
+      },
+      {
+        "order": 3,
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "context": {
+      "orderMeaning": "observation sequence",
+      "xUnit": "score",
+      "yUnit": "score"
+    },
+    "parameters": {
+      "showMarkers": true
+    }
+  }
+}

@@ -1,0 +1,2899 @@
+{
+  "models": [
+    {
+      "id": "keyed-measures",
+      "name": "Values & Keyed Measures",
+      "purpose": "Compare one or more measures, estimates or quantities associated with caller-selected identities or components.",
+      "relations": "Identity to measure; relative magnitude; additive composition; explicit comparative roles.",
+      "selectionBoundary": "Choose when key-associated quantities are the primary relation; not every record is a measure or every keyed series a categorical chart.",
+      "families": [
+        {
+          "id": "bar",
+          "name": "Bar / Column",
+          "purpose": "Compare quantitative magnitudes across discrete categories.",
+          "profiles": [
+            {
+              "id": "diverging-bar",
+              "name": "Diverging bar",
+              "purpose": "Compare signed departures from an established zero reference."
+            },
+            {
+              "id": "diverging-stacked-bar",
+              "name": "Diverging stacked bar",
+              "purpose": "Compare signed component magnitudes around a shared zero reference."
+            },
+            {
+              "id": "faceted-category-column",
+              "name": "Faceted category column",
+              "purpose": "Compare category magnitude across repeated subgroup panels."
+            },
+            {
+              "id": "grouped-column",
+              "name": "Grouped column",
+              "purpose": "Compare subgroup quantities side by side within each discrete category."
+            },
+            {
+              "id": "horizontal-ranked-bar",
+              "name": "Horizontal ranked bar",
+              "purpose": "Rank discrete categories by comparable magnitudes while keeping category labels legible."
+            },
+            {
+              "id": "horizontal-stacked-composition",
+              "name": "Horizontal stacked composition",
+              "purpose": "Compare absolute additive components and totals along a horizontal axis."
+            },
+            {
+              "id": "horizontal-stacked-proportion",
+              "name": "Horizontal stacked proportion",
+              "purpose": "Compare the relative composition of one or more category totals regardless of their magnitude."
+            },
+            {
+              "id": "overlapping-category-bars",
+              "name": "Overlapping category bars",
+              "purpose": "Compare two independent non-additive group magnitudes per category through overlapping common-baseline bars."
+            },
+            {
+              "id": "pictorial-magnitude-bar",
+              "name": "Pictorial magnitude bar",
+              "purpose": "Compare category magnitude by the extent or repetition of pictorial marks."
+            },
+            {
+              "id": "population-pyramid",
+              "name": "Population pyramid",
+              "purpose": "Compare two cohorts across the same ordered strata using mirrored bars."
+            },
+            {
+              "id": "stacked-absolute-column",
+              "name": "Stacked absolute column",
+              "purpose": "Compare additive totals and their component magnitudes across categories."
+            },
+            {
+              "id": "stacked-proportion-column",
+              "name": "Stacked proportion column",
+              "purpose": "Compare the relative composition of separate categories independent of total size."
+            },
+            {
+              "id": "vertical-category-column",
+              "name": "Vertical category column",
+              "purpose": "Compare discrete categories or externally ordered stages on a horizontal domain."
+            }
+          ]
+        },
+        {
+          "id": "bullet",
+          "name": "Bullet Graph",
+          "purpose": "Compare an actual measure against a target and contextual range.",
+          "profiles": [
+            {
+              "id": "target-bullet",
+              "name": "Target bullet",
+              "purpose": "Compare actual measure with a target and optional reference capacity."
+            }
+          ]
+        },
+        {
+          "id": "composition",
+          "name": "Pie / Donut",
+          "purpose": "Show mutually exclusive parts of a single whole.",
+          "profiles": [
+            {
+              "id": "concentric-ring-composition",
+              "name": "Concentric ring composition",
+              "purpose": "Compare changing composition across ordered wholes arranged in concentric annular bands."
+            },
+            {
+              "id": "radial-part-to-whole",
+              "name": "Radial part to whole",
+              "purpose": "Compare mutually exclusive shares of one whole using angular proportion."
+            }
+          ]
+        },
+        {
+          "id": "dot",
+          "name": "Dot Plot / Lollipop",
+          "purpose": "Compare category values using aligned locations with optional stems.",
+          "profiles": [
+            {
+              "id": "category-change-arrow",
+              "name": "Category change arrow",
+              "purpose": "Compare paired before and after measures across named categories, emphasizing direction of change."
+            },
+            {
+              "id": "category-dot",
+              "name": "Category dot",
+              "purpose": "Compare category values using aligned locations without requiring bar length as an encoding."
+            },
+            {
+              "id": "category-range-comparison",
+              "name": "Category range comparison",
+              "purpose": "Compare multiple named measures per category and show their span without implying statistical uncertainty."
+            },
+            {
+              "id": "lollipop-comparison",
+              "name": "Lollipop comparison",
+              "purpose": "Compare independent category values by endpoint position anchored to zero."
+            },
+            {
+              "id": "point-interval-estimate",
+              "name": "Point interval estimate",
+              "purpose": "Compare point estimates and their asymmetric uncertainty/range intervals across named categories."
+            }
+          ]
+        },
+        {
+          "id": "gauge",
+          "name": "Gauge / progress",
+          "purpose": "Show a magnitude or progress against a bounded reference domain.",
+          "profiles": [
+            {
+              "id": "bounded-value-gauge",
+              "name": "Bounded value gauge",
+              "purpose": "Show one value relative to its declared reference range."
+            },
+            {
+              "id": "concentric-progress-rings",
+              "name": "Concentric progress rings",
+              "purpose": "Compare independently bounded progress values using concentric rings."
+            },
+            {
+              "id": "liquid-fill-gauge",
+              "name": "Liquid fill gauge",
+              "purpose": "Show bounded progress as a fill level inside a glyph."
+            }
+          ]
+        },
+        {
+          "id": "marimekko",
+          "name": "Marimekko",
+          "purpose": "Show composition across unequal-sized groups.",
+          "profiles": [
+            {
+              "id": "marimekko",
+              "name": "Marimekko",
+              "purpose": "Compare relative sizes of category populations and composition within them."
+            }
+          ]
+        },
+        {
+          "id": "polar-area",
+          "name": "Polar Area / Rose",
+          "purpose": "Compare measures in ordered, equally angled radial sectors whose area scales with magnitude.",
+          "profiles": [
+            {
+              "id": "directional-frequency-rose",
+              "name": "Directional frequency rose",
+              "purpose": "Compare prepared frequencies or weights by direction and optional component."
+            },
+            {
+              "id": "radial-rose-area",
+              "name": "Radial rose area",
+              "purpose": "Compare magnitudes across equally sized angular sectors with area proportional to value."
+            }
+          ]
+        },
+        {
+          "id": "seat-layout",
+          "name": "Unit Seat Composition",
+          "purpose": "Show membership and equal units in a declared spatial seating arrangement.",
+          "profiles": [
+            {
+              "id": "prepared-semicircular-seat-map",
+              "name": "Prepared semicircular seat map",
+              "purpose": "Compare unit seat allocation in a semicircular arrangement while retaining one visible glyph per seat."
+            }
+          ]
+        },
+        {
+          "id": "tile-composition",
+          "name": "Proportional tiles",
+          "purpose": "Compare parts of a whole by proportional rectangular or polygonal areas without a required hierarchy.",
+          "profiles": [
+            {
+              "id": "proportional-tile-composition",
+              "name": "Proportional tile composition",
+              "purpose": "Compare disjoint additive parts by proportional planar area."
+            }
+          ]
+        },
+        {
+          "id": "unit",
+          "name": "Waffle / Isotype / Unit",
+          "purpose": "Represent a quantity through repeated equal-denomination symbols or cells.",
+          "profiles": [
+            {
+              "id": "isotype-unit",
+              "name": "ISOTYPE unit",
+              "purpose": "Show a finite quantity as repeated identical symbols for intuitive counting."
+            },
+            {
+              "id": "waffle-composition",
+              "name": "Waffle composition",
+              "purpose": "Show part-to-whole in an equal-area finite grid of unit cells."
+            }
+          ]
+        },
+        {
+          "id": "unit-subset",
+          "name": "Count and Subset Unit Composition",
+          "purpose": "Compare group size with individually represented qualifying subset.",
+          "profiles": [
+            {
+              "id": "count-proportion-unit-strip",
+              "name": "Count proportion unit strip",
+              "purpose": "Compare total sizes of groups and individually display the qualifying subset within each group."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sample-populations",
+      "name": "Samples & Distributions",
+      "purpose": "Reveal distribution, concentration, uncertainty or population characteristics from raw samples or explicitly prepared summaries.",
+      "relations": "Sample multiplicity, weights, frequency, density, cumulative mass, statistical comparison.",
+      "selectionBoundary": "Select for statistical population meaning even when input is paired tuples or prepared indexed distribution values.",
+      "families": [
+        {
+          "id": "box",
+          "name": "Box / Whisker",
+          "purpose": "Compare compact summaries of observed distributions.",
+          "profiles": [
+            {
+              "id": "grouped-sample-boxplot",
+              "name": "Grouped sample boxplot",
+              "purpose": "Compare location, spread and outliers of quantitative observations across groups."
+            },
+            {
+              "id": "prepared-boxplot",
+              "name": "Prepared boxplot",
+              "purpose": "Compare prepared quartile and whisker summaries, without implying raw-sample computation."
+            }
+          ]
+        },
+        {
+          "id": "density",
+          "name": "Distribution Shape / Density / Sample Arrangement",
+          "purpose": "Sample concentration and distribution shape via raw-point arrangements, estimated density or composite summary.",
+          "profiles": [
+            {
+              "id": "beeswarm",
+              "name": "Beeswarm",
+              "purpose": "Make individual samples and their local concentration visible without overplotting."
+            },
+            {
+              "id": "bivariate-density-contours",
+              "name": "Bivariate density contours",
+              "purpose": "Reveal concentration structure in a two-dimensional distribution using smoothed density contours."
+            },
+            {
+              "id": "image-beeswarm",
+              "name": "Image beeswarm",
+              "purpose": "Show individual positioned observations with an identifying image while avoiding overlap."
+            },
+            {
+              "id": "overlapping-density-curves",
+              "name": "Overlapping density curves",
+              "purpose": "Compare distribution shapes over a common domain."
+            },
+            {
+              "id": "raincloud-distribution",
+              "name": "Raincloud distribution",
+              "purpose": "Compare a distribution's estimated shape, individual observations and robust summary on a shared measurement axis."
+            },
+            {
+              "id": "ridgeline-density",
+              "name": "Ridgeline density",
+              "purpose": "Compare shapes of many aligned sample distributions as vertically separated density curves."
+            },
+            {
+              "id": "violin-density",
+              "name": "Violin density",
+              "purpose": "Compare distributions through mirrored density estimates and optional summary marks."
+            },
+            {
+              "id": "weighted-density-contours",
+              "name": "Weighted density contours",
+              "purpose": "Show concentration of a weighted observation measure rather than raw sample count."
+            }
+          ]
+        },
+        {
+          "id": "directional",
+          "name": "Directional Distributions",
+          "purpose": "Represent magnitudes at physical cyclic bearings.",
+          "profiles": [
+            {
+              "id": "directional-frequency-rose",
+              "name": "Directional frequency rose",
+              "purpose": "Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical direction."
+            }
+          ]
+        },
+        {
+          "id": "distribution-association",
+          "name": "Distribution and association",
+          "purpose": "Relate paired observations to marginal distribution estimates.",
+          "profiles": [
+            {
+              "id": "regression-with-marginals",
+              "name": "Regression with marginals",
+              "purpose": "Compare paired association and fitted trends along with marginal distributions."
+            }
+          ]
+        },
+        {
+          "id": "dot",
+          "name": "Dot Plot / Lollipop",
+          "purpose": "Compare category values using aligned locations with optional stems.",
+          "profiles": [
+            {
+              "id": "grouped-strip-with-summary",
+              "name": "Grouped strip with summary",
+              "purpose": "Compare individual observations across groups while emphasizing an explicit central summary."
+            },
+            {
+              "id": "ordinal-strip-plot",
+              "name": "Ordinal strip plot",
+              "purpose": "Expose individual quantitative values within ordered categories."
+            }
+          ]
+        },
+        {
+          "id": "estimate-interval",
+          "name": "Statistical estimates and intervals",
+          "purpose": "Compare population estimates and explicitly defined uncertainty ranges against each other or a reference.",
+          "profiles": [
+            {
+              "id": "forest-effect-interval",
+              "name": "Forest effect interval",
+              "purpose": "Compare effect estimates and stated uncertainty intervals against a no-effect reference."
+            },
+            {
+              "id": "mean-error-band",
+              "name": "Mean error band",
+              "purpose": "Communicate estimated population means and sampling uncertainty over a domain."
+            },
+            {
+              "id": "point-interval-estimate",
+              "name": "Point interval estimate",
+              "purpose": "Compare point estimates and explicit uncertainty bounds across groups or indexed observations."
+            }
+          ]
+        },
+        {
+          "id": "hexbin",
+          "name": "Hexbin",
+          "purpose": "Reveal concentration in dense two-dimensional observations.",
+          "profiles": [
+            {
+              "id": "bivariate-hexbin",
+              "name": "Bivariate hexbin",
+              "purpose": "Show local sample concentration together with a categorical majority within each spatial bin."
+            },
+            {
+              "id": "grouped-hexbin-overlap",
+              "name": "Grouped hexbin overlap",
+              "purpose": "Compare spatial concentration of distinct populations within a common projected grid."
+            },
+            {
+              "id": "hexbin-count",
+              "name": "Hexbin count",
+              "purpose": "Show spatial concentration of paired observations in a dense Cartesian scatterplot."
+            },
+            {
+              "id": "hexbin-size",
+              "name": "Hexbin size",
+              "purpose": "Aggregate nearby points and show the magnitude of the resulting local counts."
+            }
+          ]
+        },
+        {
+          "id": "histogram",
+          "name": "Univariate Distribution / Histogram / CDF",
+          "purpose": "Univariate distribution representations: disjoint bins, cumulative threshold functions and unbinned sample ticks.",
+          "profiles": [
+            {
+              "id": "barcode-distribution",
+              "name": "Barcode distribution",
+              "purpose": "Reveal exact sample locations and local concentrations without choosing bins."
+            },
+            {
+              "id": "cumulative-distribution",
+              "name": "Cumulative distribution",
+              "purpose": "Read fraction or count at or below a threshold."
+            },
+            {
+              "id": "empirical-cdf",
+              "name": "Empirical CDF",
+              "purpose": "Read and compare exact sample fractions at or below thresholds, with no arbitrary bin edges."
+            },
+            {
+              "id": "overlapping-frequency-histogram",
+              "name": "Overlapping frequency histogram",
+              "purpose": "Compare distribution shapes across groups on common bin boundaries."
+            },
+            {
+              "id": "prebinned-frequency",
+              "name": "Prebinned frequency",
+              "purpose": "Show frequency over supplied ordered, equally wide measurement bins."
+            },
+            {
+              "id": "relative-frequency-histogram",
+              "name": "Relative frequency histogram",
+              "purpose": "Compare shapes of groups of different sample sizes using within-group probability mass per bin."
+            },
+            {
+              "id": "repeated-histograms",
+              "name": "Repeated histograms",
+              "purpose": "Compare frequency distributions across groups via repetition."
+            },
+            {
+              "id": "sample-frequency-histogram",
+              "name": "Sample frequency histogram",
+              "purpose": "Describe the frequency distribution of raw quantitative samples using explicit bin thresholds."
+            },
+            {
+              "id": "stacked-frequency-histogram",
+              "name": "Stacked frequency histogram",
+              "purpose": "Show overall frequency and category contributions within common bins."
+            },
+            {
+              "id": "variable-width-density-histogram",
+              "name": "Variable width density histogram",
+              "purpose": "Represent probability mass by rectangle area even when interval widths vary."
+            }
+          ]
+        },
+        {
+          "id": "model-diagnostic",
+          "name": "Model Diagnostics",
+          "purpose": "Compare model estimates or discrimination performance against an explicit reference.",
+          "profiles": [
+            {
+              "id": "empirical-theoretical-density",
+              "name": "Empirical theoretical density",
+              "purpose": "Compare a prepared observed density with a reference probability model on the same standardized domain."
+            }
+          ]
+        },
+        {
+          "id": "quantile",
+          "name": "Quantile / QQ",
+          "purpose": "Compare quantiles across distributions or against a reference.",
+          "profiles": [
+            {
+              "id": "quantile-quantile",
+              "name": "Quantile quantile",
+              "purpose": "Compare two distributions at matched quantile probabilities."
+            }
+          ]
+        },
+        {
+          "id": "scatter",
+          "name": "Scatter / Bubble",
+          "purpose": "Reveal association, clustering, outliers or the distribution of multivariate observations.",
+          "profiles": [
+            {
+              "id": "rectangular-binned-bubble",
+              "name": "Rectangular binned bubble",
+              "purpose": "Compare joint numeric-bin frequencies by circle area rather than point-level count or hexagonal bins."
+            }
+          ]
+        },
+        {
+          "id": "stem-and-leaf",
+          "name": "Stem and Leaf",
+          "purpose": "Expose exact digital decomposition of numeric samples and distribution.",
+          "profiles": [
+            {
+              "id": "stem-and-leaf",
+              "name": "Stem and leaf",
+              "purpose": "Preserve exact observed values while revealing a numeric distribution."
+            }
+          ]
+        },
+        {
+          "id": "uncertainty-frame",
+          "name": "Uncertainty Frames",
+          "purpose": "Communicate distribution of plausible outcomes with independently sampled frames.",
+          "profiles": [
+            {
+              "id": "hypothetical-outcome-swarm",
+              "name": "Hypothetical outcome swarm",
+              "purpose": "Show plausible repeated outcome samples rather than a single deterministic uncertainty band."
+            }
+          ]
+        },
+        {
+          "id": "unit",
+          "name": "Waffle / Isotype / Unit",
+          "purpose": "Represent a quantity through repeated equal-denomination symbols or cells.",
+          "profiles": [
+            {
+              "id": "stacked-observation-dots",
+              "name": "Stacked observation dots",
+              "purpose": "Show the multiplicity of individual observations by stacking their glyphs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multivariate-observations",
+      "name": "Paired & Multivariate Observations",
+      "purpose": "Expose relationships, profiles and paired states across quantitative or mixed-role measurements of identifiable observations.",
+      "relations": "Association, joint position, multivariate profiles, paired displacements, constrained compositions.",
+      "selectionBoundary": "Primary relation is observation to associated attributes; a derived scatter matrix is not a source matrix of cell values.",
+      "families": [
+        {
+          "id": "parallel-coordinates",
+          "name": "Parallel Coordinates",
+          "purpose": "Compare multivariate observation profiles across parallel variables.",
+          "profiles": [
+            {
+              "id": "parallel-coordinate-profile",
+              "name": "Parallel coordinate profile",
+              "purpose": "Compare multivariate records by tracing their values across ordered dimension axes."
+            }
+          ]
+        },
+        {
+          "id": "radar",
+          "name": "Radar / Radial Profile",
+          "purpose": "Compare profiles across a circular sequence of dimensions.",
+          "profiles": [
+            {
+              "id": "radar-profile",
+              "name": "Radar profile",
+              "purpose": "Compare normalized profiles across explicitly ordered dimensions arranged around a common center."
+            }
+          ]
+        },
+        {
+          "id": "regression",
+          "name": "Regression",
+          "purpose": "Compare observations with estimated or supplied model trend.",
+          "profiles": [
+            {
+              "id": "regression-interval-scatter",
+              "name": "Regression interval scatter",
+              "purpose": "Compare observations with a fitted trend and the uncertainty of its expected response."
+            },
+            {
+              "id": "stratified-regression",
+              "name": "Stratified regression",
+              "purpose": "Contrast fitted associations across subgroups and detect aggregation effects."
+            }
+          ]
+        },
+        {
+          "id": "scatter",
+          "name": "Scatter / Bubble",
+          "purpose": "Reveal association, clustering, outliers or the distribution of multivariate observations.",
+          "profiles": [
+            {
+              "id": "bounded-observation-zones",
+              "name": "Bounded observation zones",
+              "purpose": "Relate observations to explicit admissible or reference zones."
+            },
+            {
+              "id": "diverging-color-scatter",
+              "name": "Diverging color scatter",
+              "purpose": "Reveal which observations lie above or below a meaningful signed reference."
+            },
+            {
+              "id": "faceted-scatter",
+              "name": "Faceted scatter",
+              "purpose": "Compare paired associations across subgroups."
+            },
+            {
+              "id": "grouped-scatter",
+              "name": "Grouped scatter",
+              "purpose": "Compare quantitative relationships across nominal subgroups."
+            },
+            {
+              "id": "image-scatter",
+              "name": "Image scatter",
+              "purpose": "Locate individually recognizable entities in a quantitative coordinate plane."
+            },
+            {
+              "id": "polar-position-scatter",
+              "name": "Polar position scatter",
+              "purpose": "Show paired radial and angular observations in a declared polar domain."
+            },
+            {
+              "id": "proportional-area-bubble",
+              "name": "Proportional area bubble",
+              "purpose": "Show an independent nonnegative magnitude in addition to two quantitative coordinates."
+            },
+            {
+              "id": "quadrant-reference-scatter",
+              "name": "Quadrant reference scatter",
+              "purpose": "Classify observations by relation to independent x and y reference thresholds."
+            },
+            {
+              "id": "text-scatter",
+              "name": "Text scatter",
+              "purpose": "Locate labeled observations primarily by their paired coordinate values."
+            },
+            {
+              "id": "xy-scatter",
+              "name": "XY scatter",
+              "purpose": "Reveal relationship, clusters and outliers between paired quantitative observations."
+            }
+          ]
+        },
+        {
+          "id": "scatter-matrix",
+          "name": "Pairwise Scatterplot Matrix",
+          "purpose": "Reveal pairwise association across selected measurement dimensions of the same observations.",
+          "profiles": [
+            {
+              "id": "scatterplot-matrix",
+              "name": "Scatterplot matrix",
+              "purpose": "Inspect pairwise associations among several quantitative variables for the same observations."
+            }
+          ]
+        },
+        {
+          "id": "ternary",
+          "name": "Ternary Composition",
+          "purpose": "Compare three constrained shares in a common simplex.",
+          "profiles": [
+            {
+              "id": "ternary-composition",
+              "name": "Ternary composition",
+              "purpose": "Compare mixtures of three nonnegative parts constrained to a common total."
+            }
+          ]
+        },
+        {
+          "id": "vector-arrows",
+          "name": "Paired Change / Directed Links",
+          "purpose": "Show movement or comparison between paired entities or endpoints.",
+          "profiles": [
+            {
+              "id": "paired-displacement-arrows",
+              "name": "Paired displacement arrows",
+              "purpose": "Compare paired initial and final states with signed direction and displacement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indexed-series",
+      "name": "Indexed Series & Intervals",
+      "purpose": "Expose evolution, ordering, aligned domain responses, events and interval extents.",
+      "relations": "Meaningful order, domain position, duration, phase, alignment and change.",
+      "selectionBoundary": "Meaningful independent order is essential; a line mark alone does not establish order or continuity.",
+      "families": [
+        {
+          "id": "area",
+          "name": "Area",
+          "purpose": "Show quantitative extent, accumulation or composition along a meaningful domain.",
+          "profiles": [
+            {
+              "id": "centered-streamgraph",
+              "name": "Centered streamgraph",
+              "purpose": "Show additive components over time around a symmetric silhouette rather than a fixed baseline."
+            },
+            {
+              "id": "faceted-area-series",
+              "name": "Faceted area series",
+              "purpose": "Compare area-encoded indexed responses across repeated subgroup panels."
+            },
+            {
+              "id": "gapped-area",
+              "name": "Gapped area",
+              "purpose": "Show magnitude over an ordered domain while preserving explicit missing intervals."
+            },
+            {
+              "id": "overlapping-area-series",
+              "name": "Overlapping area series",
+              "purpose": "Compare magnitudes as separate areas without adding their totals."
+            },
+            {
+              "id": "rank-ribbon",
+              "name": "Rank ribbon",
+              "purpose": "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position."
+            },
+            {
+              "id": "stacked-absolute-area",
+              "name": "Stacked absolute area",
+              "purpose": "Show changing total magnitude and additive components across an ordered independent domain."
+            },
+            {
+              "id": "stacked-proportion-area",
+              "name": "Stacked proportion area",
+              "purpose": "Track changing composition when total magnitude is intentionally factored out."
+            },
+            {
+              "id": "wiggle-streamgraph",
+              "name": "Wiggle streamgraph",
+              "purpose": "Reveal evolving relative layer thicknesses and broad compositional trends without a fixed common baseline."
+            },
+            {
+              "id": "zero-baseline-area",
+              "name": "Zero baseline area",
+              "purpose": "Show the magnitude of an ordered nonnegative series against zero."
+            }
+          ]
+        },
+        {
+          "id": "bar",
+          "name": "Bar / Column",
+          "purpose": "Compare quantitative magnitudes across discrete categories.",
+          "profiles": [
+            {
+              "id": "consecutive-period-change",
+              "name": "Consecutive period change",
+              "purpose": "Compare period magnitudes and annotate changes between observed periods."
+            },
+            {
+              "id": "ordinal-period-column",
+              "name": "Ordinal period column",
+              "purpose": "Compare a measure in equally spaced named periods without encoding elapsed duration."
+            },
+            {
+              "id": "radial-seasonal-bars",
+              "name": "Radial seasonal bars",
+              "purpose": "Compare indexed magnitudes across a cyclical seasonal domain."
+            }
+          ]
+        },
+        {
+          "id": "connected-scatter",
+          "name": "Connected Scatter",
+          "purpose": "Show path through two quantitative coordinates with established observation order.",
+          "profiles": [
+            {
+              "id": "connected-scatter",
+              "name": "Connected scatter",
+              "purpose": "Show the path of a bivariate state evolving through an ordered sequence."
+            }
+          ]
+        },
+        {
+          "id": "difference",
+          "name": "Difference / Band",
+          "purpose": "Emphasize signed deviation or intervals around reference or estimate.",
+          "profiles": [
+            {
+              "id": "difference-area",
+              "name": "Difference area",
+              "purpose": "Show where one aligned series is above or below a reference series."
+            },
+            {
+              "id": "forecast-interval-bands",
+              "name": "Forecast interval bands",
+              "purpose": "Compare a forecast trajectory and its stated prediction or uncertainty bounds."
+            },
+            {
+              "id": "interval-range-series",
+              "name": "Interval range series",
+              "purpose": "Show lower and upper response values along an indexed domain."
+            },
+            {
+              "id": "line-with-band",
+              "name": "Line with band",
+              "purpose": "Reveal central values together with a range or uncertainty envelope."
+            }
+          ]
+        },
+        {
+          "id": "directional",
+          "name": "Directional Distributions",
+          "purpose": "Represent magnitudes at physical cyclic bearings.",
+          "profiles": [
+            {
+              "id": "directional-line-profile",
+              "name": "Directional line profile",
+              "purpose": "Show quantitative radial magnitude across true cyclic bearings."
+            }
+          ]
+        },
+        {
+          "id": "financial",
+          "name": "Financial Price Movement / OHLC / Renko",
+          "purpose": "Ordered price movement: clock/session OHLC and event-driven threshold bricks.",
+          "profiles": [
+            {
+              "id": "ohlc-candlestick",
+              "name": "OHLC candlestick",
+              "purpose": "Compare opening and closing values and full range per ordered trading period."
+            },
+            {
+              "id": "renko-price-chart",
+              "name": "Renko price chart",
+              "purpose": "Expose price changes sampled by fixed price movement instead of clock intervals."
+            }
+          ]
+        },
+        {
+          "id": "funnel",
+          "name": "Ordered funnel",
+          "purpose": "Compare progression or attrition across explicitly ordered stages.",
+          "profiles": [
+            {
+              "id": "ordered-stage-funnel",
+              "name": "Ordered stage funnel",
+              "purpose": "Compare magnitudes across an explicitly ordered sequence of stages."
+            },
+            {
+              "id": "stage-funnel-comparison",
+              "name": "Stage funnel comparison",
+              "purpose": "Compare observed stage values to a reference funnel."
+            }
+          ]
+        },
+        {
+          "id": "horizon",
+          "name": "Horizon / Ridgeline Series",
+          "purpose": "Compare compact repeated time series where space is constrained.",
+          "profiles": [
+            {
+              "id": "folded-horizon-series",
+              "name": "Folded horizon series",
+              "purpose": "Compress ordered signed deviations into layered equal-width magnitude bands for compact trend comparison."
+            }
+          ]
+        },
+        {
+          "id": "index",
+          "name": "Index / Change",
+          "purpose": "Compare relative trajectories against a declared base.",
+          "profiles": [
+            {
+              "id": "relative-index-line",
+              "name": "Relative index line",
+              "purpose": "Compare relative change across series with different starting magnitudes."
+            }
+          ]
+        },
+        {
+          "id": "line",
+          "name": "Line",
+          "purpose": "Show trend and variation along a meaningful independent domain.",
+          "profiles": [
+            {
+              "id": "cumulative-sum-line",
+              "name": "Cumulative sum line",
+              "purpose": "Show accumulated positive or negative increments from a declared starting value."
+            },
+            {
+              "id": "faceted-series",
+              "name": "Faceted series",
+              "purpose": "Compare indexed responses across repeated panels with a common domain convention."
+            },
+            {
+              "id": "gapped-line",
+              "name": "Gapped line",
+              "purpose": "Show an ordered series without implying continuity through missing observations."
+            },
+            {
+              "id": "numeric-line",
+              "name": "Numeric line",
+              "purpose": "Communicate level and trend along a meaningful numeric domain."
+            },
+            {
+              "id": "numeric-multiseries-line",
+              "name": "Numeric multiseries line",
+              "purpose": "Compare trajectories of multiple series on a shared independent domain."
+            },
+            {
+              "id": "residual-over-time",
+              "name": "Residual over time",
+              "purpose": "Diagnose signed deviations from an explicit fitted or reference value over ordered observations."
+            },
+            {
+              "id": "seasonal-cycle-plot",
+              "name": "Seasonal cycle plot",
+              "purpose": "Expose recurring seasonal patterns and within-season evolution across repeated periods."
+            },
+            {
+              "id": "series-with-reference",
+              "name": "Series with reference",
+              "purpose": "Compare observed evolution with an independently defined plan or trend."
+            },
+            {
+              "id": "weighted-series-path",
+              "name": "Weighted series path",
+              "purpose": "Trace ordered movement or response while encoding a second measure along the path."
+            }
+          ]
+        },
+        {
+          "id": "model-diagnostic",
+          "name": "Model Diagnostics",
+          "purpose": "Compare model estimates or discrimination performance against an explicit reference.",
+          "profiles": [
+            {
+              "id": "roc-curve",
+              "name": "ROC curve",
+              "purpose": "Compare true-positive and false-positive rates over classifier thresholds."
+            }
+          ]
+        },
+        {
+          "id": "rank-change",
+          "name": "Rank / Slope / Bump",
+          "purpose": "Show changes in ranking or magnitude across comparable endpoints or stages.",
+          "profiles": [
+            {
+              "id": "rank-bump-series",
+              "name": "Rank bump series",
+              "purpose": "Reveal rank changes across more than two ordered stages while preserving entity identity."
+            },
+            {
+              "id": "slope-comparison",
+              "name": "Slope comparison",
+              "purpose": "Compare change between exactly two ordered states for identifiable entities."
+            }
+          ]
+        },
+        {
+          "id": "rank-frames",
+          "name": "Ranked Magnitude Frames",
+          "purpose": "Compare changing magnitudes and rank order across explicit frames.",
+          "profiles": [
+            {
+              "id": "ranked-bar-sequence",
+              "name": "Ranked bar sequence",
+              "purpose": "Show rank and magnitude changes across explicitly selected temporal frames."
+            }
+          ]
+        },
+        {
+          "id": "sequence-logo",
+          "name": "Sequence Logos",
+          "purpose": "Reveal distributions of symbols at aligned ordered positions; conserved and variable positions.",
+          "profiles": [
+            {
+              "id": "frequency-sequence-logo",
+              "name": "Frequency sequence logo",
+              "purpose": "Compare symbol distributions and identify conserved or variable positions along an ordered sequence."
+            }
+          ]
+        },
+        {
+          "id": "signal-ridge",
+          "name": "Ordered Signal Ridgelines",
+          "purpose": "Compare ordered measured profiles with offset baselines to reveal repeated shapes.",
+          "profiles": [
+            {
+              "id": "ordered-signal-ridgeline",
+              "name": "Ordered signal ridgeline",
+              "purpose": "Compare repeated measured profiles without interpreting their shapes as probability densities."
+            }
+          ]
+        },
+        {
+          "id": "state-timing",
+          "name": "State timing",
+          "purpose": "Expose state values over an ordered time domain and their alignment.",
+          "profiles": [
+            {
+              "id": "state-timing-traces",
+              "name": "State timing traces",
+              "purpose": "Compare state transitions and durations across aligned traces."
+            }
+          ]
+        },
+        {
+          "id": "tensor-heatmap",
+          "name": "Tensor Heatmap",
+          "purpose": "Reveal structure or correlation in an indexed matrix.",
+          "profiles": [
+            {
+              "id": "diverging-value-stripes",
+              "name": "Diverging value stripes",
+              "purpose": "Make broad signed trends in an ordered scalar array visible using color rather than length."
+            }
+          ]
+        },
+        {
+          "id": "timeline",
+          "name": "Timeline / Interval / Timetable",
+          "purpose": "Show temporal extent, event timing or ordered stages.",
+          "profiles": [
+            {
+              "id": "gantt-task-schedule",
+              "name": "Gantt task schedule",
+              "purpose": "Show supplied task start/end intervals and dependencies on a time axis."
+            },
+            {
+              "id": "interval-timeline",
+              "name": "Interval timeline",
+              "purpose": "Show when named events or activities begin and end, including overlaps."
+            },
+            {
+              "id": "ordered-event-timeline",
+              "name": "Ordered event timeline",
+              "purpose": "Locate dated or ordinal events in meaningful order."
+            },
+            {
+              "id": "rank-constrained-event-timeline",
+              "name": "Rank constrained event timeline",
+              "purpose": "Align events at declared temporal ranks without treating graph layout as elapsed time."
+            },
+            {
+              "id": "route-time-diagram",
+              "name": "Route time diagram",
+              "purpose": "Compare travel trajectories versus time along a declared ordered spatial path."
+            },
+            {
+              "id": "temporal-period-column",
+              "name": "Temporal period column",
+              "purpose": "Compare interval-specific magnitudes while retaining their actual time extent."
+            }
+          ]
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall / Bridge",
+          "purpose": "Explain change through signed contributions.",
+          "profiles": [
+            {
+              "id": "waterfall-contributions",
+              "name": "Waterfall contributions",
+              "purpose": "Explain how signed intermediate contributions reconcile an initial total to a final total."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indexed-grids",
+      "name": "Indexed Matrices & Grids",
+      "purpose": "Reveal values at intersections of semantically meaningful indexed axes.",
+      "relations": "Cell identity, adjacency, paired dimensions, grid extent and symmetry where relevant.",
+      "selectionBoundary": "Axis/cell meaning survives flattening; a record table's row and column layout alone is not a semantic grid.",
+      "families": [
+        {
+          "id": "heatmap-records",
+          "name": "Categorical / Binned Heatmap",
+          "purpose": "Show a response at intersections of two record dimensions.",
+          "profiles": [
+            {
+              "id": "categorical-heatmap",
+              "name": "Categorical heatmap",
+              "purpose": "Compare an aggregate over pairs of categorical identities."
+            },
+            {
+              "id": "temporal-heatmap",
+              "name": "Temporal heatmap",
+              "purpose": "Expose periodic variation across time slots and grouped periods."
+            }
+          ]
+        },
+        {
+          "id": "indexed-table",
+          "name": "Indexed tables",
+          "purpose": "Expose values at meaningful row/column intersections, including nested axis headings.",
+          "profiles": [
+            {
+              "id": "hierarchical-index-table",
+              "name": "Hierarchical index table",
+              "purpose": "Compare cell values across nested row or column categories."
+            },
+            {
+              "id": "typed-data-table",
+              "name": "Typed data table",
+              "purpose": "Expose meaningful matrix cells as typed or formatted values rather than color alone."
+            }
+          ]
+        },
+        {
+          "id": "matrix-of-views",
+          "name": "Matrix of views",
+          "purpose": "Compare child views at semantically meaningful row/column intersections.",
+          "profiles": [
+            {
+              "id": "matrix-of-views",
+              "name": "Matrix of views",
+              "purpose": "Compare child charts at indexed row/column intersections."
+            }
+          ]
+        },
+        {
+          "id": "raster-grid",
+          "name": "Raster Grid",
+          "purpose": "Show spatially ordered sampled discrete measurements at cell resolution.",
+          "profiles": [
+            {
+              "id": "continuous-grid-heatmap",
+              "name": "Continuous grid heatmap",
+              "purpose": "Show values over a grid with explicit numeric cell extent."
+            }
+          ]
+        },
+        {
+          "id": "scatter",
+          "name": "Scatter / Bubble",
+          "purpose": "Reveal association, clustering, outliers or the distribution of multivariate observations.",
+          "profiles": [
+            {
+              "id": "ordinal-bubble-matrix",
+              "name": "Ordinal bubble matrix",
+              "purpose": "Encode quantities at intersections of two discrete dimensions by glyph area."
+            }
+          ]
+        },
+        {
+          "id": "seat-grid",
+          "name": "Seat grid",
+          "purpose": "Expose occupancy or status at meaningful physical seating coordinates.",
+          "profiles": [
+            {
+              "id": "seat-grid",
+              "name": "Seat grid",
+              "purpose": "Show seat states and spatial adjacency including aisle gaps."
+            }
+          ]
+        },
+        {
+          "id": "tensor-heatmap",
+          "name": "Tensor Heatmap",
+          "purpose": "Reveal structure or correlation in an indexed matrix.",
+          "profiles": [
+            {
+              "id": "correlation-matrix",
+              "name": "Correlation matrix",
+              "purpose": "Expose pairwise signed associations between dimensions of one multivariate dataset."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "role-structured",
+      "name": "Semantic Records & Role-Structured Relations",
+      "purpose": "Realize a declared framework of domain-specific roles or a rule-derived relational structure whose meaning is not interchangeable with arbitrary data labels.",
+      "relations": "Named perspectives, fixed semantic slots, membership combinations, stage-path membership and rule-derived region assignment.",
+      "selectionBoundary": "Use when roles or relation topology are constitutive of the profile, not merely required measurement fields, arbitrary category labels or fixed array arity. A named four-region framework differs from an ordinary scatterplot with reference lines. Caller-defined frameworks need an explicit role schema. Some profiles (e.g. threshold-classified growth/share) can also accept another semantic model via an explicitly declared projection into the role contract.\n",
+      "families": [
+        {
+          "id": "categorical-flow",
+          "name": "Categorical Path Flow",
+          "purpose": "Compare weighted paths through ordered categorical stages.",
+          "profiles": [
+            {
+              "id": "prepared-parallel-sets",
+              "name": "Prepared parallel sets",
+              "purpose": "Compare categorical paths through ordered stages with conserved flow width."
+            }
+          ]
+        },
+        {
+          "id": "cynefin",
+          "name": "Cynefin framework",
+          "purpose": "Locate situations in named decision-context domains.",
+          "profiles": [
+            {
+              "id": "cynefin-context-framework",
+              "name": "Cynefin context framework",
+              "purpose": "Place situations in the named decision-context domains of a declared Cynefin version."
+            }
+          ]
+        },
+        {
+          "id": "event-model",
+          "name": "Event modeling",
+          "purpose": "Expose commands, events, read models and views in a typed interaction structure.",
+          "profiles": [
+            {
+              "id": "event-model",
+              "name": "Event model",
+              "purpose": "Relate commands, events, read models and views in a typed temporal interaction model."
+            }
+          ]
+        },
+        {
+          "id": "hash-ring",
+          "name": "Consistent hash ring",
+          "purpose": "Expose cyclic hash-space ownership and placement of keys and virtual nodes.",
+          "profiles": [
+            {
+              "id": "consistent-hash-ring",
+              "name": "Consistent hash ring",
+              "purpose": "Expose cyclic assignment of keys to hash-space nodes."
+            }
+          ]
+        },
+        {
+          "id": "journey",
+          "name": "User journey",
+          "purpose": "Expose ordered experiences, actors and evaluation at stages.",
+          "profiles": [
+            {
+              "id": "user-journey",
+              "name": "User journey",
+              "purpose": "Expose actor experiences and evaluations across ordered stages."
+            }
+          ]
+        },
+        {
+          "id": "kanban",
+          "name": "Kanban",
+          "purpose": "Expose work items assigned to declared workflow lanes.",
+          "profiles": [
+            {
+              "id": "kanban-workflow",
+              "name": "Kanban workflow",
+              "purpose": "Relate work items to caller-declared workflow stages and statuses."
+            }
+          ]
+        },
+        {
+          "id": "packet",
+          "name": "Packet layout",
+          "purpose": "Expose ordered bit/byte fields and protocol structure.",
+          "profiles": [
+            {
+              "id": "packet-layout",
+              "name": "Packet layout",
+              "purpose": "Expose named protocol fields through position and width in a bit-level structure."
+            }
+          ]
+        },
+        {
+          "id": "railroad",
+          "name": "Railroad grammar",
+          "purpose": "Expose grammar alternatives, sequence and repetition.",
+          "profiles": [
+            {
+              "id": "railroad-grammar",
+              "name": "Railroad grammar",
+              "purpose": "Expose syntax through sequences, alternatives and repetition in a grammar."
+            },
+            {
+              "id": "railroad-regex",
+              "name": "Railroad regex",
+              "purpose": "Expose alternatives, groups and repetition in a regular-expression dialect."
+            }
+          ]
+        },
+        {
+          "id": "sequence",
+          "name": "Sequence interaction",
+          "purpose": "Expose ordered exchanges among named participants.",
+          "profiles": [
+            {
+              "id": "sequence-interaction",
+              "name": "Sequence interaction",
+              "purpose": "Expose ordered messages and interaction fragments between participants."
+            }
+          ]
+        },
+        {
+          "id": "set-intersections",
+          "name": "Set Intersections",
+          "purpose": "Compare exact combinations of membership across declared sets.",
+          "profiles": [
+            {
+              "id": "upset-intersections",
+              "name": "UpSet intersections",
+              "purpose": "Compare cardinalities of exact set-membership combinations and identify each combination."
+            }
+          ]
+        },
+        {
+          "id": "venn",
+          "name": "Venn / Euler membership regions",
+          "purpose": "Expose membership in named sets and intersections, optionally with quantitative weights.",
+          "profiles": [
+            {
+              "id": "venn-membership-regions",
+              "name": "Venn membership regions",
+              "purpose": "Expose set membership and intersections without requiring proportional areas."
+            },
+            {
+              "id": "venn-weighted-overlap",
+              "name": "Venn weighted overlap",
+              "purpose": "Associate intersection regions with supplied counts or weights; proportional area requires separate validation."
+            }
+          ]
+        },
+        {
+          "id": "wardley",
+          "name": "Wardley map",
+          "purpose": "Expose component value-chain dependencies and evolutionary position.",
+          "profiles": [
+            {
+              "id": "wardley-map",
+              "name": "Wardley map",
+              "purpose": "Relate components by value-chain visibility, dependency and declared evolution position."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "name": "Trees & Hierarchy",
+      "purpose": "Reveal rooted ancestry, branching and containment.",
+      "relations": "Parent-child relation, paths, levels and nested weights.",
+      "selectionBoundary": "Rooted hierarchy dominates even if rendered as flattened regions.",
+      "families": [
+        {
+          "id": "cause-effect",
+          "name": "Cause-effect / Ishikawa",
+          "purpose": "Organize possible causes under a declared effect and cause categories.",
+          "profiles": [
+            {
+              "id": "ishikawa-cause-effect",
+              "name": "Ishikawa cause effect",
+              "purpose": "Organize possible causes and subcauses around a stated effect."
+            }
+          ]
+        },
+        {
+          "id": "containment-layout",
+          "name": "Nested containment",
+          "purpose": "Show hierarchical groups and nesting with no quantitative area promise.",
+          "profiles": [
+            {
+              "id": "packed-containment",
+              "name": "Packed containment",
+              "purpose": "Expose nested containment without interpreting area as a numerical weight."
+            }
+          ]
+        },
+        {
+          "id": "hierarchy-layout",
+          "name": "Weighted Hierarchy Layout",
+          "purpose": "Show nested membership and relative weights across hierarchical nodes.",
+          "profiles": [
+            {
+              "id": "prepared-circle-packing",
+              "name": "Prepared circle packing",
+              "purpose": "Show nested membership and relative leaf weights as packed circles."
+            },
+            {
+              "id": "prepared-icicle",
+              "name": "Prepared icicle",
+              "purpose": "Compare nested weighted hierarchy as consecutive depth bands."
+            },
+            {
+              "id": "prepared-treemap",
+              "name": "Prepared treemap",
+              "purpose": "Reveal nested hierarchy and relative leaf weights using rectangular areas."
+            },
+            {
+              "id": "radial-hierarchy",
+              "name": "Radial hierarchy",
+              "purpose": "Expose nested hierarchy and relative weights with radial sectors."
+            },
+            {
+              "id": "weighted-packed-containment",
+              "name": "Weighted packed containment",
+              "purpose": "Expose weighted nested containment through relative size."
+            }
+          ]
+        },
+        {
+          "id": "mindmap",
+          "name": "Mind map",
+          "purpose": "Organize related topics by branch and subtopic.",
+          "profiles": [
+            {
+              "id": "mindmap",
+              "name": "Mindmap",
+              "purpose": "Organize topics through branching conceptual association."
+            }
+          ]
+        },
+        {
+          "id": "structured-data-tree",
+          "name": "Structured data inspection",
+          "purpose": "Expose nested object/array structure and values.",
+          "profiles": [
+            {
+              "id": "structured-data-inspection",
+              "name": "Structured data inspection",
+              "purpose": "Expose typed property/key and array nesting of structured input."
+            }
+          ]
+        },
+        {
+          "id": "tournament",
+          "name": "Tournament bracket",
+          "purpose": "Expose progression through match ancestry and advancement.",
+          "profiles": [
+            {
+              "id": "tournament-bracket",
+              "name": "Tournament bracket",
+              "purpose": "Expose match dependencies and advancement toward a final outcome."
+            }
+          ]
+        },
+        {
+          "id": "tree",
+          "name": "Tree / Dendrogram",
+          "purpose": "Show ancestry, depth and branching.",
+          "profiles": [
+            {
+              "id": "cluster-dendrogram",
+              "name": "Cluster dendrogram",
+              "purpose": "Show rooted clustering with aligned leaves and branching topology."
+            },
+            {
+              "id": "indented-tree",
+              "name": "Indented tree",
+              "purpose": "Reveal ancestry and depth in a readable ordered outline."
+            },
+            {
+              "id": "radial-node-tree",
+              "name": "Radial node tree",
+              "purpose": "Expose rooted node/edge hierarchy in radial position."
+            },
+            {
+              "id": "tidy-tree",
+              "name": "Tidy tree",
+              "purpose": "Show rooted hierarchy as parent–child links with branching depth."
+            }
+          ]
+        },
+        {
+          "id": "work-breakdown",
+          "name": "Work breakdown",
+          "purpose": "Expose scope decomposition and nested deliverables.",
+          "profiles": [
+            {
+              "id": "work-breakdown",
+              "name": "Work breakdown",
+              "purpose": "Expose decomposition of work into deliverables and subcomponents."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "name": "Graphs & Relational Networks",
+      "purpose": "Reveal entity incidence, adjacency, connectivity, direction and quantitative flow.",
+      "relations": "Edges, endpoints, direction, weights and graph topology.",
+      "selectionBoundary": "A matched before/after record is not a graph merely because an arrow is drawn.",
+      "families": [
+        {
+          "id": "architecture",
+          "name": "Architecture / deployment",
+          "purpose": "Expose system boundaries, components, containment and connectivity at a declared abstraction level.",
+          "profiles": [
+            {
+              "id": "architecture-topology",
+              "name": "Architecture topology",
+              "purpose": "Expose connected systems and boundaries at an explicit viewpoint."
+            },
+            {
+              "id": "block-layout",
+              "name": "Block layout",
+              "purpose": "Expose block membership, adjacency and supplied links in a structured spatial layout."
+            },
+            {
+              "id": "c4-container",
+              "name": "C4 container",
+              "purpose": "Expose containers and their interfaces within a system boundary."
+            },
+            {
+              "id": "c4-deployment",
+              "name": "C4 deployment",
+              "purpose": "Expose deployment nodes, hosted components and communications."
+            },
+            {
+              "id": "c4-system-context",
+              "name": "C4 system context",
+              "purpose": "Expose system scope, external actors and dependencies."
+            },
+            {
+              "id": "deployment-topology",
+              "name": "Deployment topology",
+              "purpose": "Show artifacts and components hosted on infrastructure nodes."
+            },
+            {
+              "id": "enterprise-architecture",
+              "name": "Enterprise architecture",
+              "purpose": "Expose typed business and technology architecture dependencies."
+            }
+          ]
+        },
+        {
+          "id": "component-diagram",
+          "name": "Component interfaces",
+          "purpose": "Expose connections between components and named ports or interfaces.",
+          "profiles": [
+            {
+              "id": "component-interface",
+              "name": "Component interface",
+              "purpose": "Show component ports and provided or required interfaces."
+            },
+            {
+              "id": "record-port-network",
+              "name": "Record port network",
+              "purpose": "Expose links to specific fields or named ports in record-shaped nodes."
+            },
+            {
+              "id": "typed-component-network",
+              "name": "Typed component network",
+              "purpose": "Show typed components and connectors in a dependency network."
+            }
+          ]
+        },
+        {
+          "id": "entity-relationship",
+          "name": "Entity relationship",
+          "purpose": "Expose entity associations and cardinalities.",
+          "profiles": [
+            {
+              "id": "entity-relationship",
+              "name": "Entity relationship",
+              "purpose": "Describe entity relationships and multiplicity."
+            },
+            {
+              "id": "entity-relationship-chen",
+              "name": "Entity relationship Chen",
+              "purpose": "Describe entities, relationships and attributes using Chen notation."
+            }
+          ]
+        },
+        {
+          "id": "flow-network",
+          "name": "Weighted Flow Networks",
+          "purpose": "Show directed quantitative transfers, merging and branching on a weighted graph.",
+          "profiles": [
+            {
+              "id": "chord-flow",
+              "name": "Chord flow",
+              "purpose": "Compare directed or undirected weighted flows among entities using a circular layout."
+            },
+            {
+              "id": "prepared-sankey",
+              "name": "Prepared Sankey",
+              "purpose": "Expose the distribution, joining and branching of a measurable directed flow through a network."
+            }
+          ]
+        },
+        {
+          "id": "linked-structure",
+          "name": "Linked data structure",
+          "purpose": "Expose references and linkage among data structure objects.",
+          "profiles": [
+            {
+              "id": "linked-data-structure",
+              "name": "Linked data structure",
+              "purpose": "Trace explicit pointers or references among data objects."
+            }
+          ]
+        },
+        {
+          "id": "network",
+          "name": "Network / Arc",
+          "purpose": "Show arbitrary entity connections and directed relationships.",
+          "profiles": [
+            {
+              "id": "arc-network",
+              "name": "Arc network",
+              "purpose": "Expose relationships between entities along a fixed linear ordering."
+            },
+            {
+              "id": "circular-network",
+              "name": "Circular network",
+              "purpose": "Expose arbitrary connectivity with nodes arranged around a circle."
+            },
+            {
+              "id": "clustered-network",
+              "name": "Clustered network",
+              "purpose": "Expose graph connectivity and meaningful node groups."
+            },
+            {
+              "id": "force-network",
+              "name": "Force network",
+              "purpose": "Expose connectivity through a force-positioned graph without implying coordinate semantics."
+            },
+            {
+              "id": "network-topology",
+              "name": "Network topology",
+              "purpose": "Expose connectivity of a network independent of geographic position."
+            },
+            {
+              "id": "positioned-network",
+              "name": "Positioned network",
+              "purpose": "Expose graph links at externally supplied node positions."
+            },
+            {
+              "id": "prepared-directed-network",
+              "name": "Prepared directed network",
+              "purpose": "Show the explicitly directed transition relationships between entities."
+            },
+            {
+              "id": "radial-network",
+              "name": "Radial network",
+              "purpose": "Expose network connectivity and root-relative layout."
+            },
+            {
+              "id": "rank-constrained-network",
+              "name": "Rank constrained network",
+              "purpose": "Expose graph links under explicit rank or alignment constraints."
+            },
+            {
+              "id": "styled-network",
+              "name": "Styled network",
+              "purpose": "Expose network links with declared visual differentiation."
+            },
+            {
+              "id": "weighted-adjacency-matrix",
+              "name": "Weighted adjacency matrix",
+              "purpose": "Expose directed relational incidence and edge weights through matrix cells."
+            }
+          ]
+        },
+        {
+          "id": "requirement-graph",
+          "name": "Requirement traceability",
+          "purpose": "Expose trace, satisfaction or verification relations among typed requirements and artifacts.",
+          "profiles": [
+            {
+              "id": "requirement-traceability",
+              "name": "Requirement traceability",
+              "purpose": "Trace typed dependencies among requirements and their implementing or verifying artifacts."
+            }
+          ]
+        },
+        {
+          "id": "schematic-route",
+          "name": "Schematic routes",
+          "purpose": "Expose named or weighted connections and transfer topology without claiming geographic fidelity.",
+          "profiles": [
+            {
+              "id": "positioned-routes",
+              "name": "Positioned routes",
+              "purpose": "Show route topology or transfer points in a supplied schematic frame."
+            },
+            {
+              "id": "weighted-schematic-routes",
+              "name": "Weighted schematic routes",
+              "purpose": "Compare route magnitudes while retaining schematic connection topology."
+            }
+          ]
+        },
+        {
+          "id": "state-machine",
+          "name": "State machine",
+          "purpose": "Expose admissible transitions among states.",
+          "profiles": [
+            {
+              "id": "state-transition",
+              "name": "State transition",
+              "purpose": "Expose admissible transitions among states under supplied triggers."
+            }
+          ]
+        },
+        {
+          "id": "uml-class",
+          "name": "UML class diagram",
+          "purpose": "Expose type structure and associations among classifiers.",
+          "profiles": [
+            {
+              "id": "uml-class",
+              "name": "UML class",
+              "purpose": "Expose class members and classifier relationships."
+            }
+          ]
+        },
+        {
+          "id": "uml-object",
+          "name": "UML object diagram",
+          "purpose": "Expose concrete object instances and their links or slot values.",
+          "profiles": [
+            {
+              "id": "object-instance",
+              "name": "Object instance",
+              "purpose": "Display object instances, their slots and links."
+            }
+          ]
+        },
+        {
+          "id": "use-case",
+          "name": "Use cases",
+          "purpose": "Expose actor-goal relationships and system scope.",
+          "profiles": [
+            {
+              "id": "use-case",
+              "name": "Use case",
+              "purpose": "Expose actors, use cases, associations and system scope."
+            }
+          ]
+        },
+        {
+          "id": "version-history",
+          "name": "Version history",
+          "purpose": "Expose ancestry, branches and merges of revisions.",
+          "profiles": [
+            {
+              "id": "commit-history",
+              "name": "Commit history",
+              "purpose": "Trace revision ancestry, branches and merges."
+            }
+          ]
+        },
+        {
+          "id": "workflow",
+          "name": "Workflow / process",
+          "purpose": "Expose control, dependencies, branches and handoffs between linked steps.",
+          "profiles": [
+            {
+              "id": "agent-workflow",
+              "name": "Agent workflow",
+              "purpose": "Expose agent steps, tool/action interfaces and branching dependencies."
+            },
+            {
+              "id": "control-flow",
+              "name": "Control flow",
+              "purpose": "Trace branches, decisions and sequencing of connected activities."
+            },
+            {
+              "id": "process-chain",
+              "name": "Process chain",
+              "purpose": "Trace dependencies along a chain of process steps."
+            },
+            {
+              "id": "swimlane-process",
+              "name": "Swimlane process",
+              "purpose": "Trace activities and handoffs across named responsibility lanes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": "Places & Geography",
+      "purpose": "Expose Earth-referenced geometry, distribution, movement and associated values.",
+      "relations": "Position, region topology, proximity, geographic field and direction.",
+      "selectionBoundary": "Geographic coordinate meaning remains authoritative over planar carrier.",
+      "families": [
+        {
+          "id": "choropleth",
+          "name": "Choropleth",
+          "purpose": "Compare geography-associated region measures.",
+          "profiles": [
+            {
+              "id": "bivariate-region-choropleth",
+              "name": "Bivariate region choropleth",
+              "purpose": "Reveal combinations of two separately classified region measures in a two-dimensional color legend."
+            },
+            {
+              "id": "grid-choropleth",
+              "name": "Grid choropleth",
+              "purpose": "Compare region attributes with equal-size geographic proxy tiles."
+            },
+            {
+              "id": "region-choropleth",
+              "name": "Region choropleth",
+              "purpose": "Encode a comparable regional rate over geographic boundary geometry."
+            }
+          ]
+        },
+        {
+          "id": "geo-density",
+          "name": "Geographic Density / Hexbin",
+          "purpose": "Show spatial concentration or aggregated geographic values.",
+          "profiles": [
+            {
+              "id": "geographic-density-contours",
+              "name": "Geographic density contours",
+              "purpose": "Reveal geographic concentrations of event locations under a declared projection."
+            },
+            {
+              "id": "geographic-hexbin",
+              "name": "Geographic hexbin",
+              "purpose": "Aggregate projected geographic observations into visible spatial bins."
+            }
+          ]
+        },
+        {
+          "id": "geo-extent",
+          "name": "Geographic Extents",
+          "purpose": "Compare coordinate bounds and coverage footprints without claiming exact region boundaries.",
+          "profiles": [
+            {
+              "id": "geographic-bounding-boxes",
+              "name": "Geographic bounding boxes",
+              "purpose": "Compare approximate longitude/latitude coverage of places."
+            }
+          ]
+        },
+        {
+          "id": "geo-field",
+          "name": "Geographic Scalar Fields",
+          "purpose": "Show a scalar field referenced to the surface of the Earth.",
+          "profiles": [
+            {
+              "id": "geographic-grid-contours",
+              "name": "Geographic grid contours",
+              "purpose": "Show scalar threshold regions and transitions over a regular geographic grid."
+            },
+            {
+              "id": "geographic-grid-raster",
+              "name": "Geographic grid raster",
+              "purpose": "Show continuous sampled scalar variation over a regular geographic grid."
+            }
+          ]
+        },
+        {
+          "id": "geo-tessellation",
+          "name": "Geographic Tessellation",
+          "purpose": "Communicate nearest-site partitions under an explicit geographic or projected metric.",
+          "profiles": [
+            {
+              "id": "projected-voronoi-map",
+              "name": "Projected Voronoi map",
+              "purpose": "Show nearest-site regions under the declared display-space metric of a geographic projection."
+            }
+          ]
+        },
+        {
+          "id": "geo-vector",
+          "name": "Geographic Vector / Flow",
+          "purpose": "Show movements or directions in geographic context.",
+          "profiles": [
+            {
+              "id": "geographic-valued-route",
+              "name": "Geographic valued route",
+              "purpose": "Reveal how a scalar quantity changes along an ordered route on a map."
+            },
+            {
+              "id": "geographic-vector-arrows",
+              "name": "Geographic vector arrows",
+              "purpose": "Indicate local direction and magnitude for georeferenced vector observations."
+            }
+          ]
+        },
+        {
+          "id": "map",
+          "name": "Reference / Geometry Map",
+          "purpose": "Show geographic context and geometry without requiring a measure.",
+          "profiles": [
+            {
+              "id": "geographic-centered-distance-map",
+              "name": "Geographic centered distance map",
+              "purpose": "Reference geography to a specified center; centered metric guarantees explicit."
+            },
+            {
+              "id": "geographic-graticule-map",
+              "name": "Geographic graticule map",
+              "purpose": "Display geographic coordinate framework and reference lines."
+            },
+            {
+              "id": "geographic-land-outline",
+              "name": "Geographic land outline",
+              "purpose": "Show land surfaces/coastlines with no observation encoding."
+            },
+            {
+              "id": "geographic-locator-inset",
+              "name": "Geographic locator inset",
+              "purpose": "Relate independent geographic views by subject, context and location."
+            },
+            {
+              "id": "geographic-locator-map",
+              "name": "Geographic locator map",
+              "purpose": "Highlight selected geographic identity in contextual geography."
+            },
+            {
+              "id": "geographic-place-outline",
+              "name": "Geographic place outline",
+              "purpose": "Isolate selected geographic areal extent, all admitted disconnected components."
+            },
+            {
+              "id": "geographic-point-map",
+              "name": "Geographic point map",
+              "purpose": "Locate named places in geographic space without implying quantitative symbol magnitude."
+            },
+            {
+              "id": "geographic-route-line",
+              "name": "Geographic route line",
+              "purpose": "Trace ordered geographic waypoints with explicit geodesic segment interpretation."
+            },
+            {
+              "id": "hydrographic-reference-map",
+              "name": "Hydrographic reference map",
+              "purpose": "Portray river paths and waterbody areas as intrinsic geographic features."
+            },
+            {
+              "id": "layered-reference-map",
+              "name": "Layered reference map",
+              "purpose": "Compose selected geographic layers in an explicit extent/projection."
+            },
+            {
+              "id": "physical-reference-map",
+              "name": "Physical reference map",
+              "purpose": "Portray geographic physical classes, points and names, not a continuous terrain field."
+            },
+            {
+              "id": "political-reference-map",
+              "name": "Political reference map",
+              "purpose": "Show administrative regions and their cartographic labels and qualitative adjacency colors."
+            }
+          ]
+        },
+        {
+          "id": "symbol-map",
+          "name": "Symbol / Spike Map",
+          "purpose": "Show located observations and magnitude.",
+          "profiles": [
+            {
+              "id": "geographic-spike-map",
+              "name": "Geographic spike map",
+              "purpose": "Compare nonnegative site magnitudes by height above projected geographic anchors."
+            },
+            {
+              "id": "proportional-symbol-map",
+              "name": "Proportional symbol map",
+              "purpose": "Encode comparable site-level magnitude at geographic positions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "name": "Fields, Functions & Geometric Domains",
+      "purpose": "Expose behavior of established functions, fields and constructions in geometric domains.",
+      "relations": "Function values, isolines, vector components, metric adjacency and partitions.",
+      "selectionBoundary": "Field/function or geometric metric defines semantics rather than merely the storage of samples.",
+      "families": [
+        {
+          "id": "contour",
+          "name": "Contour",
+          "purpose": "Reveal equal-value loci and shape of a scalar field.",
+          "profiles": [
+            {
+              "id": "sampled-contours",
+              "name": "Sampled contours",
+              "purpose": "Expose equal-value boundaries of a sampled scalar field."
+            }
+          ]
+        },
+        {
+          "id": "field-raster",
+          "name": "Continuous Field Raster",
+          "purpose": "Show field variation by sampled image.",
+          "profiles": [
+            {
+              "id": "categorical-field-raster",
+              "name": "Categorical field raster",
+              "purpose": "Show the regions assigned to nominal classes on a sampled domain."
+            },
+            {
+              "id": "sampled-field-raster",
+              "name": "Sampled field raster",
+              "purpose": "Show spatial variation in a sampled continuous field as a color image."
+            }
+          ]
+        },
+        {
+          "id": "function-curve",
+          "name": "Function Curve",
+          "purpose": "Show the behavior of an established mathematical function.",
+          "profiles": [
+            {
+              "id": "sampled-function-curve",
+              "name": "Sampled function curve",
+              "purpose": "Show behavior of an explicitly identified mathematical function over a sampled one-dimensional domain."
+            }
+          ]
+        },
+        {
+          "id": "planar-path",
+          "name": "Planar paths",
+          "purpose": "Show route or path extents through supplied geometry in a planar reference frame.",
+          "profiles": [
+            {
+              "id": "planar-route-paths",
+              "name": "Planar route paths",
+              "purpose": "Trace supplied routes through a planar reference frame."
+            }
+          ]
+        },
+        {
+          "id": "planar-region",
+          "name": "Planar regions",
+          "purpose": "Show extents, adjacency and categorical or quantitative properties of supplied planar polygons.",
+          "profiles": [
+            {
+              "id": "planar-region-map",
+              "name": "Planar region map",
+              "purpose": "Locate and compare named regions in a supplied planar coordinate system."
+            }
+          ]
+        },
+        {
+          "id": "tessellation",
+          "name": "Delaunay / Voronoi",
+          "purpose": "Expose geometric adjacency or nearest-site partitioning.",
+          "profiles": [
+            {
+              "id": "delaunay-neighborhood",
+              "name": "Delaunay neighborhood",
+              "purpose": "Reveal local point adjacency defined by Delaunay triangulation."
+            },
+            {
+              "id": "group-convex-hull",
+              "name": "Group convex hull",
+              "purpose": "Compare the enclosing convex extents of samples by group."
+            },
+            {
+              "id": "planar-voronoi",
+              "name": "Planar Voronoi",
+              "purpose": "Show nearest-site regions under a declared planar distance metric."
+            }
+          ]
+        },
+        {
+          "id": "tile-map",
+          "name": "Tile maps",
+          "purpose": "Preserve selected spatial neighborhood approximately while giving regions uniform prominence.",
+          "profiles": [
+            {
+              "id": "tile-grid-map",
+              "name": "Tile grid map",
+              "purpose": "Compare region values using equally prominent schematic tiles with approximate spatial adjacency."
+            }
+          ]
+        },
+        {
+          "id": "vector-field",
+          "name": "Vector Field",
+          "purpose": "Show local directions and magnitudes over a domain.",
+          "profiles": [
+            {
+              "id": "vector-field",
+              "name": "Vector field",
+              "purpose": "Show direction and magnitude of a vector field on a sampled domain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civil-temporal-structure",
+      "name": "Civil Temporal Structure",
+      "purpose": "Expose the calendar and clock domain itself, civil units and their cycles, with optional supplied dates, values or bounded content.",
+      "relations": "Civil-date identity, succession, period inclusion, calendar and week rules, clock position and zone references.",
+      "selectionBoundary": "The domain topology is primary even without observations. Metric evolution over time and supplied task intervals remain indexed series; civil calendar anchoring is not an ordinary rectangular matrix.",
+      "families": [
+        {
+          "id": "astronomical-calendar",
+          "name": "Astronomical Calendar",
+          "purpose": "Project source-bound astronomical events onto declared civil dates and calendar tracks.",
+          "profiles": [
+            {
+              "id": "astronomy.annual-track-matrix",
+              "name": "Annual track matrix",
+              "purpose": "Twelve Gregorian month rows and six explicit astronomical tracks: lunar, orbit, IAU solar constellation, tropical, Fagan/Bradley and Lahiri solar ingress."
+            },
+            {
+              "id": "astronomy.month-event-agenda",
+              "name": "Month event agenda",
+              "purpose": "Dated monthly agenda of lunar and orbital events plus one declared solar reference; source time scale preserved."
+            }
+          ]
+        },
+        {
+          "id": "calendar-clock-grid",
+          "name": "Civil-time grid",
+          "purpose": "Expose civil hours or weekday-hour cells and assigned contents.",
+          "profiles": [
+            {
+              "id": "calendar.day-hour-grid",
+              "name": "Day hour grid",
+              "purpose": "Discrete civil hour cells with optional static content; not an elapsed axis."
+            },
+            {
+              "id": "calendar.week-hour-matrix",
+              "name": "Week hour matrix",
+              "purpose": "Discrete weekday by civil-hour cells; values or bounded glyphs, not an interval scheduler. Nominal grid or explicit separately qualified zoned variant."
+            }
+          ]
+        },
+        {
+          "id": "calendar-date",
+          "name": "Civil date",
+          "purpose": "Identify and contextualize a single civil day.",
+          "profiles": [
+            {
+              "id": "calendar.day-card",
+              "name": "Day card",
+              "purpose": "Single date as typographic card, date badge or tear-off leaf."
+            },
+            {
+              "id": "calendar.day-folio",
+              "name": "Day folio",
+              "purpose": "Large date header and bounded editorial body."
+            }
+          ]
+        },
+        {
+          "id": "calendar-period-grid",
+          "name": "Calendar period grid",
+          "purpose": "Expose civil date or coarse-unit membership and adjacency through calendar cells and repeated period panels.",
+          "profiles": [
+            {
+              "id": "calendar.continuous-week-grid",
+              "name": "Continuous week grid",
+              "purpose": "Arbitrary finite civil-date extent in consecutive week rows; no artificial breaks at month/year boundaries; month contours optional."
+            },
+            {
+              "id": "calendar.half-year",
+              "name": "Half year",
+              "purpose": "Only when the selected periodization defines half-years; no primitive required."
+            },
+            {
+              "id": "calendar.month-folio",
+              "name": "Month folio",
+              "purpose": "Day header and measured body, with coherent row heights."
+            },
+            {
+              "id": "calendar.month-grid",
+              "name": "Month grid",
+              "purpose": "Compact weekday-aligned month with explicit filler policy."
+            },
+            {
+              "id": "calendar.multi-month",
+              "name": "Multi month",
+              "purpose": "Repeated compact month grids with shared week rules and margins."
+            },
+            {
+              "id": "calendar.multi-year",
+              "name": "Multi year",
+              "purpose": "Compact comparable year panels; no daily text or badge promise."
+            },
+            {
+              "id": "calendar.period-grid",
+              "name": "Period grid",
+              "purpose": "Overview with one cell per declared coarse unit rather than individual days."
+            },
+            {
+              "id": "calendar.period-panels",
+              "name": "Period panels",
+              "purpose": "Large month, quarter or other coarse cells with independent bounded bodies."
+            },
+            {
+              "id": "calendar.quarter",
+              "name": "Quarter",
+              "purpose": "Quarter of compact month grids under explicit periodization."
+            },
+            {
+              "id": "calendar.week-grid",
+              "name": "Week grid",
+              "purpose": "Generous day cells; no hourly position or resource lanes."
+            },
+            {
+              "id": "calendar.year",
+              "name": "Year",
+              "purpose": "Compact month grids; layout adapts to admitted month count."
+            },
+            {
+              "id": "calendar.year-day-matrix",
+              "name": "Year day matrix",
+              "purpose": "Months on rows, ordinal day positions on columns; nonexistent days are padding."
+            },
+            {
+              "id": "calendar.year-week-grid",
+              "name": "Year week grid",
+              "purpose": "Continuous week-aligned daily grid; boundary weeks explicit."
+            }
+          ]
+        },
+        {
+          "id": "calendar-period-strip",
+          "name": "Calendar period strip",
+          "purpose": "Expose chronological succession of civil units without requiring observations.",
+          "profiles": [
+            {
+              "id": "calendar.month-list",
+              "name": "Month list",
+              "purpose": "Chronological day rows with bounded labels or bodies; no time axis."
+            },
+            {
+              "id": "calendar.period-strip",
+              "name": "Period strip",
+              "purpose": "One ordered sequence of days, weeks, months, quarters or years; e.g. a linear month."
+            },
+            {
+              "id": "calendar.week-strip",
+              "name": "Week strip",
+              "purpose": "Seven day positions under admitted week rules; horizontal or vertical."
+            }
+          ]
+        },
+        {
+          "id": "calendar-schedule",
+          "name": "Calendar schedule / agenda",
+          "purpose": "Place supplied appointments against civil days, times or chronological lists.",
+          "profiles": [
+            {
+              "id": "calendar.agenda-list",
+              "name": "Agenda list",
+              "purpose": "Supplied dated or timed entries; chronological text flow."
+            },
+            {
+              "id": "calendar.day-agenda",
+              "name": "Day agenda",
+              "purpose": "Supplied within-day intervals; graphic overlap lanes only."
+            },
+            {
+              "id": "calendar.multi-day-agenda",
+              "name": "Multi day agenda",
+              "purpose": "Static programme columns; finite window and pre-split cross-day facts."
+            },
+            {
+              "id": "calendar.week-timetable",
+              "name": "Week timetable",
+              "purpose": "Static dated or explicitly undated reference-week programme; never allocate slots."
+            }
+          ]
+        },
+        {
+          "id": "calendar-wheel",
+          "name": "Calendar wheel",
+          "purpose": "Expose civil-unit cycles and nested periods via angular position.",
+          "profiles": [
+            {
+              "id": "calendar.layered-year-wheel",
+              "name": "Layered year wheel",
+              "purpose": "Concentric rings of related calendar units sharing a day-proportional angle; exact nesting required, week boundary policy explicit."
+            },
+            {
+              "id": "calendar.radial-week",
+              "name": "Radial week",
+              "purpose": "Seven civil-day sectors; reserve bounded marker space."
+            },
+            {
+              "id": "calendar.radial-year",
+              "name": "Radial year",
+              "purpose": "Calendar sectors; equal units versus day-proportional angle explicitly declared."
+            }
+          ]
+        },
+        {
+          "id": "clock-cycle",
+          "name": "Day cycle",
+          "purpose": "Expose the cyclical structure of a civil day and marks/ranges.",
+          "profiles": [
+            {
+              "id": "clock.day-cycle",
+              "name": "Day cycle",
+              "purpose": "24-hour dial with supplied marks or ranges; not a timesheet or work allocator."
+            }
+          ]
+        },
+        {
+          "id": "clock-face",
+          "name": "Clock face",
+          "purpose": "Communicate a supplied civil time to its declared precision.",
+          "profiles": [
+            {
+              "id": "clock.analog",
+              "name": "Analog",
+              "purpose": "One established civil time; sector or hands depending on supplied precision."
+            },
+            {
+              "id": "clock.digital",
+              "name": "Digital",
+              "purpose": "One established time, rendered only to supplied precision."
+            }
+          ]
+        },
+        {
+          "id": "world-clock",
+          "name": "World clock",
+          "purpose": "Compare explicitly supplied labeled local times.",
+          "profiles": [
+            {
+              "id": "clock.world",
+              "name": "World",
+              "purpose": "Labelled explicitly supplied local times; no hidden conversion or live clock."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-design",
+      "name": "Colors and Design Systems",
+      "purpose": "Display Color itself, named color identities, ordered and keyed collections, color paths and explicit role-to-color assignments.",
+      "relations": "identity, ordered or keyed membership, explicit color interpolation, selected coordinate projection, role and mode assignments.",
+      "selectionBoundary": "Color is the payload, not a visual encoding of another variable. Role board is selected only when color assignment is the semantic relation.",
+      "families": [
+        {
+          "id": "color-gradient",
+          "name": "Gradient",
+          "purpose": "Present a continuous or explicitly sampled Color path.",
+          "profiles": [
+            {
+              "id": "color-gradient-bar",
+              "name": "Color gradient bar",
+              "purpose": "Display continuous declared Gradient path."
+            },
+            {
+              "id": "color-gradient-samples",
+              "name": "Color gradient samples",
+              "purpose": "Display exactly N declared samples of a Gradient."
+            }
+          ]
+        },
+        {
+          "id": "color-grid",
+          "name": "Color Grid",
+          "purpose": "Show direct color-valued matrix, not a heatmap.",
+          "profiles": [
+            {
+              "id": "direct-color-grid",
+              "name": "Direct color grid",
+              "purpose": "Show matrix of actual Color values cell-for-cell."
+            }
+          ]
+        },
+        {
+          "id": "color-hue-wheel",
+          "name": "Hue Wheel",
+          "purpose": "Expose declared hue-coordinate projection, not total color order.",
+          "profiles": [
+            {
+              "id": "color-hue-spectrum",
+              "name": "Color hue spectrum",
+              "purpose": "Expose explicit cyclic hue sweep as a strip, discrete swatches or rainbow arc; not a wavelength spectrum."
+            },
+            {
+              "id": "color-hue-wheel",
+              "name": "Color hue wheel",
+              "purpose": "Position colors by hue in declared cylindrical coordinate model; optionally radius by second coordinate."
+            }
+          ]
+        },
+        {
+          "id": "color-pair-review",
+          "name": "Color Pair Review",
+          "purpose": "Compare foreground and background pairs under a named metric and compositing context.",
+          "profiles": [
+            {
+              "id": "color-contrast-matrix",
+              "name": "Color contrast matrix",
+              "purpose": "Present foreground/background pair previews and optionally qualified contrast values under an explicit criterion."
+            }
+          ]
+        },
+        {
+          "id": "color-role-system",
+          "name": "Semantic Color System",
+          "purpose": "Expose named roles, concrete assignments and mode variations.",
+          "profiles": [
+            {
+              "id": "color-role-board",
+              "name": "Color role board",
+              "purpose": "Expose named color roles and resolved assignments in a named role schema."
+            },
+            {
+              "id": "color-theme-matrix",
+              "name": "Color theme matrix",
+              "purpose": "Compare same role across explicit modes/themes."
+            }
+          ]
+        },
+        {
+          "id": "color-table",
+          "name": "Color Table",
+          "purpose": "Expose Color plus identity and metadata.",
+          "profiles": [
+            {
+              "id": "color-table",
+              "name": "Color table",
+              "purpose": "Audit colors and textual/catalog/coordinate metadata."
+            }
+          ]
+        },
+        {
+          "id": "color-tone-scale",
+          "name": "Tone Scale",
+          "purpose": "Present explicit color family index-to-color relation.",
+          "profiles": [
+            {
+              "id": "color-tone-scale",
+              "name": "Color tone scale",
+              "purpose": "Reveal explicit tonal index-to-color mapping."
+            }
+          ]
+        },
+        {
+          "id": "color-usage",
+          "name": "Color Usage",
+          "purpose": "Present explicit design color shares or measured image-class population with distinguishable provenance.",
+          "profiles": [
+            {
+              "id": "color-proportion-strip",
+              "name": "Color proportion strip",
+              "purpose": "Display measured or prescribed color shares as length/area; color identity and share provenance explicit."
+            }
+          ]
+        },
+        {
+          "id": "color-vision-preview",
+          "name": "Color Vision Preview",
+          "purpose": "Compare a palette with explicitly modeled simulated appearance modes, not a medical assessment or accessibility certificate.",
+          "profiles": [
+            {
+              "id": "color-vision-preview",
+              "name": "Color vision preview",
+              "purpose": "Show source swatches and explicitly modeled simulation modes side-by-side."
+            }
+          ]
+        },
+        {
+          "id": "image-derived-color",
+          "name": "Image-Derived Color",
+          "purpose": "Show a bound source image alongside a finite extracted and optionally ranked/annotated palette.",
+          "profiles": [
+            {
+              "id": "image-palette",
+              "name": "Image palette",
+              "purpose": "Display a source image and extracted palette with explicit derivation and optional population annotations."
+            }
+          ]
+        },
+        {
+          "id": "palette",
+          "name": "Palette",
+          "purpose": "Present an ordered or keyed discrete collection of Colors.",
+          "profiles": [
+            {
+              "id": "color-palette",
+              "name": "Color palette",
+              "purpose": "Ordered/keyed discrete colors, not scalar-to-color mapping."
+            }
+          ]
+        },
+        {
+          "id": "swatch",
+          "name": "Swatch",
+          "purpose": "Present a single actual Color.",
+          "profiles": [
+            {
+              "id": "color-swatch",
+              "name": "Color swatch",
+              "purpose": "Single resolved Color or qualified named color reference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-design",
+      "name": "Type Design",
+      "purpose": "Display the geometry and Unicode repertoire of one exact font face.",
+      "relations": "Exact face identity (reference, SHA-256, face index) to the glyphs it maps for declared Unicode scalars.",
+      "selectionBoundary": "The face is the payload, not a label font of another diagram. Font inventories, typesetting and host document style stay outside.",
+      "families": [
+        {
+          "id": "glyph-geometry",
+          "name": "Glyph Geometry",
+          "purpose": "Show the outline and vertical metrics of one glyph of an exact face.",
+          "profiles": [
+            {
+              "id": "typography.geometry.glyph-anatomy",
+              "name": "Glyph anatomy",
+              "purpose": "One glyph of an exact face with ascender, cap height, x-height, baseline and descender guides."
+            },
+            {
+              "id": "typography.geometry.outline-points",
+              "name": "Outline points",
+              "purpose": "The curves, points and handles of one glyph outline."
+            },
+            {
+              "id": "typography.geometry.proportions",
+              "name": "Proportions",
+              "purpose": "Heights and widths of several faces against each other."
+            },
+            {
+              "id": "typography.geometry.spacing",
+              "name": "Spacing",
+              "purpose": "Advance widths, side bearings and ink bounds of a short text."
+            },
+            {
+              "id": "typography.geometry.kerning-pairs",
+              "name": "Kerning pairs",
+              "purpose": "Letter pairs with and without kerning, and the difference."
+            }
+          ]
+        },
+        {
+          "id": "glyph-repertoire",
+          "name": "Glyph Repertoire",
+          "purpose": "Show which declared Unicode scalars an exact face maps, and their outlines, in a grid.",
+          "profiles": [
+            {
+              "id": "typography.repertoire.glyph-grid",
+              "name": "Glyph grid",
+              "purpose": "Declared scalars of an exact face as independent glyph outlines in a grid, optionally with code points."
+            },
+            {
+              "id": "typography.repertoire.unicode-block",
+              "name": "Unicode block",
+              "purpose": "A Unicode block as a grid, with the characters the face maps and those it lacks."
+            },
+            {
+              "id": "typography.repertoire.emoji-atlas",
+              "name": "Emoji atlas",
+              "purpose": "A pinned set of emoji sequences as the face draws them."
+            },
+            {
+              "id": "typography.repertoire.coverage-matrix",
+              "name": "Coverage matrix",
+              "purpose": "How much of each script or character set several faces cover."
+            }
+          ]
+        },
+        {
+          "id": "type-identity",
+          "name": "Type Identity",
+          "purpose": "Introduce one exact font face by its characters.",
+          "profiles": [
+            {
+              "id": "typography.identity.font-card",
+              "name": "Font card",
+              "purpose": "One face at a glance with its name, hero glyphs and key facts."
+            },
+            {
+              "id": "typography.identity.alphabet",
+              "name": "Alphabet",
+              "purpose": "The letters of one face in reading order."
+            },
+            {
+              "id": "typography.identity.pangram",
+              "name": "Pangram",
+              "purpose": "One sentence with every letter of the alphabet in one face."
+            },
+            {
+              "id": "typography.identity.numerals",
+              "name": "Numerals",
+              "purpose": "The figures and number signs of one face."
+            }
+          ]
+        },
+        {
+          "id": "type-comparison",
+          "name": "Type Comparison",
+          "purpose": "Compare exact faces, sizes or roles with the same text.",
+          "profiles": [
+            {
+              "id": "typography.comparison.family-grid",
+              "name": "Family grid",
+              "purpose": "The same sample in several families at an equal size."
+            },
+            {
+              "id": "typography.comparison.face-grid",
+              "name": "Face grid",
+              "purpose": "The cuts of one family side by side."
+            },
+            {
+              "id": "typography.comparison.superfamily",
+              "name": "Superfamily",
+              "purpose": "The members of a superfamily with the same sample."
+            },
+            {
+              "id": "typography.comparison.waterfall",
+              "name": "Waterfall",
+              "purpose": "The same sample at increasing sizes."
+            },
+            {
+              "id": "typography.comparison.type-scale",
+              "name": "Type scale",
+              "purpose": "The roles of a type system with face, size and line height."
+            }
+          ]
+        },
+        {
+          "id": "text-shaping",
+          "name": "Text Shaping",
+          "purpose": "Show how a face shapes sequences with its features.",
+          "profiles": [
+            {
+              "id": "typography.shaping.ligatures",
+              "name": "Ligatures",
+              "purpose": "Letter sequences with and without their ligatures."
+            },
+            {
+              "id": "typography.shaping.numeral-styles",
+              "name": "Numeral styles",
+              "purpose": "The same numbers with proportional, tabular, lining and old-style figures."
+            },
+            {
+              "id": "typography.shaping.diacritics",
+              "name": "Diacritics",
+              "purpose": "Base letters with their marks, as the face positions them."
+            },
+            {
+              "id": "typography.shaping.feature-proof",
+              "name": "Feature proof",
+              "purpose": "A sample with chosen OpenType features on and off."
+            }
+          ]
+        },
+        {
+          "id": "font-variation",
+          "name": "Font Variation",
+          "purpose": "Show the design space of a variable face.",
+          "profiles": [
+            {
+              "id": "typography.variation.axis-strip",
+              "name": "Axis strip",
+              "purpose": "One sample along one axis of a variable face."
+            },
+            {
+              "id": "typography.variation.axis-matrix",
+              "name": "Axis matrix",
+              "purpose": "One sample across two axes of a variable face."
+            },
+            {
+              "id": "typography.variation.named-instances",
+              "name": "Named instances",
+              "purpose": "The named instances of a variable face with the same sample."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composition",
+      "name": "Composition",
+      "purpose": "Show labelled facts, records, states and figures as one static arrangement.",
+      "relations": "Named parts, their order and their grouping within one static composition.",
+      "selectionBoundary": "Not a chart of a dataset and not an application interface. Use a data model when the drawing encodes values by position, length or colour.",
+      "families": [
+        {
+          "id": "scalar",
+          "name": "Scalar",
+          "purpose": "Labeled scalar, domain or baseline facts.",
+          "profiles": [
+            {
+              "id": "composition.scalar-card",
+              "name": "Scalar card",
+              "purpose": "One labeled numeric scalar."
+            },
+            {
+              "id": "composition.delta-card",
+              "name": "Delta card",
+              "purpose": "A current scalar and an explicit comparable baseline."
+            },
+            {
+              "id": "composition.progress-card",
+              "name": "Progress card",
+              "purpose": "Value in an explicit increasing progress domain."
+            },
+            {
+              "id": "composition.range-card",
+              "name": "Range card",
+              "purpose": "A closed interval in an explicit domain, with optional reference marker."
+            }
+          ]
+        },
+        {
+          "id": "series",
+          "name": "Series",
+          "purpose": "Ordered observations.",
+          "profiles": [
+            {
+              "id": "composition.trend-card",
+              "name": "Trend card",
+              "purpose": "Ordered observations, no implicit interpolation or gap imputation."
+            }
+          ]
+        },
+        {
+          "id": "comparison",
+          "name": "Comparison",
+          "purpose": "Explicit comparison relationships.",
+          "profiles": [
+            {
+              "id": "composition.comparison-card",
+              "name": "Comparison card",
+              "purpose": "Exactly two explicitly labeled comparable scalars."
+            },
+            {
+              "id": "composition.side-by-side",
+              "name": "Side by side",
+              "purpose": "Exactly two labeled panels, aligned for visual comparison."
+            },
+            {
+              "id": "composition.before-after",
+              "name": "Before after",
+              "purpose": "Two caller-designated temporal states of one subject; not an inferred difference."
+            },
+            {
+              "id": "composition.scorecard",
+              "name": "Scorecard",
+              "purpose": "Ordered actual/target pairs with declared direction; no aggregate invented."
+            }
+          ]
+        },
+        {
+          "id": "record",
+          "name": "Record",
+          "purpose": "Ordered named fields or grouped record.",
+          "profiles": [
+            {
+              "id": "composition.key-value-card",
+              "name": "Key value card",
+              "purpose": "Ordered labeled fields with explicit null values."
+            },
+            {
+              "id": "composition.fact-sheet",
+              "name": "Fact sheet",
+              "purpose": "A record partitioned into named sections; no arbitrary child graphics."
+            }
+          ]
+        },
+        {
+          "id": "status",
+          "name": "Status",
+          "purpose": "Explicit static state.",
+          "profiles": [
+            {
+              "id": "composition.status-card",
+              "name": "Status card",
+              "purpose": "One explicitly supplied status, never inferred."
+            },
+            {
+              "id": "composition.checklist-card",
+              "name": "Checklist card",
+              "purpose": "Ordered distinct items with explicit states; no editable controls."
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "name": "Text",
+          "purpose": "Semantic textual content.",
+          "profiles": [
+            {
+              "id": "composition.quotation-card",
+              "name": "Quotation card",
+              "purpose": "Text quoted by the caller and optional attribution."
+            },
+            {
+              "id": "composition.definition-card",
+              "name": "Definition card",
+              "purpose": "Term and definition; optionally context."
+            },
+            {
+              "id": "composition.callout-card",
+              "name": "Callout card",
+              "purpose": "A message with explicit semantic emphasis."
+            }
+          ]
+        },
+        {
+          "id": "media",
+          "name": "Media",
+          "purpose": "Caller-bound media.",
+          "profiles": [
+            {
+              "id": "composition.figure-card",
+              "name": "Figure card",
+              "purpose": "A caller-bound image or graphic with caption; no remote fetching."
+            }
+          ]
+        },
+        {
+          "id": "collection",
+          "name": "Collection",
+          "purpose": "Ordered repeated components.",
+          "profiles": [
+            {
+              "id": "composition.metric-strip",
+              "name": "Metric strip",
+              "purpose": "Ordered same-kind labeled scalars in one unwrapped row or column."
+            },
+            {
+              "id": "composition.metric-grid",
+              "name": "Metric grid",
+              "purpose": "Ordered same-kind labeled scalars in a rectangular grid."
+            },
+            {
+              "id": "composition.card-collection",
+              "name": "Card collection",
+              "purpose": "Ordered heterogeneous local component instances (no externally rendered graphics)."
+            }
+          ]
+        },
+        {
+          "id": "editorial",
+          "name": "Editorial",
+          "purpose": "Role-defined editorial composites.",
+          "profiles": [
+            {
+              "id": "composition.fact-board",
+              "name": "Fact board",
+              "purpose": "Grouped factual record plus optional independent graphic evidence."
+            },
+            {
+              "id": "composition.executive-summary",
+              "name": "Executive summary",
+              "purpose": "Title, prioritized metrics, optional evidence and explicit conclusion."
+            },
+            {
+              "id": "composition.profile-sheet",
+              "name": "Profile sheet",
+              "purpose": "Named subject with identity metadata and optional figure and supporting panels."
+            },
+            {
+              "id": "composition.explanatory-figure",
+              "name": "Explanatory figure",
+              "purpose": "Primary graphic with explicit ordered explanatory panels and caption."
+            }
+          ]
+        },
+        {
+          "id": "multi-figure",
+          "name": "Multi-Figure",
+          "purpose": "Multiple panels or named sections.",
+          "profiles": [
+            {
+              "id": "composition.figure-grid",
+              "name": "Figure grid",
+              "purpose": "Ordered collection of caller-bound graphic panels of independent semantics."
+            },
+            {
+              "id": "composition.small-multiples",
+              "name": "Small multiples",
+              "purpose": "Repeated comparable panel declarations with exact shared profile and declared comparison contract."
+            },
+            {
+              "id": "composition.multi-panel-figure",
+              "name": "Multi panel figure",
+              "purpose": "Named ordered independently declared panels and shared caption."
+            },
+            {
+              "id": "composition.dashboard-board",
+              "name": "Dashboard board",
+              "purpose": "Static named sections carrying independent local compositions or external artifacts."
+            }
+          ]
+        },
+        {
+          "id": "authored-composition",
+          "name": "Authored Composition",
+          "purpose": "Explicit declarative graphic tree.",
+          "profiles": [
+            {
+              "id": "composition.freeform",
+              "name": "Freeform",
+              "purpose": "One fully authored static scene tree; not a data projection."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

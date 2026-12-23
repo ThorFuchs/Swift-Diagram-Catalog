@@ -1,0 +1,153 @@
+{
+  "type": "keyed-measures/dot/category-dot",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Data require a part-to-whole denominator."
+    ],
+    "purpose": "Compare category values using aligned locations without requiring bar length as an encoding.",
+    "recommendWhen": [
+      "A position encoding is clearer than filled bars.",
+      "A common quantitative scale exists."
+    ],
+    "relations": [
+      "position",
+      "category comparison",
+      "distance on scale"
+    ]
+  },
+  "constraints": [
+    "Exactly one normalized observation per category; no hidden reducer.",
+    "Same unit across categories; category order explicit."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "order": "categoryOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "pointRadius": "pointRadius",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Stable nonempty category label; also identifies the category in this normalized fixture.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable magnitude in a declared common unit.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "categoryOrder": {
+        "description": "Declared category order, used as tie order if ranking.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "unit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "categoryOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pointRadius": {
+        "default": 5,
+        "description": "Point radius in pixels.",
+        "maximum": 20,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "Research",
+        "value": 27
+      },
+      {
+        "category": "Design",
+        "value": 18
+      },
+      {
+        "category": "Delivery",
+        "value": 34
+      }
+    ],
+    "context": {
+      "categoryOrder": [
+        "Research",
+        "Design",
+        "Delivery"
+      ],
+      "unit": "count"
+    },
+    "parameters": {}
+  }
+}

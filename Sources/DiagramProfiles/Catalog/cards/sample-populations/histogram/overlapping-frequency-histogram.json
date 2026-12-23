@@ -1,0 +1,41 @@
+{
+  "type": "sample-populations/histogram/overlapping-frequency-histogram",
+  "answers": [
+    "Do two or three groups differ in position or spread?",
+    "Where do the groups overlap?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare more than three groups",
+      "instead": "sample-populations/histogram/repeated-histograms"
+    },
+    {
+      "need": "Compare groups of very different size",
+      "instead": "sample-populations/histogram/relative-frequency-histogram"
+    },
+    {
+      "need": "Show the total with its parts",
+      "instead": "sample-populations/histogram/stacked-frequency-histogram"
+    }
+  ],
+  "reading": "All groups share the same bins and start at zero. Where translucent bars overlap, both groups have values.",
+  "emphasizes": [
+    "Overlap and shift between groups"
+  ],
+  "hides": [
+    "Which colour belongs to which group where three or more overlap",
+    "The total per bin"
+  ],
+  "misuse": [
+    "Reading the overlapping bars as a stack",
+    "Using different bins per group"
+  ],
+  "related": [
+    "sample-populations/histogram/relative-frequency-histogram",
+    "sample-populations/histogram/repeated-histograms",
+    "sample-populations/histogram/stacked-frequency-histogram",
+    "sample-populations/density/overlapping-density-curves"
+  ],
+  "caption": "{group A} centres around {value}, {group B} around {value}.",
+  "example": "Reaction times with and without a warning signal."
+}

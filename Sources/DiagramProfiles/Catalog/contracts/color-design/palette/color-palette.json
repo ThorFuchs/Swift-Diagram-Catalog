@@ -1,0 +1,191 @@
+{
+  "type": "color-design/palette/color-palette",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Colours stand for values; use a heatmap or a chart."
+    ],
+    "purpose": "Show an ordered set of named colours, optionally in groups.",
+    "recommendWhen": [
+      "The colours themselves are the subject."
+    ],
+    "relations": [
+      "Row order is the palette order.",
+      "A colour belongs to at most one group."
+    ]
+  },
+  "constraints": [
+    "Either every colour has a group or none has.",
+    "groupOrder lists exactly the groups in the data.",
+    "The layout \"groups\" needs groups."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "group",
+      "order": "groupOrder",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labelFields": "labelFields",
+    "layout": "layout",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "group": {
+          "description": "Group the colour belongs to.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 512,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "groupOrder": {
+        "description": "The groups in display order; without it, the order of their first rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "name",
+          "hex"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "name",
+            "hex",
+            "rgb"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "layout": {
+        "description": "How the colours are arranged; without it, groups if the data has groups, else a strip.",
+        "enum": [
+          "strip",
+          "grid",
+          "groups"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#1F5287",
+        "group": "Brand",
+        "name": "Ocean Blue"
+      },
+      {
+        "color": "#143357",
+        "group": "Brand",
+        "name": "Deep Blue"
+      },
+      {
+        "color": "#679DCC",
+        "group": "Brand",
+        "name": "Sky"
+      },
+      {
+        "color": "#FAFAF5",
+        "group": "Neutral",
+        "name": "Paper"
+      },
+      {
+        "color": "#171F26",
+        "group": "Neutral",
+        "name": "Ink"
+      },
+      {
+        "color": "#C17B60",
+        "group": "Accents",
+        "name": "Terracotta"
+      },
+      {
+        "color": "#D9AC54",
+        "group": "Accents",
+        "name": "Golden"
+      }
+    ],
+    "context": {
+      "groupOrder": [
+        "Brand",
+        "Neutral",
+        "Accents"
+      ]
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "keyed-measures/bar/grouped-column",
+  "answers": [
+    "How do the subgroups compare within each category?",
+    "Is the same subgroup ahead everywhere?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the categories' totals",
+      "instead": "keyed-measures/bar/stacked-absolute-column"
+    },
+    {
+      "need": "Compare shares of a whole",
+      "instead": "keyed-measures/bar/stacked-proportion-column"
+    },
+    {
+      "need": "Compare more than about four subgroups",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    }
+  ],
+  "reading": "Columns that stand together belong to one category. All start at zero, so any two can be compared by height.",
+  "emphasizes": [
+    "Differences between subgroups within a category"
+  ],
+  "hides": [
+    "The total of each category",
+    "The course of one subgroup across distant categories"
+  ],
+  "misuse": [
+    "Adding a total as one more subgroup",
+    "Leaving out a missing subgroup without a mark, so that a gap looks like zero"
+  ],
+  "related": [
+    "keyed-measures/bar/stacked-absolute-column",
+    "keyed-measures/bar/vertical-category-column",
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "keyed-measures/dot/category-dot"
+  ],
+  "caption": "{subgroup A} is ahead of {subgroup B} in every {category} except {category}.",
+  "example": "Revenue per region, by direct and partner sales."
+}

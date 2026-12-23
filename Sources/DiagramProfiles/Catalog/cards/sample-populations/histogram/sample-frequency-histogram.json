@@ -1,0 +1,47 @@
+{
+  "type": "sample-populations/histogram/sample-frequency-histogram",
+  "answers": [
+    "How are the values distributed?",
+    "Where do most values lie?",
+    "Is the distribution skewed, or does it have several peaks or gaps?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare named categories",
+      "instead": "keyed-measures/bar/vertical-category-column"
+    },
+    {
+      "need": "Compare the distributions of several groups",
+      "instead": "sample-populations/histogram/overlapping-frequency-histogram"
+    },
+    {
+      "need": "Read exact values or shares below a threshold",
+      "instead": "sample-populations/histogram/empirical-cdf"
+    }
+  ],
+  "reading": "The horizontal axis is a number line cut into equal bins. A bar's height is how many values fall into its bin, and neighbouring bars belong together.",
+  "emphasizes": [
+    "The shape: peaks, skew, gaps",
+    "The range that holds most values"
+  ],
+  "hides": [
+    "Single values",
+    "How much the picture depends on the bin width",
+    "The exact median or quantiles"
+  ],
+  "misuse": [
+    "Sorting the bins by height, which destroys the number line",
+    "Choosing the bin width that shows the wanted shape",
+    "Leaving gaps between the bars, which makes ranges look like categories",
+    "Drawing a histogram of a dozen values"
+  ],
+  "related": [
+    "sample-populations/histogram/prebinned-frequency",
+    "sample-populations/histogram/relative-frequency-histogram",
+    "sample-populations/box/grouped-sample-boxplot",
+    "sample-populations/density/overlapping-density-curves",
+    "sample-populations/histogram/barcode-distribution"
+  ],
+  "caption": "Most {values} lie between {lower} and {upper}.",
+  "example": "Order amounts in steps of 20 euros."
+}

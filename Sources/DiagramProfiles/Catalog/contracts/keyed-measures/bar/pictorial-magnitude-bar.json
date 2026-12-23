@@ -1,0 +1,78 @@
+{
+  "type": "keyed-measures/bar/pictorial-magnitude-bar",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare category magnitude by the extent or repetition of pictorial marks.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Nonnegative integer counts. Each full symbol represents one unit. Cap total symbol count."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "symbol": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "symbol"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "symbol": "circle",
+      "unit": "items"
+    },
+    "data": [
+      {
+        "category": "A",
+        "value": 4
+      },
+      {
+        "category": "B",
+        "value": 6
+      }
+    ],
+    "parameters": {}
+  }
+}

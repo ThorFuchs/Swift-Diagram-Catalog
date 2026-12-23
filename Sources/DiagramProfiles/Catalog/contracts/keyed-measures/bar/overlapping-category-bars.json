@@ -1,0 +1,152 @@
+{
+  "type": "keyed-measures/bar/overlapping-category-bars",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "More groups obscure each other; grouped bars are usually preferable."
+    ],
+    "purpose": "Compare two independent non-additive group magnitudes per category through overlapping common-baseline bars.",
+    "recommendWhen": [
+      "Compare two independent non-additive group magnitudes per category through overlapping common-baseline bars."
+    ],
+    "relations": [
+      "common baseline",
+      "overlap",
+      "within-category comparison"
+    ]
+  },
+  "constraints": [
+    "One value per category/group; groups must not be interpreted as additive components.",
+    "Use a stable layer order, transparency and common baseline."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "opacity": "opacity",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Category identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "group": {
+          "description": "Independent group identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable magnitude",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "group",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "opacity": {
+        "default": 0.4,
+        "description": "opacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "A",
+        "group": "Plan",
+        "value": 5
+      },
+      {
+        "category": "A",
+        "group": "Actual",
+        "value": 7
+      },
+      {
+        "category": "B",
+        "group": "Plan",
+        "value": 8
+      },
+      {
+        "category": "B",
+        "group": "Actual",
+        "value": 3
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "opacity": 0.4
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "type": "multivariate-observations/regression/regression-interval-scatter",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Regression model assumptions or confidence interpretation are invalid."
+    ],
+    "purpose": "Compare observations with a fitted trend and the uncertainty of its expected response.",
+    "recommendWhen": [
+      "Compare observations with a fitted trend and the uncertainty of its expected response."
+    ],
+    "relations": [
+      "association",
+      "fitted relationship",
+      "estimator confidence"
+    ]
+  },
+  "constraints": [
+    "At least three independent samples with distinct predictor values, compatible units.",
+    "Confidence band concerns fitted mean under a specified model; not a prediction interval or causal result."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [
+    "confidenceLevel"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit linear model and confidence level; statistical qualification deferred.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "description": "Predictor",
+          "type": "number"
+        },
+        "y": {
+          "description": "Response",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "model": {
+        "description": "Explicit model identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "model"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "confidenceLevel": {
+        "default": 0.95,
+        "description": "confidenceLevel; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 7
+      },
+      {
+        "x": 4,
+        "y": 8
+      },
+      {
+        "x": 5,
+        "y": 7
+      }
+    ],
+    "context": {
+      "model": "ordinary least squares",
+      "xUnit": "seconds",
+      "yUnit": "score"
+    },
+    "parameters": {
+      "confidenceLevel": 0.95
+    }
+  }
+}

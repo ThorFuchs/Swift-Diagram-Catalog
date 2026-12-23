@@ -1,0 +1,134 @@
+{
+  "type": "sample-populations/dot/ordinal-strip-plot",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only one aggregate per category is available."
+    ],
+    "purpose": "Expose individual quantitative values within ordered categories.",
+    "recommendWhen": [
+      "Expose individual quantitative values within ordered categories."
+    ],
+    "relations": [
+      "position",
+      "ordinal membership",
+      "dispersion"
+    ]
+  },
+  "constraints": [
+    "One row per observation; retain repeated values.",
+    "Category order must be declared by the consumer."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "dotRadius": "dotRadius",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Ordered group",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Individual observation",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "dotRadius": {
+        "default": 3,
+        "description": "dotRadius; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "early",
+        "value": 2
+      },
+      {
+        "category": "early",
+        "value": 3
+      },
+      {
+        "category": "later",
+        "value": 5
+      },
+      {
+        "category": "later",
+        "value": 7
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "dotRadius": 3
+    }
+  }
+}

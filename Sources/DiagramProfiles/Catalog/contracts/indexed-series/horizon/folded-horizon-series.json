@@ -1,0 +1,153 @@
+{
+  "type": "indexed-series/horizon/folded-horizon-series",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Absolute values or sign crossings must be read precisely; color folding is unfamiliar."
+    ],
+    "purpose": "Compress ordered signed deviations into layered equal-width magnitude bands for compact trend comparison.",
+    "recommendWhen": [
+      "Compress ordered signed deviations into layered equal-width magnitude bands for compact trend comparison."
+    ],
+    "relations": [
+      "deviation",
+      "band color",
+      "within-band height"
+    ]
+  },
+  "constraints": [
+    "Fixed positive band width and sufficient band count cover all absolute deviations.",
+    "Negative and positive deviations use separate perceptible color families; color legend identifies folded levels."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "bandCount",
+    "bandWidth"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit illustrative band clipping; interpolate crossings before folding for a production recipe.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "Signed deviation from reference",
+          "type": "number"
+        },
+        "x": {
+          "description": "Ordered independent coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "reference": {
+        "description": "Explicit reference identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "reference"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "bandCount": {
+        "default": 3,
+        "description": "bandCount; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "integer"
+      },
+      "bandWidth": {
+        "default": 3,
+        "description": "bandWidth; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "value": -4,
+        "x": 0
+      },
+      {
+        "value": -1,
+        "x": 1
+      },
+      {
+        "value": 3,
+        "x": 2
+      },
+      {
+        "value": 7,
+        "x": 3
+      },
+      {
+        "value": 5,
+        "x": 4
+      }
+    ],
+    "context": {
+      "reference": "target deviation",
+      "unit": "score"
+    },
+    "parameters": {
+      "bandCount": 3,
+      "bandWidth": 3
+    }
+  }
+}

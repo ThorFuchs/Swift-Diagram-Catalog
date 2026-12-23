@@ -1,0 +1,166 @@
+{
+  "type": "geography/choropleth/grid-choropleth",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Actual boundary shape, geographic area or spatial distance is required."
+    ],
+    "purpose": "Compare region attributes with equal-size geographic proxy tiles.",
+    "recommendWhen": [
+      "Compare region attributes with equal-size geographic proxy tiles."
+    ],
+    "relations": [
+      "region identity",
+      "abstract relative geography",
+      "color"
+    ]
+  },
+  "constraints": [
+    "Unique tile and region; layout is schematic, not geographic distance.",
+    "Regional statistic uses a common denominator and unit."
+  ],
+  "roles": [
+    {
+      "kind": "layout",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "region",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labels": "showLabels",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller provides tile layout and joined statistic.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "description": "Grid column",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "region": {
+          "description": "Region identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "row": {
+          "description": "Grid row",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "value": {
+          "description": "Regional statistic",
+          "type": "number"
+        }
+      },
+      "required": [
+        "column",
+        "row",
+        "region",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "layout": {
+        "description": "Explicit layout identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "layout"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "showLabels; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "column": 0,
+        "region": "A",
+        "row": 0,
+        "value": 3
+      },
+      {
+        "column": 1,
+        "region": "B",
+        "row": 0,
+        "value": 5
+      },
+      {
+        "column": 1,
+        "region": "C",
+        "row": 1,
+        "value": 12
+      }
+    ],
+    "context": {
+      "layout": "schematic tile map",
+      "unit": "per 1000"
+    },
+    "parameters": {
+      "showLabels": true
+    }
+  }
+}

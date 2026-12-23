@@ -1,0 +1,146 @@
+{
+  "type": "keyed-measures/composition/radial-part-to-whole",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Precisely comparing many small shares or unrelated denominators is important."
+    ],
+    "purpose": "Compare mutually exclusive shares of one whole using angular proportion.",
+    "recommendWhen": [
+      "Compare mutually exclusive shares of one whole using angular proportion."
+    ],
+    "relations": [
+      "angle",
+      "part-to-whole",
+      "category"
+    ]
+  },
+  "constraints": [
+    "Exactly one whole; unique categories, positive total and at least two positive parts in this draft.",
+    "Angles sum to a full turn; order is explicit and zero parts omitted. Donut hole is presentation, not a second statistic."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "innerRadius": "innerRadius",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "Independent planar polygon sector composition built from numeric shares. Plot has no native pie/donut mark; runtime/geometry approximation pending.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Part identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Nonnegative additive value",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "order": {
+        "description": "Explicit order identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "order"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "innerRadius": {
+        "default": 0.35,
+        "description": "innerRadius; numeric drawing or estimator setting.",
+        "exclusiveMaximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "Support",
+        "value": 3
+      },
+      {
+        "category": "Build",
+        "value": 7
+      },
+      {
+        "category": "Research",
+        "value": 5
+      }
+    ],
+    "context": {
+      "order": "declared input order",
+      "unit": "count"
+    },
+    "parameters": {
+      "innerRadius": 0.35,
+      "showLegend": true
+    }
+  }
+}

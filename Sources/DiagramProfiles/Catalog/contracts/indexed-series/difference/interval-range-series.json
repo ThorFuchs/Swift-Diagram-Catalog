@@ -1,0 +1,77 @@
+{
+  "type": "indexed-series/difference/interval-range-series",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Show lower and upper response values along an indexed domain.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Increasing x and ordered bounds. Do not invent a center."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "unit": "ms"
+    },
+    "data": [
+      {
+        "lower": 0,
+        "upper": 3,
+        "x": 1
+      },
+      {
+        "lower": 2,
+        "upper": 4,
+        "x": 2
+      }
+    ],
+    "parameters": {}
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "type": "sample-populations/directional/directional-frequency-rose",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Nominal category shares, unequal angular sectors without correction or signed quantities are primary."
+    ],
+    "purpose": "Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical direction.",
+    "recommendWhen": [
+      "Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical direction."
+    ],
+    "relations": [
+      "physical bearing",
+      "sector area",
+      "frequency"
+    ]
+  },
+  "constraints": [
+    "Zero north, clockwise degrees, equal-width sectors partition a full circle; one row per bin.",
+    "Radius proportional to square root of count; missing sectors not zero unless explicit.",
+    "At least one positive sector weight; total zero is an unavailable distribution."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "bearing",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "weightUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller bins bearings; independently authored planar sector geometry; compass labels and area qualification pending.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "bearing": {
+          "description": "Sector center in degrees",
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "type": "number"
+        },
+        "count": {
+          "description": "Sector weight",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "bearing",
+        "count"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "bearingConvention": {
+        "description": "Declared bearingConvention",
+        "minLength": 1,
+        "type": "string"
+      },
+      "sectorWidthDeg": {
+        "description": "Declared sectorWidthDeg",
+        "minLength": 1,
+        "type": "string"
+      },
+      "weightUnit": {
+        "description": "Declared weightUnit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "bearingConvention",
+      "sectorWidthDeg",
+      "weightUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "bearing": 0,
+        "count": 9
+      },
+      {
+        "bearing": 90,
+        "count": 4
+      },
+      {
+        "bearing": 180,
+        "count": 1
+      },
+      {
+        "bearing": 270,
+        "count": 6
+      }
+    ],
+    "context": {
+      "bearingConvention": "north clockwise degrees",
+      "sectorWidthDeg": "90",
+      "weightUnit": "count"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "type": "multivariate-observations/parallel-coordinates/parallel-coordinate-profile",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Precise original units or too many intersecting profiles impair interpretation."
+    ],
+    "purpose": "Compare multivariate records by tracing their values across ordered dimension axes.",
+    "recommendWhen": [
+      "Compare multivariate records by tracing their values across ordered dimension axes."
+    ],
+    "relations": [
+      "multivariate profile",
+      "cross-axis association"
+    ]
+  },
+  "constraints": [
+    "All entities share axis order and set of dimensions.",
+    "Each normalized value has documented original-unit domain and direction."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "axis",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "entity",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "normalized",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller normalizes and expands multivariate records into axis-indexed values.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "axis": {
+          "description": "Dimension order",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "entity": {
+          "description": "Record identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "normalized": {
+          "description": "Normalized value",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "entity",
+        "axis",
+        "normalized"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "axisOrder": {
+        "description": "Explicit axisOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "normalization": {
+        "description": "Explicit normalization identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "axisOrder",
+      "normalization"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "axis": 0,
+        "entity": "A",
+        "normalized": 0.1
+      },
+      {
+        "axis": 1,
+        "entity": "A",
+        "normalized": 0.6
+      },
+      {
+        "axis": 2,
+        "entity": "A",
+        "normalized": 0.8
+      },
+      {
+        "axis": 0,
+        "entity": "B",
+        "normalized": 0.6
+      },
+      {
+        "axis": 1,
+        "entity": "B",
+        "normalized": 0.3
+      },
+      {
+        "axis": 2,
+        "entity": "B",
+        "normalized": 0.4
+      }
+    ],
+    "context": {
+      "axisOrder": "Speed,Yield,Quality",
+      "normalization": "independent declared 0–1 ranges"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

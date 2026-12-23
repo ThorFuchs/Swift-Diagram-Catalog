@@ -1,0 +1,195 @@
+{
+  "type": "geography/geo-vector/geographic-valued-route",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Direction or values cannot be inferred from unordered points."
+    ],
+    "purpose": "Reveal how a scalar quantity changes along an ordered route on a map.",
+    "recommendWhen": [
+      "Reveal how a scalar quantity changes along an ordered route on a map."
+    ],
+    "relations": [
+      "geographic path",
+      "ordered segment",
+      "scalar color"
+    ]
+  },
+  "constraints": [
+    "At least two distinct ordered waypoints per route; unique order.",
+    "Value associates with outgoing segment; terminal value retained but does not assert another segment.",
+    "Declare shortest spherical segment interpolation and missing/antimeridian policy."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "order",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "route",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Host supplies validated ordered route; Plot handles projected geodesic line and stroke segmentation.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "description": "Latitude",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "description": "Longitude",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "order": {
+          "description": "Waypoint ordinal",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "route": {
+          "description": "Route identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Scalar for outgoing segment",
+          "type": "number"
+        }
+      },
+      "required": [
+        "route",
+        "order",
+        "lon",
+        "lat",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "crs": {
+        "description": "Declared crs",
+        "minLength": 1,
+        "type": "string"
+      },
+      "projection": {
+        "description": "Declared projection",
+        "minLength": 1,
+        "type": "string"
+      },
+      "segmentPolicy": {
+        "description": "Declared segmentPolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "crs",
+      "unit",
+      "segmentPolicy",
+      "projection"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lat": 18,
+        "lon": -65,
+        "order": 0,
+        "route": "survey",
+        "value": 3
+      },
+      {
+        "lat": 31,
+        "lon": -42,
+        "order": 1,
+        "route": "survey",
+        "value": 9
+      },
+      {
+        "lat": 37,
+        "lon": -17,
+        "order": 2,
+        "route": "survey",
+        "value": 5
+      },
+      {
+        "lat": 42,
+        "lon": 4,
+        "order": 3,
+        "route": "survey",
+        "value": 5
+      }
+    ],
+    "context": {
+      "crs": "WGS84 longitude/latitude",
+      "projection": "equal-earth",
+      "segmentPolicy": "outgoing-vertex",
+      "unit": "measurement-units"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "type": "fields/function-curve/sampled-function-curve",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Samples are unrelated observations or unqualified interpolation would hide discontinuities."
+    ],
+    "purpose": "Show behavior of an explicitly identified mathematical function over a sampled one-dimensional domain.",
+    "recommendWhen": [
+      "Show behavior of an explicitly identified mathematical function over a sampled one-dimensional domain."
+    ],
+    "relations": [
+      "function value",
+      "slope",
+      "domain"
+    ]
+  },
+  "constraints": [
+    "Distinct increasing x; all values derive from the same declared function and domain/execution context.",
+    "Sampling error and discontinuities must be explicit; no arbitrary expression execution."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "valueUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "sampleSites": "showSampleSites",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies function samples; source examples are model and sampled-function inspiration, not a native function-curve API.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "Sampled function output",
+          "type": "number"
+        },
+        "x": {
+          "description": "Sampled argument",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "functionIdentity": {
+        "description": "Explicit functionIdentity identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "sampling": {
+        "description": "Explicit sampling identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "valueUnit": {
+        "description": "Explicit valueUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "functionIdentity",
+      "xUnit",
+      "valueUnit",
+      "sampling"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showSampleSites": {
+        "default": true,
+        "description": "showSampleSites; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "value": 0,
+        "x": 0
+      },
+      {
+        "value": 0.25,
+        "x": 0.5
+      },
+      {
+        "value": 1,
+        "x": 1
+      },
+      {
+        "value": 2.25,
+        "x": 1.5
+      },
+      {
+        "value": 4,
+        "x": 2
+      }
+    ],
+    "context": {
+      "functionIdentity": "square",
+      "sampling": "regular step 0.5",
+      "valueUnit": "dimensionless",
+      "xUnit": "dimensionless"
+    },
+    "parameters": {
+      "showSampleSites": true
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "type": "color-design/color-gradient/color-gradient-samples",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The continuous course matters; use a gradient bar."
+    ],
+    "purpose": "Show separate colours taken from a gradient.",
+    "recommendWhen": [
+      "A gradient is turned into a fixed number of steps."
+    ],
+    "relations": [
+      "Each sample is the gradient at one position."
+    ]
+  },
+  "constraints": [
+    "Stops are in order, and no two share a position.",
+    "The first stop is at 0 and the last at 1.",
+    "samplePositions are in increasing order."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "interpolation",
+    "sampleCount",
+    "samplePositions"
+  ],
+  "presentation": {
+    "height": "height",
+    "labelFields": "labelFields",
+    "orientation": "orientation",
+    "width": "width"
+  },
+  "derivationBoundary": "interpolation",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "position": {
+          "description": "Place of the stop, from 0 to 1.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "position",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 64,
+    "minItems": 2,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "interpolation": {
+        "default": "srgb-encoded",
+        "description": "How colours between the stops are mixed: in encoded sRGB, as SVG and CSS do, or in linear light.",
+        "enum": [
+          "srgb-encoded",
+          "srgb-linear"
+        ],
+        "type": "string"
+      },
+      "labelFields": {
+        "default": [
+          "position",
+          "hex"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "position",
+            "hex",
+            "rgb"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "orientation": {
+        "default": "horizontal",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ],
+        "type": "string"
+      },
+      "sampleCount": {
+        "default": 5,
+        "description": "Number of evenly spaced samples, both ends included. Not read when samplePositions is given.",
+        "maximum": 256,
+        "minimum": 2,
+        "type": "integer"
+      },
+      "samplePositions": {
+        "description": "The exact places to sample instead of evenly spaced ones.",
+        "items": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "maxItems": 256,
+        "minItems": 2,
+        "type": "array"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#143357",
+        "position": 0
+      },
+      {
+        "color": "#679DCC",
+        "position": 0.4
+      },
+      {
+        "color": "#A3B29A",
+        "position": 0.75
+      },
+      {
+        "color": "#D8C6AA",
+        "position": 1
+      }
+    ],
+    "parameters": {
+      "sampleCount": 7
+    }
+  }
+}

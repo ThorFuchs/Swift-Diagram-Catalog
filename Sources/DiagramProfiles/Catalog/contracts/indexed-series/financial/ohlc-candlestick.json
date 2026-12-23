@@ -1,0 +1,182 @@
+{
+  "type": "indexed-series/financial/ohlc-candlestick",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only close values are available or market-session semantics are undefined."
+    ],
+    "purpose": "Compare opening and closing values and full range per ordered trading period.",
+    "recommendWhen": [
+      "Compare opening and closing values and full range per ordered trading period."
+    ],
+    "relations": [
+      "open/close change",
+      "range",
+      "temporal order"
+    ]
+  },
+  "constraints": [
+    "One row per session, high >= max(open,close), low <= min(open,close).",
+    "Consistent quote unit and session ordering."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "close",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "high",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "low",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "open",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "candleWidthInset": "candleWidthInset",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "close": {
+          "description": "Closing quote",
+          "type": "number"
+        },
+        "high": {
+          "description": "Maximum quote",
+          "type": "number"
+        },
+        "low": {
+          "description": "Minimum quote",
+          "type": "number"
+        },
+        "open": {
+          "description": "Opening quote",
+          "type": "number"
+        },
+        "period": {
+          "description": "Ordered trading session",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "period",
+        "open",
+        "high",
+        "low",
+        "close"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "sessionOrder": {
+        "description": "Explicit sessionOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "sessionOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "candleWidthInset": {
+        "default": 8,
+        "description": "candleWidthInset; numeric drawing or estimator setting.",
+        "minimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "close": 13,
+        "high": 14,
+        "low": 9,
+        "open": 10,
+        "period": "D1"
+      },
+      {
+        "close": 11,
+        "high": 14,
+        "low": 10,
+        "open": 13,
+        "period": "D2"
+      },
+      {
+        "close": 14,
+        "high": 15,
+        "low": 10,
+        "open": 11,
+        "period": "D3"
+      }
+    ],
+    "context": {
+      "sessionOrder": "D1,D2,D3",
+      "unit": "currency units"
+    },
+    "parameters": {
+      "candleWidthInset": 8
+    }
+  }
+}

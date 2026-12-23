@@ -1,0 +1,157 @@
+{
+  "type": "keyed-measures/composition/concentric-ring-composition",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Absolute totals or exact pairwise proportions are primary."
+    ],
+    "purpose": "Compare changing composition across ordered wholes arranged in concentric annular bands.",
+    "recommendWhen": [
+      "Compare changing composition across ordered wholes arranged in concentric annular bands."
+    ],
+    "relations": [
+      "within-ring angle",
+      "ordered whole identity",
+      "part-to-whole"
+    ]
+  },
+  "constraints": [
+    "Each ring has positive total, at least two positive parts, common category order and complete membership.",
+    "Arc angle equals within-ring fraction; outer rings have larger area, which does not encode larger totals."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "ring",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit per-whole normalization and independent annular sector geometry, not built-in Plot mark.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Part identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "ring": {
+          "description": "Ordered whole identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Nonnegative part magnitude",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "ring",
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "ringOrder": {
+        "description": "Explicit ringOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "ringOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "A",
+        "ring": "Earlier",
+        "value": 2
+      },
+      {
+        "category": "B",
+        "ring": "Earlier",
+        "value": 3
+      },
+      {
+        "category": "A",
+        "ring": "Later",
+        "value": 4
+      },
+      {
+        "category": "B",
+        "ring": "Later",
+        "value": 1
+      }
+    ],
+    "context": {
+      "ringOrder": "Earlier,Later",
+      "unit": "count"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

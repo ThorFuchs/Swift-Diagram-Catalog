@@ -1,0 +1,167 @@
+{
+  "type": "sample-populations/histogram/overlapping-frequency-histogram",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "More than a few overlapping groups become difficult to read."
+    ],
+    "purpose": "Compare distribution shapes across groups on common bin boundaries.",
+    "recommendWhen": [
+      "Compare distribution shapes across groups on common bin boundaries."
+    ],
+    "relations": [
+      "bin interval",
+      "frequency",
+      "distribution overlap"
+    ]
+  },
+  "constraints": [
+    "Common fixed equal-width bins, no stacking.",
+    "Counts comparable only for equal sample sizes or explicit normalization."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "hi",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "lo",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "opacity": "opacity",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies aligned bin counts.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "Count",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "group": {
+          "description": "Sample group",
+          "minLength": 1,
+          "type": "string"
+        },
+        "hi": {
+          "description": "Bin end",
+          "type": "number"
+        },
+        "lo": {
+          "description": "Bin start",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lo",
+        "hi",
+        "group",
+        "count"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "opacity": {
+        "default": 0.4,
+        "description": "opacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "count": 4,
+        "group": "A",
+        "hi": 1,
+        "lo": 0
+      },
+      {
+        "count": 2,
+        "group": "B",
+        "hi": 1,
+        "lo": 0
+      },
+      {
+        "count": 2,
+        "group": "A",
+        "hi": 2,
+        "lo": 1
+      },
+      {
+        "count": 5,
+        "group": "B",
+        "hi": 2,
+        "lo": 1
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "opacity": 0.4
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "type": "fields/tessellation/planar-voronoi",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Spherical or travel-time distance is required."
+    ],
+    "purpose": "Show nearest-site regions under a declared planar distance metric.",
+    "recommendWhen": [
+      "Show nearest-site regions under a declared planar distance metric."
+    ],
+    "relations": [
+      "nearest-site region",
+      "geometric neighborhood",
+      "territory"
+    ]
+  },
+  "constraints": [
+    "Unique sites and fixed clip extent; Euclidean metric on comparable axes.",
+    "Cells are nearest-site regions, not administrative or observed boundaries."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "site",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "cellOpacity": "cellOpacity",
+    "height": "height",
+    "sites": "showSites",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit planar Voronoi transform; clipped to plotting frame.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "site": {
+          "description": "Unique site identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "description": "Independent quantitative value",
+          "type": "number"
+        },
+        "y": {
+          "description": "Dependent quantitative value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "site"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "metric": {
+        "description": "Explicit metric identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "metric"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "cellOpacity": {
+        "default": 0.35,
+        "description": "cellOpacity; numeric drawing or estimator setting.",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showSites": {
+        "default": true,
+        "description": "showSites; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "site": "A",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "site": "B",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "site": "C",
+        "x": 3,
+        "y": 1
+      },
+      {
+        "site": "D",
+        "x": 4,
+        "y": 3
+      }
+    ],
+    "context": {
+      "metric": "planar Euclidean",
+      "xUnit": "m",
+      "yUnit": "m"
+    },
+    "parameters": {
+      "cellOpacity": 0.35,
+      "showSites": true
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "type": "indexed-series/sequence-logo/frequency-sequence-logo",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Positions are not comparable or alignment is unknown.",
+      "Entropy or information-content heights are required; this is a frequency contract, not an information logo."
+    ],
+    "purpose": "Compare symbol distributions and identify conserved or variable positions along an ordered sequence.",
+    "recommendWhen": [
+      "A common aligned alphabet and positional distribution are meaningful.",
+      "The identity of symbols must remain legible as the quantitative carrier."
+    ],
+    "relations": [
+      "Explicit ordered position",
+      "Symbol identity carried by glyph outline",
+      "Glyph height proportional to per-position relative frequency",
+      "Per-position total normalized to one"
+    ]
+  },
+  "constraints": [
+    "Every (position, symbol) pair unique; all symbols belong to the declared alphabet.",
+    "Every position total is one within a declared numeric tolerance; missing symbol means zero, not unknown.",
+    "Positions are contiguous from indexOrigin; alignment and gap policy must be decided before normalization.",
+    "Rendered glyph heights, not areas or arbitrary font sizes, correspond to fractions; zero-height glyphs omitted.",
+    "Information content, alphabet-size correction and background models are not inferred."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "fraction",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "symbol",
+      "order": "alphabet",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies aligned frequencies; a trusted glyph geometry provider must deliver normalized outlines. The fixed illustrative code defines three original block-letter outlines only, not a general font adapter.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "position": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "symbol": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "symbol",
+        "fraction"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "alphabet": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "denominator": {
+        "const": "observed-symbols-per-position",
+        "type": "string"
+      },
+      "gapPolicy": {
+        "const": "absent-symbol-is-zero",
+        "type": "string"
+      },
+      "indexOrigin": {
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "alphabet",
+      "denominator",
+      "indexOrigin",
+      "gapPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "maximum": 1200,
+        "minimum": 120,
+        "type": "integer"
+      },
+      "width": {
+        "maximum": 1600,
+        "minimum": 240,
+        "type": "integer"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "fraction": 0.6,
+        "position": 1,
+        "symbol": "I"
+      },
+      {
+        "fraction": 0.4,
+        "position": 1,
+        "symbol": "T"
+      },
+      {
+        "fraction": 0.2,
+        "position": 2,
+        "symbol": "I"
+      },
+      {
+        "fraction": 0.8,
+        "position": 2,
+        "symbol": "L"
+      },
+      {
+        "fraction": 0.4,
+        "position": 3,
+        "symbol": "L"
+      },
+      {
+        "fraction": 0.6,
+        "position": 3,
+        "symbol": "T"
+      }
+    ],
+    "context": {
+      "alphabet": [
+        "I",
+        "L",
+        "T"
+      ],
+      "denominator": "observed-symbols-per-position",
+      "gapPolicy": "absent-symbol-is-zero",
+      "indexOrigin": 1
+    },
+    "parameters": {}
+  }
+}

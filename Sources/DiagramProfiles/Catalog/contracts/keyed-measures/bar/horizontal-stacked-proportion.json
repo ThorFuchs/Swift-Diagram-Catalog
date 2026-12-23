@@ -1,0 +1,149 @@
+{
+  "type": "keyed-measures/bar/horizontal-stacked-proportion",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Absolute total magnitude must remain visible."
+    ],
+    "purpose": "Compare the relative composition of one or more category totals regardless of their magnitude.",
+    "recommendWhen": [
+      "Compare the relative composition of one or more category totals regardless of their magnitude."
+    ],
+    "relations": [
+      "part-to-whole",
+      "normalized segment length"
+    ]
+  },
+  "constraints": [
+    "Each category has positive total; parts exhaust a disjoint whole.",
+    "Normalize separately to [0,1]; do not imply equal absolute totals."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit per-category normalization; no implicit missing part.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Whole identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "component": {
+          "description": "Disjoint part",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Nonnegative part magnitude",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "component",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "A",
+        "component": "labor",
+        "value": 6
+      },
+      {
+        "category": "A",
+        "component": "material",
+        "value": 4
+      },
+      {
+        "category": "B",
+        "component": "labor",
+        "value": 4
+      },
+      {
+        "category": "B",
+        "component": "material",
+        "value": 5
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "type": "sample-populations/hexbin/hexbin-count",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Physical-area density or map comparisons without declared projection/area correction.",
+      "Precise individual observations are the main message."
+    ],
+    "purpose": "Show spatial concentration of paired observations in a dense Cartesian scatterplot.",
+    "recommendWhen": [
+      "Overplotting obscures point density; screen-space bins are appropriate."
+    ],
+    "relations": [
+      "two-dimensional position",
+      "bin occupancy",
+      "local concentration"
+    ]
+  },
+  "constraints": [
+    "Established quantitative pairs; repeated pairs count separately.",
+    "Bin width in layout pixels, not source units; output changes with layout/scale.",
+    "Count per bin and color legend require explicit derivation policy."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [
+    "binWidth"
+  ],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit layout-space bin aggregation; resolution-dependent derived result must be qualified.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "description": "Established quantitative x coordinate.",
+          "type": "number"
+        },
+        "y": {
+          "description": "Established quantitative y coordinate.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "aggregationSpace": {
+        "const": "screen",
+        "description": "Layout-space aggregation, not source-coordinate density."
+      },
+      "xUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "aggregationSpace"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "binWidth": {
+        "default": 30,
+        "description": "Distance between neighboring hexagon centers in pixels.",
+        "maximum": 200,
+        "minimum": 2,
+        "type": "integer"
+      },
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "x": 3,
+        "y": 9
+      },
+      {
+        "x": 7,
+        "y": 13
+      },
+      {
+        "x": 9,
+        "y": 11
+      },
+      {
+        "x": 12,
+        "y": 18
+      },
+      {
+        "x": 16,
+        "y": 20
+      },
+      {
+        "x": 20,
+        "y": 25
+      },
+      {
+        "x": 7,
+        "y": 13
+      },
+      {
+        "x": 7.2,
+        "y": 13.1
+      },
+      {
+        "x": 7.1,
+        "y": 12.9
+      },
+      {
+        "x": 12,
+        "y": 18
+      }
+    ],
+    "context": {
+      "aggregationSpace": "screen",
+      "xUnit": "cm",
+      "yUnit": "kg"
+    },
+    "parameters": {
+      "binWidth": 30
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "type": "indexed-series/area/stacked-absolute-area",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The task compares independent series or signed data."
+    ],
+    "purpose": "Show changing total magnitude and additive components across an ordered independent domain.",
+    "recommendWhen": [
+      "Show changing total magnitude and additive components across an ordered independent domain."
+    ],
+    "relations": [
+      "total magnitude",
+      "component contribution",
+      "order"
+    ]
+  },
+  "constraints": [
+    "Aligned increasing coordinates and unique series/x pair.",
+    "Nonnegative, additive, disjoint components; missing cannot silently count as zero."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "series": {
+          "description": "Part identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Nonnegative value",
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "description": "Ordered coordinate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "series",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "series": "A",
+        "value": 2,
+        "x": 0
+      },
+      {
+        "series": "B",
+        "value": 3,
+        "x": 0
+      },
+      {
+        "series": "A",
+        "value": 4,
+        "x": 1
+      },
+      {
+        "series": "B",
+        "value": 2,
+        "x": 1
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

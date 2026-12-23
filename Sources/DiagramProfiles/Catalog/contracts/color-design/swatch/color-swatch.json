@@ -1,0 +1,121 @@
+{
+  "type": "color-design/swatch/color-swatch",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Several colours are compared; use a palette."
+    ],
+    "purpose": "Show one named colour with its codes.",
+    "recommendWhen": [
+      "A single colour has to be identified."
+    ],
+    "relations": [
+      "One name to one colour."
+    ]
+  },
+  "constraints": [
+    "Exactly one colour."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "chipShape": "chipShape",
+    "height": "height",
+    "labelFields": "labelFields",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour itself, as sRGB #RRGGBB. It is drawn unchanged in every theme.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "chipShape": {
+        "default": "rectangle",
+        "description": "A chip that fills the space, or a square with the texts beside it.",
+        "enum": [
+          "rectangle",
+          "square"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "default": 240,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "name",
+          "hex"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "name",
+            "hex",
+            "rgb"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#1F5287",
+        "name": "Ocean Blue"
+      }
+    ],
+    "parameters": {}
+  }
+}

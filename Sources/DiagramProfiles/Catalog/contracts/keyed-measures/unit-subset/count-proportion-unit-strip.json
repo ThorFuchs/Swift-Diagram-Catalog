@@ -1,0 +1,153 @@
+{
+  "type": "keyed-measures/unit-subset/count-proportion-unit-strip",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Very large counts or exact proportion ranking; use bars or normalized composition."
+    ],
+    "purpose": "Compare total sizes of groups and individually display the qualifying subset within each group.",
+    "recommendWhen": [
+      "Compare total sizes of groups and individually display the qualifying subset within each group."
+    ],
+    "relations": [
+      "group width proportional to total",
+      "one dot per qualifying unit",
+      "subset of group"
+    ]
+  },
+  "constraints": [
+    "Integer total and positive; 0 <= positive <= total; total positive for visible group width.",
+    "Group widths proportional to total; one dot per positive; no dots for nonqualifying units.",
+    "Dot placement purely layout (not a measured coordinate); bounded glyph budget and collision disclosure."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "positive",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "total",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Host supplies validated count/subset and bounded accessible dot placement; no random quantitative encoding.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "Category identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "positive": {
+          "description": "Qualifying count",
+          "maximum": 5000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total count",
+          "maximum": 5000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "group",
+        "total",
+        "positive"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "placement": {
+        "description": "Declared placement",
+        "minLength": 1,
+        "type": "string"
+      },
+      "subsetDefinition": {
+        "description": "Declared subsetDefinition",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Declared unit",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "subsetDefinition",
+      "placement"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "Batch A",
+        "positive": 3,
+        "total": 12
+      },
+      {
+        "group": "Batch B",
+        "positive": 5,
+        "total": 8
+      },
+      {
+        "group": "Batch C",
+        "positive": 9,
+        "total": 16
+      }
+    ],
+    "context": {
+      "placement": "deterministic illustrative layout",
+      "subsetDefinition": "qualifying units",
+      "unit": "items"
+    },
+    "parameters": {}
+  }
+}

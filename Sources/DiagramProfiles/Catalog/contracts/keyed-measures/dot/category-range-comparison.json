@@ -1,0 +1,150 @@
+{
+  "type": "keyed-measures/dot/category-range-comparison",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The endpoints represent uncertain estimates rather than separate observed measures."
+    ],
+    "purpose": "Compare multiple named measures per category and show their span without implying statistical uncertainty.",
+    "recommendWhen": [
+      "Compare multiple named measures per category and show their span without implying statistical uncertainty."
+    ],
+    "relations": [
+      "position",
+      "within-category separation",
+      "range"
+    ]
+  },
+  "constraints": [
+    "At least two unique named measures per category, common unit.",
+    "Range is min/max of displayed measures, not uncertainty or confidence."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "measure",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "dotRadius": "dotRadius",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Compared identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "measure": {
+          "description": "Measure identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Comparable value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "measure",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "dotRadius": {
+        "default": 5,
+        "description": "dotRadius; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "A",
+        "measure": "X",
+        "value": 4
+      },
+      {
+        "category": "A",
+        "measure": "Y",
+        "value": 7
+      },
+      {
+        "category": "B",
+        "measure": "X",
+        "value": 8
+      },
+      {
+        "category": "B",
+        "measure": "Y",
+        "value": 5
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "dotRadius": 5
+    }
+  }
+}

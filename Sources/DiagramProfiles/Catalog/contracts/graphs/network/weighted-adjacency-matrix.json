@@ -1,0 +1,165 @@
+{
+  "type": "graphs/network/weighted-adjacency-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Spatial graph layout or exact traversal paths matter more than incidence."
+    ],
+    "purpose": "Expose directed relational incidence and edge weights through matrix cells.",
+    "recommendWhen": [
+      "Expose directed relational incidence and edge weights through matrix cells."
+    ],
+    "relations": [
+      "incidence",
+      "direction",
+      "edge weight",
+      "matrix identity"
+    ]
+  },
+  "constraints": [
+    "Complete declared node axes, one row per ordered pair; absent edge versus unknown distinct.",
+    "Directed matrix need not be symmetric; diagonal self-edge policy declared."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labels": "showLabels",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller maps validated graph edges to complete node-pair matrix; explicit zero is no edge.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Source node identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "target": {
+          "description": "Target node identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "weight": {
+          "description": "Nonnegative edge weight",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "weight"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "nodeOrder": {
+        "description": "Explicit nodeOrder identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "selfEdgePolicy": {
+        "description": "Explicit selfEdgePolicy identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "nodeOrder",
+      "selfEdgePolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "showLabels; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "A",
+        "target": "A",
+        "weight": 0
+      },
+      {
+        "source": "A",
+        "target": "B",
+        "weight": 5
+      },
+      {
+        "source": "B",
+        "target": "A",
+        "weight": 2
+      },
+      {
+        "source": "B",
+        "target": "B",
+        "weight": 0
+      }
+    ],
+    "context": {
+      "nodeOrder": "A,B",
+      "selfEdgePolicy": "allowed",
+      "unit": "edge weight"
+    },
+    "parameters": {
+      "showLabels": true
+    }
+  }
+}

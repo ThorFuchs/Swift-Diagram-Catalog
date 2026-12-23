@@ -1,0 +1,136 @@
+{
+  "type": "indexed-series/tensor-heatmap/diverging-value-stripes",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Exact comparison or uncertainty is the main task."
+    ],
+    "purpose": "Make broad signed trends in an ordered scalar array visible using color rather than length.",
+    "recommendWhen": [
+      "Make broad signed trends in an ordered scalar array visible using color rather than length."
+    ],
+    "relations": [
+      "order",
+      "signed deviation",
+      "color"
+    ]
+  },
+  "constraints": [
+    "One observation per ordered period; fixed diverging color domain.",
+    "Zero is meaningful reference; missing data separately flagged before rendering."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "anomaly",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "anomaly": {
+          "description": "Signed value relative to zero",
+          "type": "number"
+        },
+        "period": {
+          "description": "Ordered period label",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "period",
+        "anomaly"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "reference": {
+        "description": "Explicit reference identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "reference"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "anomaly": -1.1,
+        "period": "2024"
+      },
+      {
+        "anomaly": 0.2,
+        "period": "2025"
+      },
+      {
+        "anomaly": 0.9,
+        "period": "2026"
+      }
+    ],
+    "context": {
+      "reference": "baseline",
+      "unit": "degrees"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

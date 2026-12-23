@@ -1,0 +1,165 @@
+{
+  "type": "multivariate-observations/scatter/diverging-color-scatter",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "No meaningful neutral reference exists."
+    ],
+    "purpose": "Reveal which observations lie above or below a meaningful signed reference.",
+    "recommendWhen": [
+      "Reveal which observations lie above or below a meaningful signed reference."
+    ],
+    "relations": [
+      "position",
+      "signed deviation",
+      "diverging hue"
+    ]
+  },
+  "constraints": [
+    "Deviation is expressed in a common unit relative to the reference.",
+    "Neutral center is zero."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "deviation",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "deviationUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "deviation": {
+          "description": "Signed difference from declared reference",
+          "type": "number"
+        },
+        "x": {
+          "description": "Independent quantitative value",
+          "type": "number"
+        },
+        "y": {
+          "description": "Dependent quantitative value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "deviation"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "deviationUnit": {
+        "description": "Explicit deviationUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "reference": {
+        "description": "Explicit reference identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "deviationUnit",
+      "reference"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "deviation": -2,
+        "x": 1,
+        "y": 2
+      },
+      {
+        "deviation": 1,
+        "x": 2,
+        "y": 5
+      },
+      {
+        "deviation": 0,
+        "x": 3,
+        "y": 4
+      }
+    ],
+    "context": {
+      "deviationUnit": "score",
+      "reference": "target",
+      "xUnit": "index",
+      "yUnit": "score"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "type": "indexed-series/area/faceted-area-series",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare area-encoded indexed responses across repeated subgroup panels.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Strictly increasing x per panel. Preserve shared domains and explicit baseline."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "panel": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "panel",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "baseline": {
+        "type": "number"
+      },
+      "unit": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "baseline",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "baseline": 0,
+      "unit": "items"
+    },
+    "data": [
+      {
+        "panel": "P",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "panel": "P",
+        "x": 2,
+        "y": 5
+      },
+      {
+        "panel": "Q",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "panel": "Q",
+        "x": 2,
+        "y": 4
+      }
+    ],
+    "parameters": {}
+  }
+}

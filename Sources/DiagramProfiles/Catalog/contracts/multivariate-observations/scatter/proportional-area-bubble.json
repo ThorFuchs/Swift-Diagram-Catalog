@@ -1,0 +1,171 @@
+{
+  "type": "multivariate-observations/scatter/proportional-area-bubble",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Negative size or comparing radii as direct magnitudes.",
+      "Severe occlusion masks observations."
+    ],
+    "purpose": "Show an independent nonnegative magnitude in addition to two quantitative coordinates.",
+    "recommendWhen": [
+      "Three measurement fields; area encodes independent size."
+    ],
+    "relations": [
+      "paired positions",
+      "relative symbol area",
+      "third quantitative dimension"
+    ]
+  },
+  "constraints": [
+    "Established coordinates and nonnegative size in common size unit; zero size is invisible and must be disclosed if present.",
+    "Area, not radius, is proportional to size; explicitly controlled size scale."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "size",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "sizeUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "maximumRadius": "maximumRadius",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "size": {
+          "description": "Nonnegative quantity to encode by circle area.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "description": "Established quantitative x coordinate.",
+          "type": "number"
+        },
+        "y": {
+          "description": "Established quantitative y coordinate.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "size"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "sizeUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "sizeUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maximumRadius": {
+        "default": 18,
+        "description": "Radius in pixels for the maximum observed positive size.",
+        "maximum": 80,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "size": 5,
+        "x": 3,
+        "y": 8
+      },
+      {
+        "size": 20,
+        "x": 7,
+        "y": 14
+      },
+      {
+        "size": 45,
+        "x": 11,
+        "y": 10
+      },
+      {
+        "size": 32,
+        "x": 13,
+        "y": 17
+      }
+    ],
+    "context": {
+      "sizeUnit": "count",
+      "xUnit": "cm",
+      "yUnit": "kg"
+    },
+    "parameters": {}
+  }
+}

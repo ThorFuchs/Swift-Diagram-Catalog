@@ -1,0 +1,222 @@
+{
+  "type": "color-design/image-derived-color/image-palette",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The palette was chosen by hand; use a palette."
+    ],
+    "purpose": "Show a picture with the colours found in it.",
+    "recommendWhen": [
+      "A palette is taken from a picture and has to be traceable."
+    ],
+    "relations": [
+      "Each colour comes from the pixels of the picture, with its number of pixels."
+    ]
+  },
+  "constraints": [
+    "Every row of pixels has the same length.",
+    "The region lies inside the picture."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "pixels",
+      "required": true
+    }
+  ],
+  "options": [
+    "algorithm",
+    "maxColors",
+    "minimumAlpha",
+    "region"
+  ],
+  "presentation": {
+    "aspectPolicy": "aspectPolicy",
+    "height": "height",
+    "labelFields": "labelFields",
+    "layout": "layout",
+    "population": "showPopulation",
+    "width": "width"
+  },
+  "derivationBoundary": "color-extraction",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "pixels": {
+        "description": "The decoded picture: rows of sRGB pixels as #RRGGBB, or #RRGGBBAA with opacity.",
+        "items": {
+          "items": {
+            "pattern": "^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+            "type": "string"
+          },
+          "maxItems": 1024,
+          "minItems": 1,
+          "type": "array"
+        },
+        "maxItems": 1024,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "pixels"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "algorithm": {
+        "default": "histogram",
+        "description": "Count exact colours, or join similar ones by median cut.",
+        "enum": [
+          "histogram",
+          "medianCut"
+        ],
+        "type": "string"
+      },
+      "aspectPolicy": {
+        "default": "fit",
+        "description": "Show the whole picture, or only the analysed region.",
+        "enum": [
+          "fit",
+          "analyzedCrop"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "default": 500,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "hex",
+          "population"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "hex",
+            "rgb",
+            "population",
+            "share",
+            "rank"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "layout": {
+        "default": "imageAbove",
+        "description": "Where the picture goes.",
+        "enum": [
+          "imageAbove",
+          "imageBeside"
+        ],
+        "type": "string"
+      },
+      "maxColors": {
+        "default": 5,
+        "description": "The most colours to show; a picture with fewer shows fewer.",
+        "maximum": 64,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "minimumAlpha": {
+        "default": 255,
+        "description": "Pixels below this opacity are not counted.",
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "region": {
+        "additionalProperties": false,
+        "description": "The part of the picture that is analysed, in pixels.",
+        "properties": {
+          "height": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "width": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "x": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "y": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "type": "object"
+      },
+      "showPopulation": {
+        "default": true,
+        "description": "Show how many pixels each colour has.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "pixels": [
+        [
+          "#1F5287",
+          "#1F5287",
+          "#1F5287",
+          "#1F5287",
+          "#FAFAF5",
+          "#FAFAF5"
+        ],
+        [
+          "#1F5287",
+          "#1F5287",
+          "#1F5287",
+          "#1F5287",
+          "#FAFAF5",
+          "#FAFAF5"
+        ],
+        [
+          "#C17B60",
+          "#C17B60",
+          "#A3B29A",
+          "#A3B29A",
+          "#A3B29A",
+          "#FAFAF5"
+        ],
+        [
+          "#C17B60",
+          "#C17B60",
+          "#A3B29A",
+          "#A3B29A",
+          "#A3B29A",
+          "#FAFAF5"
+        ]
+      ]
+    },
+    "parameters": {
+      "maxColors": 4
+    }
+  }
+}

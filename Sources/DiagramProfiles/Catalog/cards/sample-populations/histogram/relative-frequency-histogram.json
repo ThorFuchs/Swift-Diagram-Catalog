@@ -1,0 +1,37 @@
+{
+  "type": "sample-populations/histogram/relative-frequency-histogram",
+  "answers": [
+    "Do groups of different size have the same distribution?",
+    "Which share of each group falls into a range?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare absolute counts",
+      "instead": "sample-populations/histogram/overlapping-frequency-histogram"
+    },
+    {
+      "need": "Show how the groups add up to a total",
+      "instead": "sample-populations/histogram/stacked-frequency-histogram"
+    }
+  ],
+  "reading": "Each group's bars add up to 100 percent of that group, so heights compare shapes and not sizes.",
+  "emphasizes": [
+    "Differences in shape and position between groups"
+  ],
+  "hides": [
+    "How many values each group has",
+    "That a small group's shape is mostly chance"
+  ],
+  "misuse": [
+    "Leaving out the group sizes",
+    "Dividing by the grand total instead of each group's own"
+  ],
+  "related": [
+    "sample-populations/histogram/overlapping-frequency-histogram",
+    "sample-populations/histogram/repeated-histograms",
+    "sample-populations/density/overlapping-density-curves",
+    "sample-populations/histogram/empirical-cdf"
+  ],
+  "caption": "{share} of {group A} lie above {threshold}, compared with {share} of {group B}.",
+  "example": "Delivery times of a large and a small carrier."
+}

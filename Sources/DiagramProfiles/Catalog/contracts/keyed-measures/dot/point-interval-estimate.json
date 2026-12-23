@@ -1,0 +1,167 @@
+{
+  "type": "keyed-measures/dot/point-interval-estimate",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only raw observations are available and no interval estimator was authorized."
+    ],
+    "purpose": "Compare point estimates and their asymmetric uncertainty/range intervals across named categories.",
+    "recommendWhen": [
+      "Compare point estimates and their asymmetric uncertainty/range intervals across named categories."
+    ],
+    "relations": [
+      "position",
+      "interval extent",
+      "uncertainty"
+    ]
+  },
+  "constraints": [
+    "Lower <= estimate <= upper; all values share units.",
+    "Explicit interval meaning, e.g. confidence level, prediction interval or observed range; not inferred."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "estimate",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "dotRadius": "dotRadius",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller provides estimate and bounds plus estimator semantics.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "Stable comparison identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "estimate": {
+          "description": "Central estimate",
+          "type": "number"
+        },
+        "lower": {
+          "description": "Lower interval bound",
+          "type": "number"
+        },
+        "upper": {
+          "description": "Upper interval bound",
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "estimate",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "intervalMeaning": {
+        "description": "Explicit intervalMeaning identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "intervalMeaning"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "dotRadius": {
+        "default": 5,
+        "description": "dotRadius; numeric drawing or estimator setting.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "A",
+        "estimate": 7,
+        "lower": 5,
+        "upper": 10
+      },
+      {
+        "category": "B",
+        "estimate": 4,
+        "lower": 1,
+        "upper": 6
+      },
+      {
+        "category": "C",
+        "estimate": 9,
+        "lower": 7,
+        "upper": 12
+      }
+    ],
+    "context": {
+      "intervalMeaning": "prepared 95% confidence interval",
+      "unit": "score"
+    },
+    "parameters": {
+      "dotRadius": 5
+    }
+  }
+}

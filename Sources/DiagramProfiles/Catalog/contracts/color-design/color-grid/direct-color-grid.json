@@ -1,0 +1,213 @@
+{
+  "type": "color-design/color-grid/direct-color-grid",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The cells hold numbers; use a heatmap."
+    ],
+    "purpose": "Show colours in a grid of named rows and columns.",
+    "recommendWhen": [
+      "Colours are organised by two properties, such as hue and tone."
+    ],
+    "relations": [
+      "One colour per row and column."
+    ]
+  },
+  "constraints": [
+    "Exactly one row of data for every cell; an empty cell is a row with null.",
+    "rowOrder and columnOrder list the rows and columns of the data."
+  ],
+  "roles": [
+    {
+      "kind": "color",
+      "name": "color",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "column",
+      "order": "columnOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "row",
+      "order": "rowOrder",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labelFields": "labelFields",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "The colour of the cell, as sRGB #RRGGBB; null states that the cell is empty.",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "column": {
+          "description": "Name of the column.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the colour.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "row": {
+          "description": "Name of the row.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "row",
+        "column",
+        "color"
+      ],
+      "type": "object"
+    },
+    "maxItems": 512,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columnOrder": {
+        "description": "The columns from left to right.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 64,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "rowOrder": {
+        "description": "The rows from top to bottom.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 64,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "rowOrder",
+      "columnOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 400,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "labelFields": {
+        "default": [
+          "name"
+        ],
+        "description": "The texts beside each colour, in this order.",
+        "items": {
+          "enum": [
+            "name",
+            "hex",
+            "rgb"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "color": "#679DCC",
+        "column": "Light",
+        "name": "Sky",
+        "row": "Blue"
+      },
+      {
+        "color": "#1F5287",
+        "column": "Base",
+        "name": "Ocean Blue",
+        "row": "Blue"
+      },
+      {
+        "color": "#143357",
+        "column": "Dark",
+        "name": "Deep Blue",
+        "row": "Blue"
+      },
+      {
+        "color": "#D8C6AA",
+        "column": "Light",
+        "name": "Sand",
+        "row": "Warm"
+      },
+      {
+        "color": "#C17B60",
+        "column": "Base",
+        "name": "Terracotta",
+        "row": "Warm"
+      },
+      {
+        "color": null,
+        "column": "Dark",
+        "row": "Warm"
+      }
+    ],
+    "context": {
+      "columnOrder": [
+        "Light",
+        "Base",
+        "Dark"
+      ],
+      "rowOrder": [
+        "Blue",
+        "Warm"
+      ]
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "type": "fields/field-raster/sampled-field-raster",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Interpolation would imply nonexistent continuity; choose discrete grid heatmap instead."
+    ],
+    "purpose": "Show spatial variation in a sampled continuous field as a color image.",
+    "recommendWhen": [
+      "Show spatial variation in a sampled continuous field as a color image."
+    ],
+    "relations": [
+      "field intensity",
+      "local gradient",
+      "domain"
+    ]
+  },
+  "constraints": [
+    "Distinct sample coordinates with declared domain, grid and interpolation.",
+    "Log scale requires positive values; no implicit missing fill."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "valueUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [
+    "colorScale",
+    "interpolation"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller supplies sampled scalar field, not user expressions.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "Scalar signal",
+          "type": "number"
+        },
+        "x": {
+          "description": "Sample x",
+          "type": "number"
+        },
+        "y": {
+          "description": "Sample y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "sampling": {
+        "description": "Explicit sampling identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "valueUnit": {
+        "description": "Explicit valueUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "valueUnit",
+      "sampling"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "colorScale": {
+        "default": "linear",
+        "description": "colorScale; chosen presentation mode.",
+        "enum": [
+          "linear",
+          "log"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "interpolation": {
+        "default": "nearest",
+        "description": "interpolation; chosen presentation mode.",
+        "enum": [
+          "nearest",
+          "barycentric"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "value": 2,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "value": 4,
+        "x": 1,
+        "y": 0
+      },
+      {
+        "value": 3,
+        "x": 0,
+        "y": 1
+      },
+      {
+        "value": 9,
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "context": {
+      "sampling": "regular grid",
+      "valueUnit": "score",
+      "xUnit": "m",
+      "yUnit": "m"
+    },
+    "parameters": {
+      "colorScale": "linear",
+      "interpolation": "nearest"
+    }
+  }
+}

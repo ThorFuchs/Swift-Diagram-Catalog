@@ -1,0 +1,176 @@
+{
+  "type": "geography/geo-extent/geographic-bounding-boxes",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Exact region outline or geographic area is the task."
+    ],
+    "purpose": "Compare approximate longitude/latitude coverage of places.",
+    "recommendWhen": [
+      "Compare approximate longitude/latitude coverage of places."
+    ],
+    "relations": [
+      "coordinate extent",
+      "coverage",
+      "overlap"
+    ]
+  },
+  "constraints": [
+    "west < east and south < north; antimeridian-crossing extents must be split before rendering.",
+    "Bounds are not administrative polygons or area estimates.",
+    "Common longitude/latitude degrees and fixed projection; exact bounds derivation is supplied."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "east",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "north",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "place",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "geometry",
+      "name": "south",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "west",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Host Geo authority derives/splits bounds; Plot renders declared extent.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "east": {
+          "description": "Maximum longitude",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "north": {
+          "description": "Maximum latitude",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "place": {
+          "description": "Bound identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "south": {
+          "description": "Minimum latitude",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "west": {
+          "description": "Minimum longitude",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        }
+      },
+      "required": [
+        "place",
+        "west",
+        "south",
+        "east",
+        "north"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "antimeridianPolicy": {
+        "description": "Declared antimeridianPolicy",
+        "minLength": 1,
+        "type": "string"
+      },
+      "crs": {
+        "description": "Declared crs",
+        "minLength": 1,
+        "type": "string"
+      },
+      "projection": {
+        "description": "Declared projection",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "crs",
+      "antimeridianPolicy",
+      "projection"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "east": -20,
+        "north": 26,
+        "place": "Survey A",
+        "south": 12,
+        "west": -33
+      },
+      {
+        "east": -9,
+        "north": 34,
+        "place": "Survey B",
+        "south": 18,
+        "west": -25
+      }
+    ],
+    "context": {
+      "antimeridianPolicy": "split-before-render",
+      "crs": "WGS84 longitude/latitude",
+      "projection": "equirectangular"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "type": "sample-populations/quantile/quantile-quantile",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The task compares paired individual observations rather than distributions."
+    ],
+    "purpose": "Compare two distributions at matched quantile probabilities.",
+    "recommendWhen": [
+      "Compare two distributions at matched quantile probabilities."
+    ],
+    "relations": [
+      "quantile correspondence",
+      "departure from equality"
+    ]
+  },
+  "constraints": [
+    "Distinct probabilities strictly increasing.",
+    "Both quantiles use comparable units for equality reference."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "probability",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "equalityReference": "equalityReference",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Caller computes matched quantiles including the estimator and probabilities.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "probability": {
+          "description": "Matched probability",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "description": "Reference quantile",
+          "type": "number"
+        },
+        "y": {
+          "description": "Observed quantile",
+          "type": "number"
+        }
+      },
+      "required": [
+        "probability",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "equalityReference": {
+        "default": true,
+        "description": "equalityReference; presentation option.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "probability": 0.1,
+        "x": 1,
+        "y": 1.3
+      },
+      {
+        "probability": 0.5,
+        "x": 4,
+        "y": 3.8
+      },
+      {
+        "probability": 0.9,
+        "x": 7,
+        "y": 9
+      }
+    ],
+    "context": {
+      "unit": "declared-common-unit"
+    },
+    "parameters": {
+      "equalityReference": true
+    }
+  }
+}

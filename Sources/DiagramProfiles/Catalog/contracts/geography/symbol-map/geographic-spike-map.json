@@ -1,0 +1,154 @@
+{
+  "type": "geography/symbol-map/geographic-spike-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "True altitude, vector direction or geographically normalized rate is primary."
+    ],
+    "purpose": "Compare nonnegative site magnitudes by height above projected geographic anchors.",
+    "recommendWhen": [
+      "Compare nonnegative site magnitudes by height above projected geographic anchors."
+    ],
+    "relations": [
+      "position",
+      "screen-space length",
+      "magnitude"
+    ]
+  },
+  "constraints": [
+    "Geographic coordinate and projection explicit; magnitude uses fixed common unit.",
+    "Spike length is screen-space, not physical geographic altitude."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "lat",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "lon",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "description": "WGS84 latitude",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "lon": {
+          "description": "WGS84 longitude",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "value": {
+          "description": "Nonnegative measure",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "lon",
+        "lat",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "coordinateSystem": {
+        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "coordinateSystem",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "showLegend; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lat": 48,
+        "lon": -5,
+        "value": 3
+      },
+      {
+        "lat": 50,
+        "lon": 10,
+        "value": 12
+      },
+      {
+        "lat": 44,
+        "lon": 18,
+        "value": 7
+      }
+    ],
+    "context": {
+      "coordinateSystem": "WGS84",
+      "unit": "count"
+    },
+    "parameters": {
+      "showLegend": true
+    }
+  }
+}

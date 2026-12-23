@@ -1,0 +1,35 @@
+{
+  "type": "sample-populations/histogram/stacked-frequency-histogram",
+  "answers": [
+    "How is the whole distributed, and what does each group contribute?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the shapes of the groups",
+      "instead": "sample-populations/histogram/overlapping-frequency-histogram"
+    },
+    {
+      "need": "Compare shares within each bin",
+      "instead": "keyed-measures/bar/stacked-proportion-column"
+    }
+  ],
+  "reading": "The outline is the histogram of all values. Only the lowest group starts at zero, the others float on it.",
+  "emphasizes": [
+    "The total per bin",
+    "The groups' part in the peaks"
+  ],
+  "hides": [
+    "The shape of every group but the lowest"
+  ],
+  "misuse": [
+    "Comparing the heights of floating segments across bins",
+    "Stacking groups that share members, which counts them twice"
+  ],
+  "related": [
+    "sample-populations/histogram/sample-frequency-histogram",
+    "sample-populations/histogram/overlapping-frequency-histogram",
+    "keyed-measures/bar/stacked-absolute-column"
+  ],
+  "caption": "Most {values} above {threshold} come from {group}.",
+  "example": "Order amounts by sales channel."
+}

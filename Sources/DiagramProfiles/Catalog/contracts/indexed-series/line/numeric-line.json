@@ -1,0 +1,154 @@
+{
+  "type": "indexed-series/line/numeric-line",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Unordered categories or independent observations where connected lines mislead."
+    ],
+    "purpose": "Communicate level and trend along a meaningful numeric domain.",
+    "recommendWhen": [
+      "An ordered independent numeric domain and meaningful interpolation."
+    ],
+    "relations": [
+      "ordered position",
+      "level",
+      "rate of change"
+    ]
+  },
+  "constraints": [
+    "Strictly increasing x in input order; no duplicated x; same y unit.",
+    "Draft rejects null and missing observations; gap-enabled specimen separately qualified.",
+    "No hidden resampling; interpolation must be declared."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [
+    "curve"
+  ],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "description": "Independent numeric domain value; not row index.",
+          "type": "number"
+        },
+        "y": {
+          "description": "Established quantitative y coordinate.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "xUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "curve": {
+        "default": "linear",
+        "description": "Interpolation between established adjacent points.",
+        "enum": [
+          "linear",
+          "step"
+        ],
+        "type": "string"
+      },
+      "grid": {
+        "default": true,
+        "description": "Display value-axis grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "x": 1,
+        "y": 13
+      },
+      {
+        "x": 2,
+        "y": 17
+      },
+      {
+        "x": 3,
+        "y": 14
+      },
+      {
+        "x": 4,
+        "y": 23
+      },
+      {
+        "x": 5,
+        "y": 29
+      }
+    ],
+    "context": {
+      "xUnit": "day-index",
+      "yUnit": "count"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.month-grid",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Values per day are compared; use a calendar heatmap."
+    ],
+    "purpose": "Show one month as a grid of weeks.",
+    "recommendWhen": [
+      "Single days or ranges of a month are pointed out."
+    ],
+    "relations": [
+      "Days follow each other in the Gregorian calendar.",
+      "Rows are attached to days of the period."
+    ]
+  },
+  "constraints": [
+    "Every date exists and lies in the period; a range touches it.",
+    "A range ends on or after its first day.",
+    "All rows are of one kind: highlighted days and ranges, or marks.",
+    "A day has at most 3 marks."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "firstWeekday": "firstWeekday",
+    "height": "height",
+    "locale": "locale",
+    "mutedWeekdays": "mutedWeekdays",
+    "width": "width"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "The day, or the first day of a range.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "end": {
+          "description": "The last day of a highlighted range.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "mark": {
+          "description": "A small mark in one of three colours.",
+          "enum": [
+            "accent",
+            "warm",
+            "secondary"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "period": {
+        "description": "The month, such as 2026-12.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "period"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "firstWeekday": {
+        "description": "The first day of a displayed week; without it, the locale's.",
+        "enum": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en_GB",
+        "description": "Language and customs of names and week start.",
+        "enum": [
+          "en_US",
+          "en_GB",
+          "de_DE",
+          "fr_FR"
+        ],
+        "type": "string"
+      },
+      "mutedWeekdays": {
+        "default": [
+          "saturday",
+          "sunday"
+        ],
+        "description": "Weekdays drawn quieter.",
+        "items": {
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "date": "2026-12-16"
+      },
+      {
+        "date": "2026-12-07",
+        "end": "2026-12-09"
+      },
+      {
+        "date": "2026-12-24",
+        "end": "2026-12-26"
+      }
+    ],
+    "context": {
+      "period": "2026-12"
+    },
+    "parameters": {}
+  }
+}

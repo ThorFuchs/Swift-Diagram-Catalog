@@ -1,0 +1,140 @@
+{
+  "type": "indexed-series/line/cumulative-sum-line",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Independent observed levels must not be accumulated again."
+    ],
+    "purpose": "Show accumulated positive or negative increments from a declared starting value.",
+    "recommendWhen": [
+      "Show accumulated positive or negative increments from a declared starting value."
+    ],
+    "relations": [
+      "running total",
+      "ordered contribution",
+      "net change"
+    ]
+  },
+  "constraints": [
+    "Each step unique and ordered; all increments additive under a common unit.",
+    "A declared initial total anchors accumulation; missing increments cannot be silently ignored."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "delta",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "step",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "markers": "showMarkers",
+    "width": "width"
+  },
+  "derivationBoundary": "Explicit cumulative sum from initial value zero for this fixture.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "delta": {
+          "description": "Signed additive increment",
+          "type": "number"
+        },
+        "step": {
+          "description": "Unique ordered step",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "step",
+        "delta"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "initialTotal": {
+        "description": "Explicit initialTotal identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "unit": {
+        "description": "Explicit unit identity; not inferred from labels or values.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "initialTotal"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Plot outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showMarkers": {
+        "default": true,
+        "description": "showMarkers; presentation option.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Plot outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "delta": 5,
+        "step": 0
+      },
+      {
+        "delta": -2,
+        "step": 1
+      },
+      {
+        "delta": 6,
+        "step": 2
+      },
+      {
+        "delta": -1,
+        "step": 3
+      }
+    ],
+    "context": {
+      "initialTotal": "0",
+      "unit": "count"
+    },
+    "parameters": {
+      "showMarkers": true
+    }
+  }
+}
