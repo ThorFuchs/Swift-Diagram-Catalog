@@ -1,0 +1,44 @@
+{
+  "type": "role-structured/responsibility/responsibility-assignment-matrix",
+  "answers": [
+    "Who does the work, and who answers for it?",
+    "Who has to be asked, and who only told?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the order of the steps and the handovers",
+      "instead": "graphs/workflow/swimlane-process"
+    },
+    {
+      "need": "Show dates",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    },
+    {
+      "need": "Rate options on criteria",
+      "instead": "indexed-grids/assessment-matrix/criteria-rating-matrix"
+    }
+  ],
+  "reading": "Each row is a task, each column a role. R does the work, A answers for the result, C is asked before, I is told after. Every row has exactly one A. An empty cell means that the role takes no part.",
+  "emphasizes": [
+    "Tasks without anyone in charge",
+    "Roles that carry very much"
+  ],
+  "hides": [
+    "The order of the tasks",
+    "How much work a letter means",
+    "Whether people really work that way"
+  ],
+  "misuse": [
+    "Giving a task two people who answer for it",
+    "Handing out C and I so that nobody feels left out",
+    "Naming people instead of roles, which dates quickly"
+  ],
+  "related": [
+    "graphs/workflow/swimlane-process",
+    "role-structured/kanban/kanban-workflow",
+    "indexed-series/timeline/gantt-task-schedule",
+    "indexed-grids/assessment-matrix/criteria-rating-matrix"
+  ],
+  "caption": "{role} answers for {number} of {number} tasks, among them {task}.",
+  "example": "Tasks and roles for organizing a conference."
+}

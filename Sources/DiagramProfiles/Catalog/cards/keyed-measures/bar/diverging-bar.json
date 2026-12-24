@@ -16,6 +16,10 @@
     {
       "need": "Show how contributions add up to a total",
       "instead": "indexed-series/waterfall/waterfall-contributions"
+    },
+    {
+      "need": "Show how far each assumption moves a result",
+      "instead": "keyed-measures/bar/sensitivity-tornado"
     }
   ],
   "reading": "The line in the middle is zero, the reference. Bars to one side are above it, bars to the other below. Length is the distance.",
@@ -36,7 +40,8 @@
     "keyed-measures/bar/diverging-stacked-bar",
     "keyed-measures/bar/horizontal-ranked-bar",
     "indexed-series/waterfall/waterfall-contributions",
-    "keyed-measures/dot/category-change-arrow"
+    "keyed-measures/dot/category-change-arrow",
+    "keyed-measures/bar/sensitivity-tornado"
   ],
   "caption": "{category} is furthest above {reference}, {category} furthest below.",
   "example": "Change in rent per district against the city average."

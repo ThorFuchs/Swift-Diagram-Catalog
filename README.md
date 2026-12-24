@@ -6,10 +6,10 @@ What every diagram type says, which data it takes, and what has to be computed f
 
 | | Types |
 |---|---:|
-| Taxonomy: `model/family/profile` | 348 |
-| Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 200 |
-| Preparation: what has to be computed from raw rows | 170 |
-| Card: what the diagram says and what it is not for | 348 |
+| Taxonomy: `model/family/profile` | 352 |
+| Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 204 |
+| Preparation: what has to be computed from raw rows | 174 |
+| Card: what the diagram says and what it is not for | 352 |
 
 ## Same bars, different diagrams
 
@@ -67,9 +67,17 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 
 The engine and Chart Graphics still edit their contracts themselves. `Tools/import_contracts.py` brings their changes over; [`Tools/imported.json`](Tools/imported.json) names the revisions. It stops if the two packages contradict each other. Cards and preparations are written here.
 
+A new type can also start here. Its contract then names `Swift-Diagram-Catalog` as its `origin`, and the import leaves it alone. If the engine adds the same type later, the import stops until one of the two is gone. So far there are four:
+
+- `graphs/workflow/process-cycle`
+- `indexed-grids/assessment-matrix/criteria-rating-matrix`
+- `keyed-measures/bar/sensitivity-tornado`
+- `role-structured/responsibility/responsibility-assignment-matrix`
+
 ## Known gaps
 
 - 148 types have no contract.
+- No package draws the four types that started here yet.
 - The contracts still carry the engine's `recommendWhen` and `avoidWhen`. For people who choose a diagram, the card counts.
 - The 30 contracts that exist only in Chart Graphics have no preparation and no roles.
 - Preparations were assigned by reading the contracts. Of the operations they name, Swift-Pivot has `bin`, `count`, `share`, `cumulative`, `rank`, `difference`, `date-part`, `sort`, `complete` and `group` so far. `unpivot`, `pivot`, `normalize`, `allocate`, `ratio`, `sequence`, `window` and all statistical ones are missing.

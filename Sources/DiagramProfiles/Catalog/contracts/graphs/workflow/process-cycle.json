@@ -1,0 +1,150 @@
+{
+  "type": "graphs/workflow/process-cycle",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The process has an end.",
+      "The steps branch.",
+      "Recurring measurements are to be compared."
+    ],
+    "purpose": "Show steps that follow each other and start over after the last one.",
+    "recommendWhen": [
+      "The last step really leads back to the first."
+    ],
+    "relations": [
+      "cyclic order of steps",
+      "return from the last step to the first"
+    ]
+  },
+  "constraints": [
+    "Exactly one record per step, and stepOrder lists every step once.",
+    "Each step leads to the next in stepOrder, the last one to the first.",
+    "The first step is only where reading starts.",
+    "Equal angles carry no meaning, neither duration nor weight."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "step",
+      "order": "stepOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "transition",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "None; the renderer places the steps on the circle.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "description": "Name of the step.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "transition": {
+          "description": "What leads from this step to the next.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "stepOrder": {
+        "description": "Steps in their order, beginning where reading starts.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "stepOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "clockwise",
+        "description": "Direction in which the steps are drawn.",
+        "enum": [
+          "clockwise",
+          "counterclockwise"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "default": 360,
+        "description": "Outer height in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in pixels.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "step": "Evaporation",
+        "transition": "vapour rises and cools"
+      },
+      {
+        "step": "Condensation",
+        "transition": "droplets grow heavy"
+      },
+      {
+        "step": "Precipitation",
+        "transition": "water flows downhill"
+      },
+      {
+        "step": "Runoff",
+        "transition": "rivers reach the sea"
+      }
+    ],
+    "context": {
+      "stepOrder": [
+        "Evaporation",
+        "Condensation",
+        "Precipitation",
+        "Runoff"
+      ]
+    },
+    "parameters": {
+      "direction": "clockwise"
+    }
+  }
+}

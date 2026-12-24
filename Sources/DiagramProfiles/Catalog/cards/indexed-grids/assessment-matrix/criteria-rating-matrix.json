@@ -1,0 +1,45 @@
+{
+  "type": "indexed-grids/assessment-matrix/criteria-rating-matrix",
+  "answers": [
+    "Which option does well on which criterion?",
+    "Where does an otherwise good option fall short?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare measured values",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    },
+    {
+      "need": "Read exact numbers",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Show who is responsible for what",
+      "instead": "role-structured/responsibility/responsibility-assignment-matrix"
+    }
+  ],
+  "reading": "Each row is an option, each column a criterion. The symbol shows the step reached on the scale in the legend. An empty cell was not assessed, which is not the lowest step.",
+  "emphasizes": [
+    "Strengths and weaknesses of each option",
+    "Criteria on which all options do badly"
+  ],
+  "hides": [
+    "Who judged, and on what grounds",
+    "How far apart two steps are",
+    "That some criteria matter more than others"
+  ],
+  "misuse": [
+    "Averaging the steps into a total",
+    "Leaving out the criterion on which the favourite fails",
+    "Telling the steps apart by red and green alone",
+    "Rating without saying what a step requires"
+  ],
+  "related": [
+    "indexed-grids/indexed-table/typed-data-table",
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "indexed-grids/scatter/ordinal-bubble-matrix",
+    "multivariate-observations/radar/radar-profile"
+  ],
+  "caption": "{option} meets {number} of {number} criteria fully but falls short on {criterion}.",
+  "example": "Three ways to travel to a conference, rated on time, emissions and luggage."
+}

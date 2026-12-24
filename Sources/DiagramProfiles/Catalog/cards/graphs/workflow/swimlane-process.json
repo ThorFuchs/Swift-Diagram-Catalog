@@ -16,6 +16,10 @@
     {
       "need": "Show dates",
       "instead": "indexed-series/timeline/gantt-task-schedule"
+    },
+    {
+      "need": "Show who decides and who is only asked or told",
+      "instead": "role-structured/responsibility/responsibility-assignment-matrix"
     }
   ],
   "reading": "Every lane is a person, team or system. A step lies in the lane of whoever does it. An arrow across a lane is a handover.",
@@ -36,7 +40,8 @@
     "graphs/workflow/control-flow",
     "role-structured/sequence/sequence-interaction",
     "role-structured/journey/user-journey",
-    "role-structured/kanban/kanban-workflow"
+    "role-structured/kanban/kanban-workflow",
+    "role-structured/responsibility/responsibility-assignment-matrix"
   ],
   "caption": "Between {step} and {step}, the case changes hands {number} times.",
   "example": "Approving a travel request."
