@@ -1,44 +1,88 @@
 {
   "type": "sample-populations/estimate-interval/forest-effect-interval",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare effect estimates and stated uncertainty intervals against a no-effect reference.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "The studies measured different things."
+    ],
+    "purpose": "Compare the effects that several studies found with no effect.",
+    "recommendWhen": [
+      "Several studies measured the same effect."
+    ],
+    "relations": [
+      "One row is one group with its estimate.",
+      "The interval, its kind and its level are supplied; none is computed."
+    ]
   },
   "constraints": [
-    "Require lower <= estimate <= upper. Preserve interval type and level. Never infer uncertainty."
+    "A group occurs once.",
+    "The estimate lies within its interval."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "estimate",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "groupID",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "estimate": {
+          "description": "The estimated value.",
           "type": "number"
         },
         "groupID": {
-          "type": "number"
+          "description": "The number of the group; it is labelled with it.",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
         },
         "lower": {
+          "description": "The lower end of its interval.",
           "type": "number"
         },
         "upper": {
+          "description": "The upper end of its interval.",
           "type": "number"
         }
       },
       "required": [
         "groupID",
-        "lower",
         "estimate",
+        "lower",
         "upper"
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -46,25 +90,35 @@
     "additionalProperties": false,
     "properties": {
       "interval": {
+        "description": "What the interval is, such as confidence or prediction.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "level": {
+        "description": "The level of the interval as a share, such as 0.95.",
+        "exclusiveMaximum": 1,
+        "exclusiveMinimum": 0,
         "type": "number"
       },
       "reference": {
+        "description": "The value of the line to compare with.",
         "type": "number"
       },
       "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
       "interval",
       "level",
-      "unit",
-      "reference"
+      "reference",
+      "unit"
     ],
     "type": "object"
   },
@@ -74,26 +128,44 @@
     "type": "object"
   },
   "example": {
+    "data": [
+      {
+        "estimate": -2.1,
+        "groupID": 1,
+        "lower": -4.0,
+        "upper": -0.2
+      },
+      {
+        "estimate": -0.8,
+        "groupID": 2,
+        "lower": -2.9,
+        "upper": 1.3
+      },
+      {
+        "estimate": -3.4,
+        "groupID": 3,
+        "lower": -5.1,
+        "upper": -1.7
+      },
+      {
+        "estimate": 0.6,
+        "groupID": 4,
+        "lower": -1.8,
+        "upper": 3.0
+      },
+      {
+        "estimate": -1.6,
+        "groupID": 5,
+        "lower": -2.5,
+        "upper": -0.7
+      }
+    ],
     "context": {
       "interval": "confidence",
       "level": 0.95,
       "reference": 0,
-      "unit": "ms"
+      "unit": "change of blood pressure in mmHg"
     },
-    "data": [
-      {
-        "estimate": 2,
-        "groupID": 1,
-        "lower": 1,
-        "upper": 3
-      },
-      {
-        "estimate": 4,
-        "groupID": 2,
-        "lower": 2,
-        "upper": 5
-      }
-    ],
     "parameters": {}
   }
 }

@@ -11,14 +11,13 @@
       "Compare observations with a fitted trend and the uncertainty of its expected response."
     ],
     "relations": [
-      "association",
-      "fitted relationship",
-      "estimator confidence"
+      "One row is one observation; equal ones count separately.",
+      "The line is an ordinary least squares fit; the band is about the mean, not about single observations.",
+      "The line describes an association, not a cause."
     ]
   },
   "constraints": [
-    "At least three independent samples with distinct predictor values, compatible units.",
-    "Confidence band concerns fitted mean under a specified model; not a prediction interval or causal result."
+    "At least three observations have at least two different values of x."
   ],
   "roles": [
     {
@@ -40,20 +39,21 @@
     "confidenceLevel"
   ],
   "presentation": {
+    "grid": "grid",
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Explicit linear model and confidence level; statistical qualification deferred.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "x": {
-          "description": "Predictor",
+          "description": "The horizontal position.",
           "type": "number"
         },
         "y": {
-          "description": "Response",
+          "description": "The vertical position.",
           "type": "number"
         }
       },
@@ -69,26 +69,20 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "model": {
-        "description": "Explicit model identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
         "minLength": 1,
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
         "minLength": 1,
         "type": "string"
       }
     },
     "required": [
       "xUnit",
-      "yUnit",
-      "model"
+      "yUnit"
     ],
     "type": "object"
   },
@@ -97,21 +91,26 @@
     "properties": {
       "confidenceLevel": {
         "default": 0.95,
-        "description": "confidenceLevel; numeric drawing or estimator setting.",
-        "maximum": 1,
-        "minimum": 0,
+        "description": "The confidence of the band around the line.",
+        "exclusiveMaximum": 1,
+        "exclusiveMinimum": 0,
         "type": "number"
+      },
+      "grid": {
+        "default": true,
+        "description": "Draw grid lines.",
+        "type": "boolean"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -122,37 +121,126 @@
   "example": {
     "data": [
       {
-        "x": 0,
-        "y": 2
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
         "x": 2,
-        "y": 3
+        "y": 21.3
       },
       {
         "x": 3,
-        "y": 7
+        "y": 29.7
       },
       {
         "x": 4,
-        "y": 8
+        "y": 21.3
       },
       {
         "x": 5,
-        "y": 7
+        "y": 32.3
+      },
+      {
+        "x": 6,
+        "y": 25.2
+      },
+      {
+        "x": 7,
+        "y": 31.1
+      },
+      {
+        "x": 8,
+        "y": 53.3
+      },
+      {
+        "x": 9,
+        "y": 34.9
+      },
+      {
+        "x": 10,
+        "y": 28.6
+      },
+      {
+        "x": 11,
+        "y": 39.2
+      },
+      {
+        "x": 12,
+        "y": 29.7
+      },
+      {
+        "x": 13,
+        "y": 32.0
+      },
+      {
+        "x": 14,
+        "y": 49.0
+      },
+      {
+        "x": 15,
+        "y": 33.1
+      },
+      {
+        "x": 16,
+        "y": 43.5
+      },
+      {
+        "x": 17,
+        "y": 48.7
+      },
+      {
+        "x": 18,
+        "y": 44.6
+      },
+      {
+        "x": 19,
+        "y": 55.6
+      },
+      {
+        "x": 20,
+        "y": 54.7
+      },
+      {
+        "x": 21,
+        "y": 45.7
+      },
+      {
+        "x": 22,
+        "y": 54.1
+      },
+      {
+        "x": 23,
+        "y": 55.1
+      },
+      {
+        "x": 24,
+        "y": 69.2
+      },
+      {
+        "x": 25,
+        "y": 71.5
+      },
+      {
+        "x": 26,
+        "y": 57.2
+      },
+      {
+        "x": 27,
+        "y": 73.5
+      },
+      {
+        "x": 28,
+        "y": 75.0
+      },
+      {
+        "x": 29,
+        "y": 72.0
+      },
+      {
+        "x": 30,
+        "y": 76.0
       }
     ],
     "context": {
-      "model": "ordinary least squares",
-      "xUnit": "seconds",
-      "yUnit": "score"
+      "xUnit": "temperature in °C",
+      "yUnit": "ice creams sold"
     },
-    "parameters": {
-      "confidenceLevel": 0.95
-    }
+    "parameters": {}
   }
 }

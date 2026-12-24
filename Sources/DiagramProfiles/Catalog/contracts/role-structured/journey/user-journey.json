@@ -1,0 +1,143 @@
+{
+  "type": "role-structured/journey/user-journey",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Decisions between steps matter; use a control flow."
+    ],
+    "purpose": "Show how people experience the steps of something they do.",
+    "recommendWhen": [
+      "The good and bad moments of an experience are compared."
+    ],
+    "relations": [
+      "One row is one step.",
+      "The score says how good the step felt, from 1 to 5."
+    ]
+  },
+  "constraints": [
+    "The steps of a section follow one another.",
+    "A section has each step once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "actors",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "score",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "section",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "step",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "actors": {
+          "description": "Who takes part in the step.",
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]+$",
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "score": {
+          "description": "How it felt, from 1 (bad) to 5 (good).",
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "section": {
+          "description": "The part of the journey the step belongs to.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "step": {
+          "description": "What people do.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "step",
+        "score"
+      ],
+      "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "actors": [
+          "Visitor"
+        ],
+        "score": 2,
+        "section": "Arrive",
+        "step": "Find the entrance"
+      },
+      {
+        "actors": [
+          "Visitor",
+          "Librarian"
+        ],
+        "score": 4,
+        "section": "Arrive",
+        "step": "Get a library card"
+      },
+      {
+        "actors": [
+          "Visitor"
+        ],
+        "score": 5,
+        "section": "Borrow",
+        "step": "Pick two novels"
+      },
+      {
+        "actors": [
+          "Visitor"
+        ],
+        "score": 3,
+        "section": "Borrow",
+        "step": "Check out"
+      }
+    ],
+    "parameters": {}
+  }
+}

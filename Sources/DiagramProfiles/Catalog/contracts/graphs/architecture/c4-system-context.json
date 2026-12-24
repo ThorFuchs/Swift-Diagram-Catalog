@@ -1,0 +1,193 @@
+{
+  "type": "graphs/architecture/c4-system-context",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The parts of the system matter; use its containers."
+    ],
+    "purpose": "Show a system, who uses it and which other systems it needs.",
+    "recommendWhen": [
+      "The surroundings of a system are explained to everyone."
+    ],
+    "relations": [
+      "One row is one relation between people and systems."
+    ]
+  },
+  "constraints": [
+    "Each relation appears once.",
+    "elements lists each one once, and every source and target.",
+    "There is at least one system that is not external."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "technology",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What for.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "source": {
+          "description": "Who or what uses the other.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "What is used.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "technology": {
+          "description": "How, such as HTTPS.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "label"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "elements": {
+        "description": "Everything in the drawing, in order.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "description": {
+              "description": "What it does.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "element": {
+              "description": "Its name, as the rows use it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "kind": {
+              "description": "A person or a system; external ones are outside the own organization.",
+              "enum": [
+                "person",
+                "system",
+                "externalPerson",
+                "externalSystem"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "element",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "elements"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "Books a slot",
+        "source": "Cyclist",
+        "target": "Booking site"
+      },
+      {
+        "label": "Plans the day",
+        "source": "Mechanic",
+        "target": "Booking site"
+      },
+      {
+        "label": "Sends a reminder",
+        "source": "Booking site",
+        "target": "Text messages",
+        "technology": "SMS"
+      }
+    ],
+    "context": {
+      "elements": [
+        {
+          "description": "Has a broken bike",
+          "element": "Cyclist",
+          "kind": "person"
+        },
+        {
+          "description": "Repairs bikes",
+          "element": "Mechanic",
+          "kind": "person"
+        },
+        {
+          "description": "Shows free slots",
+          "element": "Booking site",
+          "kind": "system"
+        },
+        {
+          "description": "Sends reminders",
+          "element": "Text messages",
+          "kind": "externalSystem"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

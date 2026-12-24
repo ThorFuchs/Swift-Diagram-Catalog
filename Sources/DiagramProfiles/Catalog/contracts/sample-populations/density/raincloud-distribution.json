@@ -14,153 +14,59 @@
       "A distribution summary alone would hide sample observations."
     ],
     "relations": [
-      "Unilateral density profile over the common measurement domain",
-      "Individual sample identity and measured position",
-      "Quartiles and median on the same measurement axis",
-      "Vertical lane offset is layout, not a sample measurement"
+      "One row is one observation; equal ones count separately.",
+      "The cloud is a Gaussian density estimate; all clouds have the same area.",
+      "The bar holds the middle half of the observations, the ring is their median.",
+      "The height of a dot in the rain has no meaning."
     ]
   },
   "constraints": [
-    "Sample IDs unique and complete; density and summary refer to exactly the same population and unit.",
-    "Density x values strictly increasing; nonnegative density; normalization, bandwidth and grid integration tolerance declared by provider.",
-    "Exactly one summary; q1 <= median <= q3; stated quantile convention applies to supplied sample.",
-    "All components share the measurement x scale; density height alone is quantitative on its lane, sample y displacement and summary lane position are layout.",
-    "This first specimen uses one group; group/facet composition is a separate extension."
+    "Every group has at least two different values, or there is no density."
   ],
   "roles": [
     {
-      "kind": "measure",
-      "name": "density",
-      "required": false,
-      "scale": "quantitative"
-    },
-    {
       "kind": "dimension",
-      "name": "id",
-      "required": false,
-      "scale": "nominal"
-    },
-    {
-      "kind": "dimension",
-      "name": "kind",
+      "name": "group",
       "required": true,
       "scale": "nominal"
     },
     {
       "kind": "measure",
-      "name": "median",
-      "required": false,
-      "scale": "quantitative",
-      "unit": "unit"
-    },
-    {
-      "kind": "measure",
-      "name": "q1",
-      "required": false,
-      "scale": "quantitative",
-      "unit": "unit"
-    },
-    {
-      "kind": "measure",
-      "name": "q3",
-      "required": false,
-      "scale": "quantitative",
-      "unit": "unit"
-    },
-    {
-      "kind": "measure",
       "name": "value",
-      "required": false,
-      "scale": "quantitative",
-      "unit": "unit"
-    },
-    {
-      "kind": "dimension",
-      "name": "x",
-      "required": false,
+      "required": true,
       "scale": "quantitative",
       "unit": "unit"
     }
   ],
-  "options": [],
+  "options": [
+    "bandwidth"
+  ],
   "presentation": {
+    "grid": "grid",
     "height": "height",
+    "radius": "radius",
     "width": "width"
   },
-  "derivationBoundary": "Estimator and quantiles are prepared externally; no implicit distribution fitting, arbitrary expressions or sample reconstruction.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
-      "oneOf": [
-        {
-          "additionalProperties": false,
-          "properties": {
-            "id": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "kind": {
-              "const": "sample",
-              "type": "string"
-            },
-            "value": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "kind",
-            "id",
-            "value"
-          ],
-          "type": "object"
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "The group it belongs to.",
+          "minLength": 1,
+          "type": "string"
         },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "density": {
-              "minimum": 0,
-              "type": "number"
-            },
-            "kind": {
-              "const": "density",
-              "type": "string"
-            },
-            "x": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "kind",
-            "x",
-            "density"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "summary",
-              "type": "string"
-            },
-            "median": {
-              "type": "number"
-            },
-            "q1": {
-              "type": "number"
-            },
-            "q3": {
-              "type": "number"
-            }
-          },
-          "required": [
-            "kind",
-            "q1",
-            "median",
-            "q3"
-          ],
-          "type": "object"
+        "value": {
+          "description": "The observed value.",
+          "type": "number"
         }
-      ]
+      },
+      "required": [
+        "group",
+        "value"
+      ],
+      "type": "object"
     },
     "minItems": 1,
     "type": "array"
@@ -168,119 +74,599 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "bandwidth": {
-        "exclusiveMinimum": 0,
-        "type": "number"
-      },
-      "estimator": {
-        "const": "triangular-kernel",
-        "type": "string"
-      },
-      "lanePolicy": {
-        "const": "density-above-summary-and-samples-below",
-        "type": "string"
-      },
-      "quartileConvention": {
-        "const": "type-7",
-        "type": "string"
-      },
-      "samplePolicy": {
-        "const": "same-complete-population",
-        "type": "string"
-      },
       "unit": {
+        "description": "What is measured, with its unit.",
         "minLength": 1,
         "type": "string"
       }
     },
     "required": [
-      "unit",
-      "estimator",
-      "bandwidth",
-      "quartileConvention",
-      "samplePolicy",
-      "lanePolicy"
+      "unit"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
+      "bandwidth": {
+        "description": "How far one observation spreads, in units of the value; estimated for each group with the rule of Silverman when left out.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "grid": {
+        "default": true,
+        "description": "Draw grid lines.",
+        "type": "boolean"
+      },
       "height": {
-        "maximum": 1200,
-        "minimum": 120,
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
         "type": "integer"
       },
+      "radius": {
+        "default": 2.5,
+        "description": "The radius of a dot, in points.",
+        "exclusiveMinimum": 0,
+        "maximum": 64,
+        "type": "number"
+      },
       "width": {
-        "maximum": 1600,
-        "minimum": 240,
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
         "type": "integer"
       }
     },
-    "required": [],
     "type": "object"
   },
   "example": {
     "data": [
       {
-        "id": "s1",
-        "kind": "sample",
-        "value": -1
+        "group": "Bus",
+        "value": 23.4
       },
       {
-        "id": "s2",
-        "kind": "sample",
-        "value": 0
+        "group": "Bus",
+        "value": 29.8
       },
       {
-        "id": "s3",
-        "kind": "sample",
-        "value": 0
+        "group": "Bus",
+        "value": 31.3
       },
       {
-        "id": "s4",
-        "kind": "sample",
-        "value": 1
+        "group": "Bus",
+        "value": 32.3
       },
       {
-        "density": 0,
-        "kind": "density",
-        "x": -2
+        "group": "Bus",
+        "value": 34.6
       },
       {
-        "density": 0.25,
-        "kind": "density",
-        "x": -1
+        "group": "Bus",
+        "value": 31.9
       },
       {
-        "density": 0.5,
-        "kind": "density",
-        "x": 0
+        "group": "Bus",
+        "value": 36.8
       },
       {
-        "density": 0.25,
-        "kind": "density",
-        "x": 1
+        "group": "Bus",
+        "value": 26.8
       },
       {
-        "density": 0,
-        "kind": "density",
-        "x": 2
+        "group": "Bus",
+        "value": 57.1
       },
       {
-        "kind": "summary",
-        "median": 0,
-        "q1": -0.25,
-        "q3": 0.25
+        "group": "Bus",
+        "value": 32.4
+      },
+      {
+        "group": "Bus",
+        "value": 40.1
+      },
+      {
+        "group": "Bus",
+        "value": 34.6
+      },
+      {
+        "group": "Bus",
+        "value": 34.1
+      },
+      {
+        "group": "Bus",
+        "value": 35.2
+      },
+      {
+        "group": "Bus",
+        "value": 37.3
+      },
+      {
+        "group": "Bus",
+        "value": 28.9
+      },
+      {
+        "group": "Bus",
+        "value": 31.1
+      },
+      {
+        "group": "Bus",
+        "value": 29.3
+      },
+      {
+        "group": "Bus",
+        "value": 59.6
+      },
+      {
+        "group": "Bus",
+        "value": 49.7
+      },
+      {
+        "group": "Bus",
+        "value": 34.5
+      },
+      {
+        "group": "Bus",
+        "value": 38.1
+      },
+      {
+        "group": "Bus",
+        "value": 42.2
+      },
+      {
+        "group": "Bus",
+        "value": 39.7
+      },
+      {
+        "group": "Bus",
+        "value": 50.1
+      },
+      {
+        "group": "Bus",
+        "value": 33.9
+      },
+      {
+        "group": "Bus",
+        "value": 36.2
+      },
+      {
+        "group": "Bus",
+        "value": 36.6
+      },
+      {
+        "group": "Bus",
+        "value": 28.0
+      },
+      {
+        "group": "Bus",
+        "value": 27.7
+      },
+      {
+        "group": "Bus",
+        "value": 27.6
+      },
+      {
+        "group": "Bus",
+        "value": 61.2
+      },
+      {
+        "group": "Bus",
+        "value": 34.1
+      },
+      {
+        "group": "Bus",
+        "value": 36.3
+      },
+      {
+        "group": "Bus",
+        "value": 52.8
+      },
+      {
+        "group": "Bus",
+        "value": 39.8
+      },
+      {
+        "group": "Bus",
+        "value": 33.7
+      },
+      {
+        "group": "Bus",
+        "value": 31.4
+      },
+      {
+        "group": "Bus",
+        "value": 31.0
+      },
+      {
+        "group": "Bus",
+        "value": 35.7
+      },
+      {
+        "group": "Bus",
+        "value": 51.4
+      },
+      {
+        "group": "Bus",
+        "value": 46.0
+      },
+      {
+        "group": "Bus",
+        "value": 26.3
+      },
+      {
+        "group": "Bus",
+        "value": 40.1
+      },
+      {
+        "group": "Bus",
+        "value": 37.5
+      },
+      {
+        "group": "Bike",
+        "value": 25.8
+      },
+      {
+        "group": "Bike",
+        "value": 24.4
+      },
+      {
+        "group": "Bike",
+        "value": 28.9
+      },
+      {
+        "group": "Bike",
+        "value": 23.4
+      },
+      {
+        "group": "Bike",
+        "value": 24.5
+      },
+      {
+        "group": "Bike",
+        "value": 16.3
+      },
+      {
+        "group": "Bike",
+        "value": 28.9
+      },
+      {
+        "group": "Bike",
+        "value": 27.7
+      },
+      {
+        "group": "Bike",
+        "value": 24.1
+      },
+      {
+        "group": "Bike",
+        "value": 27.3
+      },
+      {
+        "group": "Bike",
+        "value": 23.2
+      },
+      {
+        "group": "Bike",
+        "value": 28.5
+      },
+      {
+        "group": "Bike",
+        "value": 25.0
+      },
+      {
+        "group": "Bike",
+        "value": 22.7
+      },
+      {
+        "group": "Bike",
+        "value": 23.5
+      },
+      {
+        "group": "Bike",
+        "value": 28.9
+      },
+      {
+        "group": "Bike",
+        "value": 25.3
+      },
+      {
+        "group": "Bike",
+        "value": 28.4
+      },
+      {
+        "group": "Bike",
+        "value": 21.2
+      },
+      {
+        "group": "Bike",
+        "value": 25.7
+      },
+      {
+        "group": "Bike",
+        "value": 24.5
+      },
+      {
+        "group": "Bike",
+        "value": 29.3
+      },
+      {
+        "group": "Bike",
+        "value": 21.6
+      },
+      {
+        "group": "Bike",
+        "value": 26.2
+      },
+      {
+        "group": "Bike",
+        "value": 26.7
+      },
+      {
+        "group": "Bike",
+        "value": 28.3
+      },
+      {
+        "group": "Bike",
+        "value": 26.9
+      },
+      {
+        "group": "Bike",
+        "value": 28.6
+      },
+      {
+        "group": "Bike",
+        "value": 28.8
+      },
+      {
+        "group": "Bike",
+        "value": 22.6
+      },
+      {
+        "group": "Bike",
+        "value": 20.9
+      },
+      {
+        "group": "Bike",
+        "value": 26.7
+      },
+      {
+        "group": "Bike",
+        "value": 26.2
+      },
+      {
+        "group": "Bike",
+        "value": 26.8
+      },
+      {
+        "group": "Bike",
+        "value": 25.8
+      },
+      {
+        "group": "Bike",
+        "value": 25.6
+      },
+      {
+        "group": "Bike",
+        "value": 22.5
+      },
+      {
+        "group": "Bike",
+        "value": 19.7
+      },
+      {
+        "group": "Bike",
+        "value": 24.1
+      },
+      {
+        "group": "Bike",
+        "value": 24.0
+      },
+      {
+        "group": "Bike",
+        "value": 19.2
+      },
+      {
+        "group": "Bike",
+        "value": 22.6
+      },
+      {
+        "group": "Bike",
+        "value": 18.1
+      },
+      {
+        "group": "Bike",
+        "value": 28.0
+      },
+      {
+        "group": "Bike",
+        "value": 18.3
+      },
+      {
+        "group": "Car",
+        "value": 37.6
+      },
+      {
+        "group": "Car",
+        "value": 44.1
+      },
+      {
+        "group": "Car",
+        "value": 14.9
+      },
+      {
+        "group": "Car",
+        "value": 32.5
+      },
+      {
+        "group": "Car",
+        "value": 36.6
+      },
+      {
+        "group": "Car",
+        "value": 25.7
+      },
+      {
+        "group": "Car",
+        "value": 22.8
+      },
+      {
+        "group": "Car",
+        "value": 39.8
+      },
+      {
+        "group": "Car",
+        "value": 18.8
+      },
+      {
+        "group": "Car",
+        "value": 19.6
+      },
+      {
+        "group": "Car",
+        "value": 36.2
+      },
+      {
+        "group": "Car",
+        "value": 41.1
+      },
+      {
+        "group": "Car",
+        "value": 25.0
+      },
+      {
+        "group": "Car",
+        "value": 41.2
+      },
+      {
+        "group": "Car",
+        "value": 25.7
+      },
+      {
+        "group": "Car",
+        "value": 47.7
+      },
+      {
+        "group": "Car",
+        "value": 24.4
+      },
+      {
+        "group": "Car",
+        "value": 39.0
+      },
+      {
+        "group": "Car",
+        "value": 16.2
+      },
+      {
+        "group": "Car",
+        "value": 43.7
+      },
+      {
+        "group": "Car",
+        "value": 37.5
+      },
+      {
+        "group": "Car",
+        "value": 25.1
+      },
+      {
+        "group": "Car",
+        "value": 15.3
+      },
+      {
+        "group": "Car",
+        "value": 41.1
+      },
+      {
+        "group": "Car",
+        "value": 43.7
+      },
+      {
+        "group": "Car",
+        "value": 21.1
+      },
+      {
+        "group": "Car",
+        "value": 21.6
+      },
+      {
+        "group": "Car",
+        "value": 24.4
+      },
+      {
+        "group": "Car",
+        "value": 38.0
+      },
+      {
+        "group": "Car",
+        "value": 41.1
+      },
+      {
+        "group": "Car",
+        "value": 39.7
+      },
+      {
+        "group": "Car",
+        "value": 22.4
+      },
+      {
+        "group": "Car",
+        "value": 46.3
+      },
+      {
+        "group": "Car",
+        "value": 23.4
+      },
+      {
+        "group": "Car",
+        "value": 22.2
+      },
+      {
+        "group": "Car",
+        "value": 21.3
+      },
+      {
+        "group": "Car",
+        "value": 28.5
+      },
+      {
+        "group": "Car",
+        "value": 23.0
+      },
+      {
+        "group": "Car",
+        "value": 26.7
+      },
+      {
+        "group": "Car",
+        "value": 23.4
+      },
+      {
+        "group": "Car",
+        "value": 37.4
+      },
+      {
+        "group": "Car",
+        "value": 35.7
+      },
+      {
+        "group": "Car",
+        "value": 42.2
+      },
+      {
+        "group": "Car",
+        "value": 25.8
+      },
+      {
+        "group": "Car",
+        "value": 16.5
       }
     ],
     "context": {
-      "bandwidth": 1,
-      "estimator": "triangular-kernel",
-      "lanePolicy": "density-above-summary-and-samples-below",
-      "quartileConvention": "type-7",
-      "samplePolicy": "same-complete-population",
-      "unit": "synthetic measurement units"
+      "unit": "way to work in minutes"
     },
     "parameters": {}
   }

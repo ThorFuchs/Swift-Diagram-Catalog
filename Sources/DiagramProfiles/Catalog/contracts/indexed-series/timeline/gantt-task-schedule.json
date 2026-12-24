@@ -1,0 +1,175 @@
+{
+  "type": "indexed-series/timeline/gantt-task-schedule",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only the order matters; use a control flow."
+    ],
+    "purpose": "Show when the tasks of a plan begin and end.",
+    "recommendWhen": [
+      "The time plan of a project is agreed."
+    ],
+    "relations": [
+      "One row is one task or milestone.",
+      "A task covers all its days, the first and the last included."
+    ]
+  },
+  "constraints": [
+    "A section has each task once.",
+    "Every day exists, and no task ends before it starts.",
+    "Either every task has a section or none has.",
+    "The rows of a section follow one another."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "critical",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "section",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "state",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "task",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "critical": {
+          "description": "Whether a delay would delay the whole plan.",
+          "type": "boolean"
+        },
+        "end": {
+          "description": "The last day. Without it, the row is a milestone on the day start.",
+          "format": "date",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "section": {
+          "description": "The part of the plan it belongs to.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "start": {
+          "description": "The first day, as YYYY-MM-DD.",
+          "format": "date",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "state": {
+          "description": "How far it is.",
+          "enum": [
+            "done",
+            "active",
+            "open"
+          ],
+          "type": "string"
+        },
+        "task": {
+          "description": "What is done.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task",
+        "start"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "end": "2027-03-05",
+        "section": "Plan",
+        "start": "2027-03-01",
+        "state": "done",
+        "task": "Collect wishes"
+      },
+      {
+        "end": "2027-03-10",
+        "section": "Plan",
+        "start": "2027-03-08",
+        "state": "done",
+        "task": "Write the plan"
+      },
+      {
+        "section": "Plan",
+        "start": "2027-03-11",
+        "task": "Plan approved"
+      },
+      {
+        "critical": true,
+        "end": "2027-03-24",
+        "section": "Build",
+        "start": "2027-03-12",
+        "state": "active",
+        "task": "Hall"
+      },
+      {
+        "end": "2027-03-22",
+        "section": "Build",
+        "start": "2027-03-15",
+        "state": "open",
+        "task": "Texts"
+      },
+      {
+        "critical": true,
+        "end": "2027-03-26",
+        "section": "Open",
+        "start": "2027-03-25",
+        "task": "Trial day"
+      },
+      {
+        "section": "Open",
+        "start": "2027-03-27",
+        "task": "Opening"
+      }
+    ],
+    "parameters": {}
+  }
+}

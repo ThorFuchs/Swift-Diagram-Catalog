@@ -1,0 +1,221 @@
+{
+  "type": "graphs/component-diagram/record-port-network",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Ports do not matter; use a clustered network."
+    ],
+    "purpose": "Show devices with named ports and which are wired to which.",
+    "recommendWhen": [
+      "It matters where a cable or a value goes in and out."
+    ],
+    "relations": [
+      "One row is one port of a device.",
+      "A link joins two ports."
+    ]
+  },
+  "constraints": [
+    "A device has each port once.",
+    "Links name ports of the rows and appear once.",
+    "No link leaves a port of the side in, or reaches one of the side out."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "port",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "side",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "description": "The device or record.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "port": {
+          "description": "The port or field.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "side": {
+          "description": "Where it is: in on the left, out on the right.",
+          "enum": [
+            "in",
+            "out"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "node",
+        "port"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "links": {
+        "description": "Which ports are joined.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "What it carries.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "source": {
+              "description": "The device the link leaves.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "sourcePort": {
+              "description": "Its port.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "target": {
+              "description": "The device it reaches.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "targetPort": {
+              "description": "Its port.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "sourcePort",
+            "target",
+            "targetPort"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [
+      "links"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "node": "Microphone",
+        "port": "signal",
+        "side": "out"
+      },
+      {
+        "node": "Channel",
+        "port": "input",
+        "side": "in"
+      },
+      {
+        "node": "Channel",
+        "port": "fader",
+        "side": "out"
+      },
+      {
+        "node": "Channel",
+        "port": "aux",
+        "side": "out"
+      },
+      {
+        "node": "Reverb",
+        "port": "send",
+        "side": "in"
+      },
+      {
+        "node": "Reverb",
+        "port": "return",
+        "side": "out"
+      },
+      {
+        "node": "Mixer",
+        "port": "A",
+        "side": "in"
+      },
+      {
+        "node": "Mixer",
+        "port": "B",
+        "side": "in"
+      }
+    ],
+    "context": {
+      "links": [
+        {
+          "source": "Microphone",
+          "sourcePort": "signal",
+          "target": "Channel",
+          "targetPort": "input"
+        },
+        {
+          "source": "Channel",
+          "sourcePort": "fader",
+          "target": "Mixer",
+          "targetPort": "A"
+        },
+        {
+          "source": "Channel",
+          "sourcePort": "aux",
+          "target": "Reverb",
+          "targetPort": "send"
+        },
+        {
+          "source": "Reverb",
+          "sourcePort": "return",
+          "target": "Mixer",
+          "targetPort": "B"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

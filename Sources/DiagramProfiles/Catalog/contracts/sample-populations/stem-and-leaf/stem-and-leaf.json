@@ -11,14 +11,12 @@
       "Preserve exact observed values while revealing a numeric distribution."
     ],
     "relations": [
-      "numeric stem",
-      "digit leaf",
-      "frequency"
+      "One row is one observation: ten times the stem plus the leaf, times the worth of a leaf.",
+      "A stem without leaves stays visible, because the gap belongs to the distribution."
     ]
   },
   "constraints": [
-    "One row per observation; retain repeated leaves; decimal base 10 in this draft.",
-    "Stem and leaf represent stem*10+leaf times declared leaf unit; signed samples are out of scope."
+    "At most 100 stems lie between the first and the last."
   ],
   "roles": [
     {
@@ -39,19 +37,20 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller provides normalized role data.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "leaf": {
-          "description": "Decimal leaf digit",
+          "description": "The last digit.",
           "maximum": 9,
           "minimum": 0,
           "type": "integer"
         },
         "stem": {
-          "description": "Nonnegative integer stem",
+          "description": "All digits but the last.",
+          "maximum": 1000000,
           "minimum": 0,
           "type": "integer"
         }
@@ -69,19 +68,19 @@
     "additionalProperties": false,
     "properties": {
       "leafUnit": {
-        "description": "Declared leafUnit",
-        "minLength": 1,
-        "type": "string"
+        "description": "What one leaf is worth: 1 for whole numbers, 0.1 for tenths.",
+        "exclusiveMinimum": 0,
+        "type": "number"
       },
-      "radix": {
-        "description": "Declared radix",
+      "unit": {
+        "description": "What is measured, with its unit.",
         "minLength": 1,
         "type": "string"
       }
     },
     "required": [
-      "leafUnit",
-      "radix"
+      "unit",
+      "leafUnit"
     ],
     "type": "object"
   },
@@ -90,12 +89,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -107,28 +108,104 @@
     "data": [
       {
         "leaf": 2,
-        "stem": 1
+        "stem": 11
+      },
+      {
+        "leaf": 8,
+        "stem": 11
+      },
+      {
+        "leaf": 1,
+        "stem": 12
       },
       {
         "leaf": 4,
-        "stem": 1
+        "stem": 12
       },
       {
         "leaf": 4,
-        "stem": 1
+        "stem": 12
+      },
+      {
+        "leaf": 7,
+        "stem": 12
+      },
+      {
+        "leaf": 9,
+        "stem": 12
       },
       {
         "leaf": 0,
-        "stem": 2
+        "stem": 13
+      },
+      {
+        "leaf": 1,
+        "stem": 13
+      },
+      {
+        "leaf": 3,
+        "stem": 13
+      },
+      {
+        "leaf": 3,
+        "stem": 13
       },
       {
         "leaf": 5,
-        "stem": 2
+        "stem": 13
+      },
+      {
+        "leaf": 6,
+        "stem": 13
+      },
+      {
+        "leaf": 8,
+        "stem": 13
+      },
+      {
+        "leaf": 0,
+        "stem": 14
+      },
+      {
+        "leaf": 1,
+        "stem": 14
+      },
+      {
+        "leaf": 2,
+        "stem": 14
+      },
+      {
+        "leaf": 2,
+        "stem": 14
+      },
+      {
+        "leaf": 5,
+        "stem": 14
+      },
+      {
+        "leaf": 9,
+        "stem": 14
+      },
+      {
+        "leaf": 1,
+        "stem": 15
+      },
+      {
+        "leaf": 3,
+        "stem": 15
+      },
+      {
+        "leaf": 6,
+        "stem": 15
+      },
+      {
+        "leaf": 7,
+        "stem": 16
       }
     ],
     "context": {
-      "leafUnit": "1",
-      "radix": "10"
+      "leafUnit": 1,
+      "unit": "cm of snow"
     },
     "parameters": {}
   }

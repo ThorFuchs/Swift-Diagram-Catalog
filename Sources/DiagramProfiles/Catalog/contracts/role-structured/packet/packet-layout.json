@@ -1,0 +1,118 @@
+{
+  "type": "role-structured/packet/packet-layout",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The order of messages matters; use a sequence."
+    ],
+    "purpose": "Show which bits of a message hold which field.",
+    "recommendWhen": [
+      "A binary format is explained."
+    ],
+    "relations": [
+      "One row is one field.",
+      "The fields follow one another without gaps."
+    ]
+  },
+  "constraints": [
+    "The first field starts at bit 0, and each field where the one before it ends."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "bits",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "field",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "bitsPerRow": "bitsPerRow"
+  },
+  "derivationBoundary": "The recipe adds up the lengths to the first and last bit of each field.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "bits": {
+          "description": "Its length in bits.",
+          "maximum": 4096,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "field": {
+          "description": "The name of the field.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "bits"
+      ],
+      "type": "object"
+    },
+    "maxItems": 256,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "bitsPerRow": {
+        "default": 32,
+        "description": "How many bits one row of the drawing holds.",
+        "enum": [
+          8,
+          16,
+          32,
+          64
+        ],
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "bits": 4,
+        "field": "Version"
+      },
+      {
+        "bits": 4,
+        "field": "Flags"
+      },
+      {
+        "bits": 8,
+        "field": "Hop count"
+      },
+      {
+        "bits": 16,
+        "field": "Sequence number"
+      },
+      {
+        "bits": 32,
+        "field": "Time stamp"
+      },
+      {
+        "bits": 8,
+        "field": "Battery"
+      },
+      {
+        "bits": 24,
+        "field": "Checksum"
+      }
+    ],
+    "parameters": {}
+  }
+}

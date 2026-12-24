@@ -1,30 +1,68 @@
 {
   "type": "keyed-measures/polar-area/directional-frequency-rose",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare prepared frequencies or weights by direction and optional component.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "The categories have no direction; use columns."
+    ],
+    "purpose": "Compare how much falls into each range of directions.",
+    "recommendWhen": [
+      "Directions, such as those of wind or of journeys, are compared."
+    ],
+    "relations": [
+      "One row is one range of directions; 0 is north and 90 is east.",
+      "A range without a row was not supplied; it is not zero."
+    ]
   },
   "constraints": [
-    "Clockwise from north. Enforce equal disjoint bins, nonnegative weights and the declared radial encoding."
+    "Every range ends after it starts.",
+    "All ranges have the same width, and none overlaps another.",
+    "At least one weight is above zero."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "endDeg",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "startDeg",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "endDeg": {
+          "description": "Where it ends, in degrees clockwise from north.",
+          "exclusiveMinimum": 0,
+          "maximum": 360,
           "type": "number"
         },
         "startDeg": {
+          "description": "Where the range starts, in degrees clockwise from north.",
+          "exclusiveMaximum": 360,
+          "minimum": 0,
           "type": "number"
         },
         "weight": {
+          "description": "How much falls into it.",
+          "minimum": 0,
           "type": "number"
         }
       },
@@ -35,6 +73,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 360,
     "minItems": 1,
     "type": "array"
   },
@@ -42,11 +81,18 @@
     "additionalProperties": false,
     "properties": {
       "encoding": {
-        "minLength": 1,
+        "description": "Whether the radius or the area of a sector shows the weight.",
+        "enum": [
+          "radius",
+          "area"
+        ],
         "type": "string"
       },
       "unit": {
+        "description": "What the weights count.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -62,22 +108,52 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "encoding": "radius",
-      "unit": "count"
-    },
     "data": [
       {
-        "endDeg": 90,
+        "endDeg": 45,
         "startDeg": 0,
-        "weight": 3
+        "weight": 14
+      },
+      {
+        "endDeg": 90,
+        "startDeg": 45,
+        "weight": 9
+      },
+      {
+        "endDeg": 135,
+        "startDeg": 90,
+        "weight": 6
       },
       {
         "endDeg": 180,
-        "startDeg": 90,
-        "weight": 4
+        "startDeg": 135,
+        "weight": 11
+      },
+      {
+        "endDeg": 225,
+        "startDeg": 180,
+        "weight": 18
+      },
+      {
+        "endDeg": 270,
+        "startDeg": 225,
+        "weight": 37
+      },
+      {
+        "endDeg": 315,
+        "startDeg": 270,
+        "weight": 42
+      },
+      {
+        "endDeg": 360,
+        "startDeg": 315,
+        "weight": 23
       }
     ],
+    "context": {
+      "encoding": "area",
+      "unit": "hours"
+    },
     "parameters": {}
   }
 }

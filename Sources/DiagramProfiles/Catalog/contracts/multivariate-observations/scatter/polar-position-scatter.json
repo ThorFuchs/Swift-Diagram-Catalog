@@ -1,27 +1,51 @@
 {
   "type": "multivariate-observations/scatter/polar-position-scatter",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Show paired radial and angular observations in a declared polar domain.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "The angle is only a category."
+    ],
+    "purpose": "Show observations by direction and distance from a centre.",
+    "recommendWhen": [
+      "Direction and distance were observed."
+    ],
+    "relations": [
+      "One row is one observation.",
+      "The distance from the centre is the radius, not its area."
+    ]
   },
-  "constraints": [
-    "Degrees in [0,360), radius >= 0. Preserve direction and origin."
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "angle",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "radius",
+      "required": true,
+      "scale": "quantitative"
+    }
   ],
-  "roles": [],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "angle": {
+          "description": "The direction in degrees.",
+          "exclusiveMaximum": 360,
+          "minimum": 0,
           "type": "number"
         },
         "radius": {
+          "description": "The distance from the centre.",
+          "minimum": 0,
           "type": "number"
         }
       },
@@ -31,6 +55,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -38,11 +63,21 @@
     "additionalProperties": false,
     "properties": {
       "direction": {
-        "minLength": 1,
+        "description": "In which direction the angles grow.",
+        "enum": [
+          "clockwise",
+          "counterclockwise"
+        ],
         "type": "string"
       },
       "zero": {
-        "minLength": 1,
+        "description": "Where the angle 0 points.",
+        "enum": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
         "type": "string"
       }
     },
@@ -58,20 +93,56 @@
     "type": "object"
   },
   "example": {
+    "data": [
+      {
+        "angle": 12,
+        "radius": 3.1
+      },
+      {
+        "angle": 38,
+        "radius": 4.4
+      },
+      {
+        "angle": 51,
+        "radius": 5.2
+      },
+      {
+        "angle": 64,
+        "radius": 4.9
+      },
+      {
+        "angle": 77,
+        "radius": 6.3
+      },
+      {
+        "angle": 83,
+        "radius": 5.8
+      },
+      {
+        "angle": 118,
+        "radius": 2.7
+      },
+      {
+        "angle": 196,
+        "radius": 3.6
+      },
+      {
+        "angle": 243,
+        "radius": 1.9
+      },
+      {
+        "angle": 301,
+        "radius": 2.2
+      },
+      {
+        "angle": 334,
+        "radius": 2.9
+      }
+    ],
     "context": {
       "direction": "clockwise",
       "zero": "north"
     },
-    "data": [
-      {
-        "angle": 45,
-        "radius": 3
-      },
-      {
-        "angle": 315,
-        "radius": 5
-      }
-    ],
     "parameters": {}
   }
 }

@@ -1,0 +1,200 @@
+{
+  "type": "graphs/component-diagram/component-interface",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The members of classes matter; use a class diagram."
+    ],
+    "purpose": "Show which component offers an interface and which needs it.",
+    "recommendWhen": [
+      "Parts are to be exchangeable behind interfaces."
+    ],
+    "relations": [
+      "One row says that a component provides or requires an interface."
+    ]
+  },
+  "constraints": [
+    "A component either provides or requires an interface, once.",
+    "components lists a component once, and only ones of the rows.",
+    "Every required interface is provided by a component."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "interface",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "role",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "description": "The component.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "interface": {
+          "description": "The interface.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "role": {
+          "description": "Whether the component provides or requires the interface.",
+          "enum": [
+            "provides",
+            "requires"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "interface",
+        "role"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "components": {
+        "description": "What the components are. Only those with a kind or a package of their own have to be listed.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "component": {
+              "description": "The component, as the rows name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "kind": {
+              "description": "component if left out.",
+              "enum": [
+                "component",
+                "database",
+                "queue"
+              ],
+              "type": "string"
+            },
+            "package": {
+              "description": "The package it belongs to.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "component"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "right",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "component": "Recipe service",
+        "interface": "Recipes",
+        "role": "provides"
+      },
+      {
+        "component": "Search service",
+        "interface": "Search",
+        "role": "provides"
+      },
+      {
+        "component": "Recipe store",
+        "interface": "Storage",
+        "role": "provides"
+      },
+      {
+        "component": "App",
+        "interface": "Recipes",
+        "role": "requires"
+      },
+      {
+        "component": "App",
+        "interface": "Search",
+        "role": "requires"
+      },
+      {
+        "component": "Recipe service",
+        "interface": "Storage",
+        "role": "requires"
+      },
+      {
+        "component": "Search service",
+        "interface": "Storage",
+        "role": "requires"
+      }
+    ],
+    "context": {
+      "components": [
+        {
+          "component": "Recipe service",
+          "package": "Services"
+        },
+        {
+          "component": "Search service",
+          "package": "Services"
+        },
+        {
+          "component": "Recipe store",
+          "kind": "database"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

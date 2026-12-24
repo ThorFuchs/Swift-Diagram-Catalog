@@ -1,0 +1,207 @@
+{
+  "type": "indexed-series/timeline/rank-constrained-event-timeline",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Events have no links; use an ordered timeline."
+    ],
+    "purpose": "Show which event led to which, along ordered periods.",
+    "recommendWhen": [
+      "Events depend on each other across several periods."
+    ],
+    "relations": [
+      "One row is one event.",
+      "The events of one period stand side by side.",
+      "Their distance has no meaning."
+    ]
+  },
+  "constraints": [
+    "Each event appears once.",
+    "periods lists every period of the rows.",
+    "Links name events of the rows and appear once.",
+    "No link leads back to an earlier period."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "event",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "period",
+      "order": "periods",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "description": "What happened.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "period": {
+          "description": "When it happened.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event",
+        "period"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "links": {
+        "description": "Which event led to which.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "description": "The earlier event.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "target": {
+              "description": "The later one.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "target"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      },
+      "periods": {
+        "description": "The periods in their order. Without it, they appear in the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 64,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "event": "First preview",
+        "period": "2023"
+      },
+      {
+        "event": "Plugins",
+        "period": "2023"
+      },
+      {
+        "event": "Stable version",
+        "period": "2024"
+      },
+      {
+        "event": "Language server",
+        "period": "2024"
+      },
+      {
+        "event": "Themes",
+        "period": "2025"
+      },
+      {
+        "event": "Tablet app",
+        "period": "2025"
+      },
+      {
+        "event": "New core",
+        "period": "2026"
+      }
+    ],
+    "context": {
+      "links": [
+        {
+          "source": "First preview",
+          "target": "Plugins"
+        },
+        {
+          "source": "Plugins",
+          "target": "Stable version"
+        },
+        {
+          "source": "Plugins",
+          "target": "Language server"
+        },
+        {
+          "source": "Stable version",
+          "target": "Themes"
+        },
+        {
+          "source": "Themes",
+          "target": "Tablet app"
+        },
+        {
+          "source": "Themes",
+          "target": "New core"
+        },
+        {
+          "source": "Language server",
+          "target": "New core"
+        }
+      ],
+      "periods": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ]
+    },
+    "parameters": {}
+  }
+}

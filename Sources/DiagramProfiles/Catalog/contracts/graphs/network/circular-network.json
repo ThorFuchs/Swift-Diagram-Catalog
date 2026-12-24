@@ -1,0 +1,119 @@
+{
+  "type": "graphs/network/circular-network",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "One node is the centre; use a radial network."
+    ],
+    "purpose": "Show a cycle or a network of equals on a circle.",
+    "recommendWhen": [
+      "A cycle or a small network of equals is shown."
+    ],
+    "relations": [
+      "One row is one link.",
+      "The nodes stand on circles; position has no other meaning."
+    ]
+  },
+  "constraints": [
+    "Each link appears once; without a direction, it is the same link either way round."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What the link means.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "description": "One end of the link; its start if links have a direction.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The other end.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "directed": {
+        "description": "Whether a link leads from its source to its target. Without it, links have no direction.",
+        "type": "boolean"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Evaporation",
+        "target": "Condensation"
+      },
+      {
+        "source": "Condensation",
+        "target": "Precipitation"
+      },
+      {
+        "source": "Precipitation",
+        "target": "Collection"
+      },
+      {
+        "source": "Collection",
+        "target": "Evaporation"
+      }
+    ],
+    "context": {
+      "directed": true
+    },
+    "parameters": {}
+  }
+}

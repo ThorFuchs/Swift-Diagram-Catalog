@@ -11,14 +11,13 @@
       "Reveal local point adjacency defined by Delaunay triangulation."
     ],
     "relations": [
-      "geometric neighborhood",
-      "adjacency",
-      "point distribution"
+      "One row is one place.",
+      "A line joins neighbours in the Delaunay triangulation; it is computed, no observed connection."
     ]
   },
   "constraints": [
-    "At least three unique non-collinear sites; Cartesian coordinate metric explicit.",
-    "Links are computed geometric neighbors, not observed network edges."
+    "At least three places are not on one line, and no place appears twice.",
+    "x and y have the same unit, or there is no distance between two places."
   ],
   "roles": [
     {
@@ -42,17 +41,17 @@
     "sites": "showSites",
     "width": "width"
   },
-  "derivationBoundary": "Explicit planar Delaunay transform only.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "x": {
-          "description": "Independent quantitative value",
+          "description": "The horizontal position.",
           "type": "number"
         },
         "y": {
-          "description": "Dependent quantitative value",
+          "description": "The vertical position.",
           "type": "number"
         }
       },
@@ -68,26 +67,20 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "metric": {
-        "description": "Explicit metric identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
         "minLength": 1,
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
         "minLength": 1,
         "type": "string"
       }
     },
     "required": [
       "xUnit",
-      "yUnit",
-      "metric"
+      "yUnit"
     ],
     "type": "object"
   },
@@ -96,19 +89,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showSites": {
         "default": true,
-        "description": "showSites; presentation option.",
+        "description": "Draw the places as dots.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -119,33 +112,50 @@
   "example": {
     "data": [
       {
-        "x": 0,
-        "y": 0
-      },
-      {
-        "x": 1,
-        "y": 2
-      },
-      {
-        "x": 3,
-        "y": 1
-      },
-      {
-        "x": 4,
+        "x": 2,
         "y": 3
       },
       {
-        "x": 2,
+        "x": 5,
+        "y": 6.5
+      },
+      {
+        "x": 8,
+        "y": 2.5
+      },
+      {
+        "x": 12,
+        "y": 5
+      },
+      {
+        "x": 6.5,
         "y": 4
+      },
+      {
+        "x": 10,
+        "y": 7.5
+      },
+      {
+        "x": 3.5,
+        "y": 8
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 9,
+        "y": 5
+      },
+      {
+        "x": 13,
+        "y": 8
       }
     ],
     "context": {
-      "metric": "planar Euclidean",
-      "xUnit": "m",
-      "yUnit": "m"
+      "xUnit": "km",
+      "yUnit": "km"
     },
-    "parameters": {
-      "showSites": true
-    }
+    "parameters": {}
   }
 }

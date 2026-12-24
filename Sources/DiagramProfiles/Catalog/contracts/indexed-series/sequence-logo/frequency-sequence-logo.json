@@ -13,18 +13,16 @@
       "The identity of symbols must remain legible as the quantitative carrier."
     ],
     "relations": [
-      "Explicit ordered position",
-      "Symbol identity carried by glyph outline",
-      "Glyph height proportional to per-position relative frequency",
-      "Per-position total normalized to one"
+      "One row is one symbol at one position.",
+      "The height of a letter is its share; the most frequent one is on top.",
+      "A symbol without a row has the share zero.",
+      "The heights are shares, not information content."
     ]
   },
   "constraints": [
-    "Every (position, symbol) pair unique; all symbols belong to the declared alphabet.",
-    "Every position total is one within a declared numeric tolerance; missing symbol means zero, not unknown.",
-    "Positions are contiguous from indexOrigin; alignment and gap policy must be decided before normalization.",
-    "Rendered glyph heights, not areas or arbitrary font sizes, correspond to fractions; zero-height glyphs omitted.",
-    "Information content, alphabet-size correction and background models are not inferred."
+    "A symbol appears once at a position, and it is in the alphabet.",
+    "The fractions at a position add up to one, within half a hundredth.",
+    "No position between the first and the last is missing."
   ],
   "roles": [
     {
@@ -52,22 +50,25 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller supplies aligned frequencies; a trusted glyph geometry provider must deliver normalized outlines. The fixed illustrative code defines three original block-letter outlines only, not a general font adapter.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "fraction": {
+          "description": "Its share of the symbols at this position.",
           "maximum": 1,
           "minimum": 0,
           "type": "number"
         },
         "position": {
-          "minimum": 1,
+          "description": "The place in the sequence.",
+          "minimum": 0,
           "type": "integer"
         },
         "symbol": {
-          "minLength": 1,
+          "description": "A capital letter from A to Z.",
+          "pattern": "^[A-Z]$",
           "type": "string"
         }
       },
@@ -85,32 +86,25 @@
     "additionalProperties": false,
     "properties": {
       "alphabet": {
+        "description": "The symbols in the order of their colours.",
         "items": {
-          "minLength": 1,
+          "pattern": "^[A-Z]$",
           "type": "string"
         },
-        "minItems": 2,
+        "maxItems": 26,
+        "minItems": 1,
         "type": "array",
         "uniqueItems": true
       },
-      "denominator": {
-        "const": "observed-symbols-per-position",
+      "positionLabel": {
+        "description": "What a position is.",
+        "minLength": 1,
         "type": "string"
-      },
-      "gapPolicy": {
-        "const": "absent-symbol-is-zero",
-        "type": "string"
-      },
-      "indexOrigin": {
-        "minimum": 1,
-        "type": "integer"
       }
     },
     "required": [
       "alphabet",
-      "denominator",
-      "indexOrigin",
-      "gapPolicy"
+      "positionLabel"
     ],
     "type": "object"
   },
@@ -118,61 +112,153 @@
     "additionalProperties": false,
     "properties": {
       "height": {
-        "maximum": 1200,
-        "minimum": 120,
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
         "type": "integer"
       },
       "width": {
-        "maximum": 1600,
-        "minimum": 240,
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
         "type": "integer"
       }
     },
-    "required": [],
     "type": "object"
   },
   "example": {
     "data": [
       {
-        "fraction": 0.6,
+        "fraction": 0.05,
         "position": 1,
-        "symbol": "I"
+        "symbol": "A"
       },
       {
-        "fraction": 0.4,
+        "fraction": 0.1,
+        "position": 1,
+        "symbol": "C"
+      },
+      {
+        "fraction": 0.1,
+        "position": 1,
+        "symbol": "G"
+      },
+      {
+        "fraction": 0.75,
         "position": 1,
         "symbol": "T"
       },
       {
-        "fraction": 0.2,
+        "fraction": 0.88,
         "position": 2,
-        "symbol": "I"
+        "symbol": "A"
       },
       {
-        "fraction": 0.8,
+        "fraction": 0.02,
         "position": 2,
-        "symbol": "L"
+        "symbol": "C"
+      },
+      {
+        "fraction": 0.1,
+        "position": 2,
+        "symbol": "T"
+      },
+      {
+        "fraction": 0.93,
+        "position": 3,
+        "symbol": "T"
+      },
+      {
+        "fraction": 0.04,
+        "position": 3,
+        "symbol": "C"
+      },
+      {
+        "fraction": 0.03,
+        "position": 3,
+        "symbol": "A"
+      },
+      {
+        "fraction": 0.97,
+        "position": 4,
+        "symbol": "A"
+      },
+      {
+        "fraction": 0.03,
+        "position": 4,
+        "symbol": "T"
+      },
+      {
+        "fraction": 0.62,
+        "position": 5,
+        "symbol": "A"
+      },
+      {
+        "fraction": 0.38,
+        "position": 5,
+        "symbol": "T"
+      },
+      {
+        "fraction": 0.93,
+        "position": 6,
+        "symbol": "A"
+      },
+      {
+        "fraction": 0.05,
+        "position": 6,
+        "symbol": "G"
+      },
+      {
+        "fraction": 0.02,
+        "position": 6,
+        "symbol": "T"
+      },
+      {
+        "fraction": 0.55,
+        "position": 7,
+        "symbol": "A"
       },
       {
         "fraction": 0.4,
-        "position": 3,
-        "symbol": "L"
+        "position": 7,
+        "symbol": "T"
       },
       {
-        "fraction": 0.6,
-        "position": 3,
+        "fraction": 0.05,
+        "position": 7,
+        "symbol": "G"
+      },
+      {
+        "fraction": 0.4,
+        "position": 8,
+        "symbol": "A"
+      },
+      {
+        "fraction": 0.4,
+        "position": 8,
+        "symbol": "G"
+      },
+      {
+        "fraction": 0.12,
+        "position": 8,
+        "symbol": "C"
+      },
+      {
+        "fraction": 0.08,
+        "position": 8,
         "symbol": "T"
       }
     ],
     "context": {
       "alphabet": [
-        "I",
-        "L",
+        "A",
+        "C",
+        "G",
         "T"
       ],
-      "denominator": "observed-symbols-per-position",
-      "gapPolicy": "absent-symbol-is-zero",
-      "indexOrigin": 1
+      "positionLabel": "position in the motif"
     },
     "parameters": {}
   }

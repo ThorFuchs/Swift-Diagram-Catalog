@@ -11,15 +11,16 @@
       "Compare categorical paths through ordered stages with conserved flow width."
     ],
     "relations": [
-      "ordered stages",
-      "category membership",
-      "conserved path width"
+      "One row is one path at one stage.",
+      "The width of a band is the weight of its path, the same all the way.",
+      "The colour is the category at the first stage.",
+      "Neighbouring stages show what occurs together, not a cause."
     ]
   },
   "constraints": [
-    "Each path has one row for every ordered stage; common weight across stages.",
-    "upper-lower equals path weight in all stages; per-stage bands disjoint and category segments contiguous.",
-    "No inferred causal transfer or missing-flow normalization. Category labels/ordering supplied."
+    "Each path has one category at every stage.",
+    "A path has the same weight at every stage.",
+    "Every stage is in the declared order."
   ],
   "roles": [
     {
@@ -27,12 +28,6 @@
       "name": "category",
       "required": true,
       "scale": "nominal"
-    },
-    {
-      "kind": "layout",
-      "name": "lower",
-      "required": true,
-      "scale": "quantitative"
     },
     {
       "kind": "dimension",
@@ -43,14 +38,9 @@
     {
       "kind": "dimension",
       "name": "stage",
+      "order": "stageOrder",
       "required": true,
       "scale": "ordinal"
-    },
-    {
-      "kind": "layout",
-      "name": "upper",
-      "required": true,
-      "scale": "quantitative"
     },
     {
       "kind": "measure",
@@ -63,40 +53,31 @@
   "options": [],
   "presentation": {
     "height": "height",
+    "values": "showValues",
     "width": "width"
   },
-  "derivationBoundary": "Host builds conserved categorical band geometry; Plot renders ordered interval ribbons. Not a native Sankey or parallel-sets layout.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "category": {
-          "description": "Category at stage",
+          "description": "The category of the path at this stage.",
           "minLength": 1,
           "type": "string"
         },
-        "lower": {
-          "description": "Lower layout coordinate",
-          "minimum": 0,
-          "type": "number"
-        },
         "path": {
-          "description": "Stable path ID",
+          "description": "The combination of categories.",
           "minLength": 1,
           "type": "string"
         },
         "stage": {
-          "description": "Stage ordinal",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "upper": {
-          "description": "Upper layout coordinate",
-          "minimum": 0,
-          "type": "number"
+          "description": "The stage.",
+          "minLength": 1,
+          "type": "string"
         },
         "weight": {
-          "description": "Path weight",
+          "description": "How much takes this path.",
           "exclusiveMinimum": 0,
           "type": "number"
         }
@@ -105,9 +86,7 @@
         "path",
         "stage",
         "category",
-        "weight",
-        "lower",
-        "upper"
+        "weight"
       ],
       "type": "object"
     },
@@ -117,26 +96,25 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "layout": {
-        "description": "Declared layout",
-        "minLength": 1,
-        "type": "string"
-      },
-      "stagePolicy": {
-        "description": "Declared stagePolicy",
-        "minLength": 1,
-        "type": "string"
+      "stageOrder": {
+        "description": "The stages from left to right.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
       },
       "weightUnit": {
-        "description": "Declared weightUnit",
+        "description": "What the weights count.",
         "minLength": 1,
         "type": "string"
       }
     },
     "required": [
       "weightUnit",
-      "layout",
-      "stagePolicy"
+      "stageOrder"
     ],
     "type": "object"
   },
@@ -145,12 +123,19 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
+      "showValues": {
+        "default": true,
+        "description": "Write the total beside the name of a category.",
+        "type": "boolean"
+      },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -161,58 +146,175 @@
   "example": {
     "data": [
       {
-        "category": "Origin A",
-        "lower": 0,
-        "path": "p1",
-        "stage": 0,
-        "upper": 4,
-        "weight": 4
+        "category": "Suburb",
+        "path": "path 1",
+        "stage": "Home",
+        "weight": 42
       },
       {
-        "category": "Mode X",
-        "lower": 2,
-        "path": "p1",
-        "stage": 1,
-        "upper": 6,
-        "weight": 4
+        "category": "Train",
+        "path": "path 1",
+        "stage": "Way",
+        "weight": 42
       },
       {
-        "category": "Result L",
-        "lower": 0,
-        "path": "p1",
-        "stage": 2,
-        "upper": 4,
-        "weight": 4
+        "category": "Office",
+        "path": "path 1",
+        "stage": "Destination",
+        "weight": 42
       },
       {
-        "category": "Origin B",
-        "lower": 4,
-        "path": "p2",
-        "stage": 0,
-        "upper": 6,
-        "weight": 2
+        "category": "Suburb",
+        "path": "path 2",
+        "stage": "Home",
+        "weight": 25
       },
       {
-        "category": "Mode X",
-        "lower": 0,
-        "path": "p2",
-        "stage": 1,
-        "upper": 2,
-        "weight": 2
+        "category": "Car",
+        "path": "path 2",
+        "stage": "Way",
+        "weight": 25
       },
       {
-        "category": "Result M",
-        "lower": 4,
-        "path": "p2",
-        "stage": 2,
-        "upper": 6,
-        "weight": 2
+        "category": "Office",
+        "path": "path 2",
+        "stage": "Destination",
+        "weight": 25
+      },
+      {
+        "category": "Suburb",
+        "path": "path 3",
+        "stage": "Home",
+        "weight": 8
+      },
+      {
+        "category": "Bike",
+        "path": "path 3",
+        "stage": "Way",
+        "weight": 8
+      },
+      {
+        "category": "School",
+        "path": "path 3",
+        "stage": "Destination",
+        "weight": 8
+      },
+      {
+        "category": "City",
+        "path": "path 4",
+        "stage": "Home",
+        "weight": 18
+      },
+      {
+        "category": "Train",
+        "path": "path 4",
+        "stage": "Way",
+        "weight": 18
+      },
+      {
+        "category": "Office",
+        "path": "path 4",
+        "stage": "Destination",
+        "weight": 18
+      },
+      {
+        "category": "City",
+        "path": "path 5",
+        "stage": "Home",
+        "weight": 31
+      },
+      {
+        "category": "Bike",
+        "path": "path 5",
+        "stage": "Way",
+        "weight": 31
+      },
+      {
+        "category": "Office",
+        "path": "path 5",
+        "stage": "Destination",
+        "weight": 31
+      },
+      {
+        "category": "City",
+        "path": "path 6",
+        "stage": "Home",
+        "weight": 22
+      },
+      {
+        "category": "Bike",
+        "path": "path 6",
+        "stage": "Way",
+        "weight": 22
+      },
+      {
+        "category": "School",
+        "path": "path 6",
+        "stage": "Destination",
+        "weight": 22
+      },
+      {
+        "category": "City",
+        "path": "path 7",
+        "stage": "Home",
+        "weight": 27
+      },
+      {
+        "category": "Walk",
+        "path": "path 7",
+        "stage": "Way",
+        "weight": 27
+      },
+      {
+        "category": "School",
+        "path": "path 7",
+        "stage": "Destination",
+        "weight": 27
+      },
+      {
+        "category": "Village",
+        "path": "path 8",
+        "stage": "Home",
+        "weight": 30
+      },
+      {
+        "category": "Car",
+        "path": "path 8",
+        "stage": "Way",
+        "weight": 30
+      },
+      {
+        "category": "Office",
+        "path": "path 8",
+        "stage": "Destination",
+        "weight": 30
+      },
+      {
+        "category": "Village",
+        "path": "path 9",
+        "stage": "Home",
+        "weight": 12
+      },
+      {
+        "category": "Train",
+        "path": "path 9",
+        "stage": "Way",
+        "weight": 12
+      },
+      {
+        "category": "School",
+        "path": "path 9",
+        "stage": "Destination",
+        "weight": 12
       }
     ],
     "context": {
-      "layout": "externally prepared conserved categorical bands",
-      "stagePolicy": "ordered complete paths",
-      "weightUnit": "observations"
+      "stageOrder": [
+        "Home",
+        "Way",
+        "Destination"
+      ],
+      "weightUnit": "commuters"
     },
     "parameters": {}
   }

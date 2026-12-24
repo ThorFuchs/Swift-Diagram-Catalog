@@ -1,0 +1,185 @@
+{
+  "type": "graphs/use-case/use-case",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The order of steps matters; use a control flow."
+    ],
+    "purpose": "Show what people can do with a system.",
+    "recommendWhen": [
+      "The scope of a system is agreed."
+    ],
+    "relations": [
+      "One row is one link.",
+      "Every name that is not an actor is a use case of the system."
+    ]
+  },
+  "constraints": [
+    "Each link appears once.",
+    "actors lists each actor once.",
+    "An association joins an actor and a use case.",
+    "include and extend join two different use cases."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "association: an actor takes part in a use case. include: the source always runs the target too. extend: the source adds to the target at times. association if left out.",
+          "enum": [
+            "association",
+            "include",
+            "extend"
+          ],
+          "type": "string"
+        },
+        "source": {
+          "description": "An actor or a use case.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "An actor or a use case.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "actors": {
+        "description": "Who uses the system, or is used by it.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "actor": {
+              "description": "The actor, as the rows name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "actor"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
+      },
+      "system": {
+        "description": "The name of the system.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "actors"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "right",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Member",
+        "target": "Reserve a tool"
+      },
+      {
+        "source": "Member",
+        "target": "Pay the fee"
+      },
+      {
+        "source": "Volunteer",
+        "target": "Check a return"
+      },
+      {
+        "source": "Pay the fee",
+        "target": "Payment service"
+      },
+      {
+        "kind": "include",
+        "source": "Reserve a tool",
+        "target": "Sign in"
+      },
+      {
+        "kind": "extend",
+        "source": "Report damage",
+        "target": "Check a return"
+      }
+    ],
+    "context": {
+      "actors": [
+        {
+          "actor": "Member"
+        },
+        {
+          "actor": "Volunteer"
+        },
+        {
+          "actor": "Payment service"
+        }
+      ],
+      "system": "Tool library"
+    },
+    "parameters": {}
+  }
+}

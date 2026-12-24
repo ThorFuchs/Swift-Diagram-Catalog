@@ -1,0 +1,94 @@
+{
+  "type": "keyed-measures/gauge/bounded-value-gauge",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Show one value relative to its declared reference range.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Exactly one row; lower is below upper.",
+    "The arc grows linearly from the lower bound."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lower": {
+          "description": "Lower bound of the reference range",
+          "type": "number"
+        },
+        "name": {
+          "description": "What is measured",
+          "minLength": 1,
+          "type": "string"
+        },
+        "upper": {
+          "description": "Upper bound of the reference range",
+          "type": "number"
+        },
+        "value": {
+          "description": "Measured value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "overflowPolicy": {
+        "description": "A value beyond a bound is an error, or its arc ends at the bound and the plan reports it.",
+        "enum": [
+          "reject",
+          "mark"
+        ],
+        "type": "string"
+      },
+      "unit": {
+        "description": "Unit of the value and of both bounds",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "overflowPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "overflowPolicy": "reject",
+      "unit": "litres"
+    },
+    "data": [
+      {
+        "lower": 50,
+        "name": "Tank level",
+        "upper": 450,
+        "value": 310
+      }
+    ],
+    "parameters": {}
+  }
+}

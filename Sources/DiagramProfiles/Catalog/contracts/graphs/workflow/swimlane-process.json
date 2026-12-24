@@ -1,0 +1,225 @@
+{
+  "type": "graphs/workflow/swimlane-process",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only the order of messages matters; use a sequence."
+    ],
+    "purpose": "Show the steps of a process and who does them.",
+    "recommendWhen": [
+      "Work is handed over between people or systems."
+    ],
+    "relations": [
+      "One row is one way from a step to the next.",
+      "Each step is in the lane of whoever does it."
+    ]
+  },
+  "constraints": [
+    "Each way appears once.",
+    "nodes lists each step once, and every source and target.",
+    "No way leads into a start or out of an end.",
+    "A decision has at least two ways out, each with its own label."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "When the way is taken, such as yes or no.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "description": "The step the way starts at.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The step it leads to.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "nodes": {
+        "description": "Every step with its lane. The lanes follow the order in which they appear here.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "description": "The role of the step; step if left out.",
+              "enum": [
+                "start",
+                "end",
+                "step",
+                "decision",
+                "data"
+              ],
+              "type": "string"
+            },
+            "label": {
+              "description": "The text in the drawing; without it, the name.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "lane": {
+              "description": "Who does it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "node": {
+              "description": "The step, as the rows name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "node",
+            "lane"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "nodes"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "right",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Bring a lamp",
+        "target": "Register"
+      },
+      {
+        "source": "Register",
+        "target": "Find the fault"
+      },
+      {
+        "source": "Find the fault",
+        "target": "Parts needed?"
+      },
+      {
+        "label": "yes",
+        "source": "Parts needed?",
+        "target": "Order parts"
+      },
+      {
+        "label": "no",
+        "source": "Parts needed?",
+        "target": "Repair"
+      },
+      {
+        "source": "Order parts",
+        "target": "Repair"
+      },
+      {
+        "source": "Repair",
+        "target": "Take it home"
+      }
+    ],
+    "context": {
+      "nodes": [
+        {
+          "kind": "start",
+          "lane": "Visitor",
+          "node": "Bring a lamp"
+        },
+        {
+          "lane": "Host",
+          "node": "Register"
+        },
+        {
+          "lane": "Fixer",
+          "node": "Find the fault"
+        },
+        {
+          "kind": "decision",
+          "lane": "Fixer",
+          "node": "Parts needed?"
+        },
+        {
+          "lane": "Host",
+          "node": "Order parts"
+        },
+        {
+          "lane": "Fixer",
+          "node": "Repair"
+        },
+        {
+          "kind": "end",
+          "lane": "Visitor",
+          "node": "Take it home"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

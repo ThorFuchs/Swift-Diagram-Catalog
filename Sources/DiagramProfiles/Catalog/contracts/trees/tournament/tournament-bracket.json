@@ -1,0 +1,157 @@
+{
+  "type": "trees/tournament/tournament-bracket",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Everyone plays everyone; use a matrix."
+    ],
+    "purpose": "Show who met whom in a knock-out tournament and who won.",
+    "recommendWhen": [
+      "A tournament is planned or its result shown."
+    ],
+    "relations": [
+      "One row is one match.",
+      "The winner of a match plays in the next one."
+    ]
+  },
+  "constraints": [
+    "Each match appears once.",
+    "Exactly one match has no next.",
+    "Every next is a match of the rows.",
+    "No match follows itself.",
+    "At most two matches lead to the same one.",
+    "The winner is one of the two sides.",
+    "A side that is known in a match with earlier ones won one of them, if both are decided."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "first",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "match",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "next",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "score",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "second",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "winner",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "description": "One side, if it is known.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "match": {
+          "description": "The match, such as Final. It has to be unique.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "next": {
+          "description": "The match its winner plays in; the final has none.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "score": {
+          "description": "The result, such as 3–1.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "second": {
+          "description": "The other side.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "winner": {
+          "description": "Who won.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "match"
+      ],
+      "type": "object"
+    },
+    "maxItems": 255,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "first": "Otters",
+        "match": "Semi-final 1",
+        "next": "Final",
+        "score": "3–1",
+        "second": "Comets",
+        "winner": "Otters"
+      },
+      {
+        "first": "Owls",
+        "match": "Semi-final 2",
+        "next": "Final",
+        "score": "2–0",
+        "second": "Foxes",
+        "winner": "Foxes"
+      },
+      {
+        "first": "Otters",
+        "match": "Final",
+        "score": "1–2",
+        "second": "Foxes",
+        "winner": "Foxes"
+      }
+    ],
+    "parameters": {}
+  }
+}

@@ -1,27 +1,50 @@
 {
   "type": "multivariate-observations/scatter/bounded-observation-zones",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Relate observations to explicit admissible or reference zones.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "There are no limits; use a scatterplot."
+    ],
+    "purpose": "Show which observations lie inside a rectangle of allowed values.",
+    "recommendWhen": [
+      "Two measures have limits."
+    ],
+    "relations": [
+      "One row is one observation.",
+      "An observation on the edge is inside; those outside stay visible."
+    ]
   },
   "constraints": [
-    "Check ordered zone bounds. Keep observations outside the zone visible."
+    "The zone ends to the right of and above where it starts."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "x": {
+          "description": "The horizontal position.",
           "type": "number"
         },
         "y": {
+          "description": "The vertical position.",
           "type": "number"
         }
       },
@@ -31,6 +54,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -38,10 +62,12 @@
     "additionalProperties": false,
     "properties": {
       "zone": {
+        "description": "The zone as [least x, least y, largest x, largest y].",
         "items": {
           "type": "number"
         },
-        "minItems": 1,
+        "maxItems": 4,
+        "minItems": 4,
         "type": "array"
       }
     },
@@ -56,24 +82,64 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "zone": [
-        0,
-        0,
-        3,
-        3
-      ]
-    },
     "data": [
       {
-        "x": 1,
-        "y": 2
+        "x": 19.5,
+        "y": 44
       },
       {
-        "x": 4,
-        "y": 6
+        "x": 20.4,
+        "y": 48
+      },
+      {
+        "x": 21.0,
+        "y": 52
+      },
+      {
+        "x": 21.8,
+        "y": 47
+      },
+      {
+        "x": 22.4,
+        "y": 55
+      },
+      {
+        "x": 23.1,
+        "y": 58
+      },
+      {
+        "x": 20.1,
+        "y": 63
+      },
+      {
+        "x": 24.6,
+        "y": 51
+      },
+      {
+        "x": 25.2,
+        "y": 66
+      },
+      {
+        "x": 18.4,
+        "y": 39
+      },
+      {
+        "x": 21.6,
+        "y": 41
+      },
+      {
+        "x": 22.9,
+        "y": 49
       }
     ],
+    "context": {
+      "zone": [
+        20,
+        40,
+        24,
+        60
+      ]
+    },
     "parameters": {}
   }
 }

@@ -1,29 +1,58 @@
 {
   "type": "graphs/network/positioned-network",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Expose graph links at externally supplied node positions.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "The drawing shall find the places; use a force network."
+    ],
+    "purpose": "Show links between things whose places are given.",
+    "recommendWhen": [
+      "The places were chosen or measured before."
+    ],
+    "relations": [
+      "One row is one link without a direction.",
+      "The places are supplied; a distance has no measured meaning."
+    ]
   },
   "constraints": [
-    "Resolve endpoint IDs against fixed nodes. Never run a solver."
+    "A node occurs once, and no two are at the same place.",
+    "Both ends of a link are declared nodes.",
+    "A link joins two different nodes."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "source": {
+          "description": "Where the link starts.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "target": {
+          "description": "Where it ends.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         }
       },
@@ -33,6 +62,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -40,17 +70,23 @@
     "additionalProperties": false,
     "properties": {
       "nodes": {
+        "description": "The things with their places.",
         "items": {
           "additionalProperties": false,
           "properties": {
             "id": {
+              "description": "The name.",
+              "maxLength": 200,
               "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
               "type": "string"
             },
             "x": {
+              "description": "The horizontal place.",
               "type": "number"
             },
             "y": {
+              "description": "The vertical place; it grows upwards.",
               "type": "number"
             }
           },
@@ -61,6 +97,7 @@
           ],
           "type": "object"
         },
+        "maxItems": 10000,
         "minItems": 1,
         "type": "array"
       }
@@ -76,35 +113,70 @@
     "type": "object"
   },
   "example": {
+    "data": [
+      {
+        "source": "Harbour",
+        "target": "Market"
+      },
+      {
+        "source": "Market",
+        "target": "Station"
+      },
+      {
+        "source": "Market",
+        "target": "Park"
+      },
+      {
+        "source": "Park",
+        "target": "Museum"
+      },
+      {
+        "source": "Station",
+        "target": "Museum"
+      },
+      {
+        "source": "School",
+        "target": "Market"
+      },
+      {
+        "source": "School",
+        "target": "Park"
+      }
+    ],
     "context": {
       "nodes": [
         {
-          "id": "a",
+          "id": "Harbour",
           "x": 0,
           "y": 0
         },
         {
-          "id": "b",
-          "x": 1,
-          "y": 1
+          "id": "Market",
+          "x": 2,
+          "y": 1.2
         },
         {
-          "id": "c",
-          "x": 2,
-          "y": 0
+          "id": "Station",
+          "x": 4,
+          "y": 0.6
+        },
+        {
+          "id": "Park",
+          "x": 3,
+          "y": 2.8
+        },
+        {
+          "id": "Museum",
+          "x": 5.4,
+          "y": 2.2
+        },
+        {
+          "id": "School",
+          "x": 1,
+          "y": 2.6
         }
       ]
     },
-    "data": [
-      {
-        "source": "a",
-        "target": "b"
-      },
-      {
-        "source": "b",
-        "target": "c"
-      }
-    ],
     "parameters": {}
   }
 }

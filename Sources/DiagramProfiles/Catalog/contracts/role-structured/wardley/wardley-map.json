@@ -1,0 +1,210 @@
+{
+  "type": "role-structured/wardley/wardley-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The positions are measured values; use a scatter plot."
+    ],
+    "purpose": "Show what a service needs, how visible each part is and how mature.",
+    "recommendWhen": [
+      "A strategy is discussed."
+    ],
+    "relations": [
+      "One row is one part.",
+      "Upwards is closer to the user, to the right is more mature."
+    ]
+  },
+  "constraints": [
+    "Each part appears once.",
+    "There is at least one anchor.",
+    "A part evolves to the right.",
+    "Links name parts of the rows and appear once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "component",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "evolution",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "evolvesTo",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "visibility",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "description": "The part or the user.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "evolution": {
+          "description": "How mature it is, from 0 (new) to 1 (a commodity).",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "evolvesTo": {
+          "description": "How mature it will be.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "kind": {
+          "description": "anchor: the user or need the map starts from. component if left out.",
+          "enum": [
+            "anchor",
+            "component"
+          ],
+          "type": "string"
+        },
+        "visibility": {
+          "description": "How close it is to the user, from 0 to 1.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "component",
+        "visibility",
+        "evolution"
+      ],
+      "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "links": {
+        "description": "What needs what.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "description": "The part that needs the other.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "target": {
+              "description": "What it needs.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "target"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "component": "Rider",
+        "evolution": 0.62,
+        "kind": "anchor",
+        "visibility": 0.95
+      },
+      {
+        "component": "Ride app",
+        "evolution": 0.52,
+        "visibility": 0.8
+      },
+      {
+        "component": "Bikes",
+        "evolution": 0.72,
+        "visibility": 0.62
+      },
+      {
+        "component": "Smart locks",
+        "evolution": 0.28,
+        "evolvesTo": 0.6,
+        "visibility": 0.45
+      },
+      {
+        "component": "Payment",
+        "evolution": 0.88,
+        "visibility": 0.5
+      },
+      {
+        "component": "Hosting",
+        "evolution": 0.93,
+        "visibility": 0.2
+      }
+    ],
+    "context": {
+      "links": [
+        {
+          "source": "Rider",
+          "target": "Ride app"
+        },
+        {
+          "source": "Rider",
+          "target": "Bikes"
+        },
+        {
+          "source": "Bikes",
+          "target": "Smart locks"
+        },
+        {
+          "source": "Ride app",
+          "target": "Payment"
+        },
+        {
+          "source": "Ride app",
+          "target": "Hosting"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

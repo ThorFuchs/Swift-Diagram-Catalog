@@ -1,54 +1,99 @@
 {
   "type": "indexed-series/state-timing/state-timing-traces",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare state transitions and durations across aligned traces.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Only the possible changes matter; use a state diagram."
+    ],
+    "purpose": "Show which state several things have at the same time.",
+    "recommendWhen": [
+      "The timing between devices or programs is explained."
+    ],
+    "relations": [
+      "One row is one change.",
+      "A state lasts until the next change of the same signal."
+    ]
   },
   "constraints": [
-    "Intervals must be positive, half-open and disjoint per trace."
+    "A signal changes once at a time.",
+    "The changes of a signal are in order of time.",
+    "Every signal has a state from the first moment on.",
+    "No change is after the end."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "signal",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "state",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "time",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "none",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "end": {
-          "type": "number"
-        },
-        "start": {
-          "type": "number"
+        "signal": {
+          "description": "What changes.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
         },
         "state": {
+          "description": "The state from then on.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
           "type": "string"
         },
-        "trace": {
-          "minLength": 1,
-          "type": "string"
+        "time": {
+          "description": "When, counted from the start in the unit of the context.",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "required": [
-        "trace",
-        "start",
-        "end",
+        "signal",
+        "time",
         "state"
       ],
       "type": "object"
     },
+    "maxItems": 1000,
     "minItems": 1,
     "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
+      "end": {
+        "description": "When the drawing ends; without it, at the last change.",
+        "maximum": 1000000000,
+        "minimum": 1,
+        "type": "integer"
+      },
       "unit": {
+        "description": "The unit of time, such as seconds.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
         "type": "string"
       }
     },
@@ -63,23 +108,52 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "unit": "s"
-    },
     "data": [
       {
-        "end": 2,
-        "start": 0,
-        "state": "on",
-        "trace": "A"
+        "signal": "Button",
+        "state": "Off",
+        "time": 0
       },
       {
-        "end": 3,
-        "start": 2,
-        "state": "off",
-        "trace": "A"
+        "signal": "Button",
+        "state": "On",
+        "time": 5
+      },
+      {
+        "signal": "Button",
+        "state": "Off",
+        "time": 7
+      },
+      {
+        "signal": "Chime",
+        "state": "Off",
+        "time": 0
+      },
+      {
+        "signal": "Chime",
+        "state": "On",
+        "time": 5
+      },
+      {
+        "signal": "Chime",
+        "state": "Off",
+        "time": 12
+      },
+      {
+        "signal": "Light",
+        "state": "Off",
+        "time": 0
+      },
+      {
+        "signal": "Light",
+        "state": "On",
+        "time": 6
       }
     ],
+    "context": {
+      "end": 15,
+      "unit": "seconds"
+    },
     "parameters": {}
   }
 }

@@ -1,0 +1,148 @@
+{
+  "type": "role-structured/venn/venn-membership-regions",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "There are more than three sets; use a matrix."
+    ],
+    "purpose": "Show what two or three sets have in common.",
+    "recommendWhen": [
+      "Two or three groups overlap."
+    ],
+    "relations": [
+      "One row is one region: a set, or what the named sets share.",
+      "The size of a circle and an overlap follows its value."
+    ]
+  },
+  "constraints": [
+    "Two or three rows name a single set.",
+    "Each combination of sets appears once and names sets of the rows.",
+    "Three sets overlap only where every two of them do.",
+    "No overlap is larger than what contains it."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "sets",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "size",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "The text in the region; without it, the name of the set.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "sets": {
+          "description": "One set, or the sets that share the region.",
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]+$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "size": {
+          "description": "How much is in it. For a set, all of it; for an overlap, everything the sets share.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "sets",
+        "size"
+      ],
+      "type": "object"
+    },
+    "maxItems": 7,
+    "minItems": 2,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "sets": [
+          "Spanish"
+        ],
+        "size": 12
+      },
+      {
+        "sets": [
+          "Arabic"
+        ],
+        "size": 8
+      },
+      {
+        "sets": [
+          "Sign language"
+        ],
+        "size": 5
+      },
+      {
+        "label": "Noor, Sam",
+        "sets": [
+          "Spanish",
+          "Arabic"
+        ],
+        "size": 3
+      },
+      {
+        "label": "Ada, Ivy",
+        "sets": [
+          "Spanish",
+          "Sign language"
+        ],
+        "size": 3
+      },
+      {
+        "label": "Omar",
+        "sets": [
+          "Arabic",
+          "Sign language"
+        ],
+        "size": 2
+      },
+      {
+        "label": "Lina",
+        "sets": [
+          "Spanish",
+          "Arabic",
+          "Sign language"
+        ],
+        "size": 1
+      }
+    ],
+    "parameters": {}
+  }
+}

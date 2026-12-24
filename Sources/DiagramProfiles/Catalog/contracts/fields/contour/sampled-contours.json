@@ -11,14 +11,13 @@
       "Expose equal-value boundaries of a sampled scalar field."
     ],
     "relations": [
-      "isoline",
-      "field gradient",
-      "spatial continuity"
+      "One row is one sample.",
+      "Between the samples, the drawing interpolates linearly."
     ]
   },
   "constraints": [
-    "Distinct regular-grid samples; declared spacing, extent and interpolation.",
-    "Thresholds ordered and expressed in scalar units; contours are model-dependent."
+    "The samples form a grid: every x occurs with every y, once, and there are at least two of each.",
+    "At least two samples have different values, or there is no contour."
   ],
   "roles": [
     {
@@ -49,23 +48,24 @@
   "presentation": {
     "filledContours": "showFilledContours",
     "height": "height",
+    "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Caller supplies sampled field and interpolation policy; arbitrary function execution excluded.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "value": {
-          "description": "Scalar sample",
+          "description": "The value there.",
           "type": "number"
         },
         "x": {
-          "description": "Sample x coordinate",
+          "description": "The horizontal position of the sample.",
           "type": "number"
         },
         "y": {
-          "description": "Sample y coordinate",
+          "description": "The vertical position of the sample.",
           "type": "number"
         }
       },
@@ -82,23 +82,18 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "sampling": {
-        "description": "Explicit sampling identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
       "valueUnit": {
-        "description": "Explicit valueUnit identity; not inferred from labels or values.",
+        "description": "What is sampled, with its unit.",
         "minLength": 1,
         "type": "string"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
         "minLength": 1,
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
         "minLength": 1,
         "type": "string"
       }
@@ -106,8 +101,7 @@
     "required": [
       "xUnit",
       "yUnit",
-      "valueUnit",
-      "sampling"
+      "valueUnit"
     ],
     "type": "object"
   },
@@ -116,25 +110,31 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showFilledContours": {
         "default": false,
-        "description": "showFilledContours; presentation option.",
+        "description": "Fill the areas between the lines.",
+        "type": "boolean"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Show what the colours mean.",
         "type": "boolean"
       },
       "thresholdCount": {
-        "default": 3,
-        "description": "thresholdCount; numeric drawing or estimator setting.",
-        "exclusiveMinimum": 0,
-        "type": "number"
+        "default": 8,
+        "description": "About how many levels are drawn; the levels are round numbers.",
+        "maximum": 64,
+        "minimum": 1,
+        "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -145,60 +145,396 @@
   "example": {
     "data": [
       {
-        "value": 0,
+        "value": 40.4,
         "x": 0,
         "y": 0
       },
       {
-        "value": 1,
+        "value": 42.1,
         "x": 1,
         "y": 0
       },
       {
-        "value": 2,
+        "value": 45.7,
         "x": 2,
         "y": 0
       },
       {
-        "value": 1,
+        "value": 47.9,
+        "x": 3,
+        "y": 0
+      },
+      {
+        "value": 45.7,
+        "x": 4,
+        "y": 0
+      },
+      {
+        "value": 42.2,
+        "x": 5,
+        "y": 0
+      },
+      {
+        "value": 40.7,
+        "x": 6,
+        "y": 0
+      },
+      {
+        "value": 40.4,
+        "x": 7,
+        "y": 0
+      },
+      {
+        "value": 40.3,
+        "x": 8,
+        "y": 0
+      },
+      {
+        "value": 40.1,
+        "x": 9,
+        "y": 0
+      },
+      {
+        "value": 40.0,
+        "x": 10,
+        "y": 0
+      },
+      {
+        "value": 41.1,
         "x": 0,
         "y": 1
       },
       {
-        "value": 2,
+        "value": 45.7,
         "x": 1,
         "y": 1
       },
       {
-        "value": 3,
+        "value": 55.4,
         "x": 2,
         "y": 1
       },
       {
-        "value": 2,
+        "value": 61.5,
+        "x": 3,
+        "y": 1
+      },
+      {
+        "value": 55.6,
+        "x": 4,
+        "y": 1
+      },
+      {
+        "value": 46.4,
+        "x": 5,
+        "y": 1
+      },
+      {
+        "value": 42.5,
+        "x": 6,
+        "y": 1
+      },
+      {
+        "value": 42.0,
+        "x": 7,
+        "y": 1
+      },
+      {
+        "value": 41.5,
+        "x": 8,
+        "y": 1
+      },
+      {
+        "value": 40.7,
+        "x": 9,
+        "y": 1
+      },
+      {
+        "value": 40.2,
+        "x": 10,
+        "y": 1
+      },
+      {
+        "value": 41.5,
         "x": 0,
         "y": 2
       },
       {
-        "value": 3,
+        "value": 47.9,
         "x": 1,
         "y": 2
       },
       {
-        "value": 4,
+        "value": 61.5,
         "x": 2,
         "y": 2
+      },
+      {
+        "value": 70.1,
+        "x": 3,
+        "y": 2
+      },
+      {
+        "value": 62.2,
+        "x": 4,
+        "y": 2
+      },
+      {
+        "value": 50.3,
+        "x": 5,
+        "y": 2
+      },
+      {
+        "value": 46.7,
+        "x": 6,
+        "y": 2
+      },
+      {
+        "value": 46.8,
+        "x": 7,
+        "y": 2
+      },
+      {
+        "value": 45.2,
+        "x": 8,
+        "y": 2
+      },
+      {
+        "value": 42.4,
+        "x": 9,
+        "y": 2
+      },
+      {
+        "value": 40.7,
+        "x": 10,
+        "y": 2
+      },
+      {
+        "value": 41.1,
+        "x": 0,
+        "y": 3
+      },
+      {
+        "value": 45.7,
+        "x": 1,
+        "y": 3
+      },
+      {
+        "value": 55.4,
+        "x": 2,
+        "y": 3
+      },
+      {
+        "value": 61.8,
+        "x": 3,
+        "y": 3
+      },
+      {
+        "value": 56.9,
+        "x": 4,
+        "y": 3
+      },
+      {
+        "value": 50.8,
+        "x": 5,
+        "y": 3
+      },
+      {
+        "value": 52.0,
+        "x": 6,
+        "y": 3
+      },
+      {
+        "value": 54.1,
+        "x": 7,
+        "y": 3
+      },
+      {
+        "value": 50.9,
+        "x": 8,
+        "y": 3
+      },
+      {
+        "value": 45.2,
+        "x": 9,
+        "y": 3
+      },
+      {
+        "value": 41.5,
+        "x": 10,
+        "y": 3
+      },
+      {
+        "value": 40.4,
+        "x": 0,
+        "y": 4
+      },
+      {
+        "value": 42.1,
+        "x": 1,
+        "y": 4
+      },
+      {
+        "value": 45.7,
+        "x": 2,
+        "y": 4
+      },
+      {
+        "value": 48.2,
+        "x": 3,
+        "y": 4
+      },
+      {
+        "value": 47.6,
+        "x": 4,
+        "y": 4
+      },
+      {
+        "value": 48.7,
+        "x": 5,
+        "y": 4
+      },
+      {
+        "value": 54.4,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "value": 58.0,
+        "x": 7,
+        "y": 4
+      },
+      {
+        "value": 54.0,
+        "x": 8,
+        "y": 4
+      },
+      {
+        "value": 46.6,
+        "x": 9,
+        "y": 4
+      },
+      {
+        "value": 41.9,
+        "x": 10,
+        "y": 4
+      },
+      {
+        "value": 40.1,
+        "x": 0,
+        "y": 5
+      },
+      {
+        "value": 40.4,
+        "x": 1,
+        "y": 5
+      },
+      {
+        "value": 41.1,
+        "x": 2,
+        "y": 5
+      },
+      {
+        "value": 41.8,
+        "x": 3,
+        "y": 5
+      },
+      {
+        "value": 42.5,
+        "x": 4,
+        "y": 5
+      },
+      {
+        "value": 45.6,
+        "x": 5,
+        "y": 5
+      },
+      {
+        "value": 51.0,
+        "x": 6,
+        "y": 5
+      },
+      {
+        "value": 54.0,
+        "x": 7,
+        "y": 5
+      },
+      {
+        "value": 50.9,
+        "x": 8,
+        "y": 5
+      },
+      {
+        "value": 45.2,
+        "x": 9,
+        "y": 5
+      },
+      {
+        "value": 41.5,
+        "x": 10,
+        "y": 5
+      },
+      {
+        "value": 40.0,
+        "x": 0,
+        "y": 6
+      },
+      {
+        "value": 40.0,
+        "x": 1,
+        "y": 6
+      },
+      {
+        "value": 40.1,
+        "x": 2,
+        "y": 6
+      },
+      {
+        "value": 40.3,
+        "x": 3,
+        "y": 6
+      },
+      {
+        "value": 40.8,
+        "x": 4,
+        "y": 6
+      },
+      {
+        "value": 42.5,
+        "x": 5,
+        "y": 6
+      },
+      {
+        "value": 45.2,
+        "x": 6,
+        "y": 6
+      },
+      {
+        "value": 46.6,
+        "x": 7,
+        "y": 6
+      },
+      {
+        "value": 45.2,
+        "x": 8,
+        "y": 6
+      },
+      {
+        "value": 42.4,
+        "x": 9,
+        "y": 6
+      },
+      {
+        "value": 40.7,
+        "x": 10,
+        "y": 6
       }
     ],
     "context": {
-      "sampling": "regular grid",
-      "valueUnit": "score",
-      "xUnit": "m",
-      "yUnit": "m"
+      "valueUnit": "height in cm",
+      "xUnit": "m east",
+      "yUnit": "m north"
     },
-    "parameters": {
-      "showFilledContours": false,
-      "thresholdCount": 3
-    }
+    "parameters": {}
   }
 }

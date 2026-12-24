@@ -1,0 +1,175 @@
+{
+  "type": "role-structured/cynefin/cynefin-context-framework",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Situations have measured values; use a scatter plot."
+    ],
+    "purpose": "Sort situations by how well cause and effect are understood.",
+    "recommendWhen": [
+      "A team agrees how to act in different situations."
+    ],
+    "relations": [
+      "One row is one situation.",
+      "A situation is in one domain."
+    ]
+  },
+  "constraints": [
+    "Each situation appears once.",
+    "A move leads to another domain, and each appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "domain",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "item",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "description": "clear: everyone sees the cause. complicated: experts find it. complex: it shows only afterwards. chaotic: there is none to see. confusion: nobody knows which of these it is.",
+          "enum": [
+            "clear",
+            "complicated",
+            "complex",
+            "chaotic",
+            "confusion"
+          ],
+          "type": "string"
+        },
+        "item": {
+          "description": "The situation.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain",
+        "item"
+      ],
+      "type": "object"
+    },
+    "maxItems": 60,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "moves": {
+        "description": "How situations move between the domains.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "What moves them.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "source": {
+              "description": "The domain before.",
+              "enum": [
+                "clear",
+                "complicated",
+                "complex",
+                "chaotic",
+                "confusion"
+              ],
+              "type": "string"
+            },
+            "target": {
+              "description": "The domain after.",
+              "enum": [
+                "clear",
+                "complicated",
+                "complex",
+                "chaotic",
+                "confusion"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "target"
+          ],
+          "type": "object"
+        },
+        "maxItems": 12,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "domain": "clear",
+        "item": "Password reset"
+      },
+      {
+        "domain": "clear",
+        "item": "Checklist"
+      },
+      {
+        "domain": "complicated",
+        "item": "Data migration"
+      },
+      {
+        "domain": "complex",
+        "item": "New market"
+      },
+      {
+        "domain": "complex",
+        "item": "Price trial"
+      },
+      {
+        "domain": "chaotic",
+        "item": "Site outage"
+      },
+      {
+        "domain": "confusion",
+        "item": "Unclear owner"
+      }
+    ],
+    "context": {
+      "moves": [
+        {
+          "label": "stabilise",
+          "source": "chaotic",
+          "target": "complex"
+        },
+        {
+          "label": "patterns emerge",
+          "source": "complex",
+          "target": "complicated"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

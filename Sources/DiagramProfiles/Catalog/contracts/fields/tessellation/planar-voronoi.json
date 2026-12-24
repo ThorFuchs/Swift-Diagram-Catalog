@@ -11,14 +11,14 @@
       "Show nearest-site regions under a declared planar distance metric."
     ],
     "relations": [
-      "nearest-site region",
-      "geometric neighborhood",
-      "territory"
+      "One row is one site.",
+      "An area holds the places whose nearest site is the one inside."
     ]
   },
   "constraints": [
-    "Unique sites and fixed clip extent; Euclidean metric on comparable axes.",
-    "Cells are nearest-site regions, not administrative or observed boundaries."
+    "Each site appears once.",
+    "No two sites are at the same place.",
+    "x and y have the same unit, or there is no distance between two places."
   ],
   "roles": [
     {
@@ -46,25 +46,26 @@
   "presentation": {
     "cellOpacity": "cellOpacity",
     "height": "height",
+    "labels": "showLabels",
     "sites": "showSites",
     "width": "width"
   },
-  "derivationBoundary": "Explicit planar Voronoi transform; clipped to plotting frame.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "site": {
-          "description": "Unique site identity",
+          "description": "The name of the site.",
           "minLength": 1,
           "type": "string"
         },
         "x": {
-          "description": "Independent quantitative value",
+          "description": "The horizontal position.",
           "type": "number"
         },
         "y": {
-          "description": "Dependent quantitative value",
+          "description": "The vertical position.",
           "type": "number"
         }
       },
@@ -81,26 +82,20 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "metric": {
-        "description": "Explicit metric identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
         "minLength": 1,
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
         "minLength": 1,
         "type": "string"
       }
     },
     "required": [
       "xUnit",
-      "yUnit",
-      "metric"
+      "yUnit"
     ],
     "type": "object"
   },
@@ -108,27 +103,32 @@
     "additionalProperties": false,
     "properties": {
       "cellOpacity": {
-        "default": 0.35,
-        "description": "cellOpacity; numeric drawing or estimator setting.",
+        "default": 0.3,
+        "description": "How opaque the areas are, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
+      "showLabels": {
+        "default": true,
+        "description": "Write the names beside the sites.",
+        "type": "boolean"
+      },
       "showSites": {
         "default": true,
-        "description": "showSites; presentation option.",
+        "description": "Draw the sites as dots.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -139,34 +139,45 @@
   "example": {
     "data": [
       {
-        "site": "A",
-        "x": 0,
-        "y": 0
-      },
-      {
-        "site": "B",
-        "x": 1,
-        "y": 2
-      },
-      {
-        "site": "C",
-        "x": 3,
-        "y": 1
-      },
-      {
-        "site": "D",
-        "x": 4,
+        "site": "Bakery",
+        "x": 2,
         "y": 3
+      },
+      {
+        "site": "Market",
+        "x": 5,
+        "y": 6.5
+      },
+      {
+        "site": "Station",
+        "x": 8,
+        "y": 2.5
+      },
+      {
+        "site": "Harbour",
+        "x": 12,
+        "y": 5
+      },
+      {
+        "site": "School",
+        "x": 6.5,
+        "y": 4
+      },
+      {
+        "site": "Mill",
+        "x": 10,
+        "y": 7.5
+      },
+      {
+        "site": "Church",
+        "x": 3.5,
+        "y": 8
       }
     ],
     "context": {
-      "metric": "planar Euclidean",
-      "xUnit": "m",
-      "yUnit": "m"
+      "xUnit": "km",
+      "yUnit": "km"
     },
-    "parameters": {
-      "cellOpacity": 0.35,
-      "showSites": true
-    }
+    "parameters": {}
   }
 }

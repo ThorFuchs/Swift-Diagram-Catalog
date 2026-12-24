@@ -1,0 +1,229 @@
+{
+  "type": "graphs/uml-object/object-instance",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The structure in general matters; use a class diagram."
+    ],
+    "purpose": "Show objects with their values at one moment.",
+    "recommendWhen": [
+      "A class diagram is explained by an example."
+    ],
+    "relations": [
+      "One row is one value of an object.",
+      "A link joins two objects."
+    ]
+  },
+  "constraints": [
+    "An object has each attribute once.",
+    "objects lists an object once.",
+    "Links name objects of the rows or of objects.",
+    "Each link appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "attribute",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "object",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "value",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "attribute": {
+          "description": "The attribute.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "object": {
+          "description": "The object.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "value": {
+          "description": "Its value.",
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        }
+      },
+      "required": [
+        "object",
+        "attribute",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "links": {
+        "description": "How the objects are linked.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "What the link means.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "source": {
+              "description": "One object.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "target": {
+              "description": "The other object.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "target"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      },
+      "objects": {
+        "description": "The classes of the objects, and objects without values.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "description": "Its class.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "object": {
+              "description": "The object.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "object"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "attribute": "table",
+        "object": "order 42",
+        "value": 7
+      },
+      {
+        "attribute": "status",
+        "object": "order 42",
+        "value": "baking"
+      },
+      {
+        "attribute": "size",
+        "object": "first pizza",
+        "value": "large"
+      },
+      {
+        "attribute": "vegetarian",
+        "object": "first pizza",
+        "value": true
+      },
+      {
+        "attribute": "name",
+        "object": "extra",
+        "value": "basil"
+      }
+    ],
+    "context": {
+      "links": [
+        {
+          "label": "contains",
+          "source": "order 42",
+          "target": "first pizza"
+        },
+        {
+          "source": "first pizza",
+          "target": "extra"
+        }
+      ],
+      "objects": [
+        {
+          "class": "Order",
+          "object": "order 42"
+        },
+        {
+          "class": "Pizza",
+          "object": "first pizza"
+        },
+        {
+          "class": "Topping",
+          "object": "extra"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

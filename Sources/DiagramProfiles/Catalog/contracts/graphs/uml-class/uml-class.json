@@ -1,0 +1,318 @@
+{
+  "type": "graphs/uml-class/uml-class",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only tables and keys matter; use entities and relationships."
+    ],
+    "purpose": "Show classes, their members and how they relate.",
+    "recommendWhen": [
+      "The structure of a program is explained."
+    ],
+    "relations": [
+      "One row is one member of a class.",
+      "A relation reads from source to target."
+    ]
+  },
+  "constraints": [
+    "A class has each member once; operations may differ in their parameters.",
+    "classes lists a class once.",
+    "Relations name classes of the rows or of classes.",
+    "No class inherits from itself, directly or through others.",
+    "A realization leads to an interface.",
+    "Only operations have parameters, and only enumerations have values."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "class",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "member",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parameters",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "section",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "type",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "visibility",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "description": "The class.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "member": {
+          "description": "The name of the attribute, operation or value.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "What an operation takes, such as days: Int.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "section": {
+          "description": "What the member is; attribute if left out.",
+          "enum": [
+            "attribute",
+            "operation",
+            "value"
+          ],
+          "type": "string"
+        },
+        "type": {
+          "description": "The type of an attribute, or what an operation returns.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "visibility": {
+          "description": "Who may use it.",
+          "enum": [
+            "public",
+            "protected",
+            "package",
+            "private"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "class",
+        "member"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 0,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "classes": {
+        "description": "What the classes are. Only those that are more than a plain class, or that have no members, have to be listed.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "description": "The class.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "kind": {
+              "description": "class if left out.",
+              "enum": [
+                "class",
+                "abstract",
+                "interface",
+                "enumeration"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "class"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      },
+      "relations": {
+        "description": "How the classes relate.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "description": "inheritance: the source is a kind of the target. realization: the source fulfils the interface. composition and aggregation: the source is the whole, the target its part. association and dependency: the source knows or needs the target.",
+              "enum": [
+                "inheritance",
+                "realization",
+                "composition",
+                "aggregation",
+                "association",
+                "dependency"
+              ],
+              "type": "string"
+            },
+            "label": {
+              "description": "What the relation means.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "source": {
+              "description": "The class the relation starts at.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "sourceCount": {
+              "description": "How many of the source, such as 1.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "target": {
+              "description": "The other class.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "targetCount": {
+              "description": "How many of the target, such as 0..*.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "target",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "class": "Shape",
+        "member": "area",
+        "section": "operation",
+        "type": "Double",
+        "visibility": "public"
+      },
+      {
+        "class": "Circle",
+        "member": "radius",
+        "type": "Double",
+        "visibility": "private"
+      },
+      {
+        "class": "Rectangle",
+        "member": "width",
+        "type": "Double",
+        "visibility": "private"
+      },
+      {
+        "class": "Rectangle",
+        "member": "height",
+        "type": "Double",
+        "visibility": "private"
+      },
+      {
+        "class": "Drawing",
+        "member": "title",
+        "type": "String",
+        "visibility": "public"
+      },
+      {
+        "class": "Drawing",
+        "member": "add",
+        "parameters": "shape: Shape",
+        "section": "operation",
+        "visibility": "public"
+      }
+    ],
+    "context": {
+      "classes": [
+        {
+          "class": "Shape",
+          "kind": "interface"
+        }
+      ],
+      "relations": [
+        {
+          "kind": "realization",
+          "source": "Circle",
+          "target": "Shape"
+        },
+        {
+          "kind": "realization",
+          "source": "Rectangle",
+          "target": "Shape"
+        },
+        {
+          "kind": "aggregation",
+          "label": "shows",
+          "source": "Drawing",
+          "sourceCount": "1",
+          "target": "Shape",
+          "targetCount": "0..*"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

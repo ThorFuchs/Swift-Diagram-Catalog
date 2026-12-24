@@ -11,14 +11,15 @@
       "Compare cardinalities of exact set-membership combinations and identify each combination."
     ],
     "relations": [
-      "intersection cardinality",
-      "binary membership",
-      "aligned category"
+      "One row is one set of one combination.",
+      "An element is counted once, in the combination of all sets it belongs to.",
+      "A filled dot means that the combination is in the set."
     ]
   },
   "constraints": [
-    "One row for every intersection/set pair; included is 0 or 1; count identical within each intersection.",
-    "Exact combinations are mutually exclusive and counts share a universe; distinct membership vectors."
+    "Each combination has one row for every set.",
+    "A combination has the same count in all its rows.",
+    "No two combinations are in the same sets."
   ],
   "roles": [
     {
@@ -47,36 +48,38 @@
       "scale": "nominal"
     }
   ],
-  "options": [],
+  "options": [
+    "sortByCount"
+  ],
   "presentation": {
     "dotRadius": "dotRadius",
     "height": "height",
     "marginalTotals": "showMarginalTotals",
     "width": "width"
   },
-  "derivationBoundary": "Caller derives exact intersection counts; aligned composite Plot instances require host layout/ARIA; no monolithic UpSet mark.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "count": {
-          "description": "Cardinality of combination",
+          "description": "How many elements are in exactly this combination.",
           "minimum": 0,
           "type": "integer"
         },
         "included": {
-          "description": "Binary membership",
+          "description": "1 if the combination is in the set, 0 if not.",
           "maximum": 1,
           "minimum": 0,
           "type": "integer"
         },
         "intersection": {
-          "description": "Stable exact combination identifier",
+          "description": "The combination of sets.",
           "minLength": 1,
           "type": "string"
         },
         "set": {
-          "description": "Set identity",
+          "description": "The set.",
           "minLength": 1,
           "type": "string"
         }
@@ -96,12 +99,12 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is counted.",
         "minLength": 1,
         "type": "string"
       },
       "universe": {
-        "description": "Explicit universe identity; not inferred from labels or values.",
+        "description": "Where the elements come from.",
         "minLength": 1,
         "type": "string"
       }
@@ -116,26 +119,32 @@
     "additionalProperties": false,
     "properties": {
       "dotRadius": {
-        "default": 5,
-        "description": "dotRadius; numeric drawing or estimator setting.",
+        "default": 6,
+        "description": "The largest radius of a dot, in points.",
         "exclusiveMinimum": 0,
+        "maximum": 64,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showMarginalTotals": {
-        "default": false,
-        "description": "Include a separate aligned set size view.",
+        "default": true,
+        "description": "Show the size of each set beside its name.",
+        "type": "boolean"
+      },
+      "sortByCount": {
+        "default": true,
+        "description": "Put the largest combination first; otherwise the order of the data.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -146,49 +155,226 @@
   "example": {
     "data": [
       {
-        "count": 7,
+        "count": 86,
         "included": 1,
-        "intersection": "A only",
-        "set": "A"
+        "intersection": "Films",
+        "set": "Films"
       },
       {
-        "count": 7,
+        "count": 86,
         "included": 0,
-        "intersection": "A only",
-        "set": "B"
+        "intersection": "Films",
+        "set": "Series"
       },
       {
-        "count": 4,
-        "included": 1,
-        "intersection": "A+B",
-        "set": "A"
+        "count": 86,
+        "included": 0,
+        "intersection": "Films",
+        "set": "Sport"
       },
       {
-        "count": 4,
+        "count": 86,
+        "included": 0,
+        "intersection": "Films",
+        "set": "Music"
+      },
+      {
+        "count": 41,
+        "included": 0,
+        "intersection": "Series",
+        "set": "Films"
+      },
+      {
+        "count": 41,
         "included": 1,
-        "intersection": "A+B",
-        "set": "B"
+        "intersection": "Series",
+        "set": "Series"
+      },
+      {
+        "count": 41,
+        "included": 0,
+        "intersection": "Series",
+        "set": "Sport"
+      },
+      {
+        "count": 41,
+        "included": 0,
+        "intersection": "Series",
+        "set": "Music"
+      },
+      {
+        "count": 64,
+        "included": 1,
+        "intersection": "Films+Series",
+        "set": "Films"
+      },
+      {
+        "count": 64,
+        "included": 1,
+        "intersection": "Films+Series",
+        "set": "Series"
+      },
+      {
+        "count": 64,
+        "included": 0,
+        "intersection": "Films+Series",
+        "set": "Sport"
+      },
+      {
+        "count": 64,
+        "included": 0,
+        "intersection": "Films+Series",
+        "set": "Music"
+      },
+      {
+        "count": 28,
+        "included": 1,
+        "intersection": "Films+Series+Music",
+        "set": "Films"
+      },
+      {
+        "count": 28,
+        "included": 1,
+        "intersection": "Films+Series+Music",
+        "set": "Series"
+      },
+      {
+        "count": 28,
+        "included": 0,
+        "intersection": "Films+Series+Music",
+        "set": "Sport"
+      },
+      {
+        "count": 28,
+        "included": 1,
+        "intersection": "Films+Series+Music",
+        "set": "Music"
+      },
+      {
+        "count": 25,
+        "included": 0,
+        "intersection": "Sport",
+        "set": "Films"
+      },
+      {
+        "count": 25,
+        "included": 0,
+        "intersection": "Sport",
+        "set": "Series"
+      },
+      {
+        "count": 25,
+        "included": 1,
+        "intersection": "Sport",
+        "set": "Sport"
+      },
+      {
+        "count": 25,
+        "included": 0,
+        "intersection": "Sport",
+        "set": "Music"
+      },
+      {
+        "count": 19,
+        "included": 0,
+        "intersection": "Music",
+        "set": "Films"
+      },
+      {
+        "count": 19,
+        "included": 0,
+        "intersection": "Music",
+        "set": "Series"
+      },
+      {
+        "count": 19,
+        "included": 0,
+        "intersection": "Music",
+        "set": "Sport"
+      },
+      {
+        "count": 19,
+        "included": 1,
+        "intersection": "Music",
+        "set": "Music"
+      },
+      {
+        "count": 14,
+        "included": 1,
+        "intersection": "Films+Sport",
+        "set": "Films"
+      },
+      {
+        "count": 14,
+        "included": 0,
+        "intersection": "Films+Sport",
+        "set": "Series"
+      },
+      {
+        "count": 14,
+        "included": 1,
+        "intersection": "Films+Sport",
+        "set": "Sport"
+      },
+      {
+        "count": 14,
+        "included": 0,
+        "intersection": "Films+Sport",
+        "set": "Music"
+      },
+      {
+        "count": 9,
+        "included": 1,
+        "intersection": "Films+Series+Sport+Music",
+        "set": "Films"
+      },
+      {
+        "count": 9,
+        "included": 1,
+        "intersection": "Films+Series+Sport+Music",
+        "set": "Series"
+      },
+      {
+        "count": 9,
+        "included": 1,
+        "intersection": "Films+Series+Sport+Music",
+        "set": "Sport"
+      },
+      {
+        "count": 9,
+        "included": 1,
+        "intersection": "Films+Series+Sport+Music",
+        "set": "Music"
       },
       {
         "count": 5,
         "included": 0,
-        "intersection": "B only",
-        "set": "A"
+        "intersection": "Sport+Music",
+        "set": "Films"
+      },
+      {
+        "count": 5,
+        "included": 0,
+        "intersection": "Sport+Music",
+        "set": "Series"
       },
       {
         "count": 5,
         "included": 1,
-        "intersection": "B only",
-        "set": "B"
+        "intersection": "Sport+Music",
+        "set": "Sport"
+      },
+      {
+        "count": 5,
+        "included": 1,
+        "intersection": "Sport+Music",
+        "set": "Music"
       }
     ],
     "context": {
-      "unit": "element count",
-      "universe": "declared unique elements"
+      "unit": "subscribers",
+      "universe": "a survey of streaming habits"
     },
-    "parameters": {
-      "dotRadius": 5,
-      "showMarginalTotals": false
-    }
+    "parameters": {}
   }
 }

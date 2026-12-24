@@ -1,0 +1,183 @@
+{
+  "type": "graphs/network/network-topology",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only links between two things matter; use another network."
+    ],
+    "purpose": "Show which machines are on which computer network.",
+    "recommendWhen": [
+      "The structure of a computer network is explained."
+    ],
+    "relations": [
+      "One row is one machine on one network.",
+      "A machine can be on several networks."
+    ]
+  },
+  "constraints": [
+    "A machine is on a network once.",
+    "An address is given once per network.",
+    "networks lists each network once, and every network of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "address",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "host",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "network",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "description": "Its address on this network.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "host": {
+          "description": "The machine.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "network": {
+          "description": "The computer network.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "network",
+        "host"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "networks": {
+        "description": "The networks from top to bottom. Without it, they appear in the order of the rows. If it is given, it lists every network.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "address": {
+              "description": "Its range of addresses.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "network": {
+              "description": "The network, as the rows name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "network"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "address": "10.0.0.1",
+        "host": "Firewall",
+        "network": "Uplink"
+      },
+      {
+        "address": "10.0.0.2",
+        "host": "Switch",
+        "network": "Uplink"
+      },
+      {
+        "address": "10.10.0.1",
+        "host": "Switch",
+        "network": "Staff"
+      },
+      {
+        "address": "10.10.0.5",
+        "host": "File server",
+        "network": "Staff"
+      },
+      {
+        "address": "10.10.0.20",
+        "host": "Teacher",
+        "network": "Staff"
+      },
+      {
+        "address": "10.20.0.1",
+        "host": "Switch",
+        "network": "Pupils"
+      },
+      {
+        "address": "10.20.0.11",
+        "host": "Lab 1",
+        "network": "Pupils"
+      },
+      {
+        "address": "10.20.0.12",
+        "host": "Lab 2",
+        "network": "Pupils"
+      }
+    ],
+    "context": {
+      "networks": [
+        {
+          "address": "10.0.0.0/30",
+          "network": "Uplink"
+        },
+        {
+          "address": "10.10.0.0/24",
+          "network": "Staff"
+        },
+        {
+          "address": "10.20.0.0/23",
+          "network": "Pupils"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

@@ -11,14 +11,13 @@
       "Show concentration of a weighted observation measure rather than raw sample count."
     ],
     "relations": [
-      "weighted concentration",
-      "mode",
-      "density gradient"
+      "One row is one place with its weight.",
+      "The weights are spread out, not the number of rows.",
+      "The density is estimated on the drawing, so it depends on its size; compare drawings of one size and one scale."
     ]
   },
   "constraints": [
-    "Weights nonnegative with positive total; comparable weight unit.",
-    "Fixed projection/scale and bandwidth across comparisons; no physical density claim."
+    "At least two observations with a weight above zero are at different places."
   ],
   "roles": [
     {
@@ -48,24 +47,25 @@
   ],
   "presentation": {
     "height": "height",
+    "samples": "showSamples",
     "width": "width"
   },
-  "derivationBoundary": "Screen-space weighted KDE; estimator validity and normalization to be qualified.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "weight": {
-          "description": "Nonnegative event weight",
+          "description": "How much the observation counts.",
           "minimum": 0,
           "type": "number"
         },
         "x": {
-          "description": "Independent coordinate",
+          "description": "The horizontal position.",
           "type": "number"
         },
         "y": {
-          "description": "Dependent coordinate",
+          "description": "The vertical position.",
           "type": "number"
         }
       },
@@ -83,17 +83,17 @@
     "additionalProperties": false,
     "properties": {
       "weightUnit": {
-        "description": "Explicit weightUnit identity; not inferred from labels or values.",
+        "description": "What the weights count.",
         "minLength": 1,
         "type": "string"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
         "minLength": 1,
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
         "minLength": 1,
         "type": "string"
       }
@@ -109,21 +109,27 @@
     "additionalProperties": false,
     "properties": {
       "bandwidth": {
-        "default": 22,
-        "description": "bandwidth; numeric drawing or estimator setting.",
+        "default": 24,
+        "description": "How far one observation spreads, in points of the drawing.",
         "exclusiveMinimum": 0,
+        "maximum": 512,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
+      "showSamples": {
+        "default": true,
+        "description": "Draw the observations as dots whose area is the weight.",
+        "type": "boolean"
+      },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -134,33 +140,146 @@
   "example": {
     "data": [
       {
-        "weight": 1,
-        "x": 0,
-        "y": 0
+        "weight": 7,
+        "x": 1.1,
+        "y": 3.8
       },
       {
-        "weight": 3,
-        "x": 0.1,
-        "y": 0.2
+        "weight": 17,
+        "x": 3.7,
+        "y": 3.1
       },
       {
-        "weight": 4,
-        "x": 2,
-        "y": 1.5
+        "weight": 9,
+        "x": 3.1,
+        "y": 4.3
       },
       {
         "weight": 2,
-        "x": 2.1,
-        "y": 1.6
+        "x": 1.2,
+        "y": 2.5
+      },
+      {
+        "weight": 15,
+        "x": 3.8,
+        "y": 2.5
+      },
+      {
+        "weight": 17,
+        "x": 2.0,
+        "y": 1.4
+      },
+      {
+        "weight": 17,
+        "x": 1.0,
+        "y": 4.1
+      },
+      {
+        "weight": 17,
+        "x": 3.4,
+        "y": 3.4
+      },
+      {
+        "weight": 6,
+        "x": 4.1,
+        "y": 3.1
+      },
+      {
+        "weight": 10,
+        "x": 6.4,
+        "y": 4.9
+      },
+      {
+        "weight": 47,
+        "x": 8.6,
+        "y": 7.0
+      },
+      {
+        "weight": 44,
+        "x": 8.3,
+        "y": 6.2
+      },
+      {
+        "weight": 51,
+        "x": 6.5,
+        "y": 5.9
+      },
+      {
+        "weight": 4,
+        "x": 8.4,
+        "y": 4.0
+      },
+      {
+        "weight": 50,
+        "x": 8.0,
+        "y": 6.8
+      },
+      {
+        "weight": 2,
+        "x": 9.1,
+        "y": 6.6
+      },
+      {
+        "weight": 29,
+        "x": 8.2,
+        "y": 3.8
+      },
+      {
+        "weight": 39,
+        "x": 6.5,
+        "y": 8.4
+      },
+      {
+        "weight": 29,
+        "x": 6.2,
+        "y": 5.9
+      },
+      {
+        "weight": 33,
+        "x": 5.8,
+        "y": 5.9
+      },
+      {
+        "weight": 57,
+        "x": 9.7,
+        "y": 5.4
+      },
+      {
+        "weight": 30,
+        "x": 6.3,
+        "y": 6.9
+      },
+      {
+        "weight": 27,
+        "x": 3.2,
+        "y": 7.4
+      },
+      {
+        "weight": 13,
+        "x": 4.2,
+        "y": 8.2
+      },
+      {
+        "weight": 8,
+        "x": 4.7,
+        "y": 8.1
+      },
+      {
+        "weight": 10,
+        "x": 4.5,
+        "y": 8.2
+      },
+      {
+        "weight": 5,
+        "x": 5.4,
+        "y": 6.5
       }
     ],
     "context": {
-      "weightUnit": "count",
-      "xUnit": "score",
-      "yUnit": "score"
+      "weightUnit": "households",
+      "xUnit": "km east",
+      "yUnit": "km north"
     },
-    "parameters": {
-      "bandwidth": 22
-    }
+    "parameters": {}
   }
 }

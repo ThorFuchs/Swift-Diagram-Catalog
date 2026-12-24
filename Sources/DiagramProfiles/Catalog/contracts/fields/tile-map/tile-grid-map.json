@@ -1,34 +1,79 @@
 {
   "type": "fields/tile-map/tile-grid-map",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare region values using equally prominent schematic tiles with approximate spatial adjacency.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Shapes or distances matter; use a map."
+    ],
+    "purpose": "Compare regions as equal tiles that lie roughly as on a map.",
+    "recommendWhen": [
+      "Small regions would vanish on a map."
+    ],
+    "relations": [
+      "One row is one region.",
+      "All tiles are equally large; the places are schematic."
+    ]
   },
   "constraints": [
-    "Unique region and cell. Preserve the supplied schematic arrangement."
+    "A region occurs once.",
+    "No two regions are on the same tile."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "layout",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "region",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "column": {
-          "type": "number"
+          "description": "The column of the tile, counted from the left.",
+          "maximum": 999,
+          "minimum": 1,
+          "type": "integer"
         },
         "region": {
+          "description": "The region, written on its tile; a short name fits best.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "row": {
-          "type": "number"
+          "description": "The row of the tile, counted from the top.",
+          "maximum": 999,
+          "minimum": 1,
+          "type": "integer"
         },
         "value": {
+          "description": "The value of the region.",
           "type": "number"
         }
       },
@@ -40,6 +85,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -47,7 +93,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -62,23 +111,107 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "unit": "items"
-    },
     "data": [
       {
-        "column": 1,
-        "region": "A",
+        "column": 3,
+        "region": "SH",
         "row": 1,
-        "value": 4
+        "value": 29
+      },
+      {
+        "column": 3,
+        "region": "HH",
+        "row": 2,
+        "value": 45
+      },
+      {
+        "column": 4,
+        "region": "MV",
+        "row": 2,
+        "value": 23
       },
       {
         "column": 2,
-        "region": "B",
-        "row": 1,
-        "value": 9
+        "region": "HB",
+        "row": 2,
+        "value": 36
+      },
+      {
+        "column": 2,
+        "region": "NI",
+        "row": 3,
+        "value": 31
+      },
+      {
+        "column": 3,
+        "region": "ST",
+        "row": 3,
+        "value": 20
+      },
+      {
+        "column": 5,
+        "region": "BE",
+        "row": 3,
+        "value": 52
+      },
+      {
+        "column": 4,
+        "region": "BB",
+        "row": 3,
+        "value": 27
+      },
+      {
+        "column": 1,
+        "region": "NW",
+        "row": 4,
+        "value": 40
+      },
+      {
+        "column": 2,
+        "region": "HE",
+        "row": 4,
+        "value": 38
+      },
+      {
+        "column": 3,
+        "region": "TH",
+        "row": 4,
+        "value": 22
+      },
+      {
+        "column": 4,
+        "region": "SN",
+        "row": 4,
+        "value": 26
+      },
+      {
+        "column": 1,
+        "region": "RP",
+        "row": 5,
+        "value": 33
+      },
+      {
+        "column": 1,
+        "region": "SL",
+        "row": 6,
+        "value": 30
+      },
+      {
+        "column": 2,
+        "region": "BW",
+        "row": 5,
+        "value": 41
+      },
+      {
+        "column": 3,
+        "region": "BY",
+        "row": 5,
+        "value": 37
       }
     ],
+    "context": {
+      "unit": "illustrative share in percent"
+    },
     "parameters": {}
   }
 }

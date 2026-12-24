@@ -1,31 +1,70 @@
 {
   "type": "indexed-series/funnel/stage-funnel-comparison",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare observed stage values to a reference funnel.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "There are no targets; use a funnel."
+    ],
+    "purpose": "Compare each stage of a process with what was planned.",
+    "recommendWhen": [
+      "Every stage has a target."
+    ],
+    "relations": [
+      "One row is one stage.",
+      "The dashed outline is the target, on the same scale."
+    ]
   },
   "constraints": [
-    "Require nonnegative widths and shared baseline and scale."
+    "A stage occurs once.",
+    "Every stage is in the declared order, and every declared stage has a row.",
+    "At least one value or target is above zero."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "stage",
+      "order": "order",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "target",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "stage": {
+          "description": "The stage.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "target": {
+          "description": "How much was planned to reach it.",
+          "minimum": 0,
           "type": "number"
         },
         "value": {
+          "description": "How much reaches it.",
+          "minimum": 0,
           "type": "number"
         }
       },
@@ -36,6 +75,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -43,15 +83,22 @@
     "additionalProperties": false,
     "properties": {
       "order": {
+        "description": "The stages from first to last.",
         "items": {
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "minItems": 1,
-        "type": "array"
+        "type": "array",
+        "uniqueItems": true
       },
       "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -67,25 +114,37 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "order": [
-        "A",
-        "B"
-      ],
-      "unit": "items"
-    },
     "data": [
       {
-        "stage": "A",
-        "target": 13,
-        "value": 12
+        "stage": "Applied",
+        "target": 300,
+        "value": 340
       },
       {
-        "stage": "B",
-        "target": 7,
-        "value": 8
+        "stage": "Interviewed",
+        "target": 140,
+        "value": 120
+      },
+      {
+        "stage": "Offered",
+        "target": 50,
+        "value": 46
+      },
+      {
+        "stage": "Started",
+        "target": 45,
+        "value": 38
       }
     ],
+    "context": {
+      "order": [
+        "Applied",
+        "Interviewed",
+        "Offered",
+        "Started"
+      ],
+      "unit": "people"
+    },
     "parameters": {}
   }
 }

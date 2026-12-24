@@ -1,31 +1,65 @@
 {
   "type": "indexed-series/area/faceted-area-series",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare area-encoded indexed responses across repeated subgroup panels.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Values at one place are compared exactly; use one drawing."
+    ],
+    "purpose": "Compare the courses of several series as areas in panels.",
+    "recommendWhen": [
+      "Several series would cross in one drawing."
+    ],
+    "relations": [
+      "One row is one value of one panel.",
+      "All panels share both scales.",
+      "The area lies between the value and the baseline."
+    ]
   },
   "constraints": [
-    "Strictly increasing x per panel. Preserve shared domains and explicit baseline."
+    "The values of x rise within a panel, which has at least two of them."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "panel",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "panel": {
+          "description": "The panel.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "x": {
+          "description": "The place on the horizontal scale, such as a year.",
           "type": "number"
         },
         "y": {
+          "description": "The value there.",
           "type": "number"
         }
       },
@@ -36,6 +70,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -43,10 +78,14 @@
     "additionalProperties": false,
     "properties": {
       "baseline": {
+        "description": "The value of the line to compare with.",
         "type": "number"
       },
       "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -62,32 +101,87 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "baseline": 0,
-      "unit": "items"
-    },
     "data": [
       {
-        "panel": "P",
-        "x": 1,
-        "y": 2
+        "panel": "North",
+        "x": 2016,
+        "y": 31
       },
       {
-        "panel": "P",
-        "x": 2,
-        "y": 5
+        "panel": "North",
+        "x": 2018,
+        "y": 34
       },
       {
-        "panel": "Q",
-        "x": 1,
-        "y": 3
+        "panel": "North",
+        "x": 2020,
+        "y": 33
       },
       {
-        "panel": "Q",
-        "x": 2,
-        "y": 4
+        "panel": "North",
+        "x": 2022,
+        "y": 39
+      },
+      {
+        "panel": "North",
+        "x": 2024,
+        "y": 44
+      },
+      {
+        "panel": "South",
+        "x": 2016,
+        "y": 22
+      },
+      {
+        "panel": "South",
+        "x": 2018,
+        "y": 21
+      },
+      {
+        "panel": "South",
+        "x": 2020,
+        "y": 27
+      },
+      {
+        "panel": "South",
+        "x": 2022,
+        "y": 26
+      },
+      {
+        "panel": "South",
+        "x": 2024,
+        "y": 30
+      },
+      {
+        "panel": "West",
+        "x": 2016,
+        "y": 40
+      },
+      {
+        "panel": "West",
+        "x": 2018,
+        "y": 37
+      },
+      {
+        "panel": "West",
+        "x": 2020,
+        "y": 35
+      },
+      {
+        "panel": "West",
+        "x": 2022,
+        "y": 31
+      },
+      {
+        "panel": "West",
+        "x": 2024,
+        "y": 28
       }
     ],
+    "context": {
+      "baseline": 0,
+      "unit": "members"
+    },
     "parameters": {}
   }
 }
