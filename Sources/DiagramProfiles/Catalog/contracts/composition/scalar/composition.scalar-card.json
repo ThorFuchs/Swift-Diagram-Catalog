@@ -1,0 +1,155 @@
+{
+  "type": "composition/scalar/composition.scalar-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The number needs a comparison; use a delta card or a chart."
+    ],
+    "purpose": "Show one number with its name.",
+    "recommendWhen": [
+      "One number is the message."
+    ],
+    "relations": [
+      "The one row is the number."
+    ]
+  },
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "alignment": "alignment",
+    "locale": "locale",
+    "numberFormat": "numberFormat",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "What the number says.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The number.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "alignment": {
+        "default": "leading",
+        "description": "Which edge the text starts at.",
+        "enum": [
+          "leading",
+          "center",
+          "trailing"
+        ],
+        "type": "string"
+      },
+      "locale": {
+        "default": "en",
+        "description": "The language whose separators and words the numbers use.",
+        "enum": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt"
+        ],
+        "type": "string"
+      },
+      "numberFormat": {
+        "default": "decimal",
+        "description": "How numbers are written; percent takes the value as a share of one.",
+        "enum": [
+          "decimal",
+          "integer",
+          "percent",
+          "compact",
+          "scientific"
+        ],
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "title": "Visitors this week",
+        "value": 12840
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

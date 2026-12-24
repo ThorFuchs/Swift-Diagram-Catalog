@@ -1,0 +1,276 @@
+{
+  "type": "composition/multi-figure/composition.small-multiples",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Two courses are compared closely; use one chart with two lines."
+    ],
+    "purpose": "Compare the course of several things in equal little drawings.",
+    "recommendWhen": [
+      "Several courses are compared by their shape."
+    ],
+    "relations": [
+      "One row is one value of one panel.",
+      "All panels share one scale, so heights can be compared."
+    ]
+  },
+  "constraints": [
+    "A moment occurs once in a panel.",
+    "Every panel has the same moments in the same order.",
+    "The scale ends above its start, and every value is on it."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "panel",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "columns": "columns",
+    "gap": "gap",
+    "lineMode": "lineMode",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "The moment.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "panel": {
+          "description": "The thing.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The value.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "panel",
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 5000,
+    "minItems": 4,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "maximum": {
+        "description": "Where it ends.",
+        "type": "number"
+      },
+      "minimum": {
+        "description": "Where the common scale starts.",
+        "type": "number"
+      },
+      "title": {
+        "description": "The heading.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "minimum",
+      "maximum"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "default": 2,
+        "description": "How many stand next to each other.",
+        "maximum": 6,
+        "minimum": 2,
+        "type": "integer"
+      },
+      "gap": {
+        "default": 12,
+        "description": "The space between the parts in points.",
+        "maximum": 64,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "lineMode": {
+        "default": "linear",
+        "description": "Straight lines between the values, or steps.",
+        "enum": [
+          "linear",
+          "step-after"
+        ],
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 480,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "2021",
+        "panel": "North",
+        "value": 12
+      },
+      {
+        "label": "2022",
+        "panel": "North",
+        "value": 18
+      },
+      {
+        "label": "2023",
+        "panel": "North",
+        "value": 25
+      },
+      {
+        "label": "2024",
+        "panel": "North",
+        "value": 21
+      },
+      {
+        "label": "2025",
+        "panel": "North",
+        "value": 30
+      },
+      {
+        "label": "2021",
+        "panel": "East",
+        "value": 8
+      },
+      {
+        "label": "2022",
+        "panel": "East",
+        "value": 9
+      },
+      {
+        "label": "2023",
+        "panel": "East",
+        "value": 14
+      },
+      {
+        "label": "2024",
+        "panel": "East",
+        "value": 22
+      },
+      {
+        "label": "2025",
+        "panel": "East",
+        "value": 27
+      },
+      {
+        "label": "2021",
+        "panel": "South",
+        "value": 31
+      },
+      {
+        "label": "2022",
+        "panel": "South",
+        "value": 28
+      },
+      {
+        "label": "2023",
+        "panel": "South",
+        "value": 24
+      },
+      {
+        "label": "2024",
+        "panel": "South",
+        "value": 19
+      },
+      {
+        "label": "2025",
+        "panel": "South",
+        "value": 17
+      },
+      {
+        "label": "2021",
+        "panel": "West",
+        "value": 15
+      },
+      {
+        "label": "2022",
+        "panel": "West",
+        "value": 15
+      },
+      {
+        "label": "2023",
+        "panel": "West",
+        "value": 18
+      },
+      {
+        "label": "2024",
+        "panel": "West",
+        "value": 16
+      },
+      {
+        "label": "2025",
+        "panel": "West",
+        "value": 20
+      }
+    ],
+    "context": {
+      "maximum": 35,
+      "minimum": 0,
+      "title": "Readers per branch",
+      "unit": "thousand"
+    },
+    "parameters": {}
+  }
+}

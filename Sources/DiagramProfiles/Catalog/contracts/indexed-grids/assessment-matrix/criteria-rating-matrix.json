@@ -1,6 +1,6 @@
 {
   "type": "indexed-grids/assessment-matrix/criteria-rating-matrix",
-  "origin": "Swift-Diagram-Catalog",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
     "avoidWhen": [
@@ -160,56 +160,56 @@
   "example": {
     "data": [
       {
-        "item": "Rail",
         "criterion": "Travel time",
+        "item": "Rail",
         "rating": "partly"
       },
       {
-        "item": "Rail",
         "criterion": "Emissions",
+        "item": "Rail",
         "rating": "fully"
       },
       {
-        "item": "Rail",
         "criterion": "Luggage",
+        "item": "Rail",
         "rating": "mostly"
       },
       {
-        "item": "Car",
         "criterion": "Travel time",
+        "item": "Car",
         "rating": "mostly"
       },
       {
-        "item": "Car",
         "criterion": "Emissions",
+        "item": "Car",
         "rating": "not"
       },
       {
-        "item": "Car",
         "criterion": "Luggage",
+        "item": "Car",
         "rating": "fully"
       },
       {
-        "item": "Coach",
         "criterion": "Travel time",
+        "item": "Coach",
         "rating": "not"
       },
       {
-        "item": "Coach",
         "criterion": "Emissions",
+        "item": "Coach",
         "rating": "mostly"
       }
     ],
     "context": {
-      "itemOrder": [
-        "Rail",
-        "Car",
-        "Coach"
-      ],
       "criterionOrder": [
         "Travel time",
         "Emissions",
         "Luggage"
+      ],
+      "itemOrder": [
+        "Rail",
+        "Car",
+        "Coach"
       ],
       "ratingScale": [
         "not",

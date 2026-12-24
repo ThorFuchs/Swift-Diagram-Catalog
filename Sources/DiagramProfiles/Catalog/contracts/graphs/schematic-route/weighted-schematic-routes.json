@@ -1,0 +1,272 @@
+{
+  "type": "graphs/schematic-route/weighted-schematic-routes",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Distances matter; use a map."
+    ],
+    "purpose": "Show on a schematic network which sections carry how much.",
+    "recommendWhen": [
+      "The load of a network matters, not its true geography."
+    ],
+    "relations": [
+      "One row is one section.",
+      "A section is as wide as its value; its colour is that of its line."
+    ]
+  },
+  "constraints": [
+    "A stop occurs once, and no two stand in the same place.",
+    "Both ends of a section are listed stops, and they differ.",
+    "Two stops are joined by one section, in either direction."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "route",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "values": "showValues",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "route": {
+          "description": "The line it belongs to.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "source": {
+          "description": "The stop where the section starts.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The stop where it ends.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "How much it carries.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "route",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "stops": {
+        "description": "The stops with their places in the schematic; y points up.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "stop": {
+              "description": "The name.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "x": {
+              "description": "To the right.",
+              "type": "number"
+            },
+            "y": {
+              "description": "Upwards.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "stop",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        "maxItems": 200,
+        "minItems": 2,
+        "type": "array"
+      },
+      "unit": {
+        "description": "The unit of the values.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "stops",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Explain the colours above the drawing.",
+        "type": "boolean"
+      },
+      "showValues": {
+        "default": false,
+        "description": "Write the value beside a section.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "route": "Red",
+        "source": "Harbour",
+        "target": "Market",
+        "value": 8200
+      },
+      {
+        "route": "Red",
+        "source": "Market",
+        "target": "Station",
+        "value": 12400
+      },
+      {
+        "route": "Red",
+        "source": "Station",
+        "target": "Hospital",
+        "value": 9100
+      },
+      {
+        "route": "Red",
+        "source": "Hospital",
+        "target": "Hill",
+        "value": 3600
+      },
+      {
+        "route": "Blue",
+        "source": "Museum",
+        "target": "Station",
+        "value": 5400
+      },
+      {
+        "route": "Blue",
+        "source": "Station",
+        "target": "Park",
+        "value": 7300
+      },
+      {
+        "route": "Blue",
+        "source": "Park",
+        "target": "Zoo",
+        "value": 2500
+      }
+    ],
+    "context": {
+      "stops": [
+        {
+          "stop": "Harbour",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "stop": "Market",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "stop": "Station",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "stop": "Hospital",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "stop": "Hill",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "stop": "Museum",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "stop": "Park",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "stop": "Zoo",
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "unit": "passengers a day"
+    },
+    "parameters": {}
+  }
+}

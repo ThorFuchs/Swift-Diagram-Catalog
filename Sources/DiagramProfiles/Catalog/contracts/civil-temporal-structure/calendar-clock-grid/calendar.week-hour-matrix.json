@@ -1,0 +1,259 @@
+{
+  "type": "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Entries have names; use a week timetable."
+    ],
+    "purpose": "Show the hours of a week as cells, one row for each day.",
+    "recommendWhen": [
+      "Opening hours or free hours of a week are shown."
+    ],
+    "relations": [
+      "The hours are those of a plain day; a day with a clock change has the same 24.",
+      "A range stays within one day.",
+      "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+  },
+  "constraints": [
+    "A range ends on or after its first hour.",
+    "All rows are of one kind: highlighted hours and ranges, marks, or text.",
+    "A hour has at most 3 marks.",
+    "A hour has at most 1 line of text."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "hour",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "weekday",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "firstWeekday": "firstWeekday",
+    "height": "height",
+    "locale": "locale",
+    "mutedWeekdays": "mutedWeekdays",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "description": "The last hour of a highlighted range, which counts.",
+          "maximum": 23,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hour": {
+          "description": "The hour from 0 to 23, or the first one of a range.",
+          "maximum": 23,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mark": {
+          "description": "A small mark in one of three colours.",
+          "enum": [
+            "accent",
+            "warm",
+            "secondary"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "description": "One line of text.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "weekday": {
+          "description": "The day of the week.",
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "weekday",
+        "hour"
+      ],
+      "type": "object"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "period": {
+        "description": "The week: an ISO week such as 2026-W51, the week around a day, or nominal for a week without dates.",
+        "oneOf": [
+          {
+            "pattern": "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$",
+            "type": "string"
+          },
+          {
+            "const": "nominal"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "weekContaining": {
+                "description": "A day of the week.",
+                "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "weekContaining"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "title": {
+        "description": "The headline; without it, the drawing names its period.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "period"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "firstWeekday": {
+        "description": "The first day of a displayed week; without it, the locale's.",
+        "enum": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en_GB",
+        "description": "Language and customs of names and week start.",
+        "enum": [
+          "en_US",
+          "en_GB",
+          "de_DE",
+          "fr_FR"
+        ],
+        "type": "string"
+      },
+      "mutedWeekdays": {
+        "default": [
+          "saturday",
+          "sunday"
+        ],
+        "description": "Weekdays drawn quieter.",
+        "items": {
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "end": 12,
+        "hour": 9,
+        "weekday": "monday"
+      },
+      {
+        "end": 12,
+        "hour": 9,
+        "weekday": "tuesday"
+      },
+      {
+        "end": 17,
+        "hour": 13,
+        "weekday": "wednesday"
+      },
+      {
+        "end": 12,
+        "hour": 9,
+        "weekday": "thursday"
+      },
+      {
+        "hour": 10,
+        "weekday": "saturday"
+      }
+    ],
+    "context": {
+      "period": "nominal"
+    },
+    "parameters": {}
+  }
+}

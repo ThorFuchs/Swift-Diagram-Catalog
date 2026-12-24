@@ -1,0 +1,179 @@
+{
+  "type": "graphs/flow-network/chord-flow",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Flows run in one direction through stages; use a Sankey diagram."
+    ],
+    "purpose": "Show what flows between the members of a group, with all of them around a circle.",
+    "recommendWhen": [
+      "Everyone exchanges with everyone."
+    ],
+    "relations": [
+      "One row is one flow; the way back is another one.",
+      "A band is as wide as its value and has the colour of where it comes from."
+    ]
+  },
+  "constraints": [
+    "A flow from one member to another has one row.",
+    "A flow joins two different members."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "values": "showValues",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Where it comes from.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "Where it goes.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "How much flows.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "The unit of the values.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showValues": {
+        "default": false,
+        "description": "Write how much a member gives and takes together.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "North",
+        "target": "East",
+        "value": 12
+      },
+      {
+        "source": "East",
+        "target": "North",
+        "value": 8
+      },
+      {
+        "source": "East",
+        "target": "South",
+        "value": 7
+      },
+      {
+        "source": "South",
+        "target": "West",
+        "value": 10
+      },
+      {
+        "source": "West",
+        "target": "North",
+        "value": 5
+      },
+      {
+        "source": "West",
+        "target": "South",
+        "value": 6
+      },
+      {
+        "source": "North",
+        "target": "South",
+        "value": 4
+      },
+      {
+        "source": "Centre",
+        "target": "North",
+        "value": 9
+      },
+      {
+        "source": "East",
+        "target": "Centre",
+        "value": 6
+      }
+    ],
+    "context": {
+      "unit": "seed packets swapped"
+    },
+    "parameters": {}
+  }
+}

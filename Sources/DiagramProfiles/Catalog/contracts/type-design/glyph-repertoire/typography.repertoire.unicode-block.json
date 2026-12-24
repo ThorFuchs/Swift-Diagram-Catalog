@@ -1,0 +1,162 @@
+{
+  "type": "type-design/glyph-repertoire/typography.repertoire.unicode-block",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Many blocks are checked; use a coverage matrix."
+    ],
+    "purpose": "Show which characters of a block of Unicode a face has.",
+    "recommendWhen": [
+      "The coverage of one block is checked."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+      "Characters that the face lacks are marked, not replaced."
+    ]
+  },
+  "constraints": [
+    "The page exists in the block, with the rows of a page that the parameters set."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "block",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "unicodeVersion",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [
+    "page",
+    "rowsPerPage"
+  ],
+  "presentation": {
+    "emSize": "emSize"
+  },
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "block": {
+        "description": "The block of Unicode.",
+        "enum": [
+          "basic-latin",
+          "latin-1-supplement",
+          "latin-extended-a",
+          "latin-extended-b",
+          "combining-diacritical-marks",
+          "greek-and-coptic",
+          "latin-extended-additional",
+          "greek-extended",
+          "general-punctuation",
+          "superscripts-and-subscripts",
+          "currency-symbols",
+          "letterlike-symbols",
+          "number-forms",
+          "arrows",
+          "mathematical-operators",
+          "miscellaneous-technical",
+          "box-drawing",
+          "block-elements",
+          "geometric-shapes",
+          "miscellaneous-symbols",
+          "dingbats",
+          "supplemental-arrows-a",
+          "supplemental-mathematical-operators",
+          "geometric-shapes-extended"
+        ]
+      },
+      "font": {
+        "additionalProperties": false,
+        "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+        "properties": {
+          "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+        ],
+        "type": "object"
+      },
+      "unicodeVersion": {
+        "const": "15.0.0",
+        "description": "The version of Unicode that lists the characters."
+      }
+    },
+    "required": [
+      "font",
+      "block",
+      "unicodeVersion"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "emSize": {
+        "description": "The size of the letters in points.",
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      },
+      "page": {
+        "description": "Which page is shown, counted from 1.",
+        "maximum": 256,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "rowsPerPage": {
+        "description": "How many rows of 16 characters a page has.",
+        "maximum": 16,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "block": "greek-and-coptic",
+      "font": {
+        "faceIndex": 0,
+        "ref": "sans.source",
+        "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      "unicodeVersion": "15.0.0"
+    },
+    "parameters": {
+      "emSize": 36,
+      "page": 1,
+      "rowsPerPage": 9
+    }
+  }
+}

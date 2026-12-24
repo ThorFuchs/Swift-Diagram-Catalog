@@ -1,0 +1,142 @@
+{
+  "type": "composition/status/composition.checklist-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Steps have dates; use a schedule."
+    ],
+    "purpose": "Show which steps are done.",
+    "recommendWhen": [
+      "Readers check what is left to do."
+    ],
+    "relations": [
+      "One row is one step, in the order of the rows."
+    ]
+  },
+  "constraints": [
+    "A step occurs once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "state",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [
+    "showSummary"
+  ],
+  "presentation": {
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing counts the finished steps if asked.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "The step.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "state": {
+          "description": "Where the step stands.",
+          "enum": [
+            "complete",
+            "incomplete",
+            "blocked",
+            "notApplicable"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "state"
+      ],
+      "type": "object"
+    },
+    "maxItems": 48,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "description": "What the steps lead to.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "showSummary": {
+        "default": true,
+        "description": "Count the steps that are done.",
+        "type": "boolean"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "Reserve the room",
+        "state": "complete"
+      },
+      {
+        "label": "Send the invitations",
+        "state": "complete"
+      },
+      {
+        "label": "Order the food",
+        "state": "incomplete"
+      },
+      {
+        "label": "Print the badges",
+        "state": "blocked"
+      }
+    ],
+    "context": {
+      "title": "Workshop"
+    },
+    "parameters": {}
+  }
+}

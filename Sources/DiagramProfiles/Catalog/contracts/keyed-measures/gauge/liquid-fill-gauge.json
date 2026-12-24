@@ -1,0 +1,137 @@
+{
+  "type": "keyed-measures/gauge/liquid-fill-gauge",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The exact amount matters; use a bar."
+    ],
+    "purpose": "Show how full something is.",
+    "recommendWhen": [
+      "A tank, a budget or a battery fills or empties."
+    ],
+    "relations": [
+      "The one row is the value.",
+      "The level is the value as a share of the maximum."
+    ]
+  },
+  "constraints": [
+    "The value is not above the maximum."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "shape": "shape",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing divides the value by the maximum.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What is filled.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "What is in it.",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "maximum": {
+        "description": "What fits in.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "unit": {
+        "description": "The unit of both.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "maximum",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "shape": {
+        "default": "circle",
+        "description": "What is filled.",
+        "enum": [
+          "circle",
+          "diamond",
+          "pin",
+          "rect",
+          "triangle"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "Rain tank",
+        "value": 640
+      }
+    ],
+    "context": {
+      "maximum": 1000,
+      "unit": "litres"
+    },
+    "parameters": {}
+  }
+}

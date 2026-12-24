@@ -1,0 +1,143 @@
+{
+  "type": "keyed-measures/tile-composition/proportional-tile-composition",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Small differences matter; use bars."
+    ],
+    "purpose": "Show the parts of a whole as tiles whose area is their share.",
+    "recommendWhen": [
+      "A whole has many parts of different size."
+    ],
+    "relations": [
+      "One row is one tile.",
+      "The tiles fill the drawing; their area is in proportion to the value."
+    ]
+  },
+  "constraints": [
+    "A category has one row."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "values": "showValues",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "The part.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "How much it is.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "The unit of the values.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showValues": {
+        "default": true,
+        "description": "Write the value below the name.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "Rent",
+        "value": 980
+      },
+      {
+        "category": "Food",
+        "value": 420
+      },
+      {
+        "category": "Travel",
+        "value": 260
+      },
+      {
+        "category": "Insurance",
+        "value": 180
+      },
+      {
+        "category": "Clothes",
+        "value": 90
+      },
+      {
+        "category": "Books",
+        "value": 70
+      }
+    ],
+    "context": {
+      "unit": "Euro a month"
+    },
+    "parameters": {}
+  }
+}

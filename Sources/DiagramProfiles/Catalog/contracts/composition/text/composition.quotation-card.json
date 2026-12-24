@@ -1,0 +1,130 @@
+{
+  "type": "composition/text/composition.quotation-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The words are your own; use a callout."
+    ],
+    "purpose": "Show words of someone.",
+    "recommendWhen": [
+      "The exact words matter."
+    ],
+    "relations": [
+      "The one row is one quotation, word for word."
+    ]
+  },
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "attribution",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "quote",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "alignment": "alignment",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "description": "Who said them.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "quote": {
+          "description": "The words, without quotation marks.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source": {
+          "description": "Where they are from.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "alignment": {
+        "default": "leading",
+        "description": "Which edge the text starts at.",
+        "enum": [
+          "leading",
+          "center",
+          "trailing"
+        ],
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "attribution": "Alfred Korzybski",
+        "quote": "The map is not the territory.",
+        "source": "A paper of 1931"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

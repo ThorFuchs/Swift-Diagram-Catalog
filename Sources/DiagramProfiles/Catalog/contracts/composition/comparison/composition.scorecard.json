@@ -1,0 +1,211 @@
+{
+  "type": "composition/comparison/composition.scorecard",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "One goal is followed; use a progress card."
+    ],
+    "purpose": "Compare values with their targets.",
+    "recommendWhen": [
+      "Several goals are reviewed at once."
+    ],
+    "relations": [
+      "One row is one measure; actual and target have the same unit."
+    ]
+  },
+  "constraints": [
+    "A measure occurs once."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "actual",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "direction",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "target",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [
+    "showDelta"
+  ],
+  "presentation": {
+    "locale": "locale",
+    "numberFormat": "numberFormat",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing subtracts the target if asked.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "description": "What was reached.",
+          "type": "number"
+        },
+        "direction": {
+          "description": "Whether more is better, less is better, or neither.",
+          "enum": [
+            "higher",
+            "lower",
+            "neutral"
+          ],
+          "type": "string"
+        },
+        "target": {
+          "description": "What was planned.",
+          "type": "number"
+        },
+        "title": {
+          "description": "What is measured.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "actual",
+        "target",
+        "direction"
+      ],
+      "type": "object"
+    },
+    "maxItems": 48,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "description": "What the scores are about.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "locale": {
+        "default": "en",
+        "description": "The language whose separators and words the numbers use.",
+        "enum": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt"
+        ],
+        "type": "string"
+      },
+      "numberFormat": {
+        "default": "decimal",
+        "description": "How numbers are written.",
+        "enum": [
+          "decimal",
+          "integer",
+          "scientific"
+        ],
+        "type": "string"
+      },
+      "showDelta": {
+        "default": true,
+        "description": "Write the difference to the target.",
+        "type": "boolean"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 480,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "actual": 30415,
+        "direction": "higher",
+        "target": 28000,
+        "title": "Loans"
+      },
+      {
+        "actual": 9,
+        "direction": "lower",
+        "target": 12,
+        "title": "Waiting time",
+        "unit": "min"
+      },
+      {
+        "actual": 37,
+        "direction": "lower",
+        "target": 25,
+        "title": "Lost books"
+      },
+      {
+        "actual": 14,
+        "direction": "neutral",
+        "target": 14,
+        "title": "Events"
+      }
+    ],
+    "context": {
+      "title": "Library in April"
+    },
+    "parameters": {}
+  }
+}

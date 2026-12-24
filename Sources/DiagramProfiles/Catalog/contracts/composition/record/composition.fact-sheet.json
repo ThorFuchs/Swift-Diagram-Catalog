@@ -1,0 +1,195 @@
+{
+  "type": "composition/record/composition.fact-sheet",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Several things have the same facts; use a table."
+    ],
+    "purpose": "List facts about one thing in groups.",
+    "recommendWhen": [
+      "Many facts about one thing are looked up."
+    ],
+    "relations": [
+      "One row is one fact; groups follow in the order in which they first occur."
+    ]
+  },
+  "constraints": [
+    "A fact occurs once in its group.",
+    "There are at most 12 groups with 24 facts each."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "value",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "columns": "columns",
+    "nullLabel": "nullLabel",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "The group of the fact.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "label": {
+          "description": "What the fact is about.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The answer: a text, a number, yes or no, or null if it is not known.",
+          "maxLength": 2000,
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "group",
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 288,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "description": "The thing.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "default": 2,
+        "description": "How many stand next to each other.",
+        "maximum": 3,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "nullLabel": {
+        "default": "Unavailable",
+        "description": "What stands for a fact that is not known.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 480,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "Building",
+        "label": "Built",
+        "value": "1908"
+      },
+      {
+        "group": "Building",
+        "label": "Floors",
+        "value": 4
+      },
+      {
+        "group": "Building",
+        "label": "Area",
+        "unit": "m²",
+        "value": 2150
+      },
+      {
+        "group": "Use",
+        "label": "Reading rooms",
+        "value": 3
+      },
+      {
+        "group": "Use",
+        "label": "Open on Sunday",
+        "value": false
+      },
+      {
+        "group": "Use",
+        "label": "Visitors a day",
+        "value": 640
+      }
+    ],
+    "context": {
+      "title": "City library"
+    },
+    "parameters": {}
+  }
+}

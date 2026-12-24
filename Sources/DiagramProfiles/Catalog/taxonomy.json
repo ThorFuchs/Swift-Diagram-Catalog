@@ -63,11 +63,6 @@
               "purpose": "Compare two cohorts across the same ordered strata using mirrored bars."
             },
             {
-              "id": "sensitivity-tornado",
-              "name": "Sensitivity tornado",
-              "purpose": "Compare how far each assumption, varied alone, moves a result away from its baseline."
-            },
-            {
               "id": "stacked-absolute-column",
               "name": "Stacked absolute column",
               "purpose": "Compare additive totals and their component magnitudes across categories."
@@ -81,6 +76,11 @@
               "id": "vertical-category-column",
               "name": "Vertical category column",
               "purpose": "Compare discrete categories or externally ordered stages on a horizontal domain."
+            },
+            {
+              "id": "sensitivity-tornado",
+              "name": "Sensitivity tornado",
+              "purpose": "Compare how far each assumption, varied alone, moves a result away from its baseline."
             }
           ]
         },
@@ -1076,18 +1076,6 @@
       "selectionBoundary": "Axis/cell meaning survives flattening; a record table's row and column layout alone is not a semantic grid.",
       "families": [
         {
-          "id": "assessment-matrix",
-          "name": "Assessment matrix",
-          "purpose": "Show judgements on an ordered scale at the intersections of assessed items and criteria.",
-          "profiles": [
-            {
-              "id": "criteria-rating-matrix",
-              "name": "Criteria rating matrix",
-              "purpose": "Compare options by their rating on several criteria, all on one ordered scale."
-            }
-          ]
-        },
-        {
           "id": "heatmap-records",
           "name": "Categorical / Binned Heatmap",
           "purpose": "Show a response at intersections of two record dimensions.",
@@ -1178,6 +1166,18 @@
               "id": "correlation-matrix",
               "name": "Correlation matrix",
               "purpose": "Expose pairwise signed associations between dimensions of one multivariate dataset."
+            }
+          ]
+        },
+        {
+          "id": "assessment-matrix",
+          "name": "Assessment matrix",
+          "purpose": "Show judgements on an ordered scale at the intersections of assessed items and criteria.",
+          "profiles": [
+            {
+              "id": "criteria-rating-matrix",
+              "name": "Criteria rating matrix",
+              "purpose": "Compare options by their rating on several criteria, all on one ordered scale."
             }
           ]
         }
@@ -1292,18 +1292,6 @@
           ]
         },
         {
-          "id": "responsibility",
-          "name": "Responsibility assignment",
-          "purpose": "Expose which roles take which declared part in each task.",
-          "profiles": [
-            {
-              "id": "responsibility-assignment-matrix",
-              "name": "Responsibility assignment matrix",
-              "purpose": "Show who is responsible, accountable, consulted and informed for each task."
-            }
-          ]
-        },
-        {
           "id": "sequence",
           "name": "Sequence interaction",
           "purpose": "Expose ordered exchanges among named participants.",
@@ -1353,6 +1341,18 @@
               "id": "wardley-map",
               "name": "Wardley map",
               "purpose": "Relate components by value-chain visibility, dependency and declared evolution position."
+            }
+          ]
+        },
+        {
+          "id": "responsibility",
+          "name": "Responsibility assignment",
+          "purpose": "Expose which roles take which declared part in each task.",
+          "profiles": [
+            {
+              "id": "responsibility-assignment-matrix",
+              "name": "Responsibility assignment matrix",
+              "purpose": "Show who is responsible, accountable, consulted and informed for each task."
             }
           ]
         }
@@ -1787,14 +1787,14 @@
               "purpose": "Trace dependencies along a chain of process steps."
             },
             {
-              "id": "process-cycle",
-              "name": "Process cycle",
-              "purpose": "Show steps that follow each other and start over after the last one."
-            },
-            {
               "id": "swimlane-process",
               "name": "Swimlane process",
               "purpose": "Trace activities and handoffs across named responsibility lanes."
+            },
+            {
+              "id": "process-cycle",
+              "name": "Process cycle",
+              "purpose": "Show steps that follow each other and start over after the last one."
             }
           ]
         }

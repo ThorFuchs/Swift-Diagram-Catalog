@@ -1,0 +1,188 @@
+{
+  "type": "composition/scalar/composition.delta-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "More than two moments count; use a trend card."
+    ],
+    "purpose": "Show one number and how it differs from an earlier one.",
+    "recommendWhen": [
+      "A change matters as much as the number."
+    ],
+    "relations": [
+      "The one row holds the number and its baseline in the same unit."
+    ]
+  },
+  "constraints": [
+    "A relative difference needs a baseline above zero."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "baseline",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "deltaMode"
+  ],
+  "presentation": {
+    "desirability": "desirability",
+    "locale": "locale",
+    "numberFormat": "numberFormat",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing subtracts the baseline, and divides by it for a relative difference.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "description": "The number it is compared with.",
+          "type": "number"
+        },
+        "title": {
+          "description": "What the number says.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The number now.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title",
+        "value",
+        "baseline"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "baselineLabel": {
+        "description": "What the comparison is, such as last week.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "baselineLabel"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "deltaMode": {
+        "default": "relative",
+        "description": "Whether the difference is a number or a share of the baseline.",
+        "enum": [
+          "absolute",
+          "relative"
+        ],
+        "type": "string"
+      },
+      "desirability": {
+        "default": "neutral",
+        "description": "Which direction is good, for the colour.",
+        "enum": [
+          "higher",
+          "lower",
+          "neutral"
+        ],
+        "type": "string"
+      },
+      "locale": {
+        "default": "en",
+        "description": "The language whose separators and words the numbers use.",
+        "enum": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt"
+        ],
+        "type": "string"
+      },
+      "numberFormat": {
+        "default": "decimal",
+        "description": "How numbers are written; percent takes the value as a share of one.",
+        "enum": [
+          "decimal",
+          "integer",
+          "percent",
+          "compact",
+          "scientific"
+        ],
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "baseline": 11200,
+        "title": "Visitors",
+        "value": 12840
+      }
+    ],
+    "context": {
+      "baselineLabel": "last week"
+    },
+    "parameters": {}
+  }
+}

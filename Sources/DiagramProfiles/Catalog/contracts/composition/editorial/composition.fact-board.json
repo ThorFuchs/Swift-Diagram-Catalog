@@ -1,0 +1,324 @@
+{
+  "type": "composition/editorial/composition.fact-board",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The facts are enough; use a fact sheet."
+    ],
+    "purpose": "Show facts about one thing with a few numbers or notes beside them.",
+    "recommendWhen": [
+      "Facts need some evidence or a state beside them."
+    ],
+    "relations": [
+      "One row is one fact; groups follow in the order in which they first occur."
+    ]
+  },
+  "constraints": [
+    "A fact occurs once in its group.",
+    "There are at most 12 groups with 24 facts each.",
+    "A metric in context.cards has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "value",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "columns": "columns",
+    "gap": "gap",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "The group of the fact.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "label": {
+          "description": "What the fact is about.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The answer: a text, a number, yes or no, or null if it is not known.",
+          "maxLength": 2000,
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "group",
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 288,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "cards": {
+        "description": "Cards that support the facts.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "description": "What the card shows: a number, a trend, a state or a note.",
+              "enum": [
+                "metric",
+                "trend",
+                "status",
+                "note"
+              ],
+              "type": "string"
+            },
+            "points": {
+              "description": "The values of a trend, in order.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "description": "The moment.",
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "The value.",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 512,
+              "minItems": 2,
+              "type": "array"
+            },
+            "status": {
+              "description": "The kind of state, which decides the colour.",
+              "enum": [
+                "neutral",
+                "success",
+                "warning",
+                "error",
+                "info",
+                "pending",
+                "unavailable"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "description": "The state in words, or the text of a note.",
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "title": {
+              "description": "Its heading.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "unit": {
+              "description": "The unit, written behind the number.",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "value": {
+              "description": "The number of a metric.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "card",
+            "title"
+          ],
+          "type": "object"
+        },
+        "maxItems": 8,
+        "minItems": 1,
+        "type": "array"
+      },
+      "title": {
+        "description": "The thing.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "default": 2,
+        "description": "How many stand next to each other.",
+        "maximum": 6,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "gap": {
+        "default": 12,
+        "description": "The space between the parts in points.",
+        "maximum": 64,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 560,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "Building",
+        "label": "Built",
+        "value": "1908"
+      },
+      {
+        "group": "Building",
+        "label": "Floors",
+        "value": 4
+      },
+      {
+        "group": "Building",
+        "label": "Area",
+        "unit": "m²",
+        "value": 2150
+      },
+      {
+        "group": "Use",
+        "label": "Reading rooms",
+        "value": 3
+      },
+      {
+        "group": "Use",
+        "label": "Open on Sunday",
+        "value": false
+      },
+      {
+        "group": "Use",
+        "label": "Visitors a day",
+        "value": 640
+      }
+    ],
+    "context": {
+      "cards": [
+        {
+          "card": "trend",
+          "points": [
+            {
+              "label": "Mon",
+              "value": 410
+            },
+            {
+              "label": "Tue",
+              "value": 455
+            },
+            {
+              "label": "Wed",
+              "value": 502
+            },
+            {
+              "label": "Thu",
+              "value": 480
+            },
+            {
+              "label": "Fri",
+              "value": 560
+            },
+            {
+              "label": "Sat",
+              "value": 731
+            }
+          ],
+          "title": "Loans"
+        },
+        {
+          "card": "status",
+          "status": "warning",
+          "text": "Runs on the spare pump",
+          "title": "Heating"
+        }
+      ],
+      "title": "City library"
+    },
+    "parameters": {}
+  }
+}

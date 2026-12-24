@@ -1,0 +1,318 @@
+{
+  "type": "sample-populations/distribution-association/regression-with-marginals",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only the relation matters; use a scatter with a regression."
+    ],
+    "purpose": "Show how two measures go together and how each of them is spread.",
+    "recommendWhen": [
+      "A relation and both distributions matter."
+    ],
+    "relations": [
+      "One row is one observation.",
+      "The line is the least squares fit of y on x.",
+      "The bars above and beside count the observations in equally wide bins."
+    ]
+  },
+  "constraints": [
+    "There are at least two different values of x."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing fits the line and counts the bins.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "description": "The first measure.",
+          "type": "number"
+        },
+        "y": {
+          "description": "The second measure.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "maxItems": 5000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "xUnit": {
+        "description": "The name and unit of x.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "The name and unit of y.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Draw lines at the borders of the bins.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "x": 23.0,
+        "y": 17.9
+      },
+      {
+        "x": 43.0,
+        "y": 26.0
+      },
+      {
+        "x": 22.0,
+        "y": 15.9
+      },
+      {
+        "x": 38.3,
+        "y": 28.6
+      },
+      {
+        "x": 23.1,
+        "y": 12.6
+      },
+      {
+        "x": 40.4,
+        "y": 27.7
+      },
+      {
+        "x": 47.8,
+        "y": 33.4
+      },
+      {
+        "x": 33.1,
+        "y": 21.3
+      },
+      {
+        "x": 57.1,
+        "y": 34.5
+      },
+      {
+        "x": 26.9,
+        "y": 15.2
+      },
+      {
+        "x": 34.9,
+        "y": 23.7
+      },
+      {
+        "x": 30.9,
+        "y": 20.8
+      },
+      {
+        "x": 36.5,
+        "y": 26.3
+      },
+      {
+        "x": 43.9,
+        "y": 28.8
+      },
+      {
+        "x": 17.9,
+        "y": 16.1
+      },
+      {
+        "x": 21.2,
+        "y": 15.1
+      },
+      {
+        "x": 20.7,
+        "y": 15.4
+      },
+      {
+        "x": 27.0,
+        "y": 19.5
+      },
+      {
+        "x": 63.7,
+        "y": 38.9
+      },
+      {
+        "x": 41.6,
+        "y": 22.6
+      },
+      {
+        "x": 31.4,
+        "y": 23.4
+      },
+      {
+        "x": 33.2,
+        "y": 23.4
+      },
+      {
+        "x": 34.9,
+        "y": 20.0
+      },
+      {
+        "x": 39.1,
+        "y": 22.9
+      },
+      {
+        "x": 50.8,
+        "y": 30.3
+      },
+      {
+        "x": 40.2,
+        "y": 26.1
+      },
+      {
+        "x": 42.6,
+        "y": 25.5
+      },
+      {
+        "x": 43.0,
+        "y": 27.3
+      },
+      {
+        "x": 45.4,
+        "y": 31.0
+      },
+      {
+        "x": 35.3,
+        "y": 20.9
+      },
+      {
+        "x": 40.9,
+        "y": 28.0
+      },
+      {
+        "x": 48.8,
+        "y": 29.6
+      },
+      {
+        "x": 39.0,
+        "y": 27.1
+      },
+      {
+        "x": 36.5,
+        "y": 24.7
+      },
+      {
+        "x": 35.6,
+        "y": 21.7
+      },
+      {
+        "x": 24.9,
+        "y": 16.4
+      },
+      {
+        "x": 39.3,
+        "y": 30.5
+      },
+      {
+        "x": 42.8,
+        "y": 30.9
+      },
+      {
+        "x": 41.0,
+        "y": 28.8
+      },
+      {
+        "x": 35.7,
+        "y": 26.1
+      },
+      {
+        "x": 50.0,
+        "y": 30.5
+      },
+      {
+        "x": 27.8,
+        "y": 25.6
+      },
+      {
+        "x": 36.2,
+        "y": 27.0
+      },
+      {
+        "x": 41.9,
+        "y": 23.4
+      },
+      {
+        "x": 55.9,
+        "y": 40.4
+      },
+      {
+        "x": 35.6,
+        "y": 26.0
+      },
+      {
+        "x": 35.1,
+        "y": 20.5
+      },
+      {
+        "x": 33.0,
+        "y": 23.3
+      }
+    ],
+    "context": {
+      "xUnit": "Length (cm)",
+      "yUnit": "Width (cm)"
+    },
+    "parameters": {}
+  }
+}

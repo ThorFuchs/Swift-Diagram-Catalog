@@ -18,7 +18,7 @@
       "instead": "graphs/architecture/deployment-topology"
     }
   ],
-  "reading": "The shape names the kind of a component. An arrow leads from the one that depends to the one it needs.",
+  "reading": "The shape names the kind of a component. A full line is a call, a dashed one a dependency and a thick one data, and the arrow leads to the target. A line without an arrow is a plain link.",
   "emphasizes": [
     "Dependencies",
     "Central parts",

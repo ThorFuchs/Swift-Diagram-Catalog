@@ -1,6 +1,6 @@
 {
-  "Swift-Diagram-Engine": "954c0795075711e5d2f965e133a6b0990e3e060f",
-  "Swift-Chart-Graphics": "b5816d5085658a689e36164abaf0e77a0ee53983",
+  "Swift-Diagram-Engine": "22ccf05cbfc972ed5b4a93790dbf88d456ae4790",
+  "Swift-Chart-Graphics": "74f74cc2cc1660c647a05aa86d8ebf088fd6f583",
   "differentInChartGraphics": [
     "fields/planar-path/planar-route-paths",
     "fields/tile-map/tile-grid-map",
@@ -22,9 +22,12 @@
     "indexed-series/timeline/ordered-event-timeline",
     "keyed-measures/bar/faceted-category-column",
     "keyed-measures/bar/pictorial-magnitude-bar",
+    "keyed-measures/gauge/bounded-value-gauge",
+    "keyed-measures/gauge/concentric-progress-rings",
     "keyed-measures/polar-area/directional-frequency-rose",
     "multivariate-observations/scatter/bounded-observation-zones",
     "multivariate-observations/scatter/faceted-scatter",
+    "multivariate-observations/scatter/image-scatter",
     "multivariate-observations/scatter/polar-position-scatter",
     "multivariate-observations/scatter/text-scatter",
     "sample-populations/box/prepared-boxplot",
@@ -32,6 +35,7 @@
     "sample-populations/estimate-interval/forest-effect-interval",
     "sample-populations/estimate-interval/mean-error-band",
     "sample-populations/estimate-interval/point-interval-estimate",
-    "sample-populations/histogram/repeated-histograms"
+    "sample-populations/histogram/repeated-histograms",
+    "trees/hierarchy-layout/radial-hierarchy"
   ]
 }

@@ -1,0 +1,157 @@
+{
+  "type": "composition/scalar/composition.progress-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Several goals are followed together; use progress rings."
+    ],
+    "purpose": "Show how far a value is on its way to a goal.",
+    "recommendWhen": [
+      "One task or budget is followed."
+    ],
+    "relations": [
+      "The one row is the state."
+    ]
+  },
+  "constraints": [
+    "The goal is above the start, and the value between them."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "showFraction"
+  ],
+  "presentation": {
+    "locale": "locale",
+    "showValue": "showValue",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing divides the way that is done by the whole way.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "What advances.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "Where it stands.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "maximum": {
+        "description": "The goal.",
+        "type": "number"
+      },
+      "minimum": {
+        "description": "Where the way starts.",
+        "type": "number"
+      },
+      "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "minimum",
+      "maximum"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "locale": {
+        "default": "en",
+        "description": "The language whose separators and words the numbers use.",
+        "enum": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt"
+        ],
+        "type": "string"
+      },
+      "showFraction": {
+        "default": true,
+        "description": "Write the share that is reached.",
+        "type": "boolean"
+      },
+      "showValue": {
+        "default": true,
+        "description": "Write the value.",
+        "type": "boolean"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "title": "Pages translated",
+        "value": 84
+      }
+    ],
+    "context": {
+      "maximum": 120,
+      "minimum": 0,
+      "unit": "pages"
+    },
+    "parameters": {}
+  }
+}

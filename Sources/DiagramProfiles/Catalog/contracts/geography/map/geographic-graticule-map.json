@@ -1,0 +1,285 @@
+{
+  "type": "geography/map/geographic-graticule-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Places matter more than the grid; use a map of places."
+    ],
+    "purpose": "Show the grid of longitude and latitude with named parallels and meridians.",
+    "recommendWhen": [
+      "Coordinates or projections are explained."
+    ],
+    "relations": [
+      "One row is one line with a name.",
+      "The thin lines of the grid are as many degrees apart as the parameter says."
+    ]
+  },
+  "constraints": [
+    "A line occurs once; 180 and -180 degrees are the same meridian.",
+    "A parallel lies between the poles.",
+    "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "axis",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "geometry",
+      "name": "degrees",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [
+    "projection"
+  ],
+  "presentation": {
+    "height": "height",
+    "labels": "showLabels",
+    "step": "step",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing computes the lines from their degrees. The coasts are those of Natural Earth, or the supplied outlines where the engine has none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "axis": {
+          "description": "A parallel runs around the earth at one latitude, a meridian from pole to pole.",
+          "enum": [
+            "parallel",
+            "meridian"
+          ],
+          "type": "string"
+        },
+        "degrees": {
+          "description": "Its latitude or longitude in degrees; south and west are negative.",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "label": {
+          "description": "Its name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "axis",
+        "degrees",
+        "label"
+      ],
+      "type": "object"
+    },
+    "maxItems": 36,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "outlines": {
+        "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "geometry": {
+              "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coordinates": {
+                      "items": {
+                        "items": {
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "prefixItems": [
+                            {
+                              "maximum": 180,
+                              "minimum": -180,
+                              "type": "number"
+                            },
+                            {
+                              "maximum": 90,
+                              "minimum": -90,
+                              "type": "number"
+                            }
+                          ],
+                          "type": "array"
+                        },
+                        "minItems": 4,
+                        "type": "array"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "type": {
+                      "const": "Polygon"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coordinates": {
+                      "items": {
+                        "items": {
+                          "items": {
+                            "maxItems": 2,
+                            "minItems": 2,
+                            "prefixItems": [
+                              {
+                                "maximum": 180,
+                                "minimum": -180,
+                                "type": "number"
+                              },
+                              {
+                                "maximum": 90,
+                                "minimum": -90,
+                                "type": "number"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          "minItems": 4,
+                          "type": "array"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "type": {
+                      "const": "MultiPolygon"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "place": {
+              "description": "What the shape is.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "geometry"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 440,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "projection": {
+        "default": "equal-area",
+        "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+        "enum": [
+          "equal-area",
+          "equirectangular",
+          "orthographic"
+        ],
+        "type": "string"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "Write the names on the lines.",
+        "type": "boolean"
+      },
+      "step": {
+        "default": 30,
+        "description": "The distance between two lines of the grid, in degrees.",
+        "enum": [
+          10,
+          15,
+          20,
+          30,
+          45
+        ],
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "axis": "parallel",
+        "degrees": 66.56,
+        "label": "Arctic Circle"
+      },
+      {
+        "axis": "parallel",
+        "degrees": 23.44,
+        "label": "Tropic of Cancer"
+      },
+      {
+        "axis": "parallel",
+        "degrees": 0,
+        "label": "Equator"
+      },
+      {
+        "axis": "parallel",
+        "degrees": -23.44,
+        "label": "Tropic of Capricorn"
+      },
+      {
+        "axis": "parallel",
+        "degrees": -66.56,
+        "label": "Antarctic Circle"
+      },
+      {
+        "axis": "meridian",
+        "degrees": 0,
+        "label": "Prime meridian"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

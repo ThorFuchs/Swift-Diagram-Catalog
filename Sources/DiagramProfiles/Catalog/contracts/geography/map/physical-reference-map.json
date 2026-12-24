@@ -1,0 +1,184 @@
+{
+  "type": "geography/map/physical-reference-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The form of the ground matters; use a map of heights with a grid."
+    ],
+    "purpose": "Show land, water and named peaks with their height.",
+    "recommendWhen": [
+      "Readers look up rivers, lakes and mountains."
+    ],
+    "relations": [
+      "The one row is the window, in degrees of longitude and latitude on WGS 84.",
+      "Heights belong to single peaks; the map has no relief between them."
+    ]
+  },
+  "constraints": [
+    "The southern edge is below the northern one, and the western and the eastern edge differ."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "east",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "north",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "south",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "west",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "projection"
+  ],
+  "presentation": {
+    "height": "height",
+    "labels": "showLabels",
+    "locale": "locale",
+    "width": "width"
+  },
+  "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the part of the earth.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "east": {
+          "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "north": {
+          "description": "Its northern edge.",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "south": {
+          "description": "Its southern edge.",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "west": {
+          "description": "Its western edge, in degrees.",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        }
+      },
+      "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 440,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en",
+        "description": "The language of the names, as a language tag. A name that is missing in it stays in its original form.",
+        "enum": [
+          "ar",
+          "bn",
+          "de",
+          "el",
+          "en",
+          "es",
+          "fa",
+          "fr",
+          "he",
+          "hi",
+          "hu",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "nl",
+          "pl",
+          "pt",
+          "ru",
+          "sv",
+          "tr",
+          "uk",
+          "ur",
+          "vi",
+          "zh-Hans",
+          "zh-Hant"
+        ],
+        "type": "string"
+      },
+      "projection": {
+        "default": "equal-area",
+        "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+        "enum": [
+          "equal-area",
+          "equirectangular",
+          "orthographic"
+        ],
+        "type": "string"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "Write the names where there is room.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "east": 108,
+        "north": 48,
+        "south": 18,
+        "west": 62
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

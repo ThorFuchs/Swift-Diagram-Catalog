@@ -1,0 +1,299 @@
+{
+  "type": "type-design/font-variation/typography.variation.axis-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "One axis matters; use an axis strip."
+    ],
+    "purpose": "Show two axes of a variable face against each other.",
+    "recommendWhen": [
+      "Weight and width are chosen together."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+      "The values lie in the range of the axis; the face knows it."
+    ]
+  },
+  "constraints": [
+    "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+    "An axis is either changed or fixed, and named once.",
+    "A value is exact in 32 bits, such as 0.5 but not 0.1."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "fixed",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "emSize": "emSize"
+  },
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "fixed": {
+        "description": "Axes that keep one value; the others keep their default.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "tag": {
+              "description": "The tag of four characters.",
+              "pattern": "^[ -~]{4}$",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "tag",
+            "value"
+          ],
+          "type": "object"
+        },
+        "maxItems": 16,
+        "minItems": 0,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "font": {
+        "additionalProperties": false,
+        "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+        "properties": {
+          "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+        ],
+        "type": "object"
+      },
+      "sample": {
+        "description": "The words that are set.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "text",
+                "description": "Whether the words are given, or named by a preset."
+              },
+              "language": {
+                "description": "The language as a BCP 47 tag.",
+                "pattern": "^[A-Za-z0-9-]{1,32}$",
+                "type": "string"
+              },
+              "script": {
+                "description": "The script.",
+                "enum": [
+                  "Latn",
+                  "Grek"
+                ]
+              },
+              "value": {
+                "description": "The value.",
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "preset",
+                "description": "Whether the words are given, or named by a preset."
+              },
+              "language": {
+                "description": "The language as a BCP 47 tag.",
+                "pattern": "^[A-Za-z0-9-]{1,32}$",
+                "type": "string"
+              },
+              "script": {
+                "description": "The script.",
+                "enum": [
+                  "Latn",
+                  "Grek"
+                ]
+              },
+              "value": {
+                "description": "The value.",
+                "enum": [
+                  "sample.pangram.en",
+                  "sample.pangram.de",
+                  "sample.mixed-case",
+                  "sample.confusables",
+                  "sample.financial",
+                  "sample.greek",
+                  "sample.math-inline",
+                  "sample.kerning"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "x": {
+        "additionalProperties": false,
+        "description": "The axis that changes, and its values.",
+        "properties": {
+          "tag": {
+            "description": "The tag of four characters.",
+            "pattern": "^[ -~]{4}$",
+            "type": "string"
+          },
+          "values": {
+            "description": "The values, in the order of the drawing.",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "tag",
+          "values"
+        ],
+        "type": "object"
+      },
+      "y": {
+        "additionalProperties": false,
+        "description": "The axis that changes from row to row, and its values.",
+        "properties": {
+          "tag": {
+            "description": "The tag of four characters.",
+            "pattern": "^[ -~]{4}$",
+            "type": "string"
+          },
+          "values": {
+            "description": "The values, in the order of the drawing.",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "tag",
+          "values"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "font",
+      "sample",
+      "x",
+      "y"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "emSize": {
+        "description": "The size of the letters in points.",
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "font": {
+        "faceIndex": 0,
+        "ref": "sans.roboto",
+        "sha256": "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134"
+      },
+      "sample": {
+        "kind": "text",
+        "value": "Tides"
+      },
+      "x": {
+        "tag": "wdth",
+        "values": [
+          75,
+          87.5,
+          100
+        ]
+      },
+      "y": {
+        "tag": "wght",
+        "values": [
+          300,
+          500,
+          800
+        ]
+      }
+    },
+    "parameters": {
+      "emSize": 56
+    }
+  }
+}

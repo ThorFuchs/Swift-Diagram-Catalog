@@ -1,0 +1,292 @@
+{
+  "type": "graphs/architecture/architecture-topology",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only the order of the steps matters; use a sequence."
+    ],
+    "purpose": "Show the services of a system, their groups and which side they are connected on.",
+    "recommendWhen": [
+      "The parts of a system and their boundaries matter."
+    ],
+    "relations": [
+      "One row is one connection.",
+      "The sides decide where services stand: what is connected on the right stands to the right."
+    ]
+  },
+  "constraints": [
+    "A service and a group occur once.",
+    "Both ends of a connection are listed services, and they differ.",
+    "Every named group is listed and is not in itself.",
+    "A group has a service or another group."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "arrow",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "sourceSide",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "targetSide",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "arrow": {
+          "description": "Where arrows are drawn; without it, at the end.",
+          "enum": [
+            "none",
+            "end",
+            "both"
+          ],
+          "type": "string"
+        },
+        "source": {
+          "description": "The service where the connection starts.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "sourceSide": {
+          "description": "The side it leaves from.",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "type": "string"
+        },
+        "target": {
+          "description": "The service where it ends.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "targetSide": {
+          "description": "The side it arrives at.",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "sourceSide",
+        "target",
+        "targetSide"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "groups": {
+        "description": "The groups; one can be in another.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "group": {
+              "description": "The name.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "icon": {
+              "description": "What it is.",
+              "enum": [
+                "cloud",
+                "database",
+                "disk",
+                "internet",
+                "server"
+              ],
+              "type": "string"
+            },
+            "parent": {
+              "description": "The group it is in.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "group"
+          ],
+          "type": "object"
+        },
+        "maxItems": 50,
+        "minItems": 1,
+        "type": "array"
+      },
+      "services": {
+        "description": "The services in any order.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "group": {
+              "description": "The group it is in.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "icon": {
+              "description": "What it is.",
+              "enum": [
+                "cloud",
+                "database",
+                "disk",
+                "internet",
+                "server"
+              ],
+              "type": "string"
+            },
+            "service": {
+              "description": "The name.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "service"
+          ],
+          "type": "object"
+        },
+        "maxItems": 200,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "services"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Browser",
+        "sourceSide": "right",
+        "target": "Gateway",
+        "targetSide": "left"
+      },
+      {
+        "source": "Gateway",
+        "sourceSide": "right",
+        "target": "Upload",
+        "targetSide": "left"
+      },
+      {
+        "source": "Upload",
+        "sourceSide": "right",
+        "target": "Photos",
+        "targetSide": "left"
+      },
+      {
+        "source": "Upload",
+        "sourceSide": "bottom",
+        "target": "Search",
+        "targetSide": "top"
+      },
+      {
+        "arrow": "none",
+        "source": "Photos",
+        "sourceSide": "bottom",
+        "target": "Index",
+        "targetSide": "top"
+      }
+    ],
+    "context": {
+      "groups": [
+        {
+          "group": "Photo service",
+          "icon": "cloud"
+        },
+        {
+          "group": "Storage",
+          "icon": "disk"
+        }
+      ],
+      "services": [
+        {
+          "icon": "internet",
+          "service": "Browser"
+        },
+        {
+          "group": "Photo service",
+          "icon": "server",
+          "service": "Gateway"
+        },
+        {
+          "group": "Photo service",
+          "icon": "server",
+          "service": "Upload"
+        },
+        {
+          "group": "Photo service",
+          "icon": "server",
+          "service": "Search"
+        },
+        {
+          "group": "Storage",
+          "icon": "disk",
+          "service": "Photos"
+        },
+        {
+          "group": "Storage",
+          "icon": "database",
+          "service": "Index"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

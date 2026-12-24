@@ -17,7 +17,7 @@
       "instead": "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid"
     }
   ],
-  "reading": "Columns are weekdays, rows are hours by the clock. Colour or a sign gives the value of that hour. Empty is no entry.",
+  "reading": "Columns are weekdays, rows are hours by the clock. Colour or a sign says that something happens in that hour. Empty is no entry.",
   "emphasizes": [
     "Weekly rhythm"
   ],
@@ -34,6 +34,6 @@
     "civil-temporal-structure/calendar-schedule/calendar.week-timetable",
     "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid"
   ],
-  "caption": "{measure} is highest on {weekday} at {hour}.",
+  "caption": "{activity} falls on {weekday} from {hour} to {hour}.",
   "example": "Opening hours of a library."
 }

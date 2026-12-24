@@ -1,0 +1,148 @@
+{
+  "type": "composition/multi-figure/composition.figure-grid",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Drawings share a scale; use small multiples."
+    ],
+    "purpose": "Show several drawings with their captions.",
+    "recommendWhen": [
+      "Independent drawings belong together."
+    ],
+    "relations": [
+      "One row is one drawing. The app holds the drawings; the data only names them."
+    ]
+  },
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "caption",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "asset",
+      "name": "picture",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "columns": "columns",
+    "gap": "gap",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "caption": {
+          "description": "The line below.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "picture": {
+          "description": "The id under which the app hands the picture to Composition Graphics.",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What the picture shows, for readers who cannot see it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "picture",
+        "text"
+      ],
+      "type": "object"
+    },
+    "maxItems": 48,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "description": "The heading.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "default": 2,
+        "description": "How many stand next to each other.",
+        "maximum": 8,
+        "minimum": 2,
+        "type": "integer"
+      },
+      "gap": {
+        "default": 12,
+        "description": "The space between the parts in points.",
+        "maximum": 64,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 480,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "caption": "First sample",
+        "picture": "sample-graphic",
+        "text": "Two blue bars"
+      },
+      {
+        "caption": "Second sample",
+        "picture": "sample-graphic",
+        "text": "Two blue bars"
+      }
+    ],
+    "context": {
+      "title": "Samples"
+    },
+    "parameters": {}
+  }
+}

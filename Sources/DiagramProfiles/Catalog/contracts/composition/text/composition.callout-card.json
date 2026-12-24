@@ -1,0 +1,134 @@
+{
+  "type": "composition/text/composition.callout-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Everything seems important; write plain text."
+    ],
+    "purpose": "Make one remark stand out.",
+    "recommendWhen": [
+      "One remark must not be missed."
+    ],
+    "relations": [
+      "The one row is one remark."
+    ]
+  },
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "meaning",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "message",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "indicator": "indicator",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "meaning": {
+          "description": "What kind of remark it is.",
+          "enum": [
+            "note",
+            "tip",
+            "important",
+            "warning",
+            "error"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "description": "The remark.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "title": {
+          "description": "Its heading.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "meaning"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "indicator": {
+        "default": "label",
+        "description": "Whether the kind is written, or shown as a bar at the edge.",
+        "enum": [
+          "label",
+          "bar"
+        ],
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "meaning": "warning",
+        "message": "The museum closes an hour earlier on the day before a holiday.",
+        "title": "Opening hours"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

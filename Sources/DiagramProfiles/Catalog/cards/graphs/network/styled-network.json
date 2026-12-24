@@ -1,7 +1,7 @@
 {
   "type": "graphs/network/styled-network",
   "answers": [
-    "Which kinds of nodes and links are there?",
+    "Which kinds of links are there, and between whom?",
     "How are the kinds spread over the network?"
   ],
   "notFor": [
@@ -14,9 +14,10 @@
       "instead": "graphs/component-diagram/typed-component-network"
     }
   ],
-  "reading": "Colour, shape and kind of line have the meaning given in the legend. Whatever isn't in it is decoration.",
+  "reading": "Colour and line show the kind of a link, as the legend says. A node with a shape of its own stands out from the others.",
   "emphasizes": [
-    "Kinds of nodes and links"
+    "Kinds of links",
+    "Nodes that stand out"
   ],
   "hides": [
     "Kinds that look alike"
@@ -31,6 +32,6 @@
     "graphs/network/clustered-network",
     "graphs/component-diagram/typed-component-network"
   ],
-  "caption": "{kind} nodes are linked almost only to {kind} nodes.",
-  "example": "People, companies and foundations and their links."
+  "caption": "{entity} is linked to the others almost only by {kind}.",
+  "example": "Islands linked by ferries and bridges."
 }

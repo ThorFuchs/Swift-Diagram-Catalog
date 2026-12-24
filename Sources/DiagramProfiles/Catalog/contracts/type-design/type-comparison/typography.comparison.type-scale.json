@@ -1,0 +1,239 @@
+{
+  "type": "type-design/type-comparison/typography.comparison.type-scale",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "One face is judged at many sizes; use a waterfall."
+    ],
+    "purpose": "Show the roles of text with their face and size.",
+    "recommendWhen": [
+      "A design defines title, body and caption."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+  },
+  "constraints": [
+    "A role occurs once.",
+    "A line is at least as high as its letters.",
+    "The words have Latin or Greek characters, numbers and signs, at most 512 bytes."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "roles",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "roles": {
+        "description": "The roles of the text, such as title and body, with their face, size and words.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "font": {
+              "additionalProperties": false,
+              "description": "The face of the role.",
+              "properties": {
+                "faceIndex": {
+                  "description": "The place of the face in the file, counted from 0.",
+                  "maximum": 65535,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "ref": {
+                  "description": "The name of the face in the font library.",
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sha256": {
+                  "description": "The SHA-256 of the font file.",
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ref",
+                "sha256",
+                "faceIndex"
+              ],
+              "type": "object"
+            },
+            "lineHeight": {
+              "description": "The distance of the lines in points.",
+              "maximum": 1024,
+              "minimum": 16,
+              "type": "number"
+            },
+            "role": {
+              "description": "The name of the role.",
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sample": {
+              "description": "The words in which the role is shown.",
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "text",
+                      "description": "Whether the words are given, or named by a preset."
+                    },
+                    "language": {
+                      "description": "The language as a BCP 47 tag.",
+                      "pattern": "^[A-Za-z0-9-]{1,32}$",
+                      "type": "string"
+                    },
+                    "script": {
+                      "description": "The script.",
+                      "enum": [
+                        "Latn",
+                        "Grek"
+                      ]
+                    },
+                    "value": {
+                      "description": "The value.",
+                      "maxLength": 512,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "preset",
+                      "description": "Whether the words are given, or named by a preset."
+                    },
+                    "language": {
+                      "description": "The language as a BCP 47 tag.",
+                      "pattern": "^[A-Za-z0-9-]{1,32}$",
+                      "type": "string"
+                    },
+                    "script": {
+                      "description": "The script.",
+                      "enum": [
+                        "Latn",
+                        "Grek"
+                      ]
+                    },
+                    "value": {
+                      "description": "The value.",
+                      "enum": [
+                        "sample.pangram.en",
+                        "sample.pangram.de",
+                        "sample.mixed-case",
+                        "sample.confusables",
+                        "sample.financial",
+                        "sample.greek",
+                        "sample.math-inline",
+                        "sample.kerning"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "size": {
+              "description": "The size in points.",
+              "maximum": 512,
+              "minimum": 16,
+              "type": "number"
+            }
+          },
+          "required": [
+            "role",
+            "font",
+            "size",
+            "sample"
+          ],
+          "type": "object"
+        },
+        "maxItems": 12,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": false
+      }
+    },
+    "required": [
+      "roles"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "roles": [
+        {
+          "font": {
+            "faceIndex": 0,
+            "ref": "sans.source",
+            "sha256": "7776ddb9f3eb58683e59f28d558d8896b768c2d0c80799fb3f1c56c54dfd98c9"
+          },
+          "lineHeight": 48,
+          "role": "Title",
+          "sample": {
+            "kind": "text",
+            "value": "Harbour walk"
+          },
+          "size": 40
+        },
+        {
+          "font": {
+            "faceIndex": 0,
+            "ref": "sans.source",
+            "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+          },
+          "lineHeight": 30,
+          "role": "Body",
+          "sample": {
+            "kind": "text",
+            "value": "Start at the old lighthouse and keep the water on your left."
+          },
+          "size": 20
+        },
+        {
+          "font": {
+            "faceIndex": 0,
+            "ref": "sans.source",
+            "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+          },
+          "lineHeight": 22,
+          "role": "Caption",
+          "sample": {
+            "kind": "text",
+            "value": "About 4 km, one hour"
+          },
+          "size": 16
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

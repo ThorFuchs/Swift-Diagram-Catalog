@@ -1,0 +1,165 @@
+{
+  "type": "composition/comparison/composition.comparison-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "More than two are compared; use bars."
+    ],
+    "purpose": "Show two numbers next to each other.",
+    "recommendWhen": [
+      "Two numbers are weighed against each other."
+    ],
+    "relations": [
+      "The two rows are the two numbers, in the same unit."
+    ]
+  },
+  "constraints": [
+    "The two numbers have different names."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "showDifference"
+  ],
+  "presentation": {
+    "locale": "locale",
+    "numberFormat": "numberFormat",
+    "orientation": "orientation",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing subtracts one number from the other if asked.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "What the number says.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The number.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "locale": {
+        "default": "en",
+        "description": "The language whose separators and words the numbers use.",
+        "enum": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt"
+        ],
+        "type": "string"
+      },
+      "numberFormat": {
+        "default": "decimal",
+        "description": "How numbers are written; percent takes the value as a share of one.",
+        "enum": [
+          "decimal",
+          "integer",
+          "percent",
+          "compact",
+          "scientific"
+        ],
+        "type": "string"
+      },
+      "orientation": {
+        "default": "horizontal",
+        "description": "Whether the parts stand next to each other or above each other.",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ],
+        "type": "string"
+      },
+      "showDifference": {
+        "default": false,
+        "description": "Write the difference between the two.",
+        "type": "boolean"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "title": "By train",
+        "value": 214
+      },
+      {
+        "title": "By car",
+        "value": 251
+      }
+    ],
+    "context": {
+      "unit": "min"
+    },
+    "parameters": {}
+  }
+}

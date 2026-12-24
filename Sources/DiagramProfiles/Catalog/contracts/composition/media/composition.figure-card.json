@@ -1,0 +1,157 @@
+{
+  "type": "composition/media/composition.figure-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A chart is meant; draw it from its data."
+    ],
+    "purpose": "Show one picture with its caption.",
+    "recommendWhen": [
+      "A picture is the message."
+    ],
+    "relations": [
+      "The one row is one picture. The app holds the picture; the data only names it."
+    ]
+  },
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "caption",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "credit",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "asset",
+      "name": "picture",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "fit": "fit",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "caption": {
+          "description": "The line below.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "credit": {
+          "description": "Who made it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Whether the picture is a photo or a drawing.",
+          "enum": [
+            "image",
+            "graphic"
+          ],
+          "type": "string"
+        },
+        "picture": {
+          "description": "The id under which the app hands the picture to Composition Graphics.",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What the picture shows, for readers who cannot see it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "picture",
+        "kind",
+        "text"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "fit": {
+        "default": "contain",
+        "description": "Whether the whole picture is shown, or the space is filled.",
+        "enum": [
+          "contain",
+          "cover"
+        ],
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "caption": "A sample picture.",
+        "credit": "Example",
+        "kind": "image",
+        "picture": "sample-image",
+        "text": "Blue circle on a pale field"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

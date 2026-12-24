@@ -1,0 +1,170 @@
+{
+  "type": "graphs/workflow/process-chain",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "There are decisions or loops; use a control flow."
+    ],
+    "purpose": "Show which steps of a process wait for which others.",
+    "recommendWhen": [
+      "Steps depend on each other."
+    ],
+    "relations": [
+      "One row is one step.",
+      "An arrow leads from a step to those that wait for it."
+    ]
+  },
+  "constraints": [
+    "A step occurs once.",
+    "Every step to wait for is a step of the rows.",
+    "No step waits for itself, also not through others."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "after",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "owner",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "step",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction",
+    "showOwner": "showOwner"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "description": "The steps that have to be finished first; the first steps have none.",
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "owner": {
+          "description": "Who does it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "step": {
+          "description": "The step.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Where the drawing runs to.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      },
+      "showOwner": {
+        "default": true,
+        "description": "Write who does it below a step.",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "owner": "Office",
+        "step": "Collect wishes"
+      },
+      {
+        "after": [
+          "Collect wishes"
+        ],
+        "owner": "Office",
+        "step": "Choose a place"
+      },
+      {
+        "after": [
+          "Collect wishes"
+        ],
+        "owner": "Mira",
+        "step": "Ask the band"
+      },
+      {
+        "after": [
+          "Choose a place",
+          "Ask the band"
+        ],
+        "owner": "Office",
+        "step": "Send invitations"
+      },
+      {
+        "after": [
+          "Send invitations"
+        ],
+        "owner": "Tom",
+        "step": "Order food"
+      },
+      {
+        "after": [
+          "Choose a place"
+        ],
+        "owner": "Lena",
+        "step": "Decorate"
+      },
+      {
+        "after": [
+          "Order food",
+          "Decorate"
+        ],
+        "step": "Party"
+      }
+    ],
+    "context": {},
+    "parameters": {
+      "direction": "right"
+    }
+  }
+}

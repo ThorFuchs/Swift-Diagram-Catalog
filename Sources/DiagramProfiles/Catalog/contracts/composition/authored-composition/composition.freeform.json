@@ -1,0 +1,260 @@
+{
+  "type": "composition/authored-composition/composition.freeform",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The facts have a shape of their own; use the type for it."
+    ],
+    "purpose": "Build a drawing of your own from boxes, text and shapes.",
+    "recommendWhen": [
+      "No other type fits."
+    ],
+    "relations": [
+      "One row is one part; parts of the same parent follow in the order of the rows."
+    ]
+  },
+  "constraints": [
+    "Every id occurs once.",
+    "One part has no parent; the others name one, without going in circles.",
+    "Only rows, columns and grids hold parts, and at least one.",
+    "A text has its words, a grid its columns, a divider and a spacer a length, and a rectangle and an ellipse a width and a height."
+  ],
+  "roles": [
+    {
+      "kind": "layout",
+      "name": "columns",
+      "required": false,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "heading",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "height",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "length",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "width",
+      "required": false,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "description": "How many parts of a grid stand next to each other.",
+          "maximum": 12,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "heading": {
+          "description": "Whether the text is a heading.",
+          "type": "boolean"
+        },
+        "height": {
+          "description": "Its height.",
+          "exclusiveMinimum": 0,
+          "maximum": 4096,
+          "type": "number"
+        },
+        "kind": {
+          "description": "What the part is. Rows, columns and grids hold other parts.",
+          "enum": [
+            "row",
+            "column",
+            "grid",
+            "text",
+            "divider",
+            "spacer",
+            "rectangle",
+            "ellipse"
+          ],
+          "type": "string"
+        },
+        "length": {
+          "description": "The space between the parts of a row, column or grid, the length of a divider, or the room that a spacer keeps free.",
+          "maximum": 4096,
+          "minimum": 0,
+          "type": "number"
+        },
+        "node": {
+          "description": "The id of the part.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The part it lies in.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "The words of a text.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "width": {
+          "description": "The width of a rectangle or an ellipse.",
+          "exclusiveMinimum": 0,
+          "maximum": 4096,
+          "type": "number"
+        }
+      },
+      "required": [
+        "node",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "kind": "column",
+        "length": 12,
+        "node": "page"
+      },
+      {
+        "heading": true,
+        "kind": "text",
+        "node": "title",
+        "parent": "page",
+        "text": "Two ways to the archive"
+      },
+      {
+        "kind": "row",
+        "length": 24,
+        "node": "ways",
+        "parent": "page"
+      },
+      {
+        "kind": "column",
+        "length": 6,
+        "node": "a",
+        "parent": "ways"
+      },
+      {
+        "height": 48,
+        "kind": "rectangle",
+        "node": "a1",
+        "parent": "a",
+        "width": 120
+      },
+      {
+        "kind": "text",
+        "node": "a2",
+        "parent": "a",
+        "text": "Through the reading room"
+      },
+      {
+        "kind": "column",
+        "length": 6,
+        "node": "b",
+        "parent": "ways"
+      },
+      {
+        "height": 48,
+        "kind": "ellipse",
+        "node": "b1",
+        "parent": "b",
+        "width": 120
+      },
+      {
+        "kind": "text",
+        "node": "b2",
+        "parent": "b",
+        "text": "Through the courtyard"
+      },
+      {
+        "kind": "divider",
+        "length": 264,
+        "node": "line",
+        "parent": "page"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

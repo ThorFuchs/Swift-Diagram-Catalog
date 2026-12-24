@@ -1,0 +1,160 @@
+{
+  "type": "type-design/glyph-repertoire/typography.repertoire.emoji-atlas",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Letters are shown; use a glyph grid."
+    ],
+    "purpose": "Show the emoji of one group.",
+    "recommendWhen": [
+      "An emoji font is looked through."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+      "How many pages a group has is known to the list of emoji, not to these data."
+    ]
+  },
+  "constraints": [
+    "The face is OpenMoji Color 17, the only one with a list of its emoji."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "emojiGroup",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "emojiVersion",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+    }
+  ],
+  "options": [
+    "page"
+  ],
+  "presentation": {
+    "codepoints": "showCodepoints",
+    "columns": "columns",
+    "emSize": "emSize",
+    "pageSize": "pageSize"
+  },
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "emojiGroup": {
+        "description": "The group of emoji.",
+        "enum": [
+          "smileys-emotion",
+          "people-body",
+          "animals-nature",
+          "food-drink",
+          "travel-places",
+          "activities",
+          "objects",
+          "symbols",
+          "flags"
+        ]
+      },
+      "emojiVersion": {
+        "const": "17.0.0",
+        "description": "The version of the emoji list."
+      },
+      "font": {
+        "additionalProperties": false,
+        "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+        "properties": {
+          "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "font",
+      "emojiGroup",
+      "emojiVersion"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "description": "How many stand next to each other.",
+        "maximum": 8,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "emSize": {
+        "description": "The size of the letters in points.",
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      },
+      "page": {
+        "description": "Which page is shown, counted from 1.",
+        "maximum": 5000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pageSize": {
+        "description": "How many emoji a page has.",
+        "maximum": 32,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showCodepoints": {
+        "description": "Write the code points.",
+        "type": "boolean"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "emojiGroup": "food-drink",
+      "emojiVersion": "17.0.0",
+      "font": {
+        "faceIndex": 0,
+        "ref": "emoji.editorial",
+        "sha256": "8376fee074649ece235faba0d157d851f3d93632f0540ad1165feba1aba9ba37"
+      }
+    },
+    "parameters": {
+      "columns": 6,
+      "emSize": 56,
+      "page": 1,
+      "pageSize": 18
+    }
+  }
+}

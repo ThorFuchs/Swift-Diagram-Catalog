@@ -1,0 +1,198 @@
+{
+  "type": "role-structured/event-model/event-model",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only the messages between parts matter; use a sequence."
+    ],
+    "purpose": "Show which command causes which event and who reads the result.",
+    "recommendWhen": [
+      "A system is planned along its events."
+    ],
+    "relations": [
+      "One row is one step in time.",
+      "Screens and processors stand above, commands and views in the middle and events below."
+    ]
+  },
+  "constraints": [
+    "A step has a number of its own, and the numbers rise.",
+    "A step follows only earlier ones.",
+    "A command follows a screen or a processor, an event a command, a view an event, a screen or a processor a view, and a processor also an event, where the steps before are named."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "after",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "step",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "stream",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "description": "The numbers of the steps that lead to it; without them, the step before.",
+          "items": {
+            "maximum": 999,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "kind": {
+          "description": "What the step is.",
+          "enum": [
+            "screen",
+            "command",
+            "event",
+            "readModel",
+            "processor"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The name of the screen, command, event or view, written as one word such as `TableReserved`.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        },
+        "step": {
+          "description": "The number of the step.",
+          "maximum": 999,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "stream": {
+          "description": "The part it belongs to, written as one word: whose screen, or which stream of events.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step",
+        "kind",
+        "name"
+      ],
+      "type": "object"
+    },
+    "maxItems": 999,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "kind": "screen",
+        "name": "BookingForm",
+        "step": 1,
+        "stream": "Guest"
+      },
+      {
+        "after": [
+          1
+        ],
+        "kind": "command",
+        "name": "ReserveTable",
+        "step": 2
+      },
+      {
+        "after": [
+          2
+        ],
+        "kind": "event",
+        "name": "TableReserved",
+        "step": 3,
+        "stream": "Booking"
+      },
+      {
+        "after": [
+          3
+        ],
+        "kind": "readModel",
+        "name": "TonightsBookings",
+        "step": 4
+      },
+      {
+        "after": [
+          4
+        ],
+        "kind": "screen",
+        "name": "HostStand",
+        "step": 5,
+        "stream": "Staff"
+      },
+      {
+        "after": [
+          5
+        ],
+        "kind": "command",
+        "name": "SeatGuests",
+        "step": 6
+      },
+      {
+        "after": [
+          6
+        ],
+        "kind": "event",
+        "name": "GuestsSeated",
+        "step": 7,
+        "stream": "Seating"
+      },
+      {
+        "after": [
+          7
+        ],
+        "kind": "readModel",
+        "name": "FreeTables",
+        "step": 8
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

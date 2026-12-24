@@ -1,0 +1,152 @@
+{
+  "type": "civil-temporal-structure/calendar-wheel/calendar.layered-year-wheel",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only months matter; use a radial year."
+    ],
+    "purpose": "Show quarters, months, weeks and days of a year as rings.",
+    "recommendWhen": [
+      "Weeks and months of a year are read together."
+    ],
+    "relations": [
+      "Days follow each other in the Gregorian calendar.",
+      "All rings share one angle, which is proportional to the days.",
+      "A ring of weeks has ISO weeks, cut at the ends of the year.",
+      "Marks of days close to each other need room between them.",
+      "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+  },
+  "constraints": [
+    "Every row lies in the period, a range with both ends.",
+    "A range ends on or after its first day.",
+    "All rows are of one kind: highlighted days and ranges, or marks.",
+    "A day has at most 3 marks."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "locale": "locale",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "The day, or the first day of a range.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "end": {
+          "description": "The last day of a highlighted range.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "mark": {
+          "description": "A small mark in one of three colours.",
+          "enum": [
+            "accent",
+            "warm",
+            "secondary"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "period": {
+        "description": "The year, such as 2026.",
+        "pattern": "^[0-9]{4}$",
+        "type": "string"
+      },
+      "title": {
+        "description": "The headline; without it, the drawing names its period.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "period"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en_GB",
+        "description": "Language and customs of names and week start.",
+        "enum": [
+          "en_US",
+          "en_GB",
+          "de_DE",
+          "fr_FR"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "date": "2026-02-18"
+      },
+      {
+        "date": "2026-07-13",
+        "end": "2026-08-02"
+      }
+    ],
+    "context": {
+      "period": "2026"
+    },
+    "parameters": {}
+  }
+}

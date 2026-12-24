@@ -1,0 +1,321 @@
+{
+  "type": "civil-temporal-structure/calendar-schedule/calendar.week-timetable",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Entries belong to dates; use a multi-day agenda."
+    ],
+    "purpose": "Show the entries of a week that repeats.",
+    "recommendWhen": [
+      "Lessons or shifts repeat every week."
+    ],
+    "relations": [
+      "An entry stays within one day; one that runs past midnight is given twice.",
+      "Entries at the same time stand side by side.",
+      "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+  },
+  "constraints": [
+    "An entry ends after it begins.",
+    "Every entry lies within the hours shown, which span at least one hour.",
+    "Every entry is on a day that is shown."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "note",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "tone",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "weekday",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [
+    "hours",
+    "weekdays"
+  ],
+  "presentation": {
+    "firstWeekday": "firstWeekday",
+    "height": "height",
+    "locale": "locale",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "description": "When it ends, on the same day; 24:00 is the end of the day.",
+          "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+          "type": "string"
+        },
+        "note": {
+          "description": "A second line, such as the place.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "start": {
+          "description": "When it begins, such as 09:30.",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "type": "string"
+        },
+        "title": {
+          "description": "What it is.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "tone": {
+          "description": "One of three colours; accent if left out.",
+          "enum": [
+            "accent",
+            "warm",
+            "secondary"
+          ],
+          "type": "string"
+        },
+        "weekday": {
+          "description": "The day of the week.",
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "weekday",
+        "start",
+        "end",
+        "title"
+      ],
+      "type": "object"
+    },
+    "maxItems": 400,
+    "minItems": 0,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "period": {
+        "description": "The week: an ISO week such as 2026-W51, the week around a day, or nominal for a week without dates.",
+        "oneOf": [
+          {
+            "pattern": "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$",
+            "type": "string"
+          },
+          {
+            "const": "nominal"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "weekContaining": {
+                "description": "A day of the week.",
+                "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "weekContaining"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "title": {
+        "description": "The headline; without it, the drawing names its period.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "period"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "firstWeekday": {
+        "description": "The first day of a displayed week; without it, the locale's.",
+        "enum": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "hours": {
+        "description": "The first and the last time shown, such as 08:00 and 18:00. Without it, whole hours around the entries.",
+        "items": {
+          "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+          "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "locale": {
+        "default": "en_GB",
+        "description": "Language and customs of names and week start.",
+        "enum": [
+          "en_US",
+          "en_GB",
+          "de_DE",
+          "fr_FR"
+        ],
+        "type": "string"
+      },
+      "weekdays": {
+        "description": "The days that are shown; without it, all seven.",
+        "items": {
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "end": "09:30",
+        "note": "Room 12",
+        "start": "08:00",
+        "title": "Mathematics",
+        "weekday": "monday"
+      },
+      {
+        "end": "11:30",
+        "start": "10:00",
+        "title": "History",
+        "tone": "warm",
+        "weekday": "monday"
+      },
+      {
+        "end": "10:30",
+        "start": "09:00",
+        "title": "Biology",
+        "tone": "secondary",
+        "weekday": "tuesday"
+      },
+      {
+        "end": "09:30",
+        "note": "Room 12",
+        "start": "08:00",
+        "title": "Mathematics",
+        "weekday": "wednesday"
+      },
+      {
+        "end": "15:00",
+        "start": "13:00",
+        "title": "Art",
+        "tone": "warm",
+        "weekday": "wednesday"
+      },
+      {
+        "end": "11:30",
+        "start": "10:00",
+        "title": "Physics",
+        "tone": "secondary",
+        "weekday": "thursday"
+      },
+      {
+        "end": "09:30",
+        "start": "08:00",
+        "title": "German",
+        "weekday": "friday"
+      },
+      {
+        "end": "12:00",
+        "note": "Hall",
+        "start": "10:00",
+        "title": "Sports",
+        "tone": "warm",
+        "weekday": "friday"
+      }
+    ],
+    "context": {
+      "period": "nominal",
+      "title": "Timetable"
+    },
+    "parameters": {
+      "weekdays": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ]
+    }
+  }
+}
