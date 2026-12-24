@@ -1,7 +1,7 @@
 {
   "type": "graphs/schematic-route/positioned-routes",
   "answers": [
-    "How do I get from here to there?",
+    "Which lines are there, and where do they meet?",
     "Where do I change?"
   ],
   "notFor": [
@@ -18,14 +18,15 @@
       "instead": "graphs/schematic-route/weighted-schematic-routes"
     }
   ],
-  "reading": "Every colour is a line. Rings are places to change. Distances and bends are simplified.",
+  "reading": "Every colour is a line, every ring a stop. Larger rings are places to change. Distances and bends are simplified.",
   "emphasizes": [
     "Order of stops",
     "Changes"
   ],
   "hides": [
     "Real distance and position",
-    "Travel time"
+    "Travel time",
+    "Names of the stops"
   ],
   "misuse": [
     "Suggesting that two stops are far apart though one could walk",

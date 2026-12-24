@@ -18,7 +18,7 @@
       "instead": "role-structured/venn/venn-membership-regions"
     }
   ],
-  "reading": "A circle inside another belongs to it. The size of a circle follows from its content and is no value.",
+  "reading": "A box inside another belongs to it. The size of a box follows from its content and is no value.",
   "emphasizes": [
     "Membership",
     "Depth"
@@ -29,7 +29,7 @@
   ],
   "misuse": [
     "Reading size as an amount",
-    "Nesting so deeply that the inner circles vanish"
+    "Nesting so deeply that the inner boxes vanish"
   ],
   "related": [
     "trees/hierarchy-layout/prepared-circle-packing",

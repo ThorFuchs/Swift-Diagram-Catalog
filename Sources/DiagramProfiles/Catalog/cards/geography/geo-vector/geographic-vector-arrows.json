@@ -17,7 +17,7 @@
       "instead": "fields/vector-field/vector-field"
     }
   ],
-  "reading": "Every arrow belongs to one place and points where the flow goes. Its length or colour is the strength in the key.",
+  "reading": "Every arrow belongs to one place and points where the flow goes. Its length is the strength.",
   "emphasizes": [
     "Direction",
     "Whirls and fronts"

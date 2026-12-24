@@ -1,7 +1,7 @@
 {
   "type": "civil-temporal-structure/calendar-wheel/calendar.layered-year-wheel",
   "answers": [
-    "How do days, weeks, months and seasons fit into each other?"
+    "How do days, weeks, months and quarters fit into each other?"
   ],
   "notFor": [
     {
@@ -35,6 +35,6 @@
     "civil-temporal-structure/calendar-period-grid/calendar.year",
     "trees/hierarchy-layout/radial-hierarchy"
   ],
-  "caption": "{season} begins in week {number}, in the middle of {month}.",
-  "example": "The year of a gardener with months, weeks and seasons."
+  "caption": "{period} begins in week {number}, in the middle of {month}.",
+  "example": "The school holidays of a year among its weeks and months."
 }

@@ -85,7 +85,7 @@ struct CatalogueTests {
     @Test func histogramAndColumnsAreDifferentDiagrams() throws {
         let histogram = try #require(DiagramType("sample-populations/histogram/sample-frequency-histogram"))
         let columns = try #require(DiagramType("keyed-measures/bar/vertical-category-column"))
-        #expect(catalogue.preparations[histogram] == Preparation(kind: .tabular, operations: ["bin", "count"]))
+        #expect(catalogue.preparations[histogram] == Preparation(kind: .tabular, by: .drawing, operations: ["bin", "count"]))
         #expect(catalogue.preparations[columns] == Preparation(kind: .none))
         #expect(catalogue.cards[histogram]?.notFor.contains { $0.instead == columns } == true)
         #expect(catalogue.cards[columns]?.notFor.contains { $0.instead == histogram } == true)
@@ -94,6 +94,18 @@ struct CatalogueTests {
     @Test func operationsBelongToComputedKinds() {
         for (type, preparation) in catalogue.preparations {
             #expect(preparation.operations.isEmpty != [.tabular, .statistical].contains(preparation.kind), "\(type)")
+            #expect((preparation.by == nil) == (preparation.kind == .none), "\(type)")
+        }
+    }
+
+    @Test func purposesAreTheSameInTaxonomyAndContract() {
+        for model in catalogue.models {
+            for family in model.families {
+                for profile in family.profiles {
+                    let type = "\(model.id)/\(family.id)/\(profile.id)"
+                    #expect(DiagramType(type).flatMap { catalogue.contracts[$0] }?.semantics.purpose == profile.purpose, "\(type)")
+                }
+            }
         }
     }
 

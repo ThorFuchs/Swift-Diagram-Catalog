@@ -17,7 +17,7 @@
       "instead": "composition/collection/composition.metric-grid"
     }
   ],
-  "reading": "The large number is the value, the label says of what, with unit and date.",
+  "reading": "The large number is the value. The label says of what, and where needed of when.",
   "emphasizes": [
     "One number"
   ],

@@ -6,7 +6,7 @@
     "avoidWhen": [
       "Words are compared; use a family grid."
     ],
-    "purpose": "Lay one letter of several faces over each other.",
+    "purpose": "Compare the heights and widths of one letter in several faces.",
     "recommendWhen": [
       "Faces are compared by height and width."
     ],

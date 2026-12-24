@@ -18,7 +18,7 @@
       "instead": "fields/tile-map/tile-grid-map"
     }
   ],
-  "reading": "Darker or stronger colour is a higher value, by the classes in the legend. Hatched or grey regions have no data.",
+  "reading": "A stronger colour is a higher value, as the scale in the legend says. A region without data is not coloured.",
   "emphasizes": [
     "Regional patterns",
     "Differences between neighbours"

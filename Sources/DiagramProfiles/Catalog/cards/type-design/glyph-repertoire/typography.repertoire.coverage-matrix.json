@@ -14,7 +14,7 @@
       "instead": "type-design/type-comparison/typography.comparison.family-grid"
     }
   ],
-  "reading": "Rows are faces, columns are scripts or character sets. A cell gives the share of characters that are there.",
+  "reading": "Rows are blocks of characters, columns are faces. A cell gives the share of characters that are there.",
   "emphasizes": [
     "Gaps",
     "Faces with broad coverage"

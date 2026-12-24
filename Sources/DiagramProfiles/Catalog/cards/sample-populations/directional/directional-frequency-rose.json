@@ -6,7 +6,7 @@
   ],
   "notFor": [
     {
-      "need": "Show frequencies already counted, split by component",
+      "need": "Show amounts other than counts, such as hours",
       "instead": "keyed-measures/polar-area/directional-frequency-rose"
     },
     {

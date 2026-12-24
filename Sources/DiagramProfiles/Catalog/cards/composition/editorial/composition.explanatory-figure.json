@@ -1,7 +1,7 @@
 {
   "type": "composition/editorial/composition.explanatory-figure",
   "answers": [
-    "How does it work, or how is it built?"
+    "What does the figure show, and why?"
   ],
   "notFor": [
     {
@@ -17,16 +17,17 @@
       "instead": "composition/multi-figure/composition.multi-panel-figure"
     }
   ],
-  "reading": "The main picture is in the centre of attention. Numbers in it lead to the explanations, which are best read in order.",
+  "reading": "The figure comes first. Each explanation names one thing in it and says what it means, best read in order.",
   "emphasizes": [
-    "Parts and what they do"
+    "What to look at",
+    "What it means"
   ],
   "hides": [
     "Everything the explanation leaves out"
   ],
   "misuse": [
     "More explanations than anyone will read",
-    "Numbers missing on one side",
+    "Terms that nobody finds in the figure",
     "Simplifying until it is wrong"
   ],
   "related": [
@@ -34,6 +35,6 @@
     "composition/multi-figure/composition.multi-panel-figure",
     "composition/editorial/composition.fact-board"
   ],
-  "caption": "{subject} consists of {part}, {part} and {part}.",
-  "example": "How a heat pump works."
+  "caption": "{figure}, with {term} and {term} explained.",
+  "example": "A week of library loans, with its peak and its dip explained."
 }

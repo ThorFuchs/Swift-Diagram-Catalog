@@ -18,18 +18,18 @@
       "instead": "composition/scalar/composition.progress-card"
     }
   ],
-  "reading": "The bar is what was reached, the cross line is the target. The shaded background marks ranges such as poor, fair and good.",
+  "reading": "The bar is what was reached, the cross line is the target. The pale bar behind them is the capacity, the most that is possible.",
   "emphasizes": [
     "Hit or miss",
     "The distance to the target"
   ],
   "hides": [
     "How the value got there",
-    "Who set the ranges and why"
+    "Who set the target and why"
   ],
   "misuse": [
     "Drawing several units on one axis",
-    "Choosing the ranges after the result is known",
+    "Moving the target after the result is known",
     "Hiding that a lower value would be better"
   ],
   "related": [

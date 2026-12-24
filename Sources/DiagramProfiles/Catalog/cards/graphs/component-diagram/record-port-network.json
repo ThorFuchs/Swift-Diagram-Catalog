@@ -1,11 +1,11 @@
 {
   "type": "graphs/component-diagram/record-port-network",
   "answers": [
-    "Which field refers to which other field?"
+    "Which port is wired to which other port?"
   ],
   "notFor": [
     {
-      "need": "Show relations with their numbers",
+      "need": "Show tables and their keys",
       "instead": "graphs/entity-relationship/entity-relationship"
     },
     {
@@ -17,16 +17,16 @@
       "instead": "graphs/linked-structure/linked-data-structure"
     }
   ],
-  "reading": "Every box lists its fields. A line starts and ends at a field, not just at the box.",
+  "reading": "Every box is a device, with its inputs on the left and its outputs on the right. A line starts and ends at a port, not just at the box.",
   "emphasizes": [
     "Exact endpoints"
   ],
   "hides": [
-    "Cardinalities",
+    "When something flows",
     "Overview with many boxes"
   ],
   "misuse": [
-    "Ending lines at the box though the field matters",
+    "Ending lines at the box though the port matters",
     "Lines crossing foreign boxes"
   ],
   "related": [
@@ -34,6 +34,6 @@
     "graphs/linked-structure/linked-data-structure",
     "graphs/component-diagram/component-interface"
   ],
-  "caption": "{field} of {record} points to {field} of {record}.",
-  "example": "Wiring of the nodes in an audio program."
+  "caption": "{port} of {device} feeds {port} of {device}.",
+  "example": "The wiring of a sound studio."
 }

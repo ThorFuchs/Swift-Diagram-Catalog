@@ -6,7 +6,7 @@
   "notFor": [
     {
       "need": "Show true distances in time",
-      "instead": "indexed-series/timeline/ordered-event-timeline"
+      "instead": "indexed-series/timeline/interval-timeline"
     },
     {
       "need": "Show connections without time",
