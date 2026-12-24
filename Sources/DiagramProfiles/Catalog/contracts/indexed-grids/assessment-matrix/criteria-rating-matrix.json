@@ -23,15 +23,15 @@
   "roles": [
     {
       "kind": "dimension",
-      "name": "item",
-      "order": "itemOrder",
+      "name": "criterion",
+      "order": "criterionOrder",
       "required": true,
       "scale": "nominal"
     },
     {
       "kind": "dimension",
-      "name": "criterion",
-      "order": "criterionOrder",
+      "name": "item",
+      "order": "itemOrder",
       "required": true,
       "scale": "nominal"
     },

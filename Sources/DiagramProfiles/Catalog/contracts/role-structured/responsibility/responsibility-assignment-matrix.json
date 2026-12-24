@@ -23,8 +23,7 @@
   "roles": [
     {
       "kind": "dimension",
-      "name": "task",
-      "order": "taskOrder",
+      "name": "assignment",
       "required": true,
       "scale": "nominal"
     },
@@ -37,7 +36,8 @@
     },
     {
       "kind": "dimension",
-      "name": "assignment",
+      "name": "task",
+      "order": "taskOrder",
       "required": true,
       "scale": "nominal"
     }

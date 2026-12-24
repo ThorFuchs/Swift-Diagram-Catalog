@@ -31,26 +31,26 @@
     },
     {
       "kind": "dimension",
-      "name": "lowInput",
-      "required": false,
-      "scale": "nominal"
-    },
-    {
-      "kind": "dimension",
       "name": "highInput",
       "required": false,
       "scale": "nominal"
     },
     {
+      "kind": "dimension",
+      "name": "lowInput",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
       "kind": "measure",
-      "name": "outcomeAtLow",
+      "name": "outcomeAtHigh",
       "required": true,
       "scale": "quantitative",
       "unit": "unit"
     },
     {
       "kind": "measure",
-      "name": "outcomeAtHigh",
+      "name": "outcomeAtLow",
       "required": true,
       "scale": "quantitative",
       "unit": "unit"
