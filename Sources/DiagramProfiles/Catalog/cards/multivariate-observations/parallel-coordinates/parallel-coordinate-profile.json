@@ -1,0 +1,42 @@
+{
+  "type": "multivariate-observations/parallel-coordinates/parallel-coordinate-profile",
+  "answers": [
+    "Which cases have similar profiles?",
+    "How do neighbouring measures hang together?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the relation of two measures",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Compare a few cases on a few scales",
+      "instead": "multivariate-observations/radar/radar-profile"
+    },
+    {
+      "need": "Read exact values",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    }
+  ],
+  "reading": "Every vertical axis is one measure with its own scale, every line one case. Parallel lines mean that two neighbouring measures rise together, crossing lines that they oppose.",
+  "emphasizes": [
+    "Groups of similar cases",
+    "Relations between neighbouring axes"
+  ],
+  "hides": [
+    "Relations between axes that aren't neighbours",
+    "Single lines among hundreds"
+  ],
+  "misuse": [
+    "Reading the slope of a line as a change over time",
+    "Turning an axis around without marking it",
+    "Keeping an order of axes that hides the pattern"
+  ],
+  "related": [
+    "multivariate-observations/radar/radar-profile",
+    "multivariate-observations/scatter-matrix/scatterplot-matrix",
+    "role-structured/categorical-flow/prepared-parallel-sets"
+  ],
+  "caption": "{cases} with high {measure} tend to have low {measure}.",
+  "example": "Cars by weight, power, consumption and price."
+}

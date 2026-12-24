@@ -1,0 +1,39 @@
+{
+  "type": "civil-temporal-structure/calendar-period-strip/calendar.week-strip",
+  "answers": [
+    "Which date falls on which day this week?"
+  ],
+  "notFor": [
+    {
+      "need": "Show entries",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.week-grid"
+    },
+    {
+      "need": "Show times",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.week-timetable"
+    },
+    {
+      "need": "Show the month",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"
+    }
+  ],
+  "reading": "Seven fields are seven days, in the order of the stated week. A marked field has the meaning given in the legend.",
+  "emphasizes": [
+    "The week",
+    "One chosen day"
+  ],
+  "hides": [
+    "What happens on the days"
+  ],
+  "misuse": [
+    "Starting the week on a day that readers don't expect",
+    "Not saying which week it is"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.week-grid",
+    "civil-temporal-structure/calendar-period-strip/calendar.period-strip",
+    "civil-temporal-structure/calendar-date/calendar.day-card"
+  ],
+  "caption": "{date} is the {weekday} of week {number}.",
+  "example": "Choice of a day in a booking."
+}

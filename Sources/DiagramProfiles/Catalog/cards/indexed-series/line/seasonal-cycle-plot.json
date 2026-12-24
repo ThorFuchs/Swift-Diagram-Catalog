@@ -1,0 +1,40 @@
+{
+  "type": "indexed-series/line/seasonal-cycle-plot",
+  "answers": [
+    "What does a typical year look like?",
+    "Does each month change over the years?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the long course",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show one cycle as a circle",
+      "instead": "indexed-series/bar/radial-seasonal-bars"
+    },
+    {
+      "need": "Show many years in little space",
+      "instead": "indexed-grids/heatmap-records/temporal-heatmap"
+    }
+  ],
+  "reading": "The axis is one cycle. Lines of the same season belong together, and marks show the average of each phase.",
+  "emphasizes": [
+    "The recurring pattern",
+    "Years that depart from it"
+  ],
+  "hides": [
+    "The unbroken course from the end of one cycle to the next"
+  ],
+  "misuse": [
+    "Including an unfinished year without a mark",
+    "Mixing seasons of different length"
+  ],
+  "related": [
+    "indexed-series/line/numeric-multiseries-line",
+    "indexed-grids/heatmap-records/temporal-heatmap",
+    "indexed-series/bar/radial-seasonal-bars"
+  ],
+  "caption": "{measure} regularly peaks in {phase}; {year} is the exception.",
+  "example": "Gas use by month for ten years."
+}

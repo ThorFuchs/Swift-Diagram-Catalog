@@ -1,0 +1,41 @@
+{
+  "type": "geography/geo-density/geographic-density-contours",
+  "answers": [
+    "Where do places or events crowd?"
+  ],
+  "notFor": [
+    {
+      "need": "Show each place",
+      "instead": "geography/map/geographic-point-map"
+    },
+    {
+      "need": "Show counts per cell",
+      "instead": "geography/geo-density/geographic-hexbin"
+    },
+    {
+      "need": "Show a measured value",
+      "instead": "geography/geo-field/geographic-grid-contours"
+    }
+  ],
+  "reading": "The innermost ring encloses the densest area. The lines are estimated from the points and are no borders.",
+  "emphasizes": [
+    "Hot spots and their extent"
+  ],
+  "hides": [
+    "Single events",
+    "That more happens where more people are"
+  ],
+  "misuse": [
+    "Reading a hot spot as a high risk per person",
+    "Smoothing over seas and borders",
+    "Leaving out the strength of smoothing"
+  ],
+  "related": [
+    "geography/geo-density/geographic-hexbin",
+    "geography/map/geographic-point-map",
+    "sample-populations/density/bivariate-density-contours",
+    "geography/geo-field/geographic-grid-contours"
+  ],
+  "caption": "{events} crowd around {place} and along {place}.",
+  "example": "Earthquakes in the Mediterranean."
+}

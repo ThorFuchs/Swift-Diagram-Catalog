@@ -1,0 +1,42 @@
+{
+  "type": "keyed-measures/bar/population-pyramid",
+  "answers": [
+    "How is a population made up by age?",
+    "Where do the two groups differ?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare more than two groups",
+      "instead": "sample-populations/density/overlapping-density-curves"
+    },
+    {
+      "need": "Compare the two groups exactly at every age",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Follow one age group over the years",
+      "instead": "indexed-series/line/numeric-line"
+    }
+  ],
+  "reading": "Age rises from bottom to top. The two groups extend to the left and to the right from the same centre, on the same scale.",
+  "emphasizes": [
+    "The shape: broad base, bulges, notches",
+    "Clear differences between the sides"
+  ],
+  "hides": [
+    "Small differences between the sides, which don't lie next to each other",
+    "Changes over time"
+  ],
+  "misuse": [
+    "Using different scales on the two sides",
+    "Mixing age bands of different width",
+    "Labelling the left side with negative numbers"
+  ],
+  "related": [
+    "keyed-measures/bar/diverging-stacked-bar",
+    "sample-populations/histogram/overlapping-frequency-histogram",
+    "keyed-measures/bar/grouped-column"
+  ],
+  "caption": "The {cohort} aged {age band} form the largest group.",
+  "example": "Inhabitants of a country by age and sex."
+}

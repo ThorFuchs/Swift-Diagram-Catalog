@@ -1,0 +1,42 @@
+{
+  "type": "graphs/uml-class/uml-class",
+  "answers": [
+    "Which classes exist, what do they hold, and how are they related?"
+  ],
+  "notFor": [
+    {
+      "need": "Show objects at one moment",
+      "instead": "graphs/uml-object/object-instance"
+    },
+    {
+      "need": "Show stored data",
+      "instead": "graphs/entity-relationship/entity-relationship"
+    },
+    {
+      "need": "Show calls",
+      "instead": "role-structured/sequence/sequence-interaction"
+    }
+  ],
+  "reading": "A box has a name, attributes and operations. A hollow triangle points to the more general class, a filled diamond marks the whole that owns its parts.",
+  "emphasizes": [
+    "Inheritance",
+    "Ownership",
+    "Public interface"
+  ],
+  "hides": [
+    "Course of a program",
+    "Why the design is so"
+  ],
+  "misuse": [
+    "Listing every getter",
+    "Confusing the two diamonds",
+    "Showing a wish as the state of the code"
+  ],
+  "related": [
+    "graphs/uml-object/object-instance",
+    "graphs/entity-relationship/entity-relationship",
+    "graphs/component-diagram/component-interface"
+  ],
+  "caption": "{class} and {class} both derive from {class}.",
+  "example": "Accounts, customers and bookings of a bank."
+}

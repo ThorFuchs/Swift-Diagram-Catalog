@@ -1,0 +1,42 @@
+{
+  "type": "graphs/architecture/enterprise-architecture",
+  "answers": [
+    "Which application supports which part of the business?",
+    "What would the loss of a system affect?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one system",
+      "instead": "graphs/architecture/c4-container"
+    },
+    {
+      "need": "Show the course of a process",
+      "instead": "graphs/workflow/swimlane-process"
+    },
+    {
+      "need": "Show evolution and dependence",
+      "instead": "role-structured/wardley/wardley-map"
+    }
+  ],
+  "reading": "Layers lead from the business through applications to technology. The kind of line says how one element serves the other.",
+  "emphasizes": [
+    "Support across layers",
+    "Common foundations"
+  ],
+  "hides": [
+    "Details of a layer",
+    "Costs"
+  ],
+  "misuse": [
+    "Using the notation without a key",
+    "Showing everything, which answers no question"
+  ],
+  "related": [
+    "graphs/architecture/architecture-topology",
+    "graphs/architecture/c4-system-context",
+    "role-structured/wardley/wardley-map",
+    "graphs/workflow/swimlane-process"
+  ],
+  "caption": "{process} depends on {application}, which runs on {technology}.",
+  "example": "How an insurer handles claims, from process to server."
+}

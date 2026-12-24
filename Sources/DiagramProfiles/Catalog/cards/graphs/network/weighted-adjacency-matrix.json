@@ -1,0 +1,43 @@
+{
+  "type": "graphs/network/weighted-adjacency-matrix",
+  "answers": [
+    "Who is linked to whom, and how strongly?",
+    "Are links mutual?"
+  ],
+  "notFor": [
+    {
+      "need": "Show paths",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show a few flows",
+      "instead": "graphs/flow-network/chord-flow"
+    },
+    {
+      "need": "Show how measures relate",
+      "instead": "indexed-grids/tensor-heatmap/correlation-matrix"
+    }
+  ],
+  "reading": "A cell is the link from the row to the column, stronger colour is more. Equal cells on both sides of the diagonal mean mutual links.",
+  "emphasizes": [
+    "Dense networks",
+    "Groups as blocks",
+    "One-sided links"
+  ],
+  "hides": [
+    "Paths over several nodes"
+  ],
+  "misuse": [
+    "Sorting rows and columns differently",
+    "Drawing \"no link\" like \"unknown\"",
+    "Leaving out which side sends"
+  ],
+  "related": [
+    "graphs/network/force-network",
+    "graphs/flow-network/chord-flow",
+    "indexed-grids/tensor-heatmap/correlation-matrix",
+    "indexed-grids/heatmap-records/categorical-heatmap"
+  ],
+  "caption": "{node} sends most to {node}, but receives little.",
+  "example": "Mails between the departments of a company."
+}

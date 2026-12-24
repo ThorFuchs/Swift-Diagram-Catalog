@@ -1,0 +1,40 @@
+{
+  "type": "color-design/color-role-system/color-theme-matrix",
+  "answers": [
+    "How does a role look in each theme?",
+    "Is a value missing somewhere?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one theme",
+      "instead": "color-design/color-role-system/color-role-board"
+    },
+    {
+      "need": "Check legibility",
+      "instead": "color-design/color-pair-review/color-contrast-matrix"
+    },
+    {
+      "need": "List all data of the colours",
+      "instead": "color-design/color-table/color-table"
+    }
+  ],
+  "reading": "Rows are roles, columns are themes such as light and dark. Along a row, the job stays the same and the colour changes.",
+  "emphasizes": [
+    "Differences between themes",
+    "Gaps"
+  ],
+  "hides": [
+    "How the colours work together in use"
+  ],
+  "misuse": [
+    "Filling a missing value from another theme without a mark",
+    "Showing dark themes on a white page only"
+  ],
+  "related": [
+    "color-design/color-role-system/color-role-board",
+    "color-design/color-pair-review/color-contrast-matrix",
+    "composition/comparison/composition.side-by-side"
+  ],
+  "caption": "{role} changes from {colour} to {colour}; {role} stays the same.",
+  "example": "Light, dark and high contrast."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "composition/scalar/composition.progress-card",
+  "answers": [
+    "How far along is it?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare several goals",
+      "instead": "composition/comparison/composition.scorecard"
+    },
+    {
+      "need": "Show single tasks",
+      "instead": "composition/status/composition.checklist-card"
+    },
+    {
+      "need": "Show a value without a goal",
+      "instead": "composition/scalar/composition.range-card"
+    }
+  ],
+  "reading": "The filled part of the bar is what has been reached, its end is the goal.",
+  "emphasizes": [
+    "What is left"
+  ],
+  "hides": [
+    "Pace",
+    "When it will be done"
+  ],
+  "misuse": [
+    "Showing progress of something that can't be measured",
+    "Hiding more than 100 percent",
+    "A bar that starts half full"
+  ],
+  "related": [
+    "composition/status/composition.checklist-card",
+    "keyed-measures/gauge/concentric-progress-rings",
+    "keyed-measures/bullet/target-bullet",
+    "composition/scalar/composition.range-card"
+  ],
+  "caption": "{value} of {total} {units} are done.",
+  "example": "Money raised for a new roof."
+}

@@ -1,0 +1,40 @@
+{
+  "type": "geography/map/layered-reference-map",
+  "answers": [
+    "What lies where, and how do land, water, borders and places relate?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one value per region",
+      "instead": "geography/choropleth/region-choropleth"
+    },
+    {
+      "need": "Mark one place",
+      "instead": "geography/map/geographic-locator-map"
+    },
+    {
+      "need": "Show one kind of thing",
+      "instead": "geography/map/geographic-point-map"
+    }
+  ],
+  "reading": "Layers lie on top of each other, and the legend names each. Scale and projection are stated.",
+  "emphasizes": [
+    "Surroundings",
+    "Relations between layers"
+  ],
+  "hides": [
+    "Each single layer, the more there are"
+  ],
+  "misuse": [
+    "Adding layers that the question doesn't need",
+    "Mixing layers of different age or accuracy without saying so"
+  ],
+  "related": [
+    "geography/map/political-reference-map",
+    "geography/map/physical-reference-map",
+    "geography/map/hydrographic-reference-map",
+    "geography/map/geographic-locator-inset"
+  ],
+  "caption": "{place} lies on {water}, close to the border with {region}.",
+  "example": "The Alps with rivers, borders and cities."
+}

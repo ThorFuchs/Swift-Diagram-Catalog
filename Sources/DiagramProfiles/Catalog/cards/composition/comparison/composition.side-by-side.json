@@ -1,0 +1,38 @@
+{
+  "type": "composition/comparison/composition.side-by-side",
+  "answers": [
+    "What do two things have in common, and where do they differ?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare two numbers",
+      "instead": "composition/comparison/composition.comparison-card"
+    },
+    {
+      "need": "Compare one thing over time",
+      "instead": "composition/comparison/composition.before-after"
+    },
+    {
+      "need": "Compare more than two",
+      "instead": "composition/multi-figure/composition.small-multiples"
+    }
+  ],
+  "reading": "Two fields of equal size stand next to each other. Unless stated, their scales needn't be equal.",
+  "emphasizes": [
+    "Differences that catch the eye"
+  ],
+  "hides": [
+    "Differences that need a common scale"
+  ],
+  "misuse": [
+    "Different scales without a note",
+    "Showing one side at its best and the other at its worst"
+  ],
+  "related": [
+    "composition/comparison/composition.before-after",
+    "composition/comparison/composition.comparison-card",
+    "composition/multi-figure/composition.figure-grid"
+  ],
+  "caption": "{left} shows {feature}, {right} doesn't.",
+  "example": "Two plans for the same square."
+}

@@ -1,0 +1,42 @@
+{
+  "type": "keyed-measures/unit/waffle-composition",
+  "answers": [
+    "What share of the whole is it?",
+    "How many out of a hundred?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare many parts",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Compare many wholes",
+      "instead": "keyed-measures/bar/horizontal-stacked-proportion"
+    },
+    {
+      "need": "Show exact decimals",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    }
+  ],
+  "reading": "The grid is the whole, usually 100 cells. Each cell is the same share, so shares can be counted.",
+  "emphasizes": [
+    "Small shares that a pie would lose",
+    "Whole percentages"
+  ],
+  "hides": [
+    "Fractions of a cell",
+    "The absolute size of the whole"
+  ],
+  "misuse": [
+    "Rounding so that the cells don't add up to the grid",
+    "Not saying what one cell stands for"
+  ],
+  "related": [
+    "keyed-measures/composition/radial-part-to-whole",
+    "keyed-measures/unit/isotype-unit",
+    "keyed-measures/unit-subset/count-proportion-unit-strip",
+    "keyed-measures/tile-composition/proportional-tile-composition"
+  ],
+  "caption": "{number} in 100 {units} are {part}.",
+  "example": "Share of households without a car."
+}

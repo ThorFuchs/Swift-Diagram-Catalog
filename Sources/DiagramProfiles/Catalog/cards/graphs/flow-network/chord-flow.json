@@ -1,0 +1,43 @@
+{
+  "type": "graphs/flow-network/chord-flow",
+  "answers": [
+    "Who exchanges how much with whom?",
+    "Is the exchange balanced?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a flow in stages",
+      "instead": "graphs/flow-network/prepared-sankey"
+    },
+    {
+      "need": "Read exact values",
+      "instead": "graphs/network/weighted-adjacency-matrix"
+    },
+    {
+      "need": "Show links without amounts",
+      "instead": "graphs/network/circular-network"
+    }
+  ],
+  "reading": "The arc of each entity is its total. A band joins two of them, and its width at each end is what flows from there.",
+  "emphasizes": [
+    "Strong pairs",
+    "Uneven exchange"
+  ],
+  "hides": [
+    "Weak links",
+    "Exact amounts"
+  ],
+  "misuse": [
+    "Showing more than about ten entities",
+    "Leaving out whose colour a band takes",
+    "Reading length of a band as amount"
+  ],
+  "related": [
+    "graphs/flow-network/prepared-sankey",
+    "graphs/network/weighted-adjacency-matrix",
+    "graphs/network/circular-network",
+    "graphs/network/arc-network"
+  ],
+  "caption": "{entity} sends more to {entity} than it receives.",
+  "example": "Moves between regions of a country."
+}

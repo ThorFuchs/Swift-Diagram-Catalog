@@ -1,0 +1,42 @@
+{
+  "type": "graphs/schematic-route/positioned-routes",
+  "answers": [
+    "How do I get from here to there?",
+    "Where do I change?"
+  ],
+  "notFor": [
+    {
+      "need": "Show true distances",
+      "instead": "geography/map/geographic-route-line"
+    },
+    {
+      "need": "Show when something runs",
+      "instead": "indexed-series/timeline/route-time-diagram"
+    },
+    {
+      "need": "Show amounts on the lines",
+      "instead": "graphs/schematic-route/weighted-schematic-routes"
+    }
+  ],
+  "reading": "Every colour is a line. Rings are places to change. Distances and bends are simplified.",
+  "emphasizes": [
+    "Order of stops",
+    "Changes"
+  ],
+  "hides": [
+    "Real distance and position",
+    "Travel time"
+  ],
+  "misuse": [
+    "Suggesting that two stops are far apart though one could walk",
+    "Telling lines apart by colour alone"
+  ],
+  "related": [
+    "graphs/schematic-route/weighted-schematic-routes",
+    "geography/map/geographic-route-line",
+    "graphs/network/positioned-network",
+    "indexed-series/timeline/route-time-diagram"
+  ],
+  "caption": "From {stop} to {stop}, change at {stop}.",
+  "example": "Underground map of a city."
+}

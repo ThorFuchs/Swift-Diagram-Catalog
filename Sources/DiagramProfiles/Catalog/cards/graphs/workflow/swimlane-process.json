@@ -1,0 +1,43 @@
+{
+  "type": "graphs/workflow/swimlane-process",
+  "answers": [
+    "Who does what?",
+    "Where does work change hands?"
+  ],
+  "notFor": [
+    {
+      "need": "Show steps without roles",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Show messages between systems",
+      "instead": "role-structured/sequence/sequence-interaction"
+    },
+    {
+      "need": "Show dates",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    }
+  ],
+  "reading": "Every lane is a person, team or system. A step lies in the lane of whoever does it. An arrow across a lane is a handover.",
+  "emphasizes": [
+    "Responsibility",
+    "Handovers"
+  ],
+  "hides": [
+    "Duration and waiting",
+    "Exceptions"
+  ],
+  "misuse": [
+    "Steps that sit between two lanes",
+    "Lanes for people instead of roles",
+    "Leaving out the customer"
+  ],
+  "related": [
+    "graphs/workflow/control-flow",
+    "role-structured/sequence/sequence-interaction",
+    "role-structured/journey/user-journey",
+    "role-structured/kanban/kanban-workflow"
+  ],
+  "caption": "Between {step} and {step}, the case changes hands {number} times.",
+  "example": "Approving a travel request."
+}

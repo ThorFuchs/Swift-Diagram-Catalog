@@ -1,0 +1,39 @@
+{
+  "type": "type-design/glyph-geometry/typography.geometry.glyph-anatomy",
+  "answers": [
+    "How is the letter built between its lines?",
+    "How large is the x-height?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare several faces",
+      "instead": "type-design/glyph-geometry/typography.geometry.proportions"
+    },
+    {
+      "need": "Show curves and points",
+      "instead": "type-design/glyph-geometry/typography.geometry.outline-points"
+    },
+    {
+      "need": "Show spacing",
+      "instead": "type-design/glyph-geometry/typography.geometry.spacing"
+    }
+  ],
+  "reading": "The baseline carries the letter. The lines above mark small letters, capitals and ascenders, the one below descenders. Round letters go slightly beyond on purpose.",
+  "emphasizes": [
+    "Heights and overshoot"
+  ],
+  "hides": [
+    "Effect in running text"
+  ],
+  "misuse": [
+    "Using lines from another face",
+    "Taking overshoot for an error"
+  ],
+  "related": [
+    "type-design/glyph-geometry/typography.geometry.proportions",
+    "type-design/glyph-geometry/typography.geometry.outline-points",
+    "type-design/type-identity/typography.identity.font-card"
+  ],
+  "caption": "The x-height of {face} is {share} of its cap height.",
+  "example": "The \"g\" of Garamond with its guide lines."
+}

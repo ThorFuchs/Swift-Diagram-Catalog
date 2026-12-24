@@ -1,0 +1,43 @@
+{
+  "type": "role-structured/event-model/event-model",
+  "answers": [
+    "Which event follows from which command?",
+    "What does a user see at each step?"
+  ],
+  "notFor": [
+    {
+      "need": "Show messages between systems",
+      "instead": "role-structured/sequence/sequence-interaction"
+    },
+    {
+      "need": "Show the states of one thing",
+      "instead": "graphs/state-machine/state-transition"
+    },
+    {
+      "need": "Show stored data",
+      "instead": "graphs/entity-relationship/entity-relationship"
+    }
+  ],
+  "reading": "Time runs from left to right. Commands lead to events, events fill views, and views lead to the next command. The rows separate the kinds.",
+  "emphasizes": [
+    "The course of information",
+    "Gaps, where a view needs data that no event holds"
+  ],
+  "hides": [
+    "Errors and exceptions",
+    "Technical structure"
+  ],
+  "misuse": [
+    "Naming events like commands",
+    "Drawing branches for every exception",
+    "Leaving out the views"
+  ],
+  "related": [
+    "role-structured/sequence/sequence-interaction",
+    "graphs/workflow/swimlane-process",
+    "role-structured/journey/user-journey",
+    "graphs/state-machine/state-transition"
+  ],
+  "caption": "After {command}, {event} is recorded, which {view} shows.",
+  "example": "Booking a hotel room, from search to check-out."
+}

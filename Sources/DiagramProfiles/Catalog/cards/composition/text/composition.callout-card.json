@@ -1,0 +1,39 @@
+{
+  "type": "composition/text/composition.callout-card",
+  "answers": [
+    "What must I not miss?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a state",
+      "instead": "composition/status/composition.status-card"
+    },
+    {
+      "need": "Quote someone",
+      "instead": "composition/text/composition.quotation-card"
+    },
+    {
+      "need": "Show a number",
+      "instead": "composition/scalar/composition.scalar-card"
+    }
+  ],
+  "reading": "The kind of emphasis, such as note, warning or danger, says how serious it is.",
+  "emphasizes": [
+    "One message"
+  ],
+  "hides": [
+    "Everything that isn't emphasized"
+  ],
+  "misuse": [
+    "Emphasizing everything, so that nothing stands out",
+    "Using \"danger\" for advertising",
+    "Kind by colour alone"
+  ],
+  "related": [
+    "composition/status/composition.status-card",
+    "composition/text/composition.quotation-card",
+    "composition/text/composition.definition-card"
+  ],
+  "caption": "{kind}: {message}.",
+  "example": "A warning about hot surfaces."
+}

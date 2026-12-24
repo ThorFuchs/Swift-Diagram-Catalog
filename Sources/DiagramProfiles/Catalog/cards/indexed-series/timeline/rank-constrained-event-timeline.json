@@ -1,0 +1,36 @@
+{
+  "type": "indexed-series/timeline/rank-constrained-event-timeline",
+  "answers": [
+    "Which events belong to the same period, and how are they connected?"
+  ],
+  "notFor": [
+    {
+      "need": "Show true distances in time",
+      "instead": "indexed-series/timeline/ordered-event-timeline"
+    },
+    {
+      "need": "Show connections without time",
+      "instead": "graphs/network/rank-constrained-network"
+    }
+  ],
+  "reading": "Events in one row or column belong to the same period. Lines are connections. The distance between rows is not a duration.",
+  "emphasizes": [
+    "Influence across periods",
+    "What happened in the same period"
+  ],
+  "hides": [
+    "Elapsed time",
+    "Order within a period"
+  ],
+  "misuse": [
+    "Drawing a time axis with even steps for uneven periods",
+    "Not saying what a line means"
+  ],
+  "related": [
+    "indexed-series/timeline/ordered-event-timeline",
+    "graphs/network/rank-constrained-network",
+    "graphs/version-history/commit-history"
+  ],
+  "caption": "{event} in {period} leads to {event} and {event}.",
+  "example": "Descent of programming languages by decade."
+}

@@ -1,0 +1,36 @@
+{
+  "type": "indexed-series/model-diagnostic/roc-curve",
+  "answers": [
+    "How well does a test separate two groups?",
+    "What does a stricter threshold cost?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare tests where one group is rare"
+    },
+    {
+      "need": "Show the distribution of the scores",
+      "instead": "sample-populations/density/overlapping-density-curves"
+    }
+  ],
+  "reading": "Each point is one threshold: the share of true cases found against the share of false alarms. The diagonal is guessing, the upper left corner a perfect test.",
+  "emphasizes": [
+    "The trade between hits and false alarms",
+    "Which test is better at which strictness"
+  ],
+  "hides": [
+    "The thresholds themselves",
+    "How many alarms are false when true cases are rare"
+  ],
+  "misuse": [
+    "Judging by the area under the curve alone",
+    "Drawing it from the data the test was trained on"
+  ],
+  "related": [
+    "sample-populations/histogram/empirical-cdf",
+    "sample-populations/density/overlapping-density-curves",
+    "indexed-series/line/numeric-multiseries-line"
+  ],
+  "caption": "At {share} false alarms, {test} finds {share} of the cases.",
+  "example": "Two blood tests for the same disease."
+}

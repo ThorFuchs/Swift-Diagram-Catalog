@@ -1,0 +1,35 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.year-day-matrix",
+  "answers": [
+    "What is on the same day of each month?",
+    "Do entries gather at the start or end of months?"
+  ],
+  "notFor": [
+    {
+      "need": "Find weekdays",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year"
+    },
+    {
+      "need": "Show weekly rhythm",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid"
+    }
+  ],
+  "reading": "Rows are months, columns the days 1 to 31. Empty cells at the end are days that don't exist.",
+  "emphasizes": [
+    "Patterns within the month"
+  ],
+  "hides": [
+    "Weekdays, which lie in no common column"
+  ],
+  "misuse": [
+    "Drawing days that don't exist like days without a value",
+    "Expecting to see weekends as columns"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.year",
+    "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid",
+    "indexed-grids/heatmap-records/temporal-heatmap"
+  ],
+  "caption": "{measure} rises around the {day} of each month.",
+  "example": "Card payments per day over a year."
+}

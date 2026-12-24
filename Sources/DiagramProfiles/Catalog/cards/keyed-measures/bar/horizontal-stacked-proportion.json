@@ -1,0 +1,43 @@
+{
+  "type": "keyed-measures/bar/horizontal-stacked-proportion",
+  "answers": [
+    "How do the shares differ between the categories?",
+    "Where does one part dominate?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the totals",
+      "instead": "keyed-measures/bar/horizontal-stacked-composition"
+    },
+    {
+      "need": "Compare a middle part exactly",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Show answers where several choices were possible",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "Every bar is 100 percent, however large its total. The length of a part is its share. The first and the last part compare exactly.",
+  "emphasizes": [
+    "Shares at both ends",
+    "Differences in make-up between categories"
+  ],
+  "hides": [
+    "The size of the totals",
+    "Shares in the middle, which float"
+  ],
+  "misuse": [
+    "Leaving out how many cases a bar rests on",
+    "Showing shares that don't add up to a whole"
+  ],
+  "related": [
+    "keyed-measures/bar/stacked-proportion-column",
+    "keyed-measures/bar/horizontal-stacked-composition",
+    "keyed-measures/bar/diverging-stacked-bar",
+    "keyed-measures/marimekko/marimekko",
+    "keyed-measures/composition/radial-part-to-whole"
+  ],
+  "caption": "{part} makes up {share} in {category}, but only {share} in {category}.",
+  "example": "Means of transport to work, by city."
+}

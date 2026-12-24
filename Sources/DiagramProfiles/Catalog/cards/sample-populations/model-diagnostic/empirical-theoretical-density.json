@@ -1,0 +1,37 @@
+{
+  "type": "sample-populations/model-diagnostic/empirical-theoretical-density",
+  "answers": [
+    "Does the data follow the assumed distribution?",
+    "Where does it depart?"
+  ],
+  "notFor": [
+    {
+      "need": "Judge the tails",
+      "instead": "sample-populations/quantile/quantile-quantile"
+    },
+    {
+      "need": "Compare two samples",
+      "instead": "sample-populations/density/overlapping-density-curves"
+    }
+  ],
+  "reading": "One curve comes from the data, the other from the model. Where they part, the model doesn't fit.",
+  "emphasizes": [
+    "Departures in the middle",
+    "Skew"
+  ],
+  "hides": [
+    "Departures in the tails, where both curves are low",
+    "How the comparison depends on smoothing"
+  ],
+  "misuse": [
+    "Calling a similar shape proof of the model",
+    "Fitting the model to the same data without saying so"
+  ],
+  "related": [
+    "sample-populations/quantile/quantile-quantile",
+    "sample-populations/density/overlapping-density-curves",
+    "sample-populations/histogram/sample-frequency-histogram"
+  ],
+  "caption": "{data} has a heavier {side} tail than the {model} suggests.",
+  "example": "Daily stock returns against a normal distribution."
+}

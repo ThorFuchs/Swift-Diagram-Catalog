@@ -1,0 +1,42 @@
+{
+  "type": "fields/vector-field/vector-field",
+  "answers": [
+    "In which direction and how strongly does something act at each place?",
+    "Where are whirls and calm spots?"
+  ],
+  "notFor": [
+    {
+      "need": "Show places on earth",
+      "instead": "geography/geo-vector/geographic-vector-arrows"
+    },
+    {
+      "need": "Show moves of single cases",
+      "instead": "multivariate-observations/vector-arrows/paired-displacement-arrows"
+    },
+    {
+      "need": "Show strength alone",
+      "instead": "fields/field-raster/sampled-field-raster"
+    }
+  ],
+  "reading": "Every arrow belongs to one place. It points in the direction, and its length or colour is the strength. A dot is zero.",
+  "emphasizes": [
+    "Direction of flow",
+    "Whirls, sources and calm"
+  ],
+  "hides": [
+    "What happens between the arrows",
+    "Exact strengths"
+  ],
+  "misuse": [
+    "Letting long arrows run into others",
+    "Scaling arrows without a key",
+    "Reading arrows as paths"
+  ],
+  "related": [
+    "geography/geo-vector/geographic-vector-arrows",
+    "fields/field-raster/sampled-field-raster",
+    "multivariate-observations/vector-arrows/paired-displacement-arrows"
+  ],
+  "caption": "{field} turns around {place} and is strongest near {place}.",
+  "example": "Magnetic field around a coil."
+}

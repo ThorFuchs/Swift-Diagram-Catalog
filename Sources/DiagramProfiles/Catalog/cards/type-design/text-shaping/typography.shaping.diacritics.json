@@ -1,0 +1,36 @@
+{
+  "type": "type-design/text-shaping/typography.shaping.diacritics",
+  "answers": [
+    "Do accents sit where they should?",
+    "Do they collide with other lines or letters?"
+  ],
+  "notFor": [
+    {
+      "need": "See which characters exist",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.unicode-block"
+    },
+    {
+      "need": "Show other features",
+      "instead": "type-design/text-shaping/typography.shaping.feature-proof"
+    }
+  ],
+  "reading": "Each cell has a base letter with its mark, as the face places it. Look for even height and centring.",
+  "emphasizes": [
+    "Position of the marks",
+    "Collisions"
+  ],
+  "hides": [
+    "Languages that use them"
+  ],
+  "misuse": [
+    "Testing only the common accents",
+    "Showing ready-made letters where combined marks were to be tested"
+  ],
+  "related": [
+    "type-design/glyph-repertoire/typography.repertoire.unicode-block",
+    "type-design/text-shaping/typography.shaping.ligatures",
+    "type-design/text-shaping/typography.shaping.feature-proof"
+  ],
+  "caption": "{face} places {mark} correctly on {letter}, but not on {letter}.",
+  "example": "Vietnamese letters with two marks."
+}

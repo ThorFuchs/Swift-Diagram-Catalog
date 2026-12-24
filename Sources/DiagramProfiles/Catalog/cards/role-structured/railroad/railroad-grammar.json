@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/railroad/railroad-grammar",
+  "answers": [
+    "What may I write here?",
+    "Which parts are optional or repeatable?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how a parsed text is built",
+      "instead": "trees/tree/tidy-tree"
+    },
+    {
+      "need": "Show a pattern for text search",
+      "instead": "role-structured/railroad/railroad-regex"
+    },
+    {
+      "need": "Show states with triggers",
+      "instead": "graphs/state-machine/state-transition"
+    }
+  ],
+  "reading": "Follow the track from left to right. A fork is a choice, a track around a part makes it optional, a loop back repeats it. Rounded parts are typed as they stand, square ones refer to another rule.",
+  "emphasizes": [
+    "Permitted order",
+    "Choices and repetition"
+  ],
+  "hides": [
+    "What the parts mean",
+    "Rules beyond the grammar"
+  ],
+  "misuse": [
+    "Not telling literal text from rule names",
+    "Drawing a rule so large that nobody can follow it"
+  ],
+  "related": [
+    "role-structured/railroad/railroad-regex",
+    "graphs/state-machine/state-transition",
+    "graphs/workflow/control-flow"
+  ],
+  "caption": "A {construct} starts with {part} and may repeat {part}.",
+  "example": "The SELECT statement of SQL."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "multivariate-observations/ternary/ternary-composition",
+  "answers": [
+    "How are mixtures of three parts composed?",
+    "Which mixtures resemble each other?"
+  ],
+  "notFor": [
+    {
+      "need": "Show more than three parts",
+      "instead": "keyed-measures/bar/stacked-proportion-column"
+    },
+    {
+      "need": "Show amounts, not shares",
+      "instead": "multivariate-observations/scatter/proportional-area-bubble"
+    },
+    {
+      "need": "Address readers who don't know the form",
+      "instead": "keyed-measures/bar/horizontal-stacked-proportion"
+    }
+  ],
+  "reading": "Each corner is 100 percent of one part, the opposite side is 0 percent. The centre is a third of each.",
+  "emphasizes": [
+    "Clusters of similar mixtures",
+    "Mixtures without one of the parts"
+  ],
+  "hides": [
+    "Absolute amounts",
+    "Exact shares without grid lines"
+  ],
+  "misuse": [
+    "Plotting parts that don't add up to a whole",
+    "Leaving out which grid lines belong to which part"
+  ],
+  "related": [
+    "keyed-measures/bar/stacked-proportion-column",
+    "multivariate-observations/scatter/xy-scatter",
+    "keyed-measures/bar/horizontal-stacked-proportion"
+  ],
+  "caption": "Most {samples} are rich in {part} and contain little {part}.",
+  "example": "Soil samples by sand, silt and clay."
+}

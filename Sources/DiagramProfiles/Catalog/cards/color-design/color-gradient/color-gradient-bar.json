@@ -1,0 +1,39 @@
+{
+  "type": "color-design/color-gradient/color-gradient-bar",
+  "answers": [
+    "How does the colour change from start to end?"
+  ],
+  "notFor": [
+    {
+      "need": "Show single steps",
+      "instead": "color-design/color-gradient/color-gradient-samples"
+    },
+    {
+      "need": "Show the tones of one colour",
+      "instead": "color-design/color-tone-scale/color-tone-scale"
+    },
+    {
+      "need": "Show all hues",
+      "instead": "color-design/color-hue-wheel/color-hue-spectrum"
+    }
+  ],
+  "reading": "The bar shows the transition without steps. Marks beneath are the given colours, everything between them is computed in the stated colour space.",
+  "emphasizes": [
+    "Smoothness",
+    "Breaks and grey zones"
+  ],
+  "hides": [
+    "Values of single colours"
+  ],
+  "misuse": [
+    "Leaving out the colour space, which changes the middle",
+    "Judging it on one screen only"
+  ],
+  "related": [
+    "color-design/color-gradient/color-gradient-samples",
+    "color-design/color-hue-wheel/color-hue-spectrum",
+    "color-design/color-tone-scale/color-tone-scale"
+  ],
+  "caption": "Between {colour} and {colour}, the gradient passes through {colour}.",
+  "example": "Colour scale of a temperature map."
+}

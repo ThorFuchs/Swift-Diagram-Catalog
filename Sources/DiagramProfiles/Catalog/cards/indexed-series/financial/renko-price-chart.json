@@ -1,0 +1,36 @@
+{
+  "type": "indexed-series/financial/renko-price-chart",
+  "answers": [
+    "In which direction is the price moving, once small swings are left out?"
+  ],
+  "notFor": [
+    {
+      "need": "Show when something happened",
+      "instead": "indexed-series/financial/ohlc-candlestick"
+    },
+    {
+      "need": "Show the real course",
+      "instead": "indexed-series/line/numeric-line"
+    }
+  ],
+  "reading": "Each brick is a price move of fixed size. A new one appears only once the price has moved that far, so width is not time.",
+  "emphasizes": [
+    "Lasting trends",
+    "Reversals"
+  ],
+  "hides": [
+    "Time",
+    "Moves smaller than a brick",
+    "Highs and lows"
+  ],
+  "misuse": [
+    "Drawing an even time axis beneath",
+    "Not naming the size of a brick"
+  ],
+  "related": [
+    "indexed-series/financial/ohlc-candlestick",
+    "indexed-series/line/numeric-line"
+  ],
+  "caption": "After {number} rising bricks of {size} the price turns at {value}.",
+  "example": "A currency rate in bricks of one cent."
+}

@@ -1,0 +1,38 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.period-panels",
+  "answers": [
+    "What is planned for each month or quarter?"
+  ],
+  "notFor": [
+    {
+      "need": "Show days",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-folio"
+    },
+    {
+      "need": "Mark periods without text",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.period-grid"
+    },
+    {
+      "need": "Show exact start and end",
+      "instead": "indexed-series/timeline/interval-timeline"
+    }
+  ],
+  "reading": "Every field is one period with room for its own content. The order is that of time.",
+  "emphasizes": [
+    "Main points per period"
+  ],
+  "hides": [
+    "Exact dates",
+    "Things that last across periods"
+  ],
+  "misuse": [
+    "Filling fields with so much text that no overview remains"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.period-grid",
+    "civil-temporal-structure/calendar-period-grid/calendar.month-folio",
+    "civil-temporal-structure/calendar-period-grid/calendar.quarter"
+  ],
+  "caption": "In {period}, {content}.",
+  "example": "Yearly plan of an association by month."
+}

@@ -1,0 +1,45 @@
+{
+  "type": "sample-populations/box/grouped-sample-boxplot",
+  "answers": [
+    "How do the groups differ in middle and spread?",
+    "Where are outliers?"
+  ],
+  "notFor": [
+    {
+      "need": "See peaks and gaps",
+      "instead": "sample-populations/density/violin-density"
+    },
+    {
+      "need": "Show few values per group",
+      "instead": "sample-populations/dot/ordinal-strip-plot"
+    },
+    {
+      "need": "Compare only averages",
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
+    }
+  ],
+  "reading": "The box holds the middle half of the values, the line in it is the median. The whiskers reach to the last value within the stated limit, dots lie beyond.",
+  "emphasizes": [
+    "Median and spread",
+    "Skew",
+    "Outliers"
+  ],
+  "hides": [
+    "Several peaks",
+    "How many values a group has"
+  ],
+  "misuse": [
+    "Drawing a box for five values",
+    "Not saying how the whiskers are defined",
+    "Calling every dot an error"
+  ],
+  "related": [
+    "sample-populations/box/prepared-boxplot",
+    "sample-populations/density/violin-density",
+    "sample-populations/dot/ordinal-strip-plot",
+    "sample-populations/density/raincloud-distribution",
+    "sample-populations/density/ridgeline-density"
+  ],
+  "caption": "{group} has the highest median, and {group} the widest spread.",
+  "example": "Delivery times by carrier."
+}

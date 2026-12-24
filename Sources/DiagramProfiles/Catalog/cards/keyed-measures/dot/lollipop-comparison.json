@@ -1,0 +1,35 @@
+{
+  "type": "keyed-measures/dot/lollipop-comparison",
+  "answers": [
+    "Which category is larger, and by how much?",
+    "How do many categories of similar size compare?"
+  ],
+  "notFor": [
+    {
+      "need": "Show parts of a total",
+      "instead": "keyed-measures/bar/horizontal-stacked-composition"
+    },
+    {
+      "need": "Compare values far from zero",
+      "instead": "keyed-measures/dot/category-dot"
+    }
+  ],
+  "reading": "The dot is the value, the stem leads from zero to it. Read the centre of the dot.",
+  "emphasizes": [
+    "Values, with less ink than bars"
+  ],
+  "hides": [
+    "The exact end, which lies inside a wide dot"
+  ],
+  "misuse": [
+    "Cutting the axis, which shortens the stems",
+    "Making the dots larger with the value, which counts it twice"
+  ],
+  "related": [
+    "keyed-measures/bar/horizontal-ranked-bar",
+    "keyed-measures/dot/category-dot",
+    "keyed-measures/bar/vertical-category-column"
+  ],
+  "caption": "{category} has the highest {measure} with {value}.",
+  "example": "Medals per country for thirty countries."
+}

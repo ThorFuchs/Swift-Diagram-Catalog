@@ -1,0 +1,35 @@
+{
+  "type": "trees/hierarchy-layout/weighted-packed-containment",
+  "answers": [
+    "Which nested parts are heavy?"
+  ],
+  "notFor": [
+    {
+      "need": "Show membership only",
+      "instead": "trees/containment-layout/packed-containment"
+    },
+    {
+      "need": "Compare weights",
+      "instead": "trees/hierarchy-layout/prepared-treemap"
+    }
+  ],
+  "reading": "The size of a shape grows with its weight, and what lies inside belongs to it. The caption says what the weight is.",
+  "emphasizes": [
+    "Heavy parts within their group"
+  ],
+  "hides": [
+    "Exact weights",
+    "Weight of a group compared with its parts"
+  ],
+  "misuse": [
+    "Reading packing gaps as amounts",
+    "Leaving out what the weight stands for"
+  ],
+  "related": [
+    "trees/containment-layout/packed-containment",
+    "trees/hierarchy-layout/prepared-circle-packing",
+    "trees/hierarchy-layout/prepared-treemap"
+  ],
+  "caption": "Within {group}, {item} weighs most.",
+  "example": "Modules of a program by lines of code."
+}

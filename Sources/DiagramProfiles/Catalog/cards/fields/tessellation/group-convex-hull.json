@@ -1,0 +1,36 @@
+{
+  "type": "fields/tessellation/group-convex-hull",
+  "answers": [
+    "Which range does each group cover?",
+    "Do the groups overlap?"
+  ],
+  "notFor": [
+    {
+      "need": "Show where a group is dense",
+      "instead": "sample-populations/density/bivariate-density-contours"
+    },
+    {
+      "need": "Show the groups' points only",
+      "instead": "multivariate-observations/scatter/grouped-scatter"
+    }
+  ],
+  "reading": "A hull is the tightest outline without dents around all points of a group. Much of it may be empty.",
+  "emphasizes": [
+    "Extent and overlap of groups"
+  ],
+  "hides": [
+    "Density inside",
+    "That one outlier stretches the hull"
+  ],
+  "misuse": [
+    "Reading a hull as the area where a group is likely",
+    "Drawing hulls around three points"
+  ],
+  "related": [
+    "multivariate-observations/scatter/grouped-scatter",
+    "sample-populations/density/bivariate-density-contours",
+    "fields/tessellation/delaunay-neighborhood"
+  ],
+  "caption": "The range of {group} lies entirely within that of {group}.",
+  "example": "Body measurements of three species."
+}

@@ -1,0 +1,40 @@
+{
+  "type": "role-structured/packet/packet-layout",
+  "answers": [
+    "Which field lies at which position?",
+    "How long is it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the order of messages",
+      "instead": "role-structured/sequence/sequence-interaction"
+    },
+    {
+      "need": "Show nested structures",
+      "instead": "trees/structured-data-tree/structured-data-inspection"
+    },
+    {
+      "need": "Show the bytes of memory with pointers",
+      "instead": "graphs/linked-structure/linked-data-structure"
+    }
+  ],
+  "reading": "Read row by row from left to right. The numbers above are bit positions, the width of a field its length in bits.",
+  "emphasizes": [
+    "Position and size of each field"
+  ],
+  "hides": [
+    "Meaning of the values",
+    "Order of bytes, unless stated"
+  ],
+  "misuse": [
+    "Drawing widths that don't match the bit count",
+    "Leaving out where counting starts"
+  ],
+  "related": [
+    "role-structured/sequence/sequence-interaction",
+    "graphs/component-diagram/record-port-network",
+    "trees/structured-data-tree/structured-data-inspection"
+  ],
+  "caption": "{field} takes {number} bits from bit {position}.",
+  "example": "Header of a TCP segment."
+}

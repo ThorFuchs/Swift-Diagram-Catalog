@@ -1,0 +1,35 @@
+{
+  "type": "type-design/glyph-repertoire/typography.repertoire.emoji-atlas",
+  "answers": [
+    "How does the face draw each emoji?",
+    "Which sequences does it join?"
+  ],
+  "notFor": [
+    {
+      "need": "Show letters and signs",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.glyph-grid"
+    },
+    {
+      "need": "Show coverage only",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.coverage-matrix"
+    }
+  ],
+  "reading": "Every cell is one sequence, which can consist of several characters. If parts stand side by side, the face doesn't know the sequence.",
+  "emphasizes": [
+    "Style",
+    "Sequences that fall apart"
+  ],
+  "hides": [
+    "How other systems draw the same emoji"
+  ],
+  "misuse": [
+    "Leaving out the version of Unicode",
+    "Assuming that everybody sees the same picture"
+  ],
+  "related": [
+    "type-design/glyph-repertoire/typography.repertoire.glyph-grid",
+    "type-design/glyph-repertoire/typography.repertoire.coverage-matrix"
+  ],
+  "caption": "{face} draws {number} of {total} sequences as one picture.",
+  "example": "Family and profession emoji."
+}

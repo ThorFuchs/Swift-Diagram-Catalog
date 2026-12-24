@@ -1,0 +1,43 @@
+{
+  "type": "multivariate-observations/scatter/proportional-area-bubble",
+  "answers": [
+    "How do two measures relate, and which cases are large?",
+    "Do the large cases behave differently?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the sizes exactly",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show two measures only",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Show amounts at places",
+      "instead": "geography/symbol-map/proportional-symbol-map"
+    }
+  ],
+  "reading": "Position gives two measures. The area of the bubble gives the third, so a bubble with twice the value is only about 1.4 times as wide.",
+  "emphasizes": [
+    "Large cases",
+    "The relation between the axes"
+  ],
+  "hides": [
+    "Small differences in size",
+    "Small bubbles behind large ones"
+  ],
+  "misuse": [
+    "Mapping the value to the diameter",
+    "Drawing large bubbles over small ones",
+    "Leaving out a key for the sizes"
+  ],
+  "related": [
+    "multivariate-observations/scatter/xy-scatter",
+    "indexed-grids/scatter/ordinal-bubble-matrix",
+    "multivariate-observations/scatter/diverging-color-scatter",
+    "geography/symbol-map/proportional-symbol-map"
+  ],
+  "caption": "{cases} with high {x} have high {y}; the largest is {case}.",
+  "example": "Countries by income and life expectancy, sized by population."
+}

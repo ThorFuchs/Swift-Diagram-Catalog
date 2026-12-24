@@ -1,0 +1,35 @@
+{
+  "type": "type-design/glyph-geometry/typography.geometry.proportions",
+  "answers": [
+    "Which face is wider, taller or has the larger x-height?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one letter in detail",
+      "instead": "type-design/glyph-geometry/typography.geometry.glyph-anatomy"
+    },
+    {
+      "need": "Show the look in text",
+      "instead": "type-design/type-comparison/typography.comparison.family-grid"
+    }
+  ],
+  "reading": "All faces are drawn at the same nominal size. So differences in height are those of the faces.",
+  "emphasizes": [
+    "x-height and width"
+  ],
+  "hides": [
+    "Weight and character",
+    "Legibility"
+  ],
+  "misuse": [
+    "Scaling faces to equal height without saying so",
+    "Judging by a single letter"
+  ],
+  "related": [
+    "type-design/type-comparison/typography.comparison.family-grid",
+    "type-design/glyph-geometry/typography.geometry.glyph-anatomy",
+    "keyed-measures/bar/grouped-column"
+  ],
+  "caption": "At the same size, {face} looks larger than {face} because of its x-height.",
+  "example": "Times, Georgia and Verdana side by side."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/line/series-with-reference",
+  "answers": [
+    "Does the actual course follow the plan?",
+    "Since when does it depart?"
+  ],
+  "notFor": [
+    {
+      "need": "Emphasize the gap",
+      "instead": "indexed-series/difference/difference-area"
+    },
+    {
+      "need": "Compare equal series",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Judge a single value",
+      "instead": "keyed-measures/bullet/target-bullet"
+    }
+  ],
+  "reading": "The strong line is what was measured, the pale or dashed one the reference named in the legend.",
+  "emphasizes": [
+    "Departure and its beginning"
+  ],
+  "hides": [
+    "How the reference came about"
+  ],
+  "misuse": [
+    "Changing the reference afterwards",
+    "Drawing both alike",
+    "Taking a trend fitted to the same data for an independent plan"
+  ],
+  "related": [
+    "indexed-series/difference/difference-area",
+    "indexed-series/line/numeric-multiseries-line",
+    "keyed-measures/bullet/target-bullet",
+    "indexed-series/line/residual-over-time"
+  ],
+  "caption": "Since {period}, {measure} has been below {reference}.",
+  "example": "Remaining work in a project against plan."
+}

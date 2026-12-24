@@ -1,0 +1,36 @@
+{
+  "type": "type-design/font-variation/typography.variation.axis-matrix",
+  "answers": [
+    "How do two axes work together?",
+    "Which combinations are usable?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one axis",
+      "instead": "type-design/font-variation/typography.variation.axis-strip"
+    },
+    {
+      "need": "Show the maker's styles",
+      "instead": "type-design/font-variation/typography.variation.named-instances"
+    }
+  ],
+  "reading": "Columns are values of one axis, rows those of the other. The corners are the extremes.",
+  "emphasizes": [
+    "Weak corners",
+    "The range as a whole"
+  ],
+  "hides": [
+    "Further axes, which stay fixed"
+  ],
+  "misuse": [
+    "Not naming the fixed axes",
+    "Showing only the pretty middle"
+  ],
+  "related": [
+    "type-design/font-variation/typography.variation.axis-strip",
+    "type-design/font-variation/typography.variation.named-instances",
+    "composition/multi-figure/composition.small-multiples"
+  ],
+  "caption": "At high {axis} and low {axis}, {detail} suffers.",
+  "example": "Weight by width of a variable face."
+}

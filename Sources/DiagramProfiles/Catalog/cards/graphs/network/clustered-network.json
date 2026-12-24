@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/clustered-network",
+  "answers": [
+    "Which nodes form groups?",
+    "Where are links between groups?"
+  ],
+  "notFor": [
+    {
+      "need": "Show nodes without groups",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show nested groups only",
+      "instead": "trees/containment-layout/packed-containment"
+    },
+    {
+      "need": "Show systems and boundaries",
+      "instead": "graphs/architecture/architecture-topology"
+    }
+  ],
+  "reading": "A frame or colour is a group. Links within a frame are internal, those across it are bridges.",
+  "emphasizes": [
+    "Groups",
+    "Bridges between them"
+  ],
+  "hides": [
+    "Nodes that belong to several groups"
+  ],
+  "misuse": [
+    "Not saying whether groups were given or computed",
+    "Frames that enclose foreign nodes"
+  ],
+  "related": [
+    "graphs/network/force-network",
+    "graphs/architecture/architecture-topology",
+    "graphs/network/styled-network",
+    "graphs/architecture/block-layout"
+  ],
+  "caption": "{group} and {group} are joined only through {node}.",
+  "example": "Cooperation of researchers by institute."
+}

@@ -1,0 +1,42 @@
+{
+  "type": "indexed-grids/heatmap-records/temporal-heatmap",
+  "answers": [
+    "At which times is it high or low?",
+    "Does the pattern repeat?"
+  ],
+  "notFor": [
+    {
+      "need": "Read a course",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Compare single years by month",
+      "instead": "indexed-series/line/seasonal-cycle-plot"
+    },
+    {
+      "need": "Compare categories without time",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    }
+  ],
+  "reading": "One axis is the finer unit of time, the other the coarser, such as hours by weekdays. Stronger colour is more. Empty cells have no data.",
+  "emphasizes": [
+    "Rhythms",
+    "Single unusual days"
+  ],
+  "hides": [
+    "Exact values",
+    "Small differences"
+  ],
+  "misuse": [
+    "Drawing missing days in the colour of zero",
+    "Starting the week on a day readers don't expect"
+  ],
+  "related": [
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix",
+    "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid",
+    "indexed-series/line/seasonal-cycle-plot"
+  ],
+  "caption": "{measure} is highest on {weekday} around {hour}.",
+  "example": "Accidents by hour and weekday."
+}

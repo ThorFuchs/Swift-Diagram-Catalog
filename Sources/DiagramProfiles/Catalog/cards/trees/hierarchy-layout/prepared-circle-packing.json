@@ -1,0 +1,41 @@
+{
+  "type": "trees/hierarchy-layout/prepared-circle-packing",
+  "answers": [
+    "How is the hierarchy built?",
+    "Which ends are large?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare sizes",
+      "instead": "trees/hierarchy-layout/prepared-treemap"
+    },
+    {
+      "need": "Show the depth clearly",
+      "instead": "trees/hierarchy-layout/prepared-icicle"
+    },
+    {
+      "need": "Show many deep levels",
+      "instead": "trees/tree/indented-tree"
+    }
+  ],
+  "reading": "The area of a circle without children is its value. An outer circle only holds its children and is larger than their sum.",
+  "emphasizes": [
+    "Groups",
+    "Large ends"
+  ],
+  "hides": [
+    "Exact sizes",
+    "Sizes of the groups"
+  ],
+  "misuse": [
+    "Comparing outer circles by area",
+    "Mapping values to the diameter"
+  ],
+  "related": [
+    "trees/hierarchy-layout/prepared-treemap",
+    "trees/hierarchy-layout/weighted-packed-containment",
+    "trees/containment-layout/packed-containment"
+  ],
+  "caption": "{leaf} is the largest part of {group}.",
+  "example": "Species in a zoo by class and order."
+}

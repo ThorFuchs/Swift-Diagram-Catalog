@@ -1,0 +1,41 @@
+{
+  "type": "graphs/architecture/c4-system-context",
+  "answers": [
+    "Who uses the system?",
+    "Which other systems does it depend on?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the inside",
+      "instead": "graphs/architecture/c4-container"
+    },
+    {
+      "need": "Show the functions for users",
+      "instead": "graphs/use-case/use-case"
+    },
+    {
+      "need": "Show business processes",
+      "instead": "graphs/architecture/enterprise-architecture"
+    }
+  ],
+  "reading": "The system in question is in the middle, as one box. Around it are people and other systems, with what they want from it.",
+  "emphasizes": [
+    "Limits of the system",
+    "Dependence on others"
+  ],
+  "hides": [
+    "Inner structure",
+    "Technology"
+  ],
+  "misuse": [
+    "Drawing databases and services of the system itself",
+    "Forgetting people"
+  ],
+  "related": [
+    "graphs/architecture/c4-container",
+    "graphs/use-case/use-case",
+    "graphs/architecture/architecture-topology"
+  ],
+  "caption": "{system} serves {actor} and depends on {system}.",
+  "example": "A booking system among guests, hotels and a payment provider."
+}

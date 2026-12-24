@@ -1,0 +1,39 @@
+{
+  "type": "graphs/component-diagram/record-port-network",
+  "answers": [
+    "Which field refers to which other field?"
+  ],
+  "notFor": [
+    {
+      "need": "Show relations with their numbers",
+      "instead": "graphs/entity-relationship/entity-relationship"
+    },
+    {
+      "need": "Show connections of whole nodes",
+      "instead": "graphs/network/prepared-directed-network"
+    },
+    {
+      "need": "Show memory",
+      "instead": "graphs/linked-structure/linked-data-structure"
+    }
+  ],
+  "reading": "Every box lists its fields. A line starts and ends at a field, not just at the box.",
+  "emphasizes": [
+    "Exact endpoints"
+  ],
+  "hides": [
+    "Cardinalities",
+    "Overview with many boxes"
+  ],
+  "misuse": [
+    "Ending lines at the box though the field matters",
+    "Lines crossing foreign boxes"
+  ],
+  "related": [
+    "graphs/entity-relationship/entity-relationship",
+    "graphs/linked-structure/linked-data-structure",
+    "graphs/component-diagram/component-interface"
+  ],
+  "caption": "{field} of {record} points to {field} of {record}.",
+  "example": "Wiring of the nodes in an audio program."
+}

@@ -1,0 +1,39 @@
+{
+  "type": "composition/series/composition.trend-card",
+  "answers": [
+    "Where is the value, and where has it been heading?"
+  ],
+  "notFor": [
+    {
+      "need": "Read values over time",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show only the change",
+      "instead": "composition/scalar/composition.delta-card"
+    },
+    {
+      "need": "Compare several courses",
+      "instead": "composition/multi-figure/composition.small-multiples"
+    }
+  ],
+  "reading": "The small line shows the course without a scale, the number is the last value. A gap in the line is missing data.",
+  "emphasizes": [
+    "Direction",
+    "Last value"
+  ],
+  "hides": [
+    "Size of the swings, as there is no axis"
+  ],
+  "misuse": [
+    "Comparing the steepness of two cards with different scales",
+    "Showing only the part that rises"
+  ],
+  "related": [
+    "indexed-series/line/numeric-line",
+    "composition/scalar/composition.delta-card",
+    "composition/collection/composition.metric-grid"
+  ],
+  "caption": "{label} is at {value} and has been {direction} since {period}.",
+  "example": "Visitors in the last thirty days."
+}

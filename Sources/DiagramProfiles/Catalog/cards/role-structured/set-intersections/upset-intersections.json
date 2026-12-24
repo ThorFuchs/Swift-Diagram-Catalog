@@ -1,0 +1,37 @@
+{
+  "type": "role-structured/set-intersections/upset-intersections",
+  "answers": [
+    "Which combinations of sets occur, and how often?",
+    "How many are in exactly these sets?"
+  ],
+  "notFor": [
+    {
+      "need": "Show two or three sets",
+      "instead": "role-structured/venn/venn-membership-regions"
+    },
+    {
+      "need": "Show stages in an order",
+      "instead": "role-structured/categorical-flow/prepared-parallel-sets"
+    }
+  ],
+  "reading": "Every column is one exact combination: filled dots name the sets in it, the bar above is the count. Bars beside the rows are the sizes of the sets.",
+  "emphasizes": [
+    "Large and missing combinations",
+    "Many sets"
+  ],
+  "hides": [
+    "Containment at a glance",
+    "Combinations cut off at the end"
+  ],
+  "misuse": [
+    "Not saying whether counts are exact combinations or include further sets",
+    "Hiding how many combinations were cut"
+  ],
+  "related": [
+    "role-structured/venn/venn-membership-regions",
+    "role-structured/venn/venn-weighted-overlap",
+    "role-structured/categorical-flow/prepared-parallel-sets"
+  ],
+  "caption": "The most frequent combination is {set} with {set}, with {number} {cases}.",
+  "example": "Which streaming services households use together."
+}

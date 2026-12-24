@@ -1,0 +1,41 @@
+{
+  "type": "keyed-measures/bar/faceted-category-column",
+  "answers": [
+    "Does the pattern across the categories repeat in every group?",
+    "Which group breaks the pattern?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the groups within one category",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Compare many groups and categories at once",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    },
+    {
+      "need": "Show a course over time per group",
+      "instead": "indexed-series/line/faceted-series"
+    }
+  ],
+  "reading": "Every panel is one group and shows the same categories in the same order. All panels share one scale, so heights compare across panels.",
+  "emphasizes": [
+    "The pattern within a group",
+    "Groups that differ from the rest"
+  ],
+  "hides": [
+    "Small differences between distant panels"
+  ],
+  "misuse": [
+    "Giving each panel its own scale without saying so",
+    "Changing the order of the categories from panel to panel"
+  ],
+  "related": [
+    "keyed-measures/bar/grouped-column",
+    "indexed-series/line/faceted-series",
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "composition/multi-figure/composition.small-multiples"
+  ],
+  "caption": "The order of {categories} is the same in every {group} except {group}.",
+  "example": "Visits per weekday, one panel per branch."
+}

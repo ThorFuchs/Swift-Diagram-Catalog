@@ -1,0 +1,39 @@
+{
+  "type": "composition/collection/composition.metric-grid",
+  "answers": [
+    "How do things stand in many respects?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a few figures",
+      "instead": "composition/collection/composition.metric-strip"
+    },
+    {
+      "need": "Compare the same measure",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Look things up",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    }
+  ],
+  "reading": "Every cell is one figure of the same kind, all of equal rank. Rows and columns mean nothing unless they have headings.",
+  "emphasizes": [
+    "Many figures in an even form"
+  ],
+  "hides": [
+    "Which one matters",
+    "Relations"
+  ],
+  "misuse": [
+    "Twelve figures without a statement",
+    "Mixing totals with their own parts"
+  ],
+  "related": [
+    "composition/collection/composition.metric-strip",
+    "composition/comparison/composition.scorecard",
+    "composition/multi-figure/composition.dashboard-board"
+  ],
+  "caption": "Of {number} figures, {label} stands out with {value}.",
+  "example": "Key figures of a city."
+}

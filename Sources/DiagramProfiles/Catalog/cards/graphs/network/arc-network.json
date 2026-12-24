@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/arc-network",
+  "answers": [
+    "Which entries in an order are connected?",
+    "Do links stay near or reach far?"
+  ],
+  "notFor": [
+    {
+      "need": "Order means nothing",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show amounts",
+      "instead": "graphs/network/weighted-adjacency-matrix"
+    },
+    {
+      "need": "Show direction",
+      "instead": "graphs/network/prepared-directed-network"
+    }
+  ],
+  "reading": "All entries stand on one line in a stated order. An arc joins two of them, and a high arc spans a long distance.",
+  "emphasizes": [
+    "Long and short links",
+    "Clusters along the order"
+  ],
+  "hides": [
+    "Direction",
+    "Single links among many"
+  ],
+  "misuse": [
+    "Sorting at random, which makes arcs meaningless",
+    "Not saying how entries are sorted"
+  ],
+  "related": [
+    "graphs/network/circular-network",
+    "graphs/network/weighted-adjacency-matrix",
+    "graphs/flow-network/chord-flow"
+  ],
+  "caption": "Most links join neighbours; only {entry} reaches {entry}.",
+  "example": "Characters of a novel in order of appearance."
+}

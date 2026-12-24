@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/area/rank-ribbon",
+  "answers": [
+    "How does the order change over time?",
+    "How large is each entry when it changes places?"
+  ],
+  "notFor": [
+    {
+      "need": "Show ranks only",
+      "instead": "indexed-series/rank-change/rank-bump-series"
+    },
+    {
+      "need": "Show amounts without ranks",
+      "instead": "indexed-series/area/stacked-absolute-area"
+    },
+    {
+      "need": "Show who moved to whom",
+      "instead": "graphs/flow-network/prepared-sankey"
+    }
+  ],
+  "reading": "At every point the ribbons are sorted, the leading one at the declared end. The caption says whether the thickness is a value or merely constant.",
+  "emphasizes": [
+    "Overtaking",
+    "Long leads"
+  ],
+  "hides": [
+    "Exact values",
+    "Small differences in rank order"
+  ],
+  "misuse": [
+    "Reading thickness where it means nothing",
+    "Taking a crossing for a flow from one ribbon to the other"
+  ],
+  "related": [
+    "indexed-series/rank-change/rank-bump-series",
+    "indexed-series/area/stacked-absolute-area",
+    "indexed-series/rank-frames/ranked-bar-sequence"
+  ],
+  "caption": "{entry} takes the lead in {period}.",
+  "example": "Energy sources by amount since 1900."
+}

@@ -1,0 +1,43 @@
+{
+  "type": "role-structured/sequence/sequence-interaction",
+  "answers": [
+    "Who sends what to whom, and in which order?",
+    "Who waits for an answer?"
+  ],
+  "notFor": [
+    {
+      "need": "Show steps without participants",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Show states of one thing",
+      "instead": "graphs/state-machine/state-transition"
+    },
+    {
+      "need": "Show which parts are connected",
+      "instead": "graphs/component-diagram/typed-component-network"
+    }
+  ],
+  "reading": "Every participant has a vertical line, and time runs downwards. An arrow is a message, a dashed one an answer. Frames mark repeats and alternatives.",
+  "emphasizes": [
+    "Order and participants",
+    "Answers that are missing"
+  ],
+  "hides": [
+    "Durations, since distances aren't to scale",
+    "Everything outside this one course"
+  ],
+  "misuse": [
+    "Packing all exceptions into one diagram",
+    "Reading distances as time",
+    "Drawing participants that never act"
+  ],
+  "related": [
+    "graphs/state-machine/state-transition",
+    "graphs/workflow/swimlane-process",
+    "role-structured/event-model/event-model",
+    "indexed-series/state-timing/state-timing-traces"
+  ],
+  "caption": "{participant} answers only after {participant} has confirmed {message}.",
+  "example": "Signing in with a code sent to the phone."
+}

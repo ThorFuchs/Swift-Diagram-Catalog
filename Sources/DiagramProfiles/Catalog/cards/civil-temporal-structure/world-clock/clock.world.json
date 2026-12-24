@@ -1,0 +1,41 @@
+{
+  "type": "civil-temporal-structure/world-clock/clock.world",
+  "answers": [
+    "What time is it elsewhere?",
+    "Is it already tomorrow there?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one time",
+      "instead": "civil-temporal-structure/clock-face/clock.analog"
+    },
+    {
+      "need": "Show time zones on a map",
+      "instead": "geography/map/layered-reference-map"
+    },
+    {
+      "need": "Find a time that suits all",
+      "instead": "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid"
+    }
+  ],
+  "reading": "Every clock has the name of its place. All show the same moment. A note such as \"+1 day\" says that the date differs.",
+  "emphasizes": [
+    "Differences in time",
+    "Another date"
+  ],
+  "hides": [
+    "When the differences change, for summer time isn't the same everywhere"
+  ],
+  "misuse": [
+    "Leaving out the date",
+    "Presenting a difference as valid all year",
+    "Showing fixed times like running clocks"
+  ],
+  "related": [
+    "civil-temporal-structure/clock-face/clock.digital",
+    "civil-temporal-structure/clock-face/clock.analog",
+    "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid"
+  ],
+  "caption": "When it is {time} in {place}, it is {time} in {place}.",
+  "example": "A video call between Berlin, New York and Tokyo."
+}

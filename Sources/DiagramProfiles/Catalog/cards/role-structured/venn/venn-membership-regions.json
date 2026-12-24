@@ -1,0 +1,40 @@
+{
+  "type": "role-structured/venn/venn-membership-regions",
+  "answers": [
+    "What do the groups have in common, and what sets them apart?"
+  ],
+  "notFor": [
+    {
+      "need": "Show more than three sets",
+      "instead": "role-structured/set-intersections/upset-intersections"
+    },
+    {
+      "need": "Show how large the overlap is",
+      "instead": "role-structured/venn/venn-weighted-overlap"
+    },
+    {
+      "need": "Show nesting",
+      "instead": "trees/containment-layout/packed-containment"
+    }
+  ],
+  "reading": "Every circle is a set. What lies where circles overlap belongs to all of them. Areas mean nothing.",
+  "emphasizes": [
+    "Shared and exclusive properties"
+  ],
+  "hides": [
+    "Numbers",
+    "Which regions are empty"
+  ],
+  "misuse": [
+    "Reading area as an amount",
+    "Drawing overlaps that hold nothing",
+    "Claiming that the overlap is where success lies"
+  ],
+  "related": [
+    "role-structured/venn/venn-weighted-overlap",
+    "role-structured/set-intersections/upset-intersections",
+    "indexed-grids/indexed-table/typed-data-table"
+  ],
+  "caption": "{set} and {set} share {property}.",
+  "example": "Features of whales, fish and land mammals."
+}

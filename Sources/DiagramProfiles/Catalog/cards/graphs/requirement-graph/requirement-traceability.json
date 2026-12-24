@@ -1,0 +1,40 @@
+{
+  "type": "graphs/requirement-graph/requirement-traceability",
+  "answers": [
+    "Which part fulfils a requirement, and which test proves it?",
+    "What is not covered?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the state of single items",
+      "instead": "composition/status/composition.checklist-card"
+    },
+    {
+      "need": "Show dependencies of code",
+      "instead": "graphs/component-diagram/typed-component-network"
+    },
+    {
+      "need": "Check hundreds of requirements",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    }
+  ],
+  "reading": "Every line has a kind, such as satisfies, verifies or derives. A requirement without a line has no proof yet.",
+  "emphasizes": [
+    "Gaps in coverage",
+    "Effects of a changed requirement"
+  ],
+  "hides": [
+    "Quality of the tests"
+  ],
+  "misuse": [
+    "Calling a requirement met because a line exists",
+    "Lines without a kind"
+  ],
+  "related": [
+    "indexed-grids/indexed-table/typed-data-table",
+    "graphs/component-diagram/typed-component-network",
+    "composition/status/composition.checklist-card"
+  ],
+  "caption": "{requirement} is satisfied by {element} and verified by {test}.",
+  "example": "Requirements for the brakes of a train."
+}

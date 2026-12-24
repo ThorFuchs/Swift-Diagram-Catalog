@@ -1,0 +1,40 @@
+{
+  "type": "color-design/color-table/color-table",
+  "answers": [
+    "Which exact values does each colour have?"
+  ],
+  "notFor": [
+    {
+      "need": "Get an impression",
+      "instead": "color-design/palette/color-palette"
+    },
+    {
+      "need": "Show jobs",
+      "instead": "color-design/color-role-system/color-role-board"
+    },
+    {
+      "need": "Show one colour",
+      "instead": "color-design/swatch/color-swatch"
+    }
+  ],
+  "reading": "Every row is a colour with a sample, name and values. The values count, since a screen can show the sample only approximately.",
+  "emphasizes": [
+    "Exact values",
+    "Names"
+  ],
+  "hides": [
+    "Effect side by side"
+  ],
+  "misuse": [
+    "Giving values without a colour space",
+    "Giving print values computed by a rule of thumb"
+  ],
+  "related": [
+    "color-design/palette/color-palette",
+    "color-design/swatch/color-swatch",
+    "color-design/color-role-system/color-role-board",
+    "indexed-grids/indexed-table/typed-data-table"
+  ],
+  "caption": "{name} is {value} in {colour space}.",
+  "example": "House colours for a print shop."
+}

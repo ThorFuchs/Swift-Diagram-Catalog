@@ -1,0 +1,43 @@
+{
+  "type": "keyed-measures/dot/point-interval-estimate",
+  "answers": [
+    "What is the best estimate for each category, and how sure is it?",
+    "Could two categories be equal?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how single values spread",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    },
+    {
+      "need": "Compare effects against no effect",
+      "instead": "sample-populations/estimate-interval/forest-effect-interval"
+    },
+    {
+      "need": "Compare known totals",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "The dot is the estimate. The line is the range named in the caption, such as 95 percent confidence. A long line means less certainty.",
+  "emphasizes": [
+    "Uncertainty beside the estimate",
+    "Categories that clearly differ"
+  ],
+  "hides": [
+    "How single values spread",
+    "How many cases stand behind an estimate"
+  ],
+  "misuse": [
+    "Not saying what the line means",
+    "Taking overlapping lines as proof that there is no difference",
+    "Showing standard errors where readers expect confidence intervals"
+  ],
+  "related": [
+    "keyed-measures/dot/category-dot",
+    "sample-populations/estimate-interval/forest-effect-interval",
+    "sample-populations/estimate-interval/mean-error-band",
+    "sample-populations/estimate-interval/point-interval-estimate"
+  ],
+  "caption": "{category} is estimated at {value} ({lower} to {upper}).",
+  "example": "Support for each party in a poll, with its margin of error."
+}

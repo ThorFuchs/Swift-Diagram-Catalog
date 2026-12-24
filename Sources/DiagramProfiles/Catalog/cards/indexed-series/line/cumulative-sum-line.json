@@ -1,0 +1,42 @@
+{
+  "type": "indexed-series/line/cumulative-sum-line",
+  "answers": [
+    "How much has added up so far?",
+    "When was a mark reached?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the amount per period",
+      "instead": "indexed-series/bar/ordinal-period-column"
+    },
+    {
+      "need": "Show levels that already are totals",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show single contributions",
+      "instead": "indexed-series/waterfall/waterfall-contributions"
+    }
+  ],
+  "reading": "The line shows everything since the start. A steep stretch is a strong period, a flat one adds little.",
+  "emphasizes": [
+    "State so far",
+    "When a goal was reached"
+  ],
+  "hides": [
+    "Weak periods, since the line still rises"
+  ],
+  "misuse": [
+    "Presenting a rising total as growing success",
+    "Accumulating a value that is a stock already",
+    "Hiding that the start was not zero"
+  ],
+  "related": [
+    "indexed-series/line/numeric-line",
+    "indexed-series/bar/ordinal-period-column",
+    "indexed-series/waterfall/waterfall-contributions",
+    "indexed-series/line/series-with-reference"
+  ],
+  "caption": "By {period}, {measure} adds up to {total}.",
+  "example": "Donations since the start of a campaign."
+}

@@ -1,0 +1,35 @@
+{
+  "type": "type-design/type-comparison/typography.comparison.type-scale",
+  "answers": [
+    "Which size and weight belongs to which kind of text?"
+  ],
+  "notFor": [
+    {
+      "need": "Test one face at many sizes",
+      "instead": "type-design/type-comparison/typography.comparison.waterfall"
+    },
+    {
+      "need": "Show colours by role",
+      "instead": "color-design/color-role-system/color-role-board"
+    }
+  ],
+  "reading": "Every row is a role, such as title or caption, set as it is used. The figures are size and line height.",
+  "emphasizes": [
+    "Hierarchy",
+    "Roles that look too much alike"
+  ],
+  "hides": [
+    "How the roles work together on a page"
+  ],
+  "misuse": [
+    "Naming steps nobody uses",
+    "Setting all samples in one size"
+  ],
+  "related": [
+    "type-design/type-comparison/typography.comparison.waterfall",
+    "color-design/color-role-system/color-role-board",
+    "type-design/type-comparison/typography.comparison.face-grid"
+  ],
+  "caption": "{role} is set in {face}, {size} on {line height}.",
+  "example": "Text styles of an app."
+}

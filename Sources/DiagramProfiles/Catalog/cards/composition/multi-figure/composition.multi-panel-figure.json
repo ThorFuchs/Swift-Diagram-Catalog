@@ -1,0 +1,38 @@
+{
+  "type": "composition/multi-figure/composition.multi-panel-figure",
+  "answers": [
+    "What do several diagrams say together?"
+  ],
+  "notFor": [
+    {
+      "need": "Repeat one diagram for groups",
+      "instead": "composition/multi-figure/composition.small-multiples"
+    },
+    {
+      "need": "Collect independent pictures",
+      "instead": "composition/multi-figure/composition.figure-grid"
+    },
+    {
+      "need": "Watch current figures",
+      "instead": "composition/multi-figure/composition.dashboard-board"
+    }
+  ],
+  "reading": "Letters name the panels, and the common caption explains them in order. Each panel has its own scale.",
+  "emphasizes": [
+    "One argument in several steps"
+  ],
+  "hides": [
+    "Panels that need more room"
+  ],
+  "misuse": [
+    "Panels that the caption doesn't mention",
+    "Same colour with different meanings in two panels"
+  ],
+  "related": [
+    "composition/multi-figure/composition.small-multiples",
+    "composition/multi-figure/composition.figure-grid",
+    "composition/editorial/composition.explanatory-figure"
+  ],
+  "caption": "{statement}: (a) {panel}, (b) {panel}.",
+  "example": "Figure of a study with map, course and comparison."
+}

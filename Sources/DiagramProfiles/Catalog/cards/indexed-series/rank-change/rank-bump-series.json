@@ -1,0 +1,42 @@
+{
+  "type": "indexed-series/rank-change/rank-bump-series",
+  "answers": [
+    "Who climbs and who falls in the ranking?",
+    "When did the lead change?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how large the differences are",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Compare two points in time",
+      "instead": "indexed-series/rank-change/slope-comparison"
+    },
+    {
+      "need": "Show rank and amount",
+      "instead": "indexed-series/area/rank-ribbon"
+    }
+  ],
+  "reading": "The first place is at the top. A line that crosses another overtakes it. Equal steps in rank can hide very different distances.",
+  "emphasizes": [
+    "Overtaking",
+    "Steady leaders"
+  ],
+  "hides": [
+    "Values and distances",
+    "Entries that leave the ranking"
+  ],
+  "misuse": [
+    "Presenting ranks where the values hardly differ",
+    "Drawing a ranking of thirty in thirty colours"
+  ],
+  "related": [
+    "indexed-series/rank-change/slope-comparison",
+    "indexed-series/area/rank-ribbon",
+    "indexed-series/line/numeric-multiseries-line",
+    "indexed-series/rank-frames/ranked-bar-sequence"
+  ],
+  "caption": "{entry} climbs from rank {rank} in {period} to {rank} in {period}.",
+  "example": "Football league table by matchday."
+}

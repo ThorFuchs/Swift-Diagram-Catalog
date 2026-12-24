@@ -1,0 +1,40 @@
+{
+  "type": "color-design/image-derived-color/image-palette",
+  "answers": [
+    "Which colours shape the picture?"
+  ],
+  "notFor": [
+    {
+      "need": "Show shares",
+      "instead": "color-design/color-usage/color-proportion-strip"
+    },
+    {
+      "need": "Show colours without a picture",
+      "instead": "color-design/palette/color-palette"
+    },
+    {
+      "need": "Show each pixel",
+      "instead": "color-design/color-grid/direct-color-grid"
+    }
+  ],
+  "reading": "The fields beneath the picture are colours computed from it by the stated method. Another method gives others.",
+  "emphasizes": [
+    "Mood of the picture",
+    "Main colours"
+  ],
+  "hides": [
+    "Small but striking accents",
+    "Where a colour stands"
+  ],
+  "misuse": [
+    "Presenting the selection as the only right one",
+    "Using a picture without the right to it"
+  ],
+  "related": [
+    "color-design/palette/color-palette",
+    "color-design/color-usage/color-proportion-strip",
+    "color-design/color-grid/direct-color-grid"
+  ],
+  "caption": "The picture is dominated by {colour} and {colour}.",
+  "example": "Colours of a Turner sunset."
+}

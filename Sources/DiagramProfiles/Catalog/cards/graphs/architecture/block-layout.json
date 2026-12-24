@@ -1,0 +1,38 @@
+{
+  "type": "graphs/architecture/block-layout",
+  "answers": [
+    "Which blocks are there, and how are they arranged?"
+  ],
+  "notFor": [
+    {
+      "need": "Let connections decide the layout",
+      "instead": "graphs/network/clustered-network"
+    },
+    {
+      "need": "Show a precise architecture",
+      "instead": "graphs/architecture/architecture-topology"
+    },
+    {
+      "need": "Show steps",
+      "instead": "graphs/workflow/process-chain"
+    }
+  ],
+  "reading": "Position is chosen by the author: blocks in one row or frame belong together. Lines are only what is written on them.",
+  "emphasizes": [
+    "Layers and neighbours"
+  ],
+  "hides": [
+    "What the author didn't connect"
+  ],
+  "misuse": [
+    "Placing blocks side by side by chance, which suggests a relation",
+    "Mixing layers and steps"
+  ],
+  "related": [
+    "graphs/architecture/architecture-topology",
+    "graphs/network/clustered-network",
+    "graphs/component-diagram/typed-component-network"
+  ],
+  "caption": "{block} sits between {block} and {block}.",
+  "example": "Layers of an operating system."
+}

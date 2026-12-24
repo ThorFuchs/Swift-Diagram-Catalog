@@ -1,0 +1,41 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.month-grid",
+  "answers": [
+    "On which weekday does a date fall?",
+    "How are marked days spread over the month?"
+  ],
+  "notFor": [
+    {
+      "need": "Show entries with text",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-folio"
+    },
+    {
+      "need": "Show several months",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.multi-month"
+    },
+    {
+      "need": "Show a value per day over a year",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid"
+    }
+  ],
+  "reading": "Columns are weekdays, rows are weeks. Pale numbers belong to the month before or after.",
+  "emphasizes": [
+    "Weekdays",
+    "Marked days"
+  ],
+  "hides": [
+    "What the entries say"
+  ],
+  "misuse": [
+    "Not saying on which day weeks start",
+    "Drawing days of other months like those of this one"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.month-folio",
+    "civil-temporal-structure/calendar-period-grid/calendar.multi-month",
+    "civil-temporal-structure/calendar-period-grid/calendar.continuous-week-grid",
+    "civil-temporal-structure/calendar-period-strip/calendar.month-list"
+  ],
+  "caption": "{date} is a {weekday}.",
+  "example": "Choosing a date in October."
+}

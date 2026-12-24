@@ -1,0 +1,41 @@
+{
+  "type": "graphs/linked-structure/linked-data-structure",
+  "answers": [
+    "What points to what in memory?",
+    "What happens when an element is added or removed?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a document's nesting",
+      "instead": "trees/structured-data-tree/structured-data-inspection"
+    },
+    {
+      "need": "Show types, not instances",
+      "instead": "graphs/uml-class/uml-class"
+    },
+    {
+      "need": "Show a tree by its shape",
+      "instead": "trees/tree/tidy-tree"
+    }
+  ],
+  "reading": "Boxes are objects with their fields. An arrow starts in the field that holds the reference and ends at the object. A cross or a slash is an empty reference.",
+  "emphasizes": [
+    "References",
+    "Shared objects and cycles"
+  ],
+  "hides": [
+    "Real addresses",
+    "Time, unless several states are shown"
+  ],
+  "misuse": [
+    "Arrows that end in the middle of nowhere",
+    "Showing before and after in one picture without a mark"
+  ],
+  "related": [
+    "graphs/uml-object/object-instance",
+    "graphs/component-diagram/record-port-network",
+    "trees/structured-data-tree/structured-data-inspection"
+  ],
+  "caption": "{node} points to {node}, the last one to nothing.",
+  "example": "Inserting an element into a linked list."
+}

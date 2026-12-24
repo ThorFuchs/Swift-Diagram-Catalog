@@ -1,0 +1,40 @@
+{
+  "type": "sample-populations/box/prepared-boxplot",
+  "answers": [
+    "How do published summaries of several groups compare?",
+    "Which group spreads most?"
+  ],
+  "notFor": [
+    {
+      "need": "Compute the box from single values",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    },
+    {
+      "need": "Show the shape of a distribution",
+      "instead": "sample-populations/density/violin-density"
+    },
+    {
+      "need": "Show the uncertainty of a mean",
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
+    }
+  ],
+  "reading": "The box spans the given lower and upper quartile, the line is the median. The whiskers end where the source says they do.",
+  "emphasizes": [
+    "Median and spread from a summary alone"
+  ],
+  "hides": [
+    "Outliers and peaks, which the summary doesn't hold",
+    "The number of cases"
+  ],
+  "misuse": [
+    "Mixing summaries with different rules for the whiskers",
+    "Presenting it as if the single values were known"
+  ],
+  "related": [
+    "sample-populations/box/grouped-sample-boxplot",
+    "keyed-measures/dot/point-interval-estimate",
+    "sample-populations/density/violin-density"
+  ],
+  "caption": "The median of {group} is {value}, half of the values lie between {lower} and {upper}.",
+  "example": "Wages by occupation from a statistical yearbook."
+}

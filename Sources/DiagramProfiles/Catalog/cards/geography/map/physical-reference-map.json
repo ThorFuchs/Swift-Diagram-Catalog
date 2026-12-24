@@ -1,0 +1,42 @@
+{
+  "type": "geography/map/physical-reference-map",
+  "answers": [
+    "What is the landscape like?",
+    "What are mountains, plains and deserts called?"
+  ],
+  "notFor": [
+    {
+      "need": "Show measured heights",
+      "instead": "geography/geo-field/geographic-grid-raster"
+    },
+    {
+      "need": "Show states",
+      "instead": "geography/map/political-reference-map"
+    },
+    {
+      "need": "Show rivers in detail",
+      "instead": "geography/map/hydrographic-reference-map"
+    }
+  ],
+  "reading": "Areas are kinds of landscape with their names. Colours tell kinds apart and are not heights.",
+  "emphasizes": [
+    "Large landscapes",
+    "Names"
+  ],
+  "hides": [
+    "Exact heights",
+    "Borders between landscapes, which are gradual"
+  ],
+  "misuse": [
+    "Reading green as fertile",
+    "Drawing gradual transitions as sharp lines"
+  ],
+  "related": [
+    "geography/map/hydrographic-reference-map",
+    "geography/map/political-reference-map",
+    "geography/map/geographic-land-outline",
+    "geography/map/layered-reference-map"
+  ],
+  "caption": "{range} separates {area} from {area}.",
+  "example": "Mountains and plains of South America."
+}

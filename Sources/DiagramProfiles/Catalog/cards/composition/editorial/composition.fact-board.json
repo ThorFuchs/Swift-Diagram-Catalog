@@ -1,0 +1,38 @@
+{
+  "type": "composition/editorial/composition.fact-board",
+  "answers": [
+    "What are the facts, and what proves them?"
+  ],
+  "notFor": [
+    {
+      "need": "Show facts only",
+      "instead": "composition/record/composition.fact-sheet"
+    },
+    {
+      "need": "Reach a conclusion",
+      "instead": "composition/editorial/composition.executive-summary"
+    },
+    {
+      "need": "Explain the diagram",
+      "instead": "composition/editorial/composition.explanatory-figure"
+    }
+  ],
+  "reading": "Facts stand in groups, the picture or diagram beside them is a piece of evidence of its own. A connection is only what is written.",
+  "emphasizes": [
+    "Facts with evidence"
+  ],
+  "hides": [
+    "Importance of the facts"
+  ],
+  "misuse": [
+    "A diagram that has nothing to do with the facts",
+    "Evidence without a source"
+  ],
+  "related": [
+    "composition/record/composition.fact-sheet",
+    "composition/editorial/composition.executive-summary",
+    "composition/editorial/composition.profile-sheet"
+  ],
+  "caption": "{subject}: {fact}, shown by {evidence}.",
+  "example": "A river with its data and a chart of its water level."
+}

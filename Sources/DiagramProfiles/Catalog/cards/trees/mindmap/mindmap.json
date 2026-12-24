@@ -1,0 +1,42 @@
+{
+  "type": "trees/mindmap/mindmap",
+  "answers": [
+    "What belongs to the topic?",
+    "Which ideas hang together?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a strict hierarchy",
+      "instead": "trees/tree/tidy-tree"
+    },
+    {
+      "need": "Show connections across branches",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show an order of steps",
+      "instead": "graphs/workflow/process-chain"
+    }
+  ],
+  "reading": "The topic is in the middle. Branches lead to related thoughts, finer ones farther out. Neither order nor length carries meaning.",
+  "emphasizes": [
+    "Breadth of a topic",
+    "Grouping"
+  ],
+  "hides": [
+    "Order and weight",
+    "Links between branches"
+  ],
+  "misuse": [
+    "Presenting a collection as a complete breakdown",
+    "Writing sentences instead of keywords"
+  ],
+  "related": [
+    "trees/tree/tidy-tree",
+    "trees/tree/indented-tree",
+    "trees/cause-effect/ishikawa-cause-effect",
+    "trees/work-breakdown/work-breakdown"
+  ],
+  "caption": "{topic} touches {number} areas, among them {area} and {area}.",
+  "example": "Ideas for a summer party."
+}

@@ -1,0 +1,39 @@
+{
+  "type": "composition/scalar/composition.scalar-card",
+  "answers": [
+    "What is the value right now?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the change",
+      "instead": "composition/scalar/composition.delta-card"
+    },
+    {
+      "need": "Show the course",
+      "instead": "composition/series/composition.trend-card"
+    },
+    {
+      "need": "Show several values",
+      "instead": "composition/collection/composition.metric-grid"
+    }
+  ],
+  "reading": "The large number is the value, the label says of what, with unit and date.",
+  "emphasizes": [
+    "One number"
+  ],
+  "hides": [
+    "Whether it is good or bad",
+    "How it came about"
+  ],
+  "misuse": [
+    "Leaving out unit or date",
+    "More digits than were measured"
+  ],
+  "related": [
+    "composition/scalar/composition.delta-card",
+    "composition/collection/composition.metric-strip",
+    "composition/series/composition.trend-card"
+  ],
+  "caption": "{label}: {value} {unit}.",
+  "example": "Members of an association today."
+}

@@ -1,0 +1,36 @@
+{
+  "type": "keyed-measures/gauge/liquid-fill-gauge",
+  "answers": [
+    "Roughly how full is it?"
+  ],
+  "notFor": [
+    {
+      "need": "Read an exact value",
+      "instead": "composition/scalar/composition.progress-card"
+    },
+    {
+      "need": "Compare several levels",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "The height of the surface is the share. In a round shape the filled area is not the same as the share.",
+  "emphasizes": [
+    "Full, half or nearly empty"
+  ],
+  "hides": [
+    "Exact values",
+    "Development over time"
+  ],
+  "misuse": [
+    "Animating waves so that the level can't be read",
+    "Reading the area instead of the height",
+    "Using it for things that don't fill"
+  ],
+  "related": [
+    "keyed-measures/gauge/bounded-value-gauge",
+    "composition/scalar/composition.progress-card",
+    "keyed-measures/gauge/concentric-progress-rings"
+  ],
+  "caption": "{container} is {share} full.",
+  "example": "Water level of a reservoir."
+}

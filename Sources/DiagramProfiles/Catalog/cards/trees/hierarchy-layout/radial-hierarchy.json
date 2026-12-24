@@ -1,0 +1,41 @@
+{
+  "type": "trees/hierarchy-layout/radial-hierarchy",
+  "answers": [
+    "How does the whole divide from the inside out?",
+    "Which branch dominates?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare sizes exactly",
+      "instead": "trees/hierarchy-layout/prepared-icicle"
+    },
+    {
+      "need": "Show one level",
+      "instead": "keyed-measures/composition/radial-part-to-whole"
+    },
+    {
+      "need": "Show many deep levels",
+      "instead": "trees/tree/indented-tree"
+    }
+  ],
+  "reading": "The centre is the whole. Each ring divides the one inside it. The angle is the share, whatever the ring.",
+  "emphasizes": [
+    "Large branches and their parts"
+  ],
+  "hides": [
+    "Small sectors in the outer rings",
+    "Names there"
+  ],
+  "misuse": [
+    "Comparing areas between rings",
+    "Using many levels, which leaves slivers"
+  ],
+  "related": [
+    "trees/hierarchy-layout/prepared-icicle",
+    "keyed-measures/composition/radial-part-to-whole",
+    "trees/hierarchy-layout/prepared-treemap",
+    "trees/tree/radial-node-tree"
+  ],
+  "caption": "{branch} accounts for {share}, more than half of it {child}.",
+  "example": "Household spending by area and item."
+}

@@ -1,0 +1,38 @@
+{
+  "type": "trees/structured-data-tree/structured-data-inspection",
+  "answers": [
+    "How is the document built?",
+    "Which key holds which kind of value?"
+  ],
+  "notFor": [
+    {
+      "need": "Show equal records",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Show how entities relate",
+      "instead": "graphs/entity-relationship/entity-relationship"
+    }
+  ],
+  "reading": "Every level is an object or a list, with keys and values beneath. The kind of value is marked, so \"1\" and 1 differ.",
+  "emphasizes": [
+    "Nesting",
+    "Kinds of values"
+  ],
+  "hides": [
+    "Which parts are allowed or required",
+    "Meaning of the keys"
+  ],
+  "misuse": [
+    "Shortening lists without a mark",
+    "Showing passwords or keys that the data contains"
+  ],
+  "related": [
+    "trees/tree/indented-tree",
+    "trees/tree/tidy-tree",
+    "indexed-grids/indexed-table/typed-data-table",
+    "graphs/component-diagram/record-port-network"
+  ],
+  "caption": "{key} holds a list of {number} {objects}.",
+  "example": "The answer of a weather service in JSON."
+}

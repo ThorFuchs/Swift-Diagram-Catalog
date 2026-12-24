@@ -1,0 +1,40 @@
+{
+  "type": "geography/geo-vector/geographic-vector-arrows",
+  "answers": [
+    "Where does it flow, and how strongly?"
+  ],
+  "notFor": [
+    {
+      "need": "Show strength alone",
+      "instead": "geography/geo-field/geographic-grid-raster"
+    },
+    {
+      "need": "Show ways of moving things",
+      "instead": "geography/map/geographic-route-line"
+    },
+    {
+      "need": "Show a field without a map",
+      "instead": "fields/vector-field/vector-field"
+    }
+  ],
+  "reading": "Every arrow belongs to one place and points where the flow goes. Its length or colour is the strength in the key.",
+  "emphasizes": [
+    "Direction",
+    "Whirls and fronts"
+  ],
+  "hides": [
+    "What happens between the arrows"
+  ],
+  "misuse": [
+    "Not saying whether wind is shown by where it blows to or comes from",
+    "Reading arrows as routes",
+    "Mapping to a projection that turns directions without adjusting them"
+  ],
+  "related": [
+    "fields/vector-field/vector-field",
+    "geography/geo-field/geographic-grid-raster",
+    "geography/map/geographic-route-line"
+  ],
+  "caption": "Around {place} the {flow} turns towards {direction}.",
+  "example": "Wind over the North Atlantic."
+}

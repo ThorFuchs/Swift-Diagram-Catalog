@@ -1,0 +1,40 @@
+{
+  "type": "keyed-measures/composition/concentric-ring-composition",
+  "answers": [
+    "How does the make-up shift from one whole to the next?",
+    "Which part grows from ring to ring?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare shares exactly",
+      "instead": "keyed-measures/bar/stacked-proportion-column"
+    },
+    {
+      "need": "Show how large the wholes are",
+      "instead": "keyed-measures/bar/stacked-absolute-column"
+    },
+    {
+      "need": "Show one whole",
+      "instead": "keyed-measures/composition/radial-part-to-whole"
+    }
+  ],
+  "reading": "Every ring is one whole and 100 percent. The angle is the share. Outer rings look larger only because they are longer.",
+  "emphasizes": [
+    "Parts that dominate in every ring"
+  ],
+  "hides": [
+    "Totals",
+    "Small shifts between rings"
+  ],
+  "misuse": [
+    "Reading the area or length of a segment as its amount",
+    "Using it for more than about three rings"
+  ],
+  "related": [
+    "keyed-measures/composition/radial-part-to-whole",
+    "keyed-measures/bar/stacked-proportion-column",
+    "keyed-measures/gauge/concentric-progress-rings"
+  ],
+  "caption": "From {whole} to {whole}, {part} grows from {share} to {share}.",
+  "example": "Votes by party in three elections, the oldest inside."
+}

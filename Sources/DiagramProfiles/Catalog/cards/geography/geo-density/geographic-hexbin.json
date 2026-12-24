@@ -1,0 +1,41 @@
+{
+  "type": "geography/geo-density/geographic-hexbin",
+  "answers": [
+    "How many are where, when there are too many points to see?"
+  ],
+  "notFor": [
+    {
+      "need": "Show few places",
+      "instead": "geography/map/geographic-point-map"
+    },
+    {
+      "need": "Show administrative regions",
+      "instead": "geography/choropleth/region-choropleth"
+    },
+    {
+      "need": "Show a smooth density",
+      "instead": "geography/geo-density/geographic-density-contours"
+    }
+  ],
+  "reading": "The map is tiled with hexagons. Colour or size is the number of cases in each. Empty ones are left out.",
+  "emphasizes": [
+    "Dense areas",
+    "An even grid instead of uneven districts"
+  ],
+  "hides": [
+    "Exact places",
+    "Real borders"
+  ],
+  "misuse": [
+    "Comparing hexagons that cover unequal areas on the earth",
+    "Showing so fine a grid that people can be recognized"
+  ],
+  "related": [
+    "geography/geo-density/geographic-density-contours",
+    "geography/map/geographic-point-map",
+    "geography/choropleth/region-choropleth",
+    "sample-populations/hexbin/hexbin-count"
+  ],
+  "caption": "Most {cases} lie in {area}.",
+  "example": "Bicycle accidents in a city."
+}

@@ -1,0 +1,44 @@
+{
+  "type": "indexed-series/funnel/ordered-stage-funnel",
+  "answers": [
+    "How many remain after each stage?",
+    "Where are most lost?"
+  ],
+  "notFor": [
+    {
+      "need": "Show where the lost ones go",
+      "instead": "graphs/flow-network/prepared-sankey"
+    },
+    {
+      "need": "Compare with a target",
+      "instead": "indexed-series/funnel/stage-funnel-comparison"
+    },
+    {
+      "need": "Show amounts that aren't subsets of each other",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "Stages stand in the order they are passed. The width is the number that reached the stage, and the step to the next one is the loss. Read the width, not the area.",
+  "emphasizes": [
+    "The largest loss",
+    "How many reach the end"
+  ],
+  "hides": [
+    "Why they leave",
+    "How long the stages take",
+    "Those who go back"
+  ],
+  "misuse": [
+    "Mapping values to the area",
+    "Using it for stages that aren't passed in order",
+    "Counting different periods in different stages"
+  ],
+  "related": [
+    "indexed-series/funnel/stage-funnel-comparison",
+    "graphs/flow-network/prepared-sankey",
+    "keyed-measures/bar/horizontal-ranked-bar",
+    "indexed-series/waterfall/waterfall-contributions"
+  ],
+  "caption": "Between {stage} and {stage}, {share} drop out.",
+  "example": "From visit to basket to order in an online shop."
+}

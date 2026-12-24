@@ -1,0 +1,41 @@
+{
+  "type": "graphs/component-diagram/component-interface",
+  "answers": [
+    "What does a component offer, and what does it need?"
+  ],
+  "notFor": [
+    {
+      "need": "Show classes",
+      "instead": "graphs/uml-class/uml-class"
+    },
+    {
+      "need": "Show where it runs",
+      "instead": "graphs/architecture/deployment-topology"
+    },
+    {
+      "need": "Show connections in general",
+      "instead": "graphs/component-diagram/typed-component-network"
+    }
+  ],
+  "reading": "A full circle on a stalk is an interface offered, an open half circle one that is needed. Where they meet, one component serves the other.",
+  "emphasizes": [
+    "Interfaces",
+    "Interchangeable parts"
+  ],
+  "hides": [
+    "Course in time",
+    "Inner structure"
+  ],
+  "misuse": [
+    "Joining components directly though an interface exists",
+    "Leaving out needs that aren't met"
+  ],
+  "related": [
+    "graphs/component-diagram/typed-component-network",
+    "graphs/component-diagram/record-port-network",
+    "graphs/uml-class/uml-class",
+    "graphs/architecture/deployment-topology"
+  ],
+  "caption": "{component} needs {interface}, which {component} provides.",
+  "example": "A shop with exchangeable payment."
+}

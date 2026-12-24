@@ -1,0 +1,46 @@
+{
+  "type": "color-design/palette/color-palette",
+  "answers": [
+    "Which colours belong together?"
+  ],
+  "notFor": [
+    {
+      "need": "Show exact values",
+      "instead": "color-design/color-table/color-table"
+    },
+    {
+      "need": "Show jobs",
+      "instead": "color-design/color-role-system/color-role-board"
+    },
+    {
+      "need": "Show tones of one colour",
+      "instead": "color-design/color-tone-scale/color-tone-scale"
+    },
+    {
+      "need": "Show a scale for values",
+      "instead": "color-design/color-gradient/color-gradient-bar"
+    }
+  ],
+  "reading": "Every field is one colour of the set, in the given order. The order says nothing about amounts.",
+  "emphasizes": [
+    "The set as a whole",
+    "Colours that are too much alike"
+  ],
+  "hides": [
+    "Use",
+    "Legibility of text"
+  ],
+  "misuse": [
+    "Reading fields of equal size as a rule for equal shares",
+    "Naming colours that only insiders know"
+  ],
+  "related": [
+    "color-design/color-table/color-table",
+    "color-design/color-role-system/color-role-board",
+    "color-design/swatch/color-swatch",
+    "color-design/color-usage/color-proportion-strip",
+    "color-design/color-tone-scale/color-tone-scale"
+  ],
+  "caption": "The palette consists of {number} colours, led by {colour}.",
+  "example": "Colours of a season's collection."
+}

@@ -1,0 +1,39 @@
+{
+  "type": "civil-temporal-structure/calendar-schedule/calendar.multi-day-agenda",
+  "answers": [
+    "What happens on which day and at what time?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a week that repeats",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.week-timetable"
+    },
+    {
+      "need": "Show one day",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.day-agenda"
+    },
+    {
+      "need": "Show tasks over weeks",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    }
+  ],
+  "reading": "Every column is a day or a room, as its heading says. Time runs downwards and is the same in all columns.",
+  "emphasizes": [
+    "Parallel items",
+    "Common breaks"
+  ],
+  "hides": [
+    "Events that go on past midnight, which are cut in two"
+  ],
+  "misuse": [
+    "Giving columns different time scales",
+    "Mixing days and rooms without saying so"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-schedule/calendar.day-agenda",
+    "civil-temporal-structure/calendar-schedule/calendar.week-timetable",
+    "indexed-series/timeline/gantt-task-schedule"
+  ],
+  "caption": "On {day}, {item} and {item} run at the same time.",
+  "example": "Programme of a three-day conference."
+}

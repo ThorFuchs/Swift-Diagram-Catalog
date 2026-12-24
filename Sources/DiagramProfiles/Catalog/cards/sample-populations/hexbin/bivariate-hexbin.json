@@ -1,0 +1,39 @@
+{
+  "type": "sample-populations/hexbin/bivariate-hexbin",
+  "answers": [
+    "Where are the cases dense, and which group prevails there?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how two groups overlap",
+      "instead": "sample-populations/hexbin/grouped-hexbin-overlap"
+    },
+    {
+      "need": "Show density alone",
+      "instead": "sample-populations/hexbin/hexbin-count"
+    },
+    {
+      "need": "Show few cases",
+      "instead": "multivariate-observations/scatter/grouped-scatter"
+    }
+  ],
+  "reading": "Each hexagon collects nearby points. Its colour is the group with the most cases there, its size or strength how many.",
+  "emphasizes": [
+    "Regions in which a group prevails"
+  ],
+  "hides": [
+    "Minorities within a hexagon",
+    "Narrow majorities, which look like clear ones"
+  ],
+  "misuse": [
+    "Showing hexagons with one case as firmly as the others",
+    "Hiding how close a majority is"
+  ],
+  "related": [
+    "sample-populations/hexbin/hexbin-count",
+    "sample-populations/hexbin/grouped-hexbin-overlap",
+    "multivariate-observations/scatter/grouped-scatter"
+  ],
+  "caption": "{group} prevails where {x} is above {value}.",
+  "example": "Body measurements of thousands of athletes, by the most frequent sport."
+}

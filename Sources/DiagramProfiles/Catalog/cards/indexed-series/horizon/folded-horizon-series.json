@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/horizon/folded-horizon-series",
+  "answers": [
+    "Which of many series stand out, and when?"
+  ],
+  "notFor": [
+    {
+      "need": "Read exact values",
+      "instead": "indexed-series/line/faceted-series"
+    },
+    {
+      "need": "Show a few series",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Address readers who don't know the form",
+      "instead": "indexed-series/area/faceted-area-series"
+    }
+  ],
+  "reading": "Each strip is one series. High values are cut into bands and laid on top of each other, so darker means farther from the reference. The hue tells above from below.",
+  "emphasizes": [
+    "Extremes in dozens of series",
+    "Simultaneous events"
+  ],
+  "hides": [
+    "Exact values",
+    "Small swings"
+  ],
+  "misuse": [
+    "Leaving out the size of a band",
+    "Showing it without explaining the folding"
+  ],
+  "related": [
+    "indexed-series/area/faceted-area-series",
+    "indexed-series/signal-ridge/ordered-signal-ridgeline",
+    "indexed-series/tensor-heatmap/diverging-value-stripes",
+    "indexed-grids/heatmap-records/temporal-heatmap"
+  ],
+  "caption": "Around {period} most {series} fall far below {reference}.",
+  "example": "Load of forty servers over a day."
+}

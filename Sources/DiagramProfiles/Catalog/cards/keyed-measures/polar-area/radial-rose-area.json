@@ -1,0 +1,41 @@
+{
+  "type": "keyed-measures/polar-area/radial-rose-area",
+  "answers": [
+    "Which sectors stand out in a cycle?",
+    "Which are large and which small?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare values exactly",
+      "instead": "keyed-measures/bar/vertical-category-column"
+    },
+    {
+      "need": "Show shares of one whole",
+      "instead": "keyed-measures/composition/radial-part-to-whole"
+    },
+    {
+      "need": "Show categories without a cycle",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "All sectors have the same angle. The area is the value, so a sector with twice the value reaches only about 1.4 times as far.",
+  "emphasizes": [
+    "The cycle",
+    "Very large sectors"
+  ],
+  "hides": [
+    "Moderate differences",
+    "Small values near the centre"
+  ],
+  "misuse": [
+    "Mapping the value to the radius, which exaggerates",
+    "Leaving out which of the two is used"
+  ],
+  "related": [
+    "keyed-measures/polar-area/directional-frequency-rose",
+    "indexed-series/bar/radial-seasonal-bars",
+    "keyed-measures/bar/vertical-category-column"
+  ],
+  "caption": "{measure} peaks in {sector}.",
+  "example": "Deaths by month and cause, as Florence Nightingale drew them."
+}

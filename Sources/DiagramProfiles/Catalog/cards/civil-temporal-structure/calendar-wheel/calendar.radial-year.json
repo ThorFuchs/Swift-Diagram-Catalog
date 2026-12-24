@@ -1,0 +1,40 @@
+{
+  "type": "civil-temporal-structure/calendar-wheel/calendar.radial-year",
+  "answers": [
+    "What happens at which time of the year?",
+    "What lies at the turn of the year?"
+  ],
+  "notFor": [
+    {
+      "need": "Find a date",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year"
+    },
+    {
+      "need": "Show amounts per month",
+      "instead": "indexed-series/bar/radial-seasonal-bars"
+    },
+    {
+      "need": "Show several units",
+      "instead": "civil-temporal-structure/calendar-wheel/calendar.layered-year-wheel"
+    }
+  ],
+  "reading": "The circle is one year, usually starting at the top and turning clockwise. The caption says whether months are equally wide or as wide as their days.",
+  "emphasizes": [
+    "Seasons",
+    "Things that last across the new year"
+  ],
+  "hides": [
+    "Exact dates"
+  ],
+  "misuse": [
+    "Leaving out the start and the direction",
+    "Reading sectors as shares of something"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-wheel/calendar.layered-year-wheel",
+    "civil-temporal-structure/calendar-wheel/calendar.radial-week",
+    "indexed-series/bar/radial-seasonal-bars"
+  ],
+  "caption": "{activity} lasts from {month} to {month}.",
+  "example": "Sowing and harvest times."
+}

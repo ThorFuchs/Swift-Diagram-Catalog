@@ -1,0 +1,41 @@
+{
+  "type": "geography/map/geographic-land-outline",
+  "answers": [
+    "Where are land and sea?",
+    "What does a coastline look like?"
+  ],
+  "notFor": [
+    {
+      "need": "Show borders",
+      "instead": "geography/map/political-reference-map"
+    },
+    {
+      "need": "Show heights and landscape",
+      "instead": "geography/map/physical-reference-map"
+    },
+    {
+      "need": "Show values",
+      "instead": "geography/choropleth/region-choropleth"
+    }
+  ],
+  "reading": "The line is the coast, simplified for the scale. Nothing else is shown, and filling carries no value.",
+  "emphasizes": [
+    "Shape of the land"
+  ],
+  "hides": [
+    "Borders, places and heights",
+    "Small islands"
+  ],
+  "misuse": [
+    "Using coarse coasts at a large scale",
+    "Letting a filling pass for data"
+  ],
+  "related": [
+    "geography/map/geographic-place-outline",
+    "geography/map/physical-reference-map",
+    "geography/map/layered-reference-map",
+    "geography/map/political-reference-map"
+  ],
+  "caption": "Land and sea around {place}.",
+  "example": "A plain map of the world as a background."
+}

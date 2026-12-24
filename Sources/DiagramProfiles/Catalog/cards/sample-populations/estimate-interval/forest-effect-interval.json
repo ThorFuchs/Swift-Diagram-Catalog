@@ -1,0 +1,38 @@
+{
+  "type": "sample-populations/estimate-interval/forest-effect-interval",
+  "answers": [
+    "Do the studies agree?",
+    "Is the effect clearly different from none?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare averages without a line of no effect",
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
+    },
+    {
+      "need": "Compare amounts",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "Each row is one study: a mark for the effect, a line for its interval. The vertical line is no effect. An interval that crosses it is compatible with none.",
+  "emphasizes": [
+    "Agreement and disagreement",
+    "Certainty of each study"
+  ],
+  "hides": [
+    "Quality of the studies",
+    "Studies that were never published"
+  ],
+  "misuse": [
+    "Placing the line at 0 for ratios, where no effect is 1",
+    "Drawing ratios on a linear axis",
+    "Counting studies on either side as if they were votes"
+  ],
+  "related": [
+    "keyed-measures/dot/point-interval-estimate",
+    "sample-populations/estimate-interval/point-interval-estimate",
+    "sample-populations/estimate-interval/mean-error-band"
+  ],
+  "caption": "{number} of {total} studies find {effect}; overall it is {value} ({lower} to {upper}).",
+  "example": "Effect of a drug on blood pressure in twelve trials."
+}

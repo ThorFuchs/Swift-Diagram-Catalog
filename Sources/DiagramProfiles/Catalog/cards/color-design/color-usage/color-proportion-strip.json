@@ -1,0 +1,39 @@
+{
+  "type": "color-design/color-usage/color-proportion-strip",
+  "answers": [
+    "How much of each colour is there, or should there be?"
+  ],
+  "notFor": [
+    {
+      "need": "Show shares of other things",
+      "instead": "keyed-measures/bar/horizontal-stacked-proportion"
+    },
+    {
+      "need": "Show colours without amounts",
+      "instead": "color-design/palette/color-palette"
+    },
+    {
+      "need": "Show the image they come from",
+      "instead": "color-design/image-derived-color/image-palette"
+    }
+  ],
+  "reading": "The width of a colour is its share, and an empty rest is not assigned to any colour. The caption says whether the shares were measured or are a rule.",
+  "emphasizes": [
+    "Main and accent colours"
+  ],
+  "hides": [
+    "Where the colours stand",
+    "Effect of small, strong accents"
+  ],
+  "misuse": [
+    "Presenting a rule as a measurement",
+    "Dropping rare colours without a mark"
+  ],
+  "related": [
+    "color-design/palette/color-palette",
+    "color-design/image-derived-color/image-palette",
+    "keyed-measures/bar/horizontal-stacked-proportion"
+  ],
+  "caption": "{colour} covers {share}, {colour} only {share}.",
+  "example": "60, 30 and 10 percent in the design of a room."
+}

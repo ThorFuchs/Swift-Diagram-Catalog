@@ -1,0 +1,39 @@
+{
+  "type": "civil-temporal-structure/clock-face/clock.digital",
+  "answers": [
+    "What exactly is the time?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how much of the hour is left",
+      "instead": "civil-temporal-structure/clock-face/clock.analog"
+    },
+    {
+      "need": "Compare places",
+      "instead": "civil-temporal-structure/world-clock/clock.world"
+    },
+    {
+      "need": "Show a date",
+      "instead": "civil-temporal-structure/calendar-date/calendar.day-card"
+    }
+  ],
+  "reading": "Hours stand before minutes. Without \"am\" or \"pm\", the display counts to 24.",
+  "emphasizes": [
+    "Exact time"
+  ],
+  "hides": [
+    "The passing of time",
+    "Time zone, unless named"
+  ],
+  "misuse": [
+    "Adding seconds that aren't known",
+    "Leaving out \"am\" and \"pm\" on a twelve-hour display"
+  ],
+  "related": [
+    "civil-temporal-structure/clock-face/clock.analog",
+    "civil-temporal-structure/world-clock/clock.world",
+    "civil-temporal-structure/calendar-date/calendar.day-card"
+  ],
+  "caption": "{event} begins at {time} {time zone}.",
+  "example": "Departure time on a sign."
+}

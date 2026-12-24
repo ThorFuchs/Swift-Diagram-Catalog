@@ -1,0 +1,41 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.year",
+  "answers": [
+    "Which days of the year are marked?",
+    "How are they spread?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a value per day",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid"
+    },
+    {
+      "need": "Show a few months",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.multi-month"
+    },
+    {
+      "need": "Compare days of the month",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year-day-matrix"
+    }
+  ],
+  "reading": "Twelve small months stand in order. Marked days have the meaning given in the legend.",
+  "emphasizes": [
+    "The year at a glance",
+    "Weekdays of dates"
+  ],
+  "hides": [
+    "Entries in words"
+  ],
+  "misuse": [
+    "More than a handful of kinds of marks",
+    "Leaving out the region for which holidays apply"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.multi-month",
+    "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid",
+    "civil-temporal-structure/calendar-period-grid/calendar.year-day-matrix",
+    "civil-temporal-structure/calendar-period-grid/calendar.multi-year"
+  ],
+  "caption": "{number} of {total} holidays fall on a weekend in {year}.",
+  "example": "Public holidays and school holidays."
+}

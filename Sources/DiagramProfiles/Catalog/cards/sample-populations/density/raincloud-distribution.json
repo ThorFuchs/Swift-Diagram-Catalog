@@ -1,0 +1,36 @@
+{
+  "type": "sample-populations/density/raincloud-distribution",
+  "answers": [
+    "What is the shape, where are the single values, and what is the summary?",
+    "Does the summary hide anything?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare many groups in little space",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    },
+    {
+      "need": "Show thousands of single values",
+      "instead": "sample-populations/density/violin-density"
+    }
+  ],
+  "reading": "The cloud is the estimated density, the rain are the single values, the box marks the median and the middle half. All three share one axis.",
+  "emphasizes": [
+    "Shape, cases and summary at once"
+  ],
+  "hides": [
+    "Group sizes, if the clouds are all equally high"
+  ],
+  "misuse": [
+    "Reading the height of the rain as a value",
+    "Drawing a smooth cloud over a handful of cases"
+  ],
+  "related": [
+    "sample-populations/density/violin-density",
+    "sample-populations/box/grouped-sample-boxplot",
+    "sample-populations/density/beeswarm",
+    "sample-populations/density/overlapping-density-curves"
+  ],
+  "caption": "{group} has a higher median than {group}, and a second peak near {value}.",
+  "example": "Reaction times under three conditions."
+}

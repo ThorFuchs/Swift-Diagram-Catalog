@@ -1,0 +1,41 @@
+{
+  "type": "fields/tessellation/planar-voronoi",
+  "answers": [
+    "Which point is nearest?",
+    "How large is each point's surroundings?"
+  ],
+  "notFor": [
+    {
+      "need": "Respect roads or travel time"
+    },
+    {
+      "need": "Show places on earth",
+      "instead": "geography/geo-tessellation/projected-voronoi-map"
+    },
+    {
+      "need": "Show who is a neighbour",
+      "instead": "fields/tessellation/delaunay-neighborhood"
+    }
+  ],
+  "reading": "Every cell holds all places that are nearer to its point than to any other. A border is equally far from two points.",
+  "emphasizes": [
+    "Areas served",
+    "Poorly served regions, as large cells"
+  ],
+  "hides": [
+    "Real accessibility",
+    "Capacity of the points"
+  ],
+  "misuse": [
+    "Calling cells real districts",
+    "Reading cells at the edge as large, though only the frame cuts them",
+    "Using axes with different units"
+  ],
+  "related": [
+    "geography/geo-tessellation/projected-voronoi-map",
+    "fields/tessellation/delaunay-neighborhood",
+    "fields/field-raster/categorical-field-raster"
+  ],
+  "caption": "{point} serves the largest area, {point} the smallest.",
+  "example": "Emergency exits in a hall."
+}

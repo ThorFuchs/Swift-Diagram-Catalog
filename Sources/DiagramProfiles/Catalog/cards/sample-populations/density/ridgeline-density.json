@@ -1,0 +1,41 @@
+{
+  "type": "sample-populations/density/ridgeline-density",
+  "answers": [
+    "How does a distribution shift across many groups?",
+    "Which groups have an unusual shape?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare a few groups exactly",
+      "instead": "sample-populations/density/overlapping-density-curves"
+    },
+    {
+      "need": "Compare medians",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    },
+    {
+      "need": "Show measured signals",
+      "instead": "indexed-series/signal-ridge/ordered-signal-ridgeline"
+    }
+  ],
+  "reading": "Every ridge is one group on the same axis. Its height is density, its place from top to bottom is only the order.",
+  "emphasizes": [
+    "A shift across ordered groups",
+    "Unusual shapes"
+  ],
+  "hides": [
+    "What lies behind an overlapping ridge",
+    "Group sizes"
+  ],
+  "misuse": [
+    "Overlapping so strongly that peaks vanish",
+    "Sorting groups so that no shift can be seen"
+  ],
+  "related": [
+    "sample-populations/density/overlapping-density-curves",
+    "sample-populations/density/violin-density",
+    "indexed-series/signal-ridge/ordered-signal-ridgeline"
+  ],
+  "caption": "From {group} to {group}, {measure} shifts from {value} to {value}.",
+  "example": "Daily temperatures, one ridge per month."
+}

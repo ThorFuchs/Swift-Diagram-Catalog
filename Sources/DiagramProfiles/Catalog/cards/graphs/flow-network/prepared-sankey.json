@@ -1,0 +1,47 @@
+{
+  "type": "graphs/flow-network/prepared-sankey",
+  "answers": [
+    "Where does it come from, and where does it go?",
+    "Where does most of it branch off?"
+  ],
+  "notFor": [
+    {
+      "need": "Show parts of one whole",
+      "instead": "keyed-measures/bar/horizontal-stacked-composition"
+    },
+    {
+      "need": "Show exchange in both directions",
+      "instead": "graphs/flow-network/chord-flow"
+    },
+    {
+      "need": "Show steps without amounts",
+      "instead": "graphs/workflow/process-chain"
+    },
+    {
+      "need": "Show combinations of characteristics",
+      "instead": "role-structured/categorical-flow/prepared-parallel-sets"
+    }
+  ],
+  "reading": "The width of a band is the amount. What flows into a node flows out again, unless a loss is shown.",
+  "emphasizes": [
+    "Main streams",
+    "Losses"
+  ],
+  "hides": [
+    "Small streams",
+    "Course over time"
+  ],
+  "misuse": [
+    "Bands whose widths don't add up",
+    "Mixing units, such as money and pieces",
+    "Arranging nodes so that a loss is hidden"
+  ],
+  "related": [
+    "graphs/flow-network/chord-flow",
+    "role-structured/categorical-flow/prepared-parallel-sets",
+    "indexed-series/waterfall/waterfall-contributions",
+    "indexed-series/funnel/ordered-stage-funnel"
+  ],
+  "caption": "Of {total}, {share} goes to {target}, and {share} is lost at {node}.",
+  "example": "Energy from source to use."
+}

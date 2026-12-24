@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/rank-constrained-network",
+  "answers": [
+    "What comes before what?",
+    "What lies on the same level?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a tree",
+      "instead": "trees/tree/tidy-tree"
+    },
+    {
+      "need": "Show free links",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show dated events",
+      "instead": "indexed-series/timeline/rank-constrained-event-timeline"
+    }
+  ],
+  "reading": "Nodes on one row share a level, and arrows lead from level to level. The caption says what a level is.",
+  "emphasizes": [
+    "Levels",
+    "Long dependencies that skip levels"
+  ],
+  "hides": [
+    "Order within a level"
+  ],
+  "misuse": [
+    "Reading place within a row as rank",
+    "Forcing cycles into levels"
+  ],
+  "related": [
+    "trees/tree/tidy-tree",
+    "graphs/network/prepared-directed-network",
+    "indexed-series/timeline/rank-constrained-event-timeline",
+    "graphs/workflow/process-chain"
+  ],
+  "caption": "{node} needs everything on the {number} levels above it.",
+  "example": "Courses of a degree and what they require."
+}

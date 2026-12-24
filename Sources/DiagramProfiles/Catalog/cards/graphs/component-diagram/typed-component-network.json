@@ -1,0 +1,43 @@
+{
+  "type": "graphs/component-diagram/typed-component-network",
+  "answers": [
+    "Which components exist, and who depends on whom?",
+    "What does a change affect?"
+  ],
+  "notFor": [
+    {
+      "need": "Show interfaces",
+      "instead": "graphs/component-diagram/component-interface"
+    },
+    {
+      "need": "Show the course of a call",
+      "instead": "role-structured/sequence/sequence-interaction"
+    },
+    {
+      "need": "Show machines",
+      "instead": "graphs/architecture/deployment-topology"
+    }
+  ],
+  "reading": "The shape names the kind of a component. An arrow leads from the one that depends to the one it needs.",
+  "emphasizes": [
+    "Dependencies",
+    "Central parts",
+    "Cycles"
+  ],
+  "hides": [
+    "Order in time",
+    "Strength of a dependence"
+  ],
+  "misuse": [
+    "Leaving out which way an arrow reads",
+    "Mixing calls and flows of data in one kind of arrow"
+  ],
+  "related": [
+    "graphs/component-diagram/component-interface",
+    "graphs/architecture/architecture-topology",
+    "graphs/architecture/c4-container",
+    "graphs/network/prepared-directed-network"
+  ],
+  "caption": "{number} components depend on {component}.",
+  "example": "Packages of an app."
+}

@@ -1,0 +1,39 @@
+{
+  "type": "composition/media/composition.figure-card",
+  "answers": [
+    "What does the picture show?"
+  ],
+  "notFor": [
+    {
+      "need": "Show several pictures",
+      "instead": "composition/multi-figure/composition.figure-grid"
+    },
+    {
+      "need": "Explain parts of it",
+      "instead": "composition/editorial/composition.explanatory-figure"
+    },
+    {
+      "need": "Compare two",
+      "instead": "composition/comparison/composition.side-by-side"
+    }
+  ],
+  "reading": "The caption names what is shown, by whom and when. It belongs to this picture only.",
+  "emphasizes": [
+    "One picture"
+  ],
+  "hides": [
+    "What lies outside the frame"
+  ],
+  "misuse": [
+    "A caption that claims more than the picture shows",
+    "No source",
+    "No description for people who can't see it"
+  ],
+  "related": [
+    "composition/multi-figure/composition.figure-grid",
+    "composition/editorial/composition.explanatory-figure",
+    "composition/multi-figure/composition.multi-panel-figure"
+  ],
+  "caption": "{subject} in {place} on {date}, by {source}.",
+  "example": "Photo of a bridge with its caption."
+}

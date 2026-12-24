@@ -1,0 +1,36 @@
+{
+  "type": "fields/tessellation/delaunay-neighborhood",
+  "answers": [
+    "Which points are neighbours?",
+    "Where are they dense or sparse?"
+  ],
+  "notFor": [
+    {
+      "need": "Show real connections",
+      "instead": "graphs/network/positioned-network"
+    },
+    {
+      "need": "Show the area that belongs to each point",
+      "instead": "fields/tessellation/planar-voronoi"
+    }
+  ],
+  "reading": "Lines join points that no other point lies between, in a precise sense: the circle through each triangle holds no further point. Lines are not connections that exist.",
+  "emphasizes": [
+    "Neighbourhood",
+    "Gaps, as large triangles"
+  ],
+  "hides": [
+    "Real links and distances along ways"
+  ],
+  "misuse": [
+    "Reading the lines as relations",
+    "Using axes with different units, where distance means nothing"
+  ],
+  "related": [
+    "fields/tessellation/planar-voronoi",
+    "graphs/network/positioned-network",
+    "fields/tessellation/group-convex-hull"
+  ],
+  "caption": "{point} has {number} neighbours, more than any other.",
+  "example": "Weather stations and their natural neighbours."
+}

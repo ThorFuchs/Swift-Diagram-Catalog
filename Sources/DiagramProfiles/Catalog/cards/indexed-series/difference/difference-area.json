@@ -1,0 +1,40 @@
+{
+  "type": "indexed-series/difference/difference-area",
+  "answers": [
+    "When is one series above the other, and by how much?",
+    "When does it change over?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare more than two series",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Show uncertainty around a line",
+      "instead": "indexed-series/difference/line-with-band"
+    },
+    {
+      "need": "Show the difference alone",
+      "instead": "indexed-series/area/zero-baseline-area"
+    }
+  ],
+  "reading": "Two lines share one scale. The area between them changes colour where they cross. Its vertical height is the difference.",
+  "emphasizes": [
+    "Surplus and deficit",
+    "Crossing points"
+  ],
+  "hides": [
+    "Exact differences on steep stretches, where the area looks thin"
+  ],
+  "misuse": [
+    "Comparing series in different units",
+    "Measuring the gap at a right angle to the line instead of upright"
+  ],
+  "related": [
+    "indexed-series/line/series-with-reference",
+    "indexed-series/difference/line-with-band",
+    "indexed-series/area/overlapping-area-series"
+  ],
+  "caption": "{series A} exceeds {series B} from {period} on.",
+  "example": "Exports and imports, with the trade balance as area."
+}

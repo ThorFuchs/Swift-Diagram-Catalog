@@ -1,0 +1,44 @@
+{
+  "type": "graphs/network/force-network",
+  "answers": [
+    "Which parts hang closely together?",
+    "Who joins otherwise separate groups?"
+  ],
+  "notFor": [
+    {
+      "need": "Show positions with a meaning",
+      "instead": "graphs/network/positioned-network"
+    },
+    {
+      "need": "Show a dense network",
+      "instead": "graphs/network/weighted-adjacency-matrix"
+    },
+    {
+      "need": "Show a hierarchy",
+      "instead": "trees/tree/tidy-tree"
+    }
+  ],
+  "reading": "Connected nodes pull each other close, all others push apart. Position and direction on the page mean nothing, only links do.",
+  "emphasizes": [
+    "Clusters",
+    "Bridges",
+    "Isolated nodes"
+  ],
+  "hides": [
+    "Exact links in dense parts",
+    "Direction"
+  ],
+  "misuse": [
+    "Reading distances as measurements",
+    "Reading the centre as important",
+    "Showing thousands of links as a hairball"
+  ],
+  "related": [
+    "graphs/network/clustered-network",
+    "graphs/network/circular-network",
+    "graphs/network/weighted-adjacency-matrix",
+    "graphs/network/styled-network"
+  ],
+  "caption": "{node} joins two groups that otherwise have no link.",
+  "example": "Characters of a novel who appear together."
+}

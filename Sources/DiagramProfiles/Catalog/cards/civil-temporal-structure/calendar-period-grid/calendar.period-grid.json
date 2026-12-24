@@ -1,0 +1,39 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.period-grid",
+  "answers": [
+    "Which months or quarters are marked?"
+  ],
+  "notFor": [
+    {
+      "need": "Show days",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year"
+    },
+    {
+      "need": "Show text per period",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.period-panels"
+    },
+    {
+      "need": "Show periods in one line",
+      "instead": "civil-temporal-structure/calendar-period-strip/calendar.period-strip"
+    }
+  ],
+  "reading": "Every cell is one period of the same kind, such as a month. Nothing is said about days within it.",
+  "emphasizes": [
+    "Overview of many periods"
+  ],
+  "hides": [
+    "Which days are meant",
+    "That periods differ in length"
+  ],
+  "misuse": [
+    "Mixing months and quarters in one grid",
+    "Marking a month because of one day without saying so"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.period-panels",
+    "civil-temporal-structure/calendar-period-strip/calendar.period-strip",
+    "civil-temporal-structure/calendar-period-grid/calendar.multi-year"
+  ],
+  "caption": "{number} of {total} {periods} are {state}.",
+  "example": "Harvest months of fruit and vegetables."
+}

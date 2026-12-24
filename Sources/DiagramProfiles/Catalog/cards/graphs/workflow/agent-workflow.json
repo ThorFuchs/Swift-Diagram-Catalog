@@ -1,0 +1,42 @@
+{
+  "type": "graphs/workflow/agent-workflow",
+  "answers": [
+    "What does the agent decide by itself, and where does a person step in?",
+    "Which tools does it use?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a fixed sequence",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Show the messages of one run",
+      "instead": "role-structured/sequence/sequence-interaction"
+    },
+    {
+      "need": "Show how long steps took",
+      "instead": "indexed-series/timeline/interval-timeline"
+    }
+  ],
+  "reading": "Boxes are steps, tools have a shape of their own. A loop back means that the agent tries again until a condition is met.",
+  "emphasizes": [
+    "Decisions",
+    "Tools",
+    "Approval by people"
+  ],
+  "hides": [
+    "What happened in one run",
+    "Costs and errors"
+  ],
+  "misuse": [
+    "Leaving out when a loop ends",
+    "Drawing a decision of the model like a fixed rule"
+  ],
+  "related": [
+    "graphs/workflow/control-flow",
+    "role-structured/sequence/sequence-interaction",
+    "graphs/workflow/swimlane-process"
+  ],
+  "caption": "The agent uses {tool} until {condition}, then {person} approves.",
+  "example": "An assistant that answers support requests."
+}

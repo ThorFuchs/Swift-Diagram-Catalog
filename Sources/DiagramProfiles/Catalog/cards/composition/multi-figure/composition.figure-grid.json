@@ -1,0 +1,39 @@
+{
+  "type": "composition/multi-figure/composition.figure-grid",
+  "answers": [
+    "Which pictures or diagrams are there on the subject?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the same diagram for groups",
+      "instead": "composition/multi-figure/composition.small-multiples"
+    },
+    {
+      "need": "Join panels to one statement",
+      "instead": "composition/multi-figure/composition.multi-panel-figure"
+    },
+    {
+      "need": "Show one picture",
+      "instead": "composition/media/composition.figure-card"
+    }
+  ],
+  "reading": "Every field is a picture of its own with its own caption. Scales can differ.",
+  "emphasizes": [
+    "Overview",
+    "Variety"
+  ],
+  "hides": [
+    "Comparable sizes"
+  ],
+  "misuse": [
+    "Suggesting that the scales are equal",
+    "Pictures too small to recognize"
+  ],
+  "related": [
+    "composition/multi-figure/composition.small-multiples",
+    "composition/multi-figure/composition.multi-panel-figure",
+    "composition/collection/composition.card-collection"
+  ],
+  "caption": "{number} {pictures} of {subject}.",
+  "example": "Designs handed in for a competition."
+}

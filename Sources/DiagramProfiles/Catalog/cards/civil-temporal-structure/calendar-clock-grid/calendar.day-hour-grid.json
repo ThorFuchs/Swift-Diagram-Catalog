@@ -1,0 +1,39 @@
+{
+  "type": "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid",
+  "answers": [
+    "What belongs to which hour of the day?"
+  ],
+  "notFor": [
+    {
+      "need": "Show true start and end",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.day-agenda"
+    },
+    {
+      "need": "Show several days",
+      "instead": "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix"
+    },
+    {
+      "need": "Show the day as a circle",
+      "instead": "civil-temporal-structure/clock-cycle/clock.day-cycle"
+    }
+  ],
+  "reading": "Every cell is one hour by the clock. What stands in it belongs to that hour, not to an exact minute.",
+  "emphasizes": [
+    "Free and filled hours"
+  ],
+  "hides": [
+    "Exact times",
+    "Durations across several hours"
+  ],
+  "misuse": [
+    "Letting it pass for a true time axis",
+    "Leaving out the missing or repeated hour when clocks change"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix",
+    "civil-temporal-structure/calendar-schedule/calendar.day-agenda",
+    "civil-temporal-structure/clock-cycle/clock.day-cycle"
+  ],
+  "caption": "The hours from {hour} to {hour} are free.",
+  "example": "A daily plan to fill in."
+}

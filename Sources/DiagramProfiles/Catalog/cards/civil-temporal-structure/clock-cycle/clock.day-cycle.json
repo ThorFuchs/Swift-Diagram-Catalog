@@ -1,0 +1,42 @@
+{
+  "type": "civil-temporal-structure/clock-cycle/clock.day-cycle",
+  "answers": [
+    "Which part of the day does what take?",
+    "What happens around midnight?"
+  ],
+  "notFor": [
+    {
+      "need": "Show exact times",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.day-agenda"
+    },
+    {
+      "need": "Show only the time",
+      "instead": "civil-temporal-structure/clock-face/clock.analog"
+    },
+    {
+      "need": "Compare amounts per hour",
+      "instead": "indexed-series/bar/radial-seasonal-bars"
+    }
+  ],
+  "reading": "The circle is 24 hours, not twelve. The legend says where midnight lies. An arc lasts from its start to its end.",
+  "emphasizes": [
+    "Things that run past midnight",
+    "Shares of the day"
+  ],
+  "hides": [
+    "Exact minutes",
+    "Differences between days"
+  ],
+  "misuse": [
+    "Letting it pass for a normal clock",
+    "Leaving out where midnight lies"
+  ],
+  "related": [
+    "civil-temporal-structure/clock-face/clock.analog",
+    "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid",
+    "civil-temporal-structure/calendar-schedule/calendar.day-agenda",
+    "civil-temporal-structure/calendar-wheel/calendar.radial-week"
+  ],
+  "caption": "{activity} lasts from {time} to {time}, {share} of the day.",
+  "example": "Sleep, work and leisure in a day."
+}

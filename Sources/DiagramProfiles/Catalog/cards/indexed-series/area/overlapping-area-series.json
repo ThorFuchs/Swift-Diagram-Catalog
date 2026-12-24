@@ -1,0 +1,40 @@
+{
+  "type": "indexed-series/area/overlapping-area-series",
+  "answers": [
+    "How do two or three amounts develop compared with each other?",
+    "When does one exceed the other?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare more than about three series",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Show what they add up to",
+      "instead": "indexed-series/area/stacked-absolute-area"
+    },
+    {
+      "need": "Show the gap between two series",
+      "instead": "indexed-series/difference/difference-area"
+    }
+  ],
+  "reading": "All areas start at zero and lie on top of each other, half transparent. They don't add up.",
+  "emphasizes": [
+    "Size of each series",
+    "Where one stands above the other"
+  ],
+  "hides": [
+    "The series behind, where areas mix"
+  ],
+  "misuse": [
+    "Letting it pass for a stack",
+    "Using colours whose mixture looks like a further series"
+  ],
+  "related": [
+    "indexed-series/area/stacked-absolute-area",
+    "indexed-series/line/numeric-multiseries-line",
+    "indexed-series/difference/difference-area"
+  ],
+  "caption": "{series A} stays above {series B} until {period}.",
+  "example": "Imports and exports of one country."
+}

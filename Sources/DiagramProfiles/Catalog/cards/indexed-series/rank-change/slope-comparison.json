@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/rank-change/slope-comparison",
+  "answers": [
+    "What changed between two points in time?",
+    "Who moved against the trend?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the course in between",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Emphasize the size of the change",
+      "instead": "keyed-measures/dot/category-change-arrow"
+    },
+    {
+      "need": "Show ranks only",
+      "instead": "indexed-series/rank-change/rank-bump-series"
+    }
+  ],
+  "reading": "Each line joins the value before with the value after. Steep means much change, a crossing means that two changed places.",
+  "emphasizes": [
+    "Direction and crossing",
+    "Exceptions"
+  ],
+  "hides": [
+    "Everything in between"
+  ],
+  "misuse": [
+    "Choosing two points in time that suit the message",
+    "Comparing seasons, such as summer with winter"
+  ],
+  "related": [
+    "keyed-measures/dot/category-change-arrow",
+    "indexed-series/rank-change/rank-bump-series",
+    "indexed-series/index/relative-index-line",
+    "keyed-measures/dot/category-range-comparison"
+  ],
+  "caption": "Between {period} and {period}, only {entity} falls.",
+  "example": "Share of women in parliaments, 1990 and 2020."
+}

@@ -1,0 +1,38 @@
+{
+  "type": "sample-populations/density/image-beeswarm",
+  "answers": [
+    "Where does each known case lie?",
+    "Who or what are the extremes?"
+  ],
+  "notFor": [
+    {
+      "need": "Show cases that nobody recognizes",
+      "instead": "sample-populations/density/beeswarm"
+    },
+    {
+      "need": "Compare values exactly",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "Every picture is one case, and its centre marks the value on the axis. The sideways position only avoids overlap.",
+  "emphasizes": [
+    "Who is who",
+    "Extremes"
+  ],
+  "hides": [
+    "Exact values under large pictures",
+    "Dense areas, where pictures push each other far away"
+  ],
+  "misuse": [
+    "Reading the sideways position as a value",
+    "Using pictures too small to recognize",
+    "Showing people's faces where their consent is missing"
+  ],
+  "related": [
+    "sample-populations/density/beeswarm",
+    "multivariate-observations/scatter/image-scatter",
+    "sample-populations/dot/ordinal-strip-plot"
+  ],
+  "caption": "{case} is at the top with {value}.",
+  "example": "Heads of government by age."
+}

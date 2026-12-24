@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/index/relative-index-line",
+  "answers": [
+    "Which series grew most since the start, whatever its size?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare actual amounts",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Show one series",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Compare a start and an end",
+      "instead": "indexed-series/rank-change/slope-comparison"
+    }
+  ],
+  "reading": "All series start at the same value, 1 or 100. Half as much again as at the start is then 1.5 or 150.",
+  "emphasizes": [
+    "Relative growth",
+    "When paths part"
+  ],
+  "hides": [
+    "Actual size",
+    "That growth from almost nothing looks dramatic"
+  ],
+  "misuse": [
+    "Choosing an unusual starting period, which bends all lines",
+    "Calling a higher index a higher amount",
+    "Reading the distance of two lines as a difference in amounts"
+  ],
+  "related": [
+    "indexed-series/line/numeric-multiseries-line",
+    "indexed-series/rank-change/slope-comparison",
+    "indexed-series/line/faceted-series"
+  ],
+  "caption": "Since {base period}, {series} has grown by {change}, {series} by only {change}.",
+  "example": "Prices for rent, food and energy, 2015 = 100."
+}

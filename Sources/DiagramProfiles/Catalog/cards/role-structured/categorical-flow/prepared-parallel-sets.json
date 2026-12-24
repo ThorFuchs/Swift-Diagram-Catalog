@@ -1,0 +1,42 @@
+{
+  "type": "role-structured/categorical-flow/prepared-parallel-sets",
+  "answers": [
+    "How do categories of several characteristics combine?",
+    "Which combination is common?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a flow through a process",
+      "instead": "graphs/flow-network/prepared-sankey"
+    },
+    {
+      "need": "Show measured values per case",
+      "instead": "multivariate-observations/parallel-coordinates/parallel-coordinate-profile"
+    },
+    {
+      "need": "Compare one characteristic by another",
+      "instead": "keyed-measures/bar/horizontal-stacked-proportion"
+    }
+  ],
+  "reading": "Every column is one characteristic, divided into its categories. A ribbon is the group of cases that share the categories it joins, its width their number.",
+  "emphasizes": [
+    "Frequent combinations",
+    "What a group is made of"
+  ],
+  "hides": [
+    "Rare combinations",
+    "Exact numbers"
+  ],
+  "misuse": [
+    "Reading the order of columns as time",
+    "Showing more than about four characteristics"
+  ],
+  "related": [
+    "graphs/flow-network/prepared-sankey",
+    "keyed-measures/marimekko/marimekko",
+    "multivariate-observations/parallel-coordinates/parallel-coordinate-profile",
+    "role-structured/set-intersections/upset-intersections"
+  ],
+  "caption": "Most {category} are also {category}.",
+  "example": "Passengers of the Titanic by class, sex and survival."
+}

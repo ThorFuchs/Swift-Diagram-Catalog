@@ -1,0 +1,39 @@
+{
+  "type": "multivariate-observations/scatter/polar-position-scatter",
+  "answers": [
+    "At which direction and distance does each observation lie?"
+  ],
+  "notFor": [
+    {
+      "need": "Show two measures without a direction",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Count observations per direction",
+      "instead": "sample-populations/directional/directional-frequency-rose"
+    },
+    {
+      "need": "Show places on earth",
+      "instead": "geography/map/geographic-point-map"
+    }
+  ],
+  "reading": "The angle is the direction, the distance from the centre the second measure. The legend says where zero degrees lies and which way it turns.",
+  "emphasizes": [
+    "Direction together with distance",
+    "Clusters in a sector"
+  ],
+  "hides": [
+    "Observations near the centre, which crowd"
+  ],
+  "misuse": [
+    "Mapping a measure without a cycle to the angle",
+    "Not saying where the angle starts"
+  ],
+  "related": [
+    "indexed-series/directional/directional-line-profile",
+    "sample-populations/directional/directional-frequency-rose",
+    "multivariate-observations/scatter/xy-scatter"
+  ],
+  "caption": "Most {observations} lie towards {direction}, within {distance}.",
+  "example": "Positions of stars by azimuth and distance from the zenith."
+}

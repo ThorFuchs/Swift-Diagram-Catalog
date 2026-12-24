@@ -1,0 +1,39 @@
+{
+  "type": "composition/editorial/composition.executive-summary",
+  "answers": [
+    "What is the result, and what follows from it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show figures without a conclusion",
+      "instead": "composition/collection/composition.metric-strip"
+    },
+    {
+      "need": "Explore data",
+      "instead": "composition/multi-figure/composition.dashboard-board"
+    },
+    {
+      "need": "Show only facts",
+      "instead": "composition/editorial/composition.fact-board"
+    }
+  ],
+  "reading": "Read the title first: it says the result. The figures support it, and the last lines say what to do.",
+  "emphasizes": [
+    "Result and consequence"
+  ],
+  "hides": [
+    "Uncertainty and objections, unless written down"
+  ],
+  "misuse": [
+    "A title without a statement",
+    "Figures that don't support the conclusion",
+    "Leaving out what speaks against it"
+  ],
+  "related": [
+    "composition/collection/composition.metric-strip",
+    "composition/editorial/composition.fact-board",
+    "composition/multi-figure/composition.dashboard-board"
+  ],
+  "caption": "{result}; therefore {recommendation}.",
+  "example": "Quarter in one page for the board."
+}

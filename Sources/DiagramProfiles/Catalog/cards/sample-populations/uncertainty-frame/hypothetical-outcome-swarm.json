@@ -1,0 +1,41 @@
+{
+  "type": "sample-populations/uncertainty-frame/hypothetical-outcome-swarm",
+  "answers": [
+    "What else could have happened?",
+    "How often does one side come out ahead?"
+  ],
+  "notFor": [
+    {
+      "need": "Show observed values",
+      "instead": "sample-populations/density/beeswarm"
+    },
+    {
+      "need": "Give the interval in one glance",
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
+    },
+    {
+      "need": "Show a forecast over time",
+      "instead": "indexed-series/difference/forecast-interval-bands"
+    }
+  ],
+  "reading": "Every dot is one possible outcome drawn from the model, not an observation. Many dots mean a likely range.",
+  "emphasizes": [
+    "That the result is uncertain",
+    "Likely and rare outcomes"
+  ],
+  "hides": [
+    "Exact probabilities",
+    "The assumptions of the model"
+  ],
+  "misuse": [
+    "Letting drawn outcomes pass for data",
+    "Drawing so few that chance shapes the picture"
+  ],
+  "related": [
+    "sample-populations/density/beeswarm",
+    "sample-populations/estimate-interval/point-interval-estimate",
+    "indexed-series/difference/forecast-interval-bands"
+  ],
+  "caption": "In {number} of {total} simulated outcomes, {outcome}.",
+  "example": "Simulated results of an election."
+}

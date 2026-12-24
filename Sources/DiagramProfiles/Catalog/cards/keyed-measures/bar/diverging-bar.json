@@ -1,0 +1,43 @@
+{
+  "type": "keyed-measures/bar/diverging-bar",
+  "answers": [
+    "Which categories lie above and which below the reference?",
+    "How far is each from it?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare plain amounts without a reference",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show several signed parts per category",
+      "instead": "keyed-measures/bar/diverging-stacked-bar"
+    },
+    {
+      "need": "Show how contributions add up to a total",
+      "instead": "indexed-series/waterfall/waterfall-contributions"
+    }
+  ],
+  "reading": "The line in the middle is zero, the reference. Bars to one side are above it, bars to the other below. Length is the distance.",
+  "emphasizes": [
+    "The direction of each departure",
+    "The largest departures on either side"
+  ],
+  "hides": [
+    "The levels behind the differences",
+    "How many cases a difference rests on"
+  ],
+  "misuse": [
+    "Putting the centre at a value that means nothing",
+    "Mixing percentages and percentage points",
+    "Using red and green without checking which side is good"
+  ],
+  "related": [
+    "keyed-measures/bar/diverging-stacked-bar",
+    "keyed-measures/bar/horizontal-ranked-bar",
+    "indexed-series/waterfall/waterfall-contributions",
+    "keyed-measures/dot/category-change-arrow"
+  ],
+  "caption": "{category} is furthest above {reference}, {category} furthest below.",
+  "example": "Change in rent per district against the city average."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/journey/user-journey",
+  "answers": [
+    "What does someone experience step by step?",
+    "Where does it go badly?"
+  ],
+  "notFor": [
+    {
+      "need": "Show what systems do",
+      "instead": "role-structured/sequence/sequence-interaction"
+    },
+    {
+      "need": "Show how many drop out",
+      "instead": "indexed-series/funnel/ordered-stage-funnel"
+    },
+    {
+      "need": "Show who does what",
+      "instead": "graphs/workflow/swimlane-process"
+    }
+  ],
+  "reading": "Steps run from left to right, grouped into phases. The height or face at each step is the stated satisfaction.",
+  "emphasizes": [
+    "Low points",
+    "The view of the person"
+  ],
+  "hides": [
+    "How many people feel that way",
+    "What happens behind the scenes"
+  ],
+  "misuse": [
+    "Inventing ratings nobody gave",
+    "Merging very different people into one journey"
+  ],
+  "related": [
+    "graphs/workflow/swimlane-process",
+    "indexed-series/funnel/ordered-stage-funnel",
+    "role-structured/event-model/event-model"
+  ],
+  "caption": "{actor} is least satisfied at {step}.",
+  "example": "A patient's way from first call to treatment."
+}

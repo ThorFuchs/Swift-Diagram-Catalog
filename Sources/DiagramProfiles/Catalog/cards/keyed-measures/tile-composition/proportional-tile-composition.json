@@ -1,0 +1,41 @@
+{
+  "type": "keyed-measures/tile-composition/proportional-tile-composition",
+  "answers": [
+    "Which parts take up most of the whole?",
+    "Which are negligible?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare parts of similar size",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show nested parts",
+      "instead": "trees/hierarchy-layout/prepared-treemap"
+    },
+    {
+      "need": "Show few parts and simple fractions",
+      "instead": "keyed-measures/composition/radial-part-to-whole"
+    }
+  ],
+  "reading": "The whole area is the total, and each tile's area is its part. Position and shape carry no meaning.",
+  "emphasizes": [
+    "A few large parts among many"
+  ],
+  "hides": [
+    "Small differences",
+    "Any order among the parts"
+  ],
+  "misuse": [
+    "Comparing tiles by width alone",
+    "Mixing totals with their own parts"
+  ],
+  "related": [
+    "trees/hierarchy-layout/prepared-treemap",
+    "keyed-measures/marimekko/marimekko",
+    "keyed-measures/unit/waffle-composition",
+    "keyed-measures/bar/horizontal-stacked-composition"
+  ],
+  "caption": "{part} takes up {share} of {whole}.",
+  "example": "Storage on a disk by kind of file."
+}

@@ -1,0 +1,40 @@
+{
+  "type": "geography/geo-vector/geographic-valued-route",
+  "answers": [
+    "How does a value change along the way?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the way only",
+      "instead": "geography/map/geographic-route-line"
+    },
+    {
+      "need": "Read the values",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show moving through time",
+      "instead": "indexed-series/timeline/route-time-diagram"
+    }
+  ],
+  "reading": "The line follows the points in order. Its colour or thickness is the value on that stretch.",
+  "emphasizes": [
+    "Stretches with high or low values"
+  ],
+  "hides": [
+    "Exact values",
+    "Sections that lie on each other"
+  ],
+  "misuse": [
+    "Leaving out the direction",
+    "Colouring stretches without measurements"
+  ],
+  "related": [
+    "geography/map/geographic-route-line",
+    "indexed-series/line/weighted-series-path",
+    "graphs/schematic-route/weighted-schematic-routes",
+    "indexed-series/line/numeric-line"
+  ],
+  "caption": "{measure} is highest between {place} and {place}.",
+  "example": "Speed along a bicycle tour."
+}

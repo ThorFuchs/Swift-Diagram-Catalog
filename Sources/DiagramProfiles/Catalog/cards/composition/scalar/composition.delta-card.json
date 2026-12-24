@@ -1,0 +1,41 @@
+{
+  "type": "composition/scalar/composition.delta-card",
+  "answers": [
+    "How has the value changed since the comparison?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the course in between",
+      "instead": "composition/series/composition.trend-card"
+    },
+    {
+      "need": "Compare two equal things",
+      "instead": "composition/comparison/composition.comparison-card"
+    },
+    {
+      "need": "Compare with a goal",
+      "instead": "composition/comparison/composition.scorecard"
+    }
+  ],
+  "reading": "The large number is the current value, the small one the difference from the stated baseline. The arrow gives the direction, not a judgement.",
+  "emphasizes": [
+    "Current value and change"
+  ],
+  "hides": [
+    "What happened in between",
+    "Usual fluctuation"
+  ],
+  "misuse": [
+    "Leaving out the baseline",
+    "Percent of a tiny baseline",
+    "Colouring every rise green"
+  ],
+  "related": [
+    "composition/scalar/composition.scalar-card",
+    "composition/series/composition.trend-card",
+    "composition/comparison/composition.before-after",
+    "indexed-series/bar/consecutive-period-change"
+  ],
+  "caption": "{label} is at {value}, {change} compared with {baseline}.",
+  "example": "Subscribers this month against last month."
+}

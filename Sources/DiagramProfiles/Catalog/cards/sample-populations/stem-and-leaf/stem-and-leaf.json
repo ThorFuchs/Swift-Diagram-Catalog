@@ -1,0 +1,35 @@
+{
+  "type": "sample-populations/stem-and-leaf/stem-and-leaf",
+  "answers": [
+    "What is the shape, and what are the exact values?"
+  ],
+  "notFor": [
+    {
+      "need": "Show more than about a hundred values",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Address readers who don't know the form",
+      "instead": "sample-populations/dot/ordinal-strip-plot"
+    }
+  ],
+  "reading": "The stem is the first part of a number, every leaf the last digit of one value. Long rows are frequent ranges.",
+  "emphasizes": [
+    "Exact values",
+    "The shape of a small sample"
+  ],
+  "hides": [
+    "Decimals that were cut off"
+  ],
+  "misuse": [
+    "Leaving out the key that explains a row",
+    "Using a typeface whose digits differ in width, which distorts the rows"
+  ],
+  "related": [
+    "sample-populations/histogram/sample-frequency-histogram",
+    "sample-populations/unit/stacked-observation-dots",
+    "indexed-grids/indexed-table/typed-data-table"
+  ],
+  "caption": "Most {values} fall into the {stem} range, the median is {value}.",
+  "example": "Ages of thirty course members."
+}

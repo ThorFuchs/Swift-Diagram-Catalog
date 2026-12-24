@@ -1,0 +1,40 @@
+{
+  "type": "geography/geo-extent/geographic-bounding-boxes",
+  "answers": [
+    "Roughly how far does each place reach?",
+    "Which boxes overlap?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the true outline",
+      "instead": "geography/map/geographic-place-outline"
+    },
+    {
+      "need": "Show regions with values",
+      "instead": "geography/choropleth/region-choropleth"
+    },
+    {
+      "need": "Show position only",
+      "instead": "geography/map/geographic-point-map"
+    }
+  ],
+  "reading": "Every frame reaches from the westernmost to the easternmost and from the southernmost to the northernmost point. Much inside doesn't belong to the place.",
+  "emphasizes": [
+    "Extent",
+    "Overlap of frames"
+  ],
+  "hides": [
+    "True shape and area"
+  ],
+  "misuse": [
+    "Reading a frame as the territory",
+    "Drawing one across the whole map because a place crosses the 180th meridian"
+  ],
+  "related": [
+    "geography/map/geographic-place-outline",
+    "geography/map/geographic-locator-map",
+    "geography/map/geographic-point-map"
+  ],
+  "caption": "The extent of {place} contains that of {place}.",
+  "example": "Coverage of the sheets of a map series."
+}

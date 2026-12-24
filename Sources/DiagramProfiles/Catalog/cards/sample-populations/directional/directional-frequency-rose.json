@@ -1,0 +1,40 @@
+{
+  "type": "sample-populations/directional/directional-frequency-rose",
+  "answers": [
+    "In which directions do the observations point?",
+    "Is there one main direction or two opposite ones?"
+  ],
+  "notFor": [
+    {
+      "need": "Show frequencies already counted, split by component",
+      "instead": "keyed-measures/polar-area/directional-frequency-rose"
+    },
+    {
+      "need": "Show counts along a line",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Show a measured value per direction",
+      "instead": "indexed-series/directional/directional-line-profile"
+    }
+  ],
+  "reading": "The circle is cut into equal sectors. The area of a sector is the number of observations in it, north is at the top.",
+  "emphasizes": [
+    "Main directions"
+  ],
+  "hides": [
+    "Single bearings",
+    "How much the picture depends on the sector width"
+  ],
+  "misuse": [
+    "Mapping counts to the radius, which exaggerates",
+    "Averaging bearings as if 359 and 1 degree were far apart"
+  ],
+  "related": [
+    "keyed-measures/polar-area/directional-frequency-rose",
+    "indexed-series/directional/directional-line-profile",
+    "sample-populations/histogram/sample-frequency-histogram"
+  ],
+  "caption": "Most {observations} point towards {direction}.",
+  "example": "Flight directions of migrating birds."
+}

@@ -1,0 +1,42 @@
+{
+  "type": "multivariate-observations/scatter-matrix/scatterplot-matrix",
+  "answers": [
+    "Which pairs of measures hang together?",
+    "Which pair deserves a closer look?"
+  ],
+  "notFor": [
+    {
+      "need": "Present one relation",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Show only how strong the relations are",
+      "instead": "indexed-grids/tensor-heatmap/correlation-matrix"
+    },
+    {
+      "need": "Compare whole profiles",
+      "instead": "multivariate-observations/parallel-coordinates/parallel-coordinate-profile"
+    }
+  ],
+  "reading": "Row and column name the two measures of a panel. The panels above the diagonal repeat those below with the axes swapped.",
+  "emphasizes": [
+    "All pairs at once",
+    "Outliers that recur"
+  ],
+  "hides": [
+    "Relations of three measures together",
+    "Details, since the panels are small"
+  ],
+  "misuse": [
+    "Showing it to an audience that needs one finding",
+    "Including so many measures that no panel can be read"
+  ],
+  "related": [
+    "indexed-grids/tensor-heatmap/correlation-matrix",
+    "multivariate-observations/scatter/xy-scatter",
+    "multivariate-observations/scatter/faceted-scatter",
+    "multivariate-observations/parallel-coordinates/parallel-coordinate-profile"
+  ],
+  "caption": "Of all pairs, {measure} and {measure} are most closely related.",
+  "example": "Four body measurements of penguins."
+}

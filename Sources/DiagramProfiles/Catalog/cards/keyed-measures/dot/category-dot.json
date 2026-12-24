@@ -1,0 +1,41 @@
+{
+  "type": "keyed-measures/dot/category-dot",
+  "answers": [
+    "How do the categories compare?",
+    "What lies close together, and what stands out?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how many times larger a value is",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show the spread behind each value",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    },
+    {
+      "need": "Show an uncertainty range",
+      "instead": "keyed-measures/dot/point-interval-estimate"
+    }
+  ],
+  "reading": "Only the position along the axis counts. The axis need not start at zero, because a dot has no length.",
+  "emphasizes": [
+    "Small differences between values far from zero",
+    "Order and gaps"
+  ],
+  "hides": [
+    "Ratios between values, if the axis doesn't start at zero"
+  ],
+  "misuse": [
+    "Leaving unsaid that the axis doesn't start at zero",
+    "Connecting unordered categories with a line"
+  ],
+  "related": [
+    "keyed-measures/bar/horizontal-ranked-bar",
+    "keyed-measures/dot/lollipop-comparison",
+    "keyed-measures/dot/category-range-comparison",
+    "keyed-measures/dot/point-interval-estimate"
+  ],
+  "caption": "{category} leads with {value}, just ahead of {category}.",
+  "example": "Life expectancy in twenty countries."
+}

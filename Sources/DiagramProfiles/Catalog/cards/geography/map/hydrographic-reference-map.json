@@ -1,0 +1,41 @@
+{
+  "type": "geography/map/hydrographic-reference-map",
+  "answers": [
+    "Where do rivers run?",
+    "Which lakes and waters are there?"
+  ],
+  "notFor": [
+    {
+      "need": "Show landscape and heights",
+      "instead": "geography/map/physical-reference-map"
+    },
+    {
+      "need": "Show how much water flows",
+      "instead": "geography/geo-vector/geographic-valued-route"
+    },
+    {
+      "need": "Combine many layers",
+      "instead": "geography/map/layered-reference-map"
+    }
+  ],
+  "reading": "Lines are rivers, areas are lakes and seas. Thicker lines are the more important rivers of the source, not the measured amount of water.",
+  "emphasizes": [
+    "Courses and mouths",
+    "Connected waters"
+  ],
+  "hides": [
+    "Direction of flow",
+    "Changes over the year"
+  ],
+  "misuse": [
+    "Reading thickness as amount",
+    "Showing dry rivers like full ones"
+  ],
+  "related": [
+    "geography/map/physical-reference-map",
+    "geography/map/layered-reference-map",
+    "geography/map/geographic-land-outline"
+  ],
+  "caption": "{river} flows into {water} near {place}.",
+  "example": "The Rhine and its tributaries."
+}

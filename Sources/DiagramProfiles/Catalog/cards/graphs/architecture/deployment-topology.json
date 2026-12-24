@@ -1,0 +1,42 @@
+{
+  "type": "graphs/architecture/deployment-topology",
+  "answers": [
+    "Which part runs on which machine?",
+    "What fails together?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the logical parts",
+      "instead": "graphs/component-diagram/component-interface"
+    },
+    {
+      "need": "Show only the network",
+      "instead": "graphs/network/network-topology"
+    },
+    {
+      "need": "Use the C4 levels",
+      "instead": "graphs/architecture/c4-deployment"
+    }
+  ],
+  "reading": "Boxes are nodes: machines or environments. What lies inside runs there. Lines are ways of communication.",
+  "emphasizes": [
+    "Placement",
+    "Single points of failure"
+  ],
+  "hides": [
+    "What the parts do",
+    "Load over time"
+  ],
+  "misuse": [
+    "Letting an outdated placement pass for the current one",
+    "Mixing machines and programs in one kind of box"
+  ],
+  "related": [
+    "graphs/architecture/c4-deployment",
+    "graphs/network/network-topology",
+    "graphs/component-diagram/component-interface",
+    "graphs/architecture/architecture-topology"
+  ],
+  "caption": "{component} and {component} share {node}.",
+  "example": "A shop on two servers and a database."
+}

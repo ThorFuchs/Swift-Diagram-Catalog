@@ -1,0 +1,39 @@
+{
+  "type": "type-design/type-identity/typography.identity.alphabet",
+  "answers": [
+    "What do the letters look like, one after the other?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the face in a sentence",
+      "instead": "type-design/type-identity/typography.identity.pangram"
+    },
+    {
+      "need": "Show special characters",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.glyph-grid"
+    },
+    {
+      "need": "Show figures",
+      "instead": "type-design/type-identity/typography.identity.numerals"
+    }
+  ],
+  "reading": "Capitals and small letters stand in the order of the alphabet, in the same size.",
+  "emphasizes": [
+    "Distinctive letters",
+    "Letters that are easily confused"
+  ],
+  "hides": [
+    "Rhythm in words"
+  ],
+  "misuse": [
+    "Leaving out letters that a language needs",
+    "Adjusting spaces only for the sample"
+  ],
+  "related": [
+    "type-design/type-identity/typography.identity.pangram",
+    "type-design/type-identity/typography.identity.numerals",
+    "type-design/glyph-repertoire/typography.repertoire.glyph-grid"
+  ],
+  "caption": "{face} is easily recognized by its {glyph}.",
+  "example": "Alphabet of Gill Sans."
+}

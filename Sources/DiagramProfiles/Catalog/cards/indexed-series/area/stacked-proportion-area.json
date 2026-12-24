@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/area/stacked-proportion-area",
+  "answers": [
+    "How do the shares shift over time?",
+    "When did one part overtake another?"
+  ],
+  "notFor": [
+    {
+      "need": "Show growth",
+      "instead": "indexed-series/area/stacked-absolute-area"
+    },
+    {
+      "need": "Compare few periods",
+      "instead": "keyed-measures/bar/stacked-proportion-column"
+    },
+    {
+      "need": "Follow one share exactly",
+      "instead": "indexed-series/line/numeric-line"
+    }
+  ],
+  "reading": "The full height is always 100 percent. The thickness of a layer is its share in that period.",
+  "emphasizes": [
+    "Slow shifts",
+    "The parts at the top and bottom"
+  ],
+  "hides": [
+    "Whether the total grew or shrank",
+    "Shares in the middle"
+  ],
+  "misuse": [
+    "Reading a falling share as a falling amount",
+    "Hiding a total that is tiny in some periods"
+  ],
+  "related": [
+    "indexed-series/area/stacked-absolute-area",
+    "keyed-measures/bar/stacked-proportion-column",
+    "indexed-series/area/wiggle-streamgraph"
+  ],
+  "caption": "The share of {part} falls from {share} in {period} to {share} in {period}.",
+  "example": "Employment in farming, industry and services since 1850."
+}

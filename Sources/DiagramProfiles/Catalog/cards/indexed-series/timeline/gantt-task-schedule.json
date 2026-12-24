@@ -1,0 +1,43 @@
+{
+  "type": "indexed-series/timeline/gantt-task-schedule",
+  "answers": [
+    "What happens when?",
+    "What has to be finished before something else can start?"
+  ],
+  "notFor": [
+    {
+      "need": "Show who works when without dependencies",
+      "instead": "indexed-series/timeline/interval-timeline"
+    },
+    {
+      "need": "Show the dependencies only",
+      "instead": "graphs/workflow/process-chain"
+    },
+    {
+      "need": "Show the state of work",
+      "instead": "role-structured/kanban/kanban-workflow"
+    }
+  ],
+  "reading": "Every bar is a task from start to end. An arrow means that the second task waits for the first. A diamond is a date without duration.",
+  "emphasizes": [
+    "Overlaps and waiting",
+    "The end date"
+  ],
+  "hides": [
+    "How much work a task is",
+    "How uncertain the dates are"
+  ],
+  "misuse": [
+    "Showing a plan that nobody updates",
+    "Drawing estimates as firm dates",
+    "Listing two hundred tasks at once"
+  ],
+  "related": [
+    "indexed-series/timeline/interval-timeline",
+    "role-structured/kanban/kanban-workflow",
+    "trees/work-breakdown/work-breakdown",
+    "civil-temporal-structure/calendar-schedule/calendar.multi-day-agenda"
+  ],
+  "caption": "{task} starts only after {task}, which puts the end at {date}.",
+  "example": "Renovation of a flat over eight weeks."
+}

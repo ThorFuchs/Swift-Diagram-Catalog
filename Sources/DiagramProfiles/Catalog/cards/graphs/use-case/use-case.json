@@ -1,0 +1,41 @@
+{
+  "type": "graphs/use-case/use-case",
+  "answers": [
+    "Who can do what with the system?",
+    "What belongs to it, and what doesn't?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how a task proceeds",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Show the systems around it",
+      "instead": "graphs/architecture/c4-system-context"
+    },
+    {
+      "need": "Show a person's experience",
+      "instead": "role-structured/journey/user-journey"
+    }
+  ],
+  "reading": "Figures are roles, not persons. Ellipses are goals they reach with the system, the frame is its limit.",
+  "emphasizes": [
+    "Scope",
+    "Roles"
+  ],
+  "hides": [
+    "Order and details of a goal",
+    "Priorities"
+  ],
+  "misuse": [
+    "Drawing single clicks as goals",
+    "Dividing goals with \"include\" until a flow chart remains"
+  ],
+  "related": [
+    "graphs/architecture/c4-system-context",
+    "graphs/workflow/control-flow",
+    "role-structured/journey/user-journey"
+  ],
+  "caption": "Only {actor} can {goal}.",
+  "example": "What readers and staff do in a library system."
+}

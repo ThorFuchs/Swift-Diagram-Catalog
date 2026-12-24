@@ -1,0 +1,39 @@
+{
+  "type": "graphs/workflow/process-chain",
+  "answers": [
+    "Which steps lead to the result, and in which order?"
+  ],
+  "notFor": [
+    {
+      "need": "Show decisions",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Show who does what",
+      "instead": "graphs/workflow/swimlane-process"
+    },
+    {
+      "need": "Show amounts lost on the way",
+      "instead": "indexed-series/funnel/ordered-stage-funnel"
+    }
+  ],
+  "reading": "Steps stand in order, and each arrow leads to the next. Size and distance mean nothing.",
+  "emphasizes": [
+    "Order"
+  ],
+  "hides": [
+    "Exceptions and loops",
+    "Duration"
+  ],
+  "misuse": [
+    "Forcing a branching process into a line",
+    "Mixing steps with results"
+  ],
+  "related": [
+    "graphs/workflow/control-flow",
+    "graphs/workflow/swimlane-process",
+    "indexed-series/timeline/gantt-task-schedule"
+  ],
+  "caption": "{result} takes {number} steps, from {step} to {step}.",
+  "example": "From bean to cup."
+}

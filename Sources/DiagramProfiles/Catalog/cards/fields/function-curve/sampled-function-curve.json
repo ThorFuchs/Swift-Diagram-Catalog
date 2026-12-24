@@ -1,0 +1,38 @@
+{
+  "type": "fields/function-curve/sampled-function-curve",
+  "answers": [
+    "What does the function do?",
+    "Where are zeros, peaks and jumps?"
+  ],
+  "notFor": [
+    {
+      "need": "Show measured values",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show a function of two variables",
+      "instead": "fields/contour/sampled-contours"
+    }
+  ],
+  "reading": "The curve gives the result for every input in the shown range. A break in it is a place where the function isn't defined or jumps.",
+  "emphasizes": [
+    "Shape",
+    "Zeros, extremes and limits"
+  ],
+  "hides": [
+    "What happens outside the range",
+    "Fine oscillation between samples"
+  ],
+  "misuse": [
+    "Joining both sides of a pole",
+    "Sampling so coarsely that a peak vanishes",
+    "Letting it pass for data"
+  ],
+  "related": [
+    "indexed-series/line/numeric-line",
+    "fields/contour/sampled-contours",
+    "sample-populations/model-diagnostic/empirical-theoretical-density"
+  ],
+  "caption": "{function} has its maximum at {x} and approaches {value} for large {x}.",
+  "example": "Damped oscillation over ten seconds."
+}

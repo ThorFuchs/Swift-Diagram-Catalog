@@ -1,0 +1,43 @@
+{
+  "type": "multivariate-observations/regression/regression-interval-scatter",
+  "answers": [
+    "How does one measure change with another?",
+    "How certain is the trend?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the raw relation",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Compare trends between groups",
+      "instead": "multivariate-observations/regression/stratified-regression"
+    },
+    {
+      "need": "Show a development over time",
+      "instead": "sample-populations/estimate-interval/mean-error-band"
+    }
+  ],
+  "reading": "Points are cases, the line is the fitted trend. The band is the uncertainty of the line, so many points lie outside it.",
+  "emphasizes": [
+    "Direction and strength of the trend",
+    "Where the trend is uncertain"
+  ],
+  "hides": [
+    "Whether a straight line fits at all",
+    "Other causes"
+  ],
+  "misuse": [
+    "Extending the line beyond the data",
+    "Reading the band as the range of single cases",
+    "Reading the trend as a cause"
+  ],
+  "related": [
+    "multivariate-observations/scatter/xy-scatter",
+    "multivariate-observations/regression/stratified-regression",
+    "sample-populations/distribution-association/regression-with-marginals",
+    "indexed-series/line/residual-over-time"
+  ],
+  "caption": "Each additional {unit of x} goes with {change} more {y}.",
+  "example": "Study time and exam score."
+}

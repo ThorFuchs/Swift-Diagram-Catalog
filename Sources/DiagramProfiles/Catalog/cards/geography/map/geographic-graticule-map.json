@@ -1,0 +1,36 @@
+{
+  "type": "geography/map/geographic-graticule-map",
+  "answers": [
+    "How do the lines of longitude and latitude run?",
+    "What does the projection do to them?"
+  ],
+  "notFor": [
+    {
+      "need": "Show land",
+      "instead": "geography/map/geographic-land-outline"
+    },
+    {
+      "need": "Locate a place",
+      "instead": "geography/map/geographic-locator-map"
+    }
+  ],
+  "reading": "Lines from pole to pole are longitude, those across are latitude, at the stated step. Where the mesh stretches, the map distorts.",
+  "emphasizes": [
+    "Coordinates",
+    "Distortion"
+  ],
+  "hides": [
+    "Everything on the ground"
+  ],
+  "misuse": [
+    "Leaving out the numbers",
+    "Drawing the grid so strongly that it covers the content"
+  ],
+  "related": [
+    "geography/map/geographic-land-outline",
+    "geography/map/geographic-centered-distance-map",
+    "geography/map/layered-reference-map"
+  ],
+  "caption": "In this projection, areas grow towards {place}.",
+  "example": "The grid of the earth in steps of 15 degrees."
+}

@@ -1,0 +1,40 @@
+{
+  "type": "composition/record/composition.fact-sheet",
+  "answers": [
+    "What is there to know about it, by topic?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a few facts",
+      "instead": "composition/record/composition.key-value-card"
+    },
+    {
+      "need": "Introduce a person or company",
+      "instead": "composition/editorial/composition.profile-sheet"
+    },
+    {
+      "need": "Back facts with a diagram",
+      "instead": "composition/editorial/composition.fact-board"
+    }
+  ],
+  "reading": "Headings divide the facts into groups. Within a group, names are on the left and values on the right.",
+  "emphasizes": [
+    "Order by topic",
+    "Looking things up"
+  ],
+  "hides": [
+    "What matters most",
+    "Course over time"
+  ],
+  "misuse": [
+    "Groups with a single fact",
+    "Facts without date or source"
+  ],
+  "related": [
+    "composition/record/composition.key-value-card",
+    "composition/editorial/composition.fact-board",
+    "composition/editorial/composition.profile-sheet"
+  ],
+  "caption": "{name} at a glance: {fact}, {fact}.",
+  "example": "Fact sheet of a country."
+}

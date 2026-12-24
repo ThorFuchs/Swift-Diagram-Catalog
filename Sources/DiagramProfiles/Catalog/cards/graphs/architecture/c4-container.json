@@ -1,0 +1,43 @@
+{
+  "type": "graphs/architecture/c4-container",
+  "answers": [
+    "Which applications and stores make up the system?",
+    "How do they talk to each other?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the system from outside",
+      "instead": "graphs/architecture/c4-system-context"
+    },
+    {
+      "need": "Show where it runs",
+      "instead": "graphs/architecture/c4-deployment"
+    },
+    {
+      "need": "Show the inside of one application",
+      "instead": "graphs/component-diagram/typed-component-network"
+    }
+  ],
+  "reading": "The frame is the system. A container is something that runs or stores data, not a container image. Arrows carry purpose and technology.",
+  "emphasizes": [
+    "Responsibilities",
+    "Technology",
+    "Interfaces"
+  ],
+  "hides": [
+    "Number of running copies",
+    "Inner structure"
+  ],
+  "misuse": [
+    "Drawing code modules as containers",
+    "Arrows labelled only \"uses\""
+  ],
+  "related": [
+    "graphs/architecture/c4-system-context",
+    "graphs/architecture/c4-deployment",
+    "graphs/component-diagram/typed-component-network",
+    "graphs/architecture/architecture-topology"
+  ],
+  "caption": "{container} is the only one that writes to {store}.",
+  "example": "App, server and database of a booking system."
+}

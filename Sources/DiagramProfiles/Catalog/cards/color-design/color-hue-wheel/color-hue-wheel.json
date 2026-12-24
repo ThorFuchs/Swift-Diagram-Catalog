@@ -1,0 +1,39 @@
+{
+  "type": "color-design/color-hue-wheel/color-hue-wheel",
+  "answers": [
+    "How do the hues of a palette relate?",
+    "Are they neighbours or opposites?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the order in a line",
+      "instead": "color-design/color-hue-wheel/color-hue-spectrum"
+    },
+    {
+      "need": "Check legibility",
+      "instead": "color-design/color-pair-review/color-contrast-matrix"
+    },
+    {
+      "need": "Show the colours in use",
+      "instead": "color-design/color-role-system/color-role-board"
+    }
+  ],
+  "reading": "The angle is the hue. The distance from the centre is a second property, such as saturation, if the caption says so.",
+  "emphasizes": [
+    "Opposite and neighbouring hues",
+    "Gaps in a palette"
+  ],
+  "hides": [
+    "Lightness, which matters most for legibility"
+  ],
+  "misuse": [
+    "Taking a harmonic angle as proof of a good palette",
+    "Leaving out the colour model"
+  ],
+  "related": [
+    "color-design/color-hue-wheel/color-hue-spectrum",
+    "color-design/palette/color-palette"
+  ],
+  "caption": "{colour} and {colour} are almost opposite, {angle} degrees apart.",
+  "example": "The hues of a brand palette."
+}

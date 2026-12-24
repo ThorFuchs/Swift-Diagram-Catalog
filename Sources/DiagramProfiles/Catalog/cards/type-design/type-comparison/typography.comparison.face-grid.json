@@ -1,0 +1,36 @@
+{
+  "type": "type-design/type-comparison/typography.comparison.face-grid",
+  "answers": [
+    "Which weights and styles does the family have?",
+    "Do they differ enough?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare families",
+      "instead": "type-design/type-comparison/typography.comparison.family-grid"
+    },
+    {
+      "need": "Show steps of a variable face",
+      "instead": "type-design/font-variation/typography.variation.named-instances"
+    }
+  ],
+  "reading": "Each cell is one cut with its name. The weights usually rise from light to bold, italics stand beside them.",
+  "emphasizes": [
+    "Scope of the family",
+    "Steps between weights"
+  ],
+  "hides": [
+    "Which cuts go well together in a layout"
+  ],
+  "misuse": [
+    "Showing slanted letters computed by software as italics",
+    "Leaving out missing cuts"
+  ],
+  "related": [
+    "type-design/type-comparison/typography.comparison.superfamily",
+    "type-design/font-variation/typography.variation.named-instances",
+    "type-design/type-comparison/typography.comparison.family-grid"
+  ],
+  "caption": "{family} has {number} cuts from {weight} to {weight}.",
+  "example": "All cuts of Source Sans."
+}

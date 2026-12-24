@@ -1,0 +1,42 @@
+{
+  "type": "trees/tree/cluster-dendrogram",
+  "answers": [
+    "Which cases resemble each other?",
+    "How many groups are there?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a given hierarchy",
+      "instead": "trees/tree/tidy-tree"
+    },
+    {
+      "need": "Show the cases by two measures",
+      "instead": "multivariate-observations/scatter/grouped-scatter"
+    },
+    {
+      "need": "Show lines of descent with dates",
+      "instead": "graphs/version-history/commit-history"
+    }
+  ],
+  "reading": "Cases are at the ends. The later two branches join, the less alike they are. The height of a join is a distance only if a scale is given. Neighbours at the ends are close only if they join early.",
+  "emphasizes": [
+    "Similar pairs",
+    "Natural groups"
+  ],
+  "hides": [
+    "The method behind it, which changes the result",
+    "Reasons for the similarity"
+  ],
+  "misuse": [
+    "Reading neighbouring ends as similar",
+    "Cutting where the wanted number of groups appears",
+    "Leaving out the measure of distance"
+  ],
+  "related": [
+    "trees/tree/tidy-tree",
+    "indexed-grids/tensor-heatmap/correlation-matrix",
+    "trees/tree/radial-node-tree"
+  ],
+  "caption": "{case} and {case} are most alike, {case} joins last.",
+  "example": "Languages grouped by shared vocabulary."
+}

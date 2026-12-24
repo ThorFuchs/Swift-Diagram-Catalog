@@ -1,0 +1,37 @@
+{
+  "type": "type-design/glyph-repertoire/typography.repertoire.coverage-matrix",
+  "answers": [
+    "Which face suits which languages and scripts?",
+    "Where are gaps?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the missing characters",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.unicode-block"
+    },
+    {
+      "need": "Show how the faces look",
+      "instead": "type-design/type-comparison/typography.comparison.family-grid"
+    }
+  ],
+  "reading": "Rows are faces, columns are scripts or character sets. A cell gives the share of characters that are there.",
+  "emphasizes": [
+    "Gaps",
+    "Faces with broad coverage"
+  ],
+  "hides": [
+    "Quality of the drawing",
+    "Whether marks are placed correctly"
+  ],
+  "misuse": [
+    "Reading 95 percent as good enough, though a missing letter spoils a language",
+    "Leaving out which set was counted"
+  ],
+  "related": [
+    "type-design/glyph-repertoire/typography.repertoire.unicode-block",
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "type-design/glyph-repertoire/typography.repertoire.glyph-grid"
+  ],
+  "caption": "Only {face} covers {script} completely.",
+  "example": "Four text faces for Latin, Greek and Cyrillic."
+}

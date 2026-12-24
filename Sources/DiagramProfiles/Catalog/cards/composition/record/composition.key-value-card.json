@@ -1,0 +1,38 @@
+{
+  "type": "composition/record/composition.key-value-card",
+  "answers": [
+    "What are the facts about this one thing?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare several things",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Show many facts in groups",
+      "instead": "composition/record/composition.fact-sheet"
+    },
+    {
+      "need": "Emphasize one number",
+      "instead": "composition/scalar/composition.scalar-card"
+    }
+  ],
+  "reading": "The name of a property is on the left, its value on the right. A dash is an unknown value, not zero.",
+  "emphasizes": [
+    "Single facts"
+  ],
+  "hides": [
+    "Relations between them"
+  ],
+  "misuse": [
+    "Leaving out unknown values silently",
+    "Mixing units without naming them"
+  ],
+  "related": [
+    "composition/record/composition.fact-sheet",
+    "indexed-grids/indexed-table/typed-data-table",
+    "composition/text/composition.definition-card"
+  ],
+  "caption": "{name}: {key} {value}, {key} {value}.",
+  "example": "Technical data of a camera."
+}

@@ -1,0 +1,42 @@
+{
+  "type": "indexed-series/timeline/interval-timeline",
+  "answers": [
+    "What happened when, and for how long?",
+    "What overlapped?"
+  ],
+  "notFor": [
+    {
+      "need": "Show moments without duration",
+      "instead": "indexed-series/timeline/ordered-event-timeline"
+    },
+    {
+      "need": "Show dependent tasks",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    },
+    {
+      "need": "Show appointments of a day",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.day-agenda"
+    }
+  ],
+  "reading": "Every bar reaches from start to end on a common time axis. Bars above each other at the same place happened together.",
+  "emphasizes": [
+    "Duration",
+    "Overlap",
+    "Gaps"
+  ],
+  "hides": [
+    "Importance",
+    "Uncertain beginnings and ends"
+  ],
+  "misuse": [
+    "Drawing open ends as if they were known",
+    "Using rows whose order nobody understands"
+  ],
+  "related": [
+    "indexed-series/timeline/gantt-task-schedule",
+    "indexed-series/timeline/ordered-event-timeline",
+    "indexed-series/state-timing/state-timing-traces"
+  ],
+  "caption": "{event} and {event} overlap from {date} to {date}.",
+  "example": "Lifetimes of philosophers."
+}

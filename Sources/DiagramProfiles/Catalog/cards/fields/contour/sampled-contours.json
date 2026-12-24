@@ -1,0 +1,43 @@
+{
+  "type": "fields/contour/sampled-contours",
+  "answers": [
+    "Where are values equal?",
+    "Where does the surface rise steeply?"
+  ],
+  "notFor": [
+    {
+      "need": "Show where points are frequent",
+      "instead": "sample-populations/density/bivariate-density-contours"
+    },
+    {
+      "need": "Show classes instead of values",
+      "instead": "fields/field-raster/categorical-field-raster"
+    },
+    {
+      "need": "Show values as colour",
+      "instead": "fields/field-raster/sampled-field-raster"
+    }
+  ],
+  "reading": "Every line joins places of the same value. Lines close together mean a steep rise. Closed rings are peaks or hollows, which the labels tell apart.",
+  "emphasizes": [
+    "Shape of the surface",
+    "Peaks and slopes"
+  ],
+  "hides": [
+    "Values between the lines",
+    "Where measurements were taken"
+  ],
+  "misuse": [
+    "Leaving out the values of the lines",
+    "Using uneven steps without saying so",
+    "Drawing details finer than the measurements"
+  ],
+  "related": [
+    "fields/field-raster/sampled-field-raster",
+    "geography/geo-field/geographic-grid-contours",
+    "sample-populations/density/bivariate-density-contours",
+    "indexed-grids/raster-grid/continuous-grid-heatmap"
+  ],
+  "caption": "{measure} peaks near {x}, {y} and falls most steeply towards {direction}.",
+  "example": "Temperature across a metal plate."
+}

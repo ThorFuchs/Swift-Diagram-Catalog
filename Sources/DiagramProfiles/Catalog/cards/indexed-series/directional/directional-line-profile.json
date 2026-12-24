@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/directional/directional-line-profile",
+  "answers": [
+    "How does a value change with the direction?",
+    "Towards which direction is it strongest?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare measures that are no directions",
+      "instead": "multivariate-observations/radar/radar-profile"
+    },
+    {
+      "need": "Count observations per direction",
+      "instead": "keyed-measures/polar-area/directional-frequency-rose"
+    },
+    {
+      "need": "Show a value over a straight axis",
+      "instead": "indexed-series/line/numeric-line"
+    }
+  ],
+  "reading": "The angle is the direction, the distance from the centre the value. The line closes, because 360 degrees is 0 degrees again. A break is a direction without data.",
+  "emphasizes": [
+    "Strong and weak directions",
+    "Symmetry"
+  ],
+  "hides": [
+    "Exact values",
+    "Differences near the centre"
+  ],
+  "misuse": [
+    "Leaving out where zero lies and which way it turns",
+    "Reading the enclosed area as a quantity"
+  ],
+  "related": [
+    "multivariate-observations/radar/radar-profile",
+    "keyed-measures/polar-area/directional-frequency-rose",
+    "multivariate-observations/scatter/polar-position-scatter"
+  ],
+  "caption": "{measure} is strongest towards {direction}, at {value}.",
+  "example": "Sensitivity of a microphone by angle."
+}

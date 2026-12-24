@@ -1,0 +1,37 @@
+{
+  "type": "indexed-grids/seat-grid/seat-grid",
+  "answers": [
+    "Which seats are free, taken or special?",
+    "Which lie next to each other?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the strength of groups",
+      "instead": "keyed-measures/seat-layout/prepared-semicircular-seat-map"
+    },
+    {
+      "need": "Show counts only",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "Every cell is one seat, rows and numbers as in the room. Gaps are aisles. Colour is the state.",
+  "emphasizes": [
+    "Free seats side by side",
+    "The way to the aisle"
+  ],
+  "hides": [
+    "Distances and sight lines",
+    "Counts"
+  ],
+  "misuse": [
+    "Telling states apart by colour alone",
+    "Leaving out where the stage or front is"
+  ],
+  "related": [
+    "keyed-measures/seat-layout/prepared-semicircular-seat-map",
+    "fields/planar-region/planar-region-map",
+    "keyed-measures/unit/waffle-composition"
+  ],
+  "caption": "In row {row}, {number} seats side by side are free.",
+  "example": "Seating of a theatre performance."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.month-folio",
+  "answers": [
+    "What is on each day of the month, in a few words?"
+  ],
+  "notFor": [
+    {
+      "need": "Show dates only",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"
+    },
+    {
+      "need": "Show long text for one day",
+      "instead": "civil-temporal-structure/calendar-date/calendar.day-folio"
+    },
+    {
+      "need": "Show entries as a list",
+      "instead": "civil-temporal-structure/calendar-period-strip/calendar.month-list"
+    }
+  ],
+  "reading": "Every cell is a day with its number on top and entries below. Rows are weeks.",
+  "emphasizes": [
+    "Entries in their week",
+    "Free days"
+  ],
+  "hides": [
+    "Time of day",
+    "Long texts"
+  ],
+  "misuse": [
+    "Dropping entries that don't fit without a mark",
+    "Making rows so uneven that weeks can't be compared"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.month-grid",
+    "civil-temporal-structure/calendar-period-strip/calendar.month-list",
+    "civil-temporal-structure/calendar-period-grid/calendar.week-grid",
+    "civil-temporal-structure/calendar-date/calendar.day-folio"
+  ],
+  "caption": "{month} has {number} entries, most in the week of {date}.",
+  "example": "Family calendar for May."
+}

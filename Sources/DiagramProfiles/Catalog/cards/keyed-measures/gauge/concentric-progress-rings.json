@@ -1,0 +1,40 @@
+{
+  "type": "keyed-measures/gauge/concentric-progress-rings",
+  "answers": [
+    "How far along is each of a few goals?",
+    "Which goal is closed?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the goals exactly",
+      "instead": "keyed-measures/bullet/target-bullet"
+    },
+    {
+      "need": "Show shares of one whole",
+      "instead": "keyed-measures/composition/radial-part-to-whole"
+    },
+    {
+      "need": "Show more than about four goals",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "Every ring is a goal of its own, and a full circle is reaching it. Compare angles, not lengths: outer rings are longer.",
+  "emphasizes": [
+    "Closed and nearly closed rings"
+  ],
+  "hides": [
+    "Exact values",
+    "Amounts behind the goals"
+  ],
+  "misuse": [
+    "Letting the rings pass for parts of a whole",
+    "Hiding what happens beyond 100 percent"
+  ],
+  "related": [
+    "keyed-measures/gauge/bounded-value-gauge",
+    "keyed-measures/composition/concentric-ring-composition",
+    "composition/scalar/composition.progress-card"
+  ],
+  "caption": "{goal} is complete, {goal} stands at {share}.",
+  "example": "Steps, exercise and standing hours in a day."
+}

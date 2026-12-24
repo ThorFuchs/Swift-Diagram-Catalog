@@ -1,0 +1,42 @@
+{
+  "type": "fields/planar-path/planar-route-paths",
+  "answers": [
+    "Which way did something take across a surface?",
+    "Where do ways cross or gather?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a route on earth",
+      "instead": "geography/map/geographic-route-line"
+    },
+    {
+      "need": "Show a line network without true positions",
+      "instead": "graphs/schematic-route/positioned-routes"
+    },
+    {
+      "need": "Show a state over time",
+      "instead": "indexed-series/connected-scatter/connected-scatter"
+    }
+  ],
+  "reading": "The surface is drawn to scale. Each line is one path in the order it was travelled, with a mark at its start.",
+  "emphasizes": [
+    "Detours",
+    "Places passed often"
+  ],
+  "hides": [
+    "Speed and time",
+    "Order where paths overlap"
+  ],
+  "misuse": [
+    "Smoothing a path so that it runs through walls",
+    "Leaving out the scale"
+  ],
+  "related": [
+    "geography/map/geographic-route-line",
+    "graphs/schematic-route/positioned-routes",
+    "indexed-series/connected-scatter/connected-scatter",
+    "fields/planar-region/planar-region-map"
+  ],
+  "caption": "Most {paths} pass {place} on the way from {start} to {end}.",
+  "example": "Ways of visitors through an exhibition."
+}

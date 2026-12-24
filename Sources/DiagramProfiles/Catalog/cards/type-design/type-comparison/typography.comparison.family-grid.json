@@ -1,0 +1,40 @@
+{
+  "type": "type-design/type-comparison/typography.comparison.family-grid",
+  "answers": [
+    "Which family suits the text best?",
+    "How do they differ?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare cuts of one family",
+      "instead": "type-design/type-comparison/typography.comparison.face-grid"
+    },
+    {
+      "need": "Compare measures",
+      "instead": "type-design/glyph-geometry/typography.geometry.proportions"
+    },
+    {
+      "need": "Compare coverage",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.coverage-matrix"
+    }
+  ],
+  "reading": "Every cell shows the same text at the same nominal size. So a face that looks larger really is.",
+  "emphasizes": [
+    "Character",
+    "Apparent size and width"
+  ],
+  "hides": [
+    "Behaviour in other sizes"
+  ],
+  "misuse": [
+    "Using different texts",
+    "Fitting sizes without saying so"
+  ],
+  "related": [
+    "type-design/type-comparison/typography.comparison.face-grid",
+    "type-design/glyph-geometry/typography.geometry.proportions",
+    "type-design/type-comparison/typography.comparison.waterfall"
+  ],
+  "caption": "At the same size, {family} takes less room than {family}.",
+  "example": "Six faces for a book."
+}

@@ -1,0 +1,43 @@
+{
+  "type": "indexed-series/waterfall/waterfall-contributions",
+  "answers": [
+    "How does the starting value become the final one?",
+    "Which step adds or takes away most?"
+  ],
+  "notFor": [
+    {
+      "need": "Show parts of a total",
+      "instead": "keyed-measures/bar/stacked-absolute-column"
+    },
+    {
+      "need": "Show changes over many periods",
+      "instead": "indexed-series/bar/consecutive-period-change"
+    },
+    {
+      "need": "Show departures from a reference",
+      "instead": "keyed-measures/bar/diverging-bar"
+    }
+  ],
+  "reading": "The first and last columns stand on zero. Those between float: each begins where the one before ended and goes up or down by its contribution.",
+  "emphasizes": [
+    "The largest contributions",
+    "That the sum works out"
+  ],
+  "hides": [
+    "Sizes compared across floating columns",
+    "That another order would look different"
+  ],
+  "misuse": [
+    "Steps that don't add up to the end",
+    "Cutting the axis, which makes the first and last columns meaningless",
+    "Lumping much together as \"other\""
+  ],
+  "related": [
+    "keyed-measures/bar/stacked-absolute-column",
+    "keyed-measures/bar/diverging-bar",
+    "indexed-series/line/cumulative-sum-line",
+    "graphs/flow-network/prepared-sankey"
+  ],
+  "caption": "{start} becomes {end}, mainly because {contribution} takes away {value}.",
+  "example": "From revenue to profit."
+}

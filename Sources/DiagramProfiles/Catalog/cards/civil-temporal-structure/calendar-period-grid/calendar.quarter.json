@@ -1,0 +1,38 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.quarter",
+  "answers": [
+    "How are the days of a quarter spread?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one month",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"
+    },
+    {
+      "need": "Show a year",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year"
+    },
+    {
+      "need": "Show plans in words",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.period-panels"
+    }
+  ],
+  "reading": "Three small months stand side by side. The caption says which count is used if a business year starts elsewhere.",
+  "emphasizes": [
+    "Three months at a glance"
+  ],
+  "hides": [
+    "Entries in words"
+  ],
+  "misuse": [
+    "Leaving out that quarters are counted differently",
+    "Adding week numbers without naming the rule"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.half-year",
+    "civil-temporal-structure/calendar-period-grid/calendar.multi-month",
+    "civil-temporal-structure/calendar-period-grid/calendar.year"
+  ],
+  "caption": "{quarter} has {number} working days.",
+  "example": "Working days and holidays from April to June."
+}

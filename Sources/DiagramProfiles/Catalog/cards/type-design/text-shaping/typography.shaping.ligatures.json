@@ -1,0 +1,36 @@
+{
+  "type": "type-design/text-shaping/typography.shaping.ligatures",
+  "answers": [
+    "Which letters does the face join?",
+    "What changes when they are on?"
+  ],
+  "notFor": [
+    {
+      "need": "Show other features",
+      "instead": "type-design/text-shaping/typography.shaping.feature-proof"
+    },
+    {
+      "need": "Show space between pairs",
+      "instead": "type-design/glyph-geometry/typography.geometry.kerning-pairs"
+    }
+  ],
+  "reading": "Left are the letters by themselves, right the joined form. The text stays the same, only its look changes.",
+  "emphasizes": [
+    "Joined forms",
+    "Collisions that they avoid"
+  ],
+  "hides": [
+    "How often they occur"
+  ],
+  "misuse": [
+    "Joining letters across the parts of a compound word",
+    "Forcing decorative forms into running text"
+  ],
+  "related": [
+    "type-design/text-shaping/typography.shaping.feature-proof",
+    "type-design/glyph-geometry/typography.geometry.kerning-pairs",
+    "type-design/text-shaping/typography.shaping.diacritics"
+  ],
+  "caption": "{face} joins {letters} into one form.",
+  "example": "\"fi\", \"fl\" and \"ffi\" in a book face."
+}

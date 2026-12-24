@@ -1,0 +1,43 @@
+{
+  "type": "graphs/workflow/control-flow",
+  "answers": [
+    "What happens next, and on what does it depend?",
+    "How does it end?"
+  ],
+  "notFor": [
+    {
+      "need": "Show who does what",
+      "instead": "graphs/workflow/swimlane-process"
+    },
+    {
+      "need": "Show states",
+      "instead": "graphs/state-machine/state-transition"
+    },
+    {
+      "need": "Show a straight chain",
+      "instead": "graphs/workflow/process-chain"
+    }
+  ],
+  "reading": "Boxes are steps, diamonds are questions with one labelled exit per answer. Follow the arrows from start to end.",
+  "emphasizes": [
+    "Decisions",
+    "Loops",
+    "Ends"
+  ],
+  "hides": [
+    "Duration",
+    "Responsibility"
+  ],
+  "misuse": [
+    "Exits without a label",
+    "Lines that cross and cover the main path",
+    "Decisions without a way for \"no\""
+  ],
+  "related": [
+    "graphs/workflow/process-chain",
+    "graphs/workflow/swimlane-process",
+    "graphs/state-machine/state-transition"
+  ],
+  "caption": "If {condition}, {step} follows; otherwise it ends with {end}.",
+  "example": "What to do when a lamp doesn't light."
+}

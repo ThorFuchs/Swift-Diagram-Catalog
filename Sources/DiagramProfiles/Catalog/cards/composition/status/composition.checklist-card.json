@@ -1,0 +1,39 @@
+{
+  "type": "composition/status/composition.checklist-card",
+  "answers": [
+    "What is done, and what is left?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how far along it is in numbers",
+      "instead": "composition/scalar/composition.progress-card"
+    },
+    {
+      "need": "Show work by state",
+      "instead": "role-structured/kanban/kanban-workflow"
+    },
+    {
+      "need": "Show dependencies",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    }
+  ],
+  "reading": "Every row is one item with its state. Skipped is different from open.",
+  "emphasizes": [
+    "Open items"
+  ],
+  "hides": [
+    "Effort",
+    "Order, unless numbered"
+  ],
+  "misuse": [
+    "Counting items of very different size as equal",
+    "Marking as done what was only begun"
+  ],
+  "related": [
+    "composition/scalar/composition.progress-card",
+    "role-structured/kanban/kanban-workflow",
+    "composition/status/composition.status-card"
+  ],
+  "caption": "{number} of {total} items are done; {item} is still open.",
+  "example": "Preparations for a move."
+}

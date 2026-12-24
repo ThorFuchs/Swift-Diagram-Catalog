@@ -1,0 +1,42 @@
+{
+  "type": "multivariate-observations/vector-arrows/paired-displacement-arrows",
+  "answers": [
+    "Where did each case move from and to?",
+    "Did they move the same way?"
+  ],
+  "notFor": [
+    {
+      "need": "Show change in one measure",
+      "instead": "keyed-measures/dot/category-change-arrow"
+    },
+    {
+      "need": "Show a direction at fixed places",
+      "instead": "fields/vector-field/vector-field"
+    },
+    {
+      "need": "Show a path with many steps",
+      "instead": "indexed-series/connected-scatter/connected-scatter"
+    }
+  ],
+  "reading": "An arrow starts at the first state and ends at the second. Its horizontal part is the change in one measure, its vertical part in the other.",
+  "emphasizes": [
+    "Common directions",
+    "Cases that moved against the others"
+  ],
+  "hides": [
+    "The path in between",
+    "Short moves"
+  ],
+  "misuse": [
+    "Reading the angle as a quantity, though it depends on the scales",
+    "Drawing pairs that aren't the same case"
+  ],
+  "related": [
+    "keyed-measures/dot/category-change-arrow",
+    "indexed-series/connected-scatter/connected-scatter",
+    "fields/vector-field/vector-field",
+    "indexed-series/rank-change/slope-comparison"
+  ],
+  "caption": "Most {cases} moved towards higher {x} and lower {y}.",
+  "example": "Cities by income and inequality, 1980 and 2020."
+}

@@ -1,0 +1,42 @@
+{
+  "type": "keyed-measures/dot/category-change-arrow",
+  "answers": [
+    "Which categories rose and which fell?",
+    "Which changed most?"
+  ],
+  "notFor": [
+    {
+      "need": "Show more than two points in time",
+      "instead": "indexed-series/rank-change/rank-bump-series"
+    },
+    {
+      "need": "Compare gaps without a direction",
+      "instead": "keyed-measures/dot/category-range-comparison"
+    },
+    {
+      "need": "Show only the size of the change",
+      "instead": "keyed-measures/bar/diverging-bar"
+    }
+  ],
+  "reading": "Every arrow starts at the earlier value and ends at the later one. Its direction is the direction of change, its length the size.",
+  "emphasizes": [
+    "Direction",
+    "Large changes and where they started"
+  ],
+  "hides": [
+    "What happened in between",
+    "Very small changes, where the head covers the shaft"
+  ],
+  "misuse": [
+    "Comparing periods of different length",
+    "Colouring rises as good where they aren't"
+  ],
+  "related": [
+    "indexed-series/rank-change/slope-comparison",
+    "keyed-measures/dot/category-range-comparison",
+    "keyed-measures/bar/diverging-bar",
+    "multivariate-observations/vector-arrows/paired-displacement-arrows"
+  ],
+  "caption": "{category} rose from {value} to {value}, the largest change.",
+  "example": "Unemployment by state, before and after a reform."
+}

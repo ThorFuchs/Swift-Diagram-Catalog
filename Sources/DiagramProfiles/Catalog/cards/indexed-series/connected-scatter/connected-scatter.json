@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/connected-scatter/connected-scatter",
+  "answers": [
+    "How did two measures develop together?",
+    "Where did the course turn?"
+  ],
+  "notFor": [
+    {
+      "need": "Show that measures hang together",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Show each measure over time",
+      "instead": "indexed-series/line/faceted-series"
+    },
+    {
+      "need": "Compare a start and an end",
+      "instead": "multivariate-observations/vector-arrows/paired-displacement-arrows"
+    }
+  ],
+  "reading": "Follow the line from point to point; the labels give the time. Both axes are measures, neither is time.",
+  "emphasizes": [
+    "Loops and turning points",
+    "Phases in which both move alike"
+  ],
+  "hides": [
+    "How fast it went",
+    "The course, if labels are missing"
+  ],
+  "misuse": [
+    "Leaving out the direction",
+    "Reading time from left to right"
+  ],
+  "related": [
+    "multivariate-observations/scatter/xy-scatter",
+    "multivariate-observations/vector-arrows/paired-displacement-arrows",
+    "indexed-series/line/numeric-multiseries-line"
+  ],
+  "caption": "Until {period} {x} and {y} rise together, then {y} falls while {x} rises.",
+  "example": "Unemployment and inflation of one country, year by year."
+}

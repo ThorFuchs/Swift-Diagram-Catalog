@@ -1,0 +1,41 @@
+{
+  "type": "geography/geo-field/geographic-grid-contours",
+  "answers": [
+    "Where is a measured value equal?",
+    "Where does it change quickly?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the value as colour",
+      "instead": "geography/geo-field/geographic-grid-raster"
+    },
+    {
+      "need": "Show where events crowd",
+      "instead": "geography/geo-density/geographic-density-contours"
+    },
+    {
+      "need": "Show a surface without a map",
+      "instead": "fields/contour/sampled-contours"
+    }
+  ],
+  "reading": "Every line joins places of the same value, given on the line. Close lines are a steep change.",
+  "emphasizes": [
+    "Highs and lows",
+    "Steep changes"
+  ],
+  "hides": [
+    "Values between the lines",
+    "Where stations stand"
+  ],
+  "misuse": [
+    "Leaving out the values",
+    "Drawing smooth lines over regions without stations"
+  ],
+  "related": [
+    "geography/geo-field/geographic-grid-raster",
+    "fields/contour/sampled-contours",
+    "geography/geo-density/geographic-density-contours"
+  ],
+  "caption": "A low of {value} lies over {place}.",
+  "example": "Air pressure over Europe."
+}

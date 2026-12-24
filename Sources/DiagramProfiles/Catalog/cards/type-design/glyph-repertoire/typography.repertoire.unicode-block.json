@@ -1,0 +1,33 @@
+{
+  "type": "type-design/glyph-repertoire/typography.repertoire.unicode-block",
+  "answers": [
+    "Which characters of the block are there, and which are missing?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare several faces",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.coverage-matrix"
+    },
+    {
+      "need": "Show chosen characters",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.glyph-grid"
+    }
+  ],
+  "reading": "Every cell is one code point of the block, in the order of Unicode. Empty or hatched cells are missing in the face, others aren't assigned at all.",
+  "emphasizes": [
+    "Gaps in the block"
+  ],
+  "hides": [
+    "Whether a language is covered, for it often needs several blocks"
+  ],
+  "misuse": [
+    "Drawing missing and unassigned cells alike",
+    "Reading a full block as support for a script"
+  ],
+  "related": [
+    "type-design/glyph-repertoire/typography.repertoire.coverage-matrix",
+    "type-design/glyph-repertoire/typography.repertoire.glyph-grid"
+  ],
+  "caption": "{face} maps {number} of {total} characters in {block}.",
+  "example": "Greek and Coptic in a text face."
+}

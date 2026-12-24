@@ -1,0 +1,34 @@
+{
+  "type": "type-design/glyph-geometry/typography.geometry.spacing",
+  "answers": [
+    "How much room does each letter take, and how much of it is empty?"
+  ],
+  "notFor": [
+    {
+      "need": "Show corrections between pairs",
+      "instead": "type-design/glyph-geometry/typography.geometry.kerning-pairs"
+    },
+    {
+      "need": "Show the letter itself",
+      "instead": "type-design/glyph-geometry/typography.geometry.glyph-anatomy"
+    }
+  ],
+  "reading": "Each frame is the width by which the next letter moves on. The gap between frame and letter is its side bearing. A letter may reach beyond its frame.",
+  "emphasizes": [
+    "Rhythm",
+    "Letters that are set too tight or wide"
+  ],
+  "hides": [
+    "Effect in a long text"
+  ],
+  "misuse": [
+    "Reading ink width as advance width",
+    "Measuring with kerning on without saying so"
+  ],
+  "related": [
+    "type-design/glyph-geometry/typography.geometry.kerning-pairs",
+    "type-design/glyph-geometry/typography.geometry.glyph-anatomy"
+  ],
+  "caption": "{glyph} has {value} units of space on the left and {value} on the right.",
+  "example": "The word \"Hamburg\" with its widths."
+}

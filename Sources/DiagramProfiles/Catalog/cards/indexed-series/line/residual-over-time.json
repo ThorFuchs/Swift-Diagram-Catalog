@@ -1,0 +1,37 @@
+{
+  "type": "indexed-series/line/residual-over-time",
+  "answers": [
+    "When did the model miss, and in which direction?",
+    "Do the errors follow a pattern?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the measured and expected course",
+      "instead": "indexed-series/line/series-with-reference"
+    },
+    {
+      "need": "Judge the shape of the errors",
+      "instead": "sample-populations/quantile/quantile-quantile"
+    }
+  ],
+  "reading": "Zero is a perfect hit. Points above mean that more was measured than expected. Without a pattern the model has caught what there is.",
+  "emphasizes": [
+    "Phases with errors in one direction",
+    "Growing spread"
+  ],
+  "hides": [
+    "The size of the values themselves"
+  ],
+  "misuse": [
+    "Not saying which is subtracted from which",
+    "Using only the data the model was fitted to"
+  ],
+  "related": [
+    "indexed-series/line/series-with-reference",
+    "sample-populations/quantile/quantile-quantile",
+    "multivariate-observations/regression/regression-interval-scatter",
+    "keyed-measures/bar/diverging-bar"
+  ],
+  "caption": "From {period} on, the model underestimates {measure} throughout.",
+  "example": "Forecast errors of electricity demand by day."
+}
