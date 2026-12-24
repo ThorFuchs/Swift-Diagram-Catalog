@@ -11,16 +11,14 @@
       "Several roles share a set of tasks and it has to be clear who decides."
     ],
     "relations": [
-      "task by role",
-      "declared kind of involvement"
+      "A cell is the part one role takes in one task; a missing one means that it takes none."
     ]
   },
   "constraints": [
-    "Exactly one role is accountable for each task.",
-    "At least one role is responsible for each task.",
-    "A role can be both responsible and accountable for a task, as two records. Otherwise it has one assignment per task.",
-    "Every task and role occurs in its context list.",
-    "A missing pair means that the role takes no part."
+    "Exactly one role is accountable for each task in taskOrder.",
+    "At least one role is responsible for each task in taskOrder.",
+    "A role has one assignment per task, except that it can be both responsible and accountable, as two records.",
+    "taskOrder and roleOrder list every task and role of the rows."
   ],
   "roles": [
     {
@@ -84,8 +82,7 @@
       "type": "object"
     },
     "minItems": 1,
-    "type": "array",
-    "uniqueItems": true
+    "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,

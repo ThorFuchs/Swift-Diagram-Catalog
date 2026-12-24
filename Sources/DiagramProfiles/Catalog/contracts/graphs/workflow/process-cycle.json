@@ -13,15 +13,14 @@
       "The last step really leads back to the first."
     ],
     "relations": [
-      "cyclic order of steps",
-      "return from the last step to the first"
+      "Each step leads to the next in stepOrder, the last one to the first.",
+      "The first step is only where reading starts.",
+      "Equal angles mean neither equal duration nor equal weight."
     ]
   },
   "constraints": [
-    "Exactly one record per step, and stepOrder lists every step once.",
-    "Each step leads to the next in stepOrder, the last one to the first.",
-    "The first step is only where reading starts.",
-    "Equal angles carry no meaning, neither duration nor weight."
+    "Exactly one record per step.",
+    "stepOrder lists exactly the steps of the rows."
   ],
   "roles": [
     {
@@ -66,7 +65,8 @@
       "type": "object"
     },
     "minItems": 2,
-    "type": "array"
+    "type": "array",
+    "maxItems": 12
   },
   "contextSchema": {
     "additionalProperties": false,

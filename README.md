@@ -67,7 +67,7 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 
 The engine and Chart Graphics still edit their contracts themselves. `Tools/import_contracts.py` brings their changes over; [`Tools/imported.json`](Tools/imported.json) names the revisions. It stops if the two packages contradict each other. Cards and preparations are written here.
 
-A new type can also start here. Its contract then names `Swift-Diagram-Catalog` as its `origin`, and the import leaves it alone. If the engine adds the same type later, the import stops until one of the two is gone. So far there are four:
+A new type can also start here. Its contract then names `Swift-Diagram-Catalog` as its `origin`, and the import leaves it alone. Once the engine has the same contract, the import takes it from there; if the two differ, it stops. So far there are four:
 
 - `graphs/workflow/process-cycle`
 - `indexed-grids/assessment-matrix/criteria-rating-matrix`
@@ -77,7 +77,7 @@ A new type can also start here. Its contract then names `Swift-Diagram-Catalog` 
 ## Known gaps
 
 - 148 types have no contract.
-- No package draws the four types that started here yet.
+- No released package draws the four types that started here yet.
 - The contracts still carry the engine's `recommendWhen` and `avoidWhen`. For people who choose a diagram, the card counts.
 - The 30 contracts that exist only in Chart Graphics have no preparation and no roles.
 - Preparations were assigned by reading the contracts. Of the operations they name, Swift-Pivot has `bin`, `count`, `share`, `cumulative`, `rank`, `difference`, `date-part`, `sort`, `complete` and `group` so far. `unpivot`, `pivot`, `normalize`, `allocate`, `ratio`, `sequence`, `window` and all statistical ones are missing.

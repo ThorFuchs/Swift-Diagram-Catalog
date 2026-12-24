@@ -5,25 +5,22 @@
   "semantics": {
     "avoidWhen": [
       "The assumptions influence each other strongly.",
-      "The bars would stand for groups of people rather than for assumptions."
+      "The bars would stand for groups of people rather than for assumptions.",
+      "The outcomes come from different models or units."
     ],
     "purpose": "Compare how far each assumption, varied alone, moves a result away from its baseline.",
     "recommendWhen": [
       "One result depends on several uncertain assumptions, each varied while the others stay at their baseline."
     ],
     "relations": [
-      "outcome at a low and a high assumption",
-      "distance from a shared baseline",
-      "rank by span"
+      "An outcome is the result when one assumption takes its low or high value and all others stay at their baseline.",
+      "Low and high refer to the input. A higher input can lower the outcome.",
+      "The widest span is the assumption that matters most."
     ]
   },
   "constraints": [
     "Exactly one record per factor.",
-    "Baseline and all outcomes share one unit and come from the same model.",
-    "Each factor is varied alone, with all others at their baseline value.",
-    "Records are sorted by the distance between the two outcomes, widest first.",
-    "A higher input can lower the outcome. Low and high refer to the input, not to the side of the bar.",
-    "Both outcomes can lie on the same side of the baseline. Then both ends stay visible."
+    "Records are sorted by the distance between the two outcomes, widest first."
   ],
   "roles": [
     {

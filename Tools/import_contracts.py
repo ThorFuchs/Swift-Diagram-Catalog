@@ -7,7 +7,8 @@
 Until both packages read their contracts from here, they are still edited
 there. Running this again brings the changes over. Cards and preparations are
 written here and stay as they are, and so do the types whose contract names
-this package as its origin. Delete this file once the packages have moved.
+this package as its origin, until the engine has the same contract. Delete this
+file once the packages have moved.
 """
 import json
 import subprocess
@@ -113,9 +114,11 @@ def main() -> None:
                 raise SystemExit(f"{selector}: {key} differs between the two packages")
 
     mine = written_here()
-    clash = [selector for selector in mine if selector in known]
-    if clash:
-        raise SystemExit(f"written here and now in the engine too, decide which one counts: {clash}")
+    for selector in [selector for selector in mine if selector in known]:
+        own = json.loads((CATALOG / "contracts" / f"{selector}.json").read_text(encoding="utf-8"))
+        if own | {"origin": ""} != contracts.get(selector, {}) | {"origin": ""}:
+            raise SystemExit(f"{selector}: the engine describes this type differently, decide which contract counts")
+        mine.remove(selector)
     keep(models, mine)
 
     unknown = sorted(set(contracts) - known)

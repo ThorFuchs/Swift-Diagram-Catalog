@@ -64,7 +64,7 @@
             },
             {
               "id": "sensitivity-tornado",
-              "name": "Sensitivity Tornado",
+              "name": "Sensitivity tornado",
               "purpose": "Compare how far each assumption, varied alone, moves a result away from its baseline."
             },
             {
@@ -1082,7 +1082,7 @@
           "profiles": [
             {
               "id": "criteria-rating-matrix",
-              "name": "Criteria Rating Matrix",
+              "name": "Criteria rating matrix",
               "purpose": "Compare options by their rating on several criteria, all on one ordered scale."
             }
           ]
@@ -1298,7 +1298,7 @@
           "profiles": [
             {
               "id": "responsibility-assignment-matrix",
-              "name": "Responsibility Assignment Matrix (RACI)",
+              "name": "Responsibility assignment matrix",
               "purpose": "Show who is responsible, accountable, consulted and informed for each task."
             }
           ]
@@ -1788,7 +1788,7 @@
             },
             {
               "id": "process-cycle",
-              "name": "Process Cycle",
+              "name": "Process cycle",
               "purpose": "Show steps that follow each other and start over after the last one."
             },
             {

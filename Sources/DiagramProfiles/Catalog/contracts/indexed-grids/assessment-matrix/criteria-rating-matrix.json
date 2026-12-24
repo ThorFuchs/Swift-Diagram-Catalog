@@ -12,15 +12,13 @@
       "Several options are judged on the same criteria with a few named steps."
     ],
     "relations": [
-      "item by criterion",
-      "ordered rating"
+      "A cell is one item on one criterion; a missing one was not assessed, which is not the lowest rating.",
+      "Ratings are ordered steps. Their distances are unknown, so they are neither added nor averaged."
     ]
   },
   "constraints": [
     "At most one rating per pair of item and criterion.",
-    "Every rating, item and criterion occurs in its context list.",
-    "A missing pair means not assessed, never the lowest rating.",
-    "Ratings are ordered steps. Their distances are unknown, so they are neither added nor averaged."
+    "itemOrder, criterionOrder and ratingScale list every item, criterion and rating of the rows."
   ],
   "roles": [
     {
@@ -136,7 +134,7 @@
       },
       "showLegend": {
         "default": true,
-        "description": "Display the steps of the scale.",
+        "description": "Explain the circles. The other symbols carry the name of the step.",
         "type": "boolean"
       },
       "symbol": {
