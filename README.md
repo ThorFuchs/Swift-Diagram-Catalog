@@ -6,7 +6,7 @@ What every diagram type says, which data it takes, and what has to be computed f
 .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "0.1.0")
 ```
 
-**Status:** before 1.0, see the [changelog](CHANGELOG.md). Taken over so far from [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) and [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics), which still use their own copies.
+**Status:** before 1.0, see the [changelog](CHANGELOG.md). [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) and [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics) read their contracts from here.
 
 | | Types |
 |---|---:|
@@ -52,7 +52,7 @@ Keep the catalogue and the validators. Compiling a contract's schemas takes far 
 | Cards | Styles: Swift-Styles |
 | The names of the operations a type needs | The operations themselves: [Swift-Pivot](https://github.com/ThorFuchs/Swift-Pivot) |
 
-The module is called `DiagramProfiles` and not `DiagramCatalog`, the name of the engine's module. Both can be linked into one app, so each package can move over when it is ready.
+The module is called `DiagramProfiles` and not `DiagramCatalog`, the name of the engine's module. Both can be linked into one app.
 
 ## Files
 
@@ -71,14 +71,17 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 
 This is the only place where a contract is edited. Swift-Diagram-Engine and Swift-Chart-Graphics read it from the version of this package that they resolve, so a change reaches them with the next release. If a change makes existing requests invalid, both packages need a change as well.
 
-Chart Graphics also accepts its earlier input format for 35 types, for a transition. The engine still has its own copy of the taxonomy: a new type needs an entry in both.
+Chart Graphics also accepts its earlier input format for 35 types, for a transition.
+
+### Adding a type
+
+Name it in `taxonomy.json` and add its contract, preparation and card. Swift-Diagram-Engine takes names and purposes from here. In its own `catalog/portfolio` it lists the type with what only the engine knows: status, evidence and candidate engines.
 
 ## Known gaps
 
-- The engine's main branch has a recipe for every type; its last release, 0.8.0, has them for 239.
 - The contracts still carry the engine's `recommendWhen` and `avoidWhen`. For people who choose a diagram, the card counts.
 - Preparations were assigned by reading the contracts. Of the operations they name, Swift-Pivot has `bin`, `count`, `share`, `cumulative`, `rank`, `difference`, `date-part`, `sort`, `complete` and `group` so far. `unpivot`, `pivot`, `normalize`, `allocate`, `ratio`, `sequence`, `window` and all statistical ones are missing.
-- Constraints are prose here. The engine checks those of 248 types with rules, and those of 104 types not yet.
+- Constraints are prose here. The engine checks them with rules for every type and lists, in `judgements`, what only a person can decide.
 
 ## Development
 
