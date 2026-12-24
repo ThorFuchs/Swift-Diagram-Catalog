@@ -116,29 +116,114 @@
   "example": {
     "data": [
       {
-        "fitted": 4,
-        "observed": 5,
-        "x": 0
-      },
-      {
-        "fitted": 5,
-        "observed": 4,
+        "fitted": 410,
+        "observed": 382,
         "x": 1
       },
       {
-        "fitted": 7,
-        "observed": 8,
+        "fitted": 415,
+        "observed": 406,
         "x": 2
       },
       {
-        "fitted": 6,
-        "observed": 6,
+        "fitted": 419,
+        "observed": 421,
         "x": 3
+      },
+      {
+        "fitted": 422,
+        "observed": 407,
+        "x": 4
+      },
+      {
+        "fitted": 424,
+        "observed": 428,
+        "x": 5
+      },
+      {
+        "fitted": 369,
+        "observed": 373,
+        "x": 6
+      },
+      {
+        "fitted": 368,
+        "observed": 355,
+        "x": 7
+      },
+      {
+        "fitted": 420,
+        "observed": 419,
+        "x": 8
+      },
+      {
+        "fitted": 416,
+        "observed": 415,
+        "x": 9
+      },
+      {
+        "fitted": 412,
+        "observed": 419,
+        "x": 10
+      },
+      {
+        "fitted": 407,
+        "observed": 416,
+        "x": 11
+      },
+      {
+        "fitted": 403,
+        "observed": 405,
+        "x": 12
+      },
+      {
+        "fitted": 344,
+        "observed": 337,
+        "x": 13
+      },
+      {
+        "fitted": 342,
+        "observed": 342,
+        "x": 14
+      },
+      {
+        "fitted": 396,
+        "observed": 397,
+        "x": 15
+      },
+      {
+        "fitted": 397,
+        "observed": 407,
+        "x": 16
+      },
+      {
+        "fitted": 399,
+        "observed": 404,
+        "x": 17
+      },
+      {
+        "fitted": 402,
+        "observed": 396,
+        "x": 18
+      },
+      {
+        "fitted": 406,
+        "observed": 393,
+        "x": 19
+      },
+      {
+        "fitted": 356,
+        "observed": 354,
+        "x": 20
+      },
+      {
+        "fitted": 360,
+        "observed": 354,
+        "x": 21
       }
     ],
     "context": {
-      "model": "declared synthetic reference",
-      "unit": "score"
+      "model": "forecast from the day before",
+      "unit": "GWh"
     },
     "parameters": {}
   }

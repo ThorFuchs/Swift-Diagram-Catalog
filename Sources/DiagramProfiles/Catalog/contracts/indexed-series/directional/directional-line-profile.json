@@ -114,25 +114,57 @@
     "data": [
       {
         "bearing": 0,
-        "magnitude": 3
+        "magnitude": 1
+      },
+      {
+        "bearing": 30,
+        "magnitude": 0.933
+      },
+      {
+        "bearing": 60,
+        "magnitude": 0.75
       },
       {
         "bearing": 90,
-        "magnitude": 7
+        "magnitude": 0.5
+      },
+      {
+        "bearing": 120,
+        "magnitude": 0.25
+      },
+      {
+        "bearing": 150,
+        "magnitude": 0.067
       },
       {
         "bearing": 180,
-        "magnitude": 4
+        "magnitude": 0
+      },
+      {
+        "bearing": 210,
+        "magnitude": 0.067
+      },
+      {
+        "bearing": 240,
+        "magnitude": 0.25
       },
       {
         "bearing": 270,
-        "magnitude": 6
+        "magnitude": 0.5
+      },
+      {
+        "bearing": 300,
+        "magnitude": 0.75
+      },
+      {
+        "bearing": 330,
+        "magnitude": 0.933
       }
     ],
     "context": {
       "bearingConvention": "north clockwise degrees",
-      "missingPolicy": "no missing values in fixture",
-      "unit": "speed"
+      "missingPolicy": "none, every 30° were measured",
+      "unit": "sensitivity, 1 at the front"
     },
     "parameters": {}
   }

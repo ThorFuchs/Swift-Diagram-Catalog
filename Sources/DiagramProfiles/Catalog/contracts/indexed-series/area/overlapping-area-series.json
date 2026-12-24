@@ -121,38 +121,128 @@
   "example": {
     "data": [
       {
-        "series": "A",
-        "value": 3,
-        "x": 0
+        "series": "Imports",
+        "value": 212,
+        "x": 2013
       },
       {
-        "series": "A",
-        "value": 7,
-        "x": 1
+        "series": "Exports",
+        "value": 188,
+        "x": 2013
       },
       {
-        "series": "A",
-        "value": 5,
-        "x": 2
+        "series": "Imports",
+        "value": 224,
+        "x": 2014
       },
       {
-        "series": "B",
-        "value": 5,
-        "x": 0
+        "series": "Exports",
+        "value": 197,
+        "x": 2014
       },
       {
-        "series": "B",
-        "value": 3,
-        "x": 1
+        "series": "Imports",
+        "value": 231,
+        "x": 2015
       },
       {
-        "series": "B",
-        "value": 6,
-        "x": 2
+        "series": "Exports",
+        "value": 215,
+        "x": 2015
+      },
+      {
+        "series": "Imports",
+        "value": 219,
+        "x": 2016
+      },
+      {
+        "series": "Exports",
+        "value": 226,
+        "x": 2016
+      },
+      {
+        "series": "Imports",
+        "value": 238,
+        "x": 2017
+      },
+      {
+        "series": "Exports",
+        "value": 241,
+        "x": 2017
+      },
+      {
+        "series": "Imports",
+        "value": 252,
+        "x": 2018
+      },
+      {
+        "series": "Exports",
+        "value": 249,
+        "x": 2018
+      },
+      {
+        "series": "Imports",
+        "value": 261,
+        "x": 2019
+      },
+      {
+        "series": "Exports",
+        "value": 240,
+        "x": 2019
+      },
+      {
+        "series": "Imports",
+        "value": 247,
+        "x": 2020
+      },
+      {
+        "series": "Exports",
+        "value": 228,
+        "x": 2020
+      },
+      {
+        "series": "Imports",
+        "value": 276,
+        "x": 2021
+      },
+      {
+        "series": "Exports",
+        "value": 262,
+        "x": 2021
+      },
+      {
+        "series": "Imports",
+        "value": 301,
+        "x": 2022
+      },
+      {
+        "series": "Exports",
+        "value": 296,
+        "x": 2022
+      },
+      {
+        "series": "Imports",
+        "value": 322,
+        "x": 2023
+      },
+      {
+        "series": "Exports",
+        "value": 331,
+        "x": 2023
+      },
+      {
+        "series": "Imports",
+        "value": 315,
+        "x": 2024
+      },
+      {
+        "series": "Exports",
+        "value": 342,
+        "x": 2024
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "billion euros"
     },
     "parameters": {
       "opacity": 0.38

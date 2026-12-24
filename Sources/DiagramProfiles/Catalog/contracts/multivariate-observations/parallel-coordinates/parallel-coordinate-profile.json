@@ -126,38 +126,68 @@
     "data": [
       {
         "axis": 0,
-        "entity": "A",
-        "normalized": 0.1
+        "entity": "Small car",
+        "normalized": 0.18
       },
       {
         "axis": 1,
-        "entity": "A",
-        "normalized": 0.6
+        "entity": "Small car",
+        "normalized": 0.2
       },
       {
         "axis": 2,
-        "entity": "A",
-        "normalized": 0.8
+        "entity": "Small car",
+        "normalized": 0.82
+      },
+      {
+        "axis": 3,
+        "entity": "Small car",
+        "normalized": 0.88
       },
       {
         "axis": 0,
-        "entity": "B",
-        "normalized": 0.6
+        "entity": "Estate car",
+        "normalized": 0.62
       },
       {
         "axis": 1,
-        "entity": "B",
-        "normalized": 0.3
+        "entity": "Estate car",
+        "normalized": 0.48
       },
       {
         "axis": 2,
-        "entity": "B",
-        "normalized": 0.4
+        "entity": "Estate car",
+        "normalized": 0.51
+      },
+      {
+        "axis": 3,
+        "entity": "Estate car",
+        "normalized": 0.55
+      },
+      {
+        "axis": 0,
+        "entity": "Sports car",
+        "normalized": 0.45
+      },
+      {
+        "axis": 1,
+        "entity": "Sports car",
+        "normalized": 0.94
+      },
+      {
+        "axis": 2,
+        "entity": "Sports car",
+        "normalized": 0.16
+      },
+      {
+        "axis": 3,
+        "entity": "Sports car",
+        "normalized": 0.08
       }
     ],
     "context": {
-      "axisOrder": "Speed,Yield,Quality",
-      "normalization": "independent declared 0–1 ranges"
+      "axisOrder": "Weight,Power,Economy,Low price",
+      "normalization": "0 is the lowest and 1 the highest of 40 cars"
     },
     "parameters": {
       "showLegend": true

@@ -120,23 +120,38 @@
   "example": {
     "data": [
       {
-        "hi": 1,
+        "hi": 10,
         "lo": 0,
-        "mass": 0.25
+        "mass": 0.11
       },
       {
-        "hi": 3,
-        "lo": 1,
-        "mass": 0.5
+        "hi": 20,
+        "lo": 10,
+        "mass": 0.19
       },
       {
-        "hi": 4,
-        "lo": 3,
-        "mass": 0.25
+        "hi": 30,
+        "lo": 20,
+        "mass": 0.23
+      },
+      {
+        "hi": 50,
+        "lo": 30,
+        "mass": 0.27
+      },
+      {
+        "hi": 80,
+        "lo": 50,
+        "mass": 0.14
+      },
+      {
+        "hi": 150,
+        "lo": 80,
+        "mass": 0.06
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "thousand euros per year"
     },
     "parameters": {
       "showZeroRule": true

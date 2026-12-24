@@ -133,31 +133,133 @@
     "data": [
       {
         "lower": 0,
-        "series": "A",
-        "upper": 1,
-        "x": 0
+        "series": "Oil",
+        "upper": 2,
+        "x": 1900
       },
       {
-        "lower": 1,
-        "series": "A",
-        "upper": 2,
-        "x": 1
+        "lower": 2,
+        "series": "Renewables",
+        "upper": 16,
+        "x": 1900
       },
       {
-        "lower": 1,
-        "series": "B",
-        "upper": 2,
-        "x": 0
+        "lower": 16,
+        "series": "Coal",
+        "upper": 54,
+        "x": 1900
       },
       {
         "lower": 0,
-        "series": "B",
-        "upper": 1,
-        "x": 1
+        "series": "Oil",
+        "upper": 9,
+        "x": 1920
+      },
+      {
+        "lower": 9,
+        "series": "Renewables",
+        "upper": 21,
+        "x": 1920
+      },
+      {
+        "lower": 21,
+        "series": "Coal",
+        "upper": 67,
+        "x": 1920
+      },
+      {
+        "lower": 0,
+        "series": "Renewables",
+        "upper": 11,
+        "x": 1940
+      },
+      {
+        "lower": 11,
+        "series": "Oil",
+        "upper": 35,
+        "x": 1940
+      },
+      {
+        "lower": 35,
+        "series": "Coal",
+        "upper": 87,
+        "x": 1940
+      },
+      {
+        "lower": 0,
+        "series": "Renewables",
+        "upper": 12,
+        "x": 1960
+      },
+      {
+        "lower": 12,
+        "series": "Oil",
+        "upper": 55,
+        "x": 1960
+      },
+      {
+        "lower": 55,
+        "series": "Coal",
+        "upper": 104,
+        "x": 1960
+      },
+      {
+        "lower": 0,
+        "series": "Renewables",
+        "upper": 16,
+        "x": 1980
+      },
+      {
+        "lower": 16,
+        "series": "Coal",
+        "upper": 49,
+        "x": 1980
+      },
+      {
+        "lower": 49,
+        "series": "Oil",
+        "upper": 96,
+        "x": 1980
+      },
+      {
+        "lower": 0,
+        "series": "Coal",
+        "upper": 18,
+        "x": 2000
+      },
+      {
+        "lower": 18,
+        "series": "Renewables",
+        "upper": 47,
+        "x": 2000
+      },
+      {
+        "lower": 47,
+        "series": "Oil",
+        "upper": 86,
+        "x": 2000
+      },
+      {
+        "lower": 0,
+        "series": "Coal",
+        "upper": 9,
+        "x": 2020
+      },
+      {
+        "lower": 9,
+        "series": "Oil",
+        "upper": 40,
+        "x": 2020
+      },
+      {
+        "lower": 40,
+        "series": "Renewables",
+        "upper": 92,
+        "x": 2020
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "TWh, the largest source on top"
     },
     "parameters": {
       "opacity": 0.7

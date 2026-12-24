@@ -126,29 +126,54 @@
   "example": {
     "data": [
       {
-        "category": "A",
-        "ring": "Earlier",
-        "value": 2
+        "category": "Town list",
+        "ring": "2016",
+        "value": 4120
       },
       {
-        "category": "B",
-        "ring": "Earlier",
-        "value": 3
+        "category": "Harbour party",
+        "ring": "2016",
+        "value": 3380
       },
       {
-        "category": "A",
-        "ring": "Later",
-        "value": 4
+        "category": "Independents",
+        "ring": "2016",
+        "value": 1500
       },
       {
-        "category": "B",
-        "ring": "Later",
-        "value": 1
+        "category": "Town list",
+        "ring": "2020",
+        "value": 3690
+      },
+      {
+        "category": "Harbour party",
+        "ring": "2020",
+        "value": 3540
+      },
+      {
+        "category": "Independents",
+        "ring": "2020",
+        "value": 2310
+      },
+      {
+        "category": "Town list",
+        "ring": "2024",
+        "value": 3150
+      },
+      {
+        "category": "Harbour party",
+        "ring": "2024",
+        "value": 3820
+      },
+      {
+        "category": "Independents",
+        "ring": "2024",
+        "value": 2940
       }
     ],
     "context": {
-      "ringOrder": "Earlier,Later",
-      "unit": "count"
+      "ringOrder": "2016,2020,2024",
+      "unit": "votes"
     },
     "parameters": {
       "showLegend": true

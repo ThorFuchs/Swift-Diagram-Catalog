@@ -120,28 +120,68 @@
   "example": {
     "data": [
       {
-        "category": "A",
-        "measure": "X",
-        "value": 4
+        "category": "Nurse",
+        "measure": "Women",
+        "value": 21.4
       },
       {
-        "category": "A",
-        "measure": "Y",
-        "value": 7
+        "category": "Nurse",
+        "measure": "Men",
+        "value": 22.6
       },
       {
-        "category": "B",
-        "measure": "X",
-        "value": 8
+        "category": "Teacher",
+        "measure": "Women",
+        "value": 26.1
       },
       {
-        "category": "B",
-        "measure": "Y",
-        "value": 5
+        "category": "Teacher",
+        "measure": "Men",
+        "value": 27.9
+      },
+      {
+        "category": "Cook",
+        "measure": "Women",
+        "value": 15.8
+      },
+      {
+        "category": "Cook",
+        "measure": "Men",
+        "value": 17.7
+      },
+      {
+        "category": "Engineer",
+        "measure": "Women",
+        "value": 31.2
+      },
+      {
+        "category": "Engineer",
+        "measure": "Men",
+        "value": 36.4
+      },
+      {
+        "category": "Sales assistant",
+        "measure": "Women",
+        "value": 15.1
+      },
+      {
+        "category": "Sales assistant",
+        "measure": "Men",
+        "value": 16.9
+      },
+      {
+        "category": "Lawyer",
+        "measure": "Women",
+        "value": 35.7
+      },
+      {
+        "category": "Lawyer",
+        "measure": "Men",
+        "value": 44.8
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "euros per hour"
     },
     "parameters": {
       "dotRadius": 5

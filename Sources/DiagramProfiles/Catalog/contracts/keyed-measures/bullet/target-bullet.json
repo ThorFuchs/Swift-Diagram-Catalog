@@ -133,20 +133,38 @@
   "example": {
     "data": [
       {
-        "actual": 61,
-        "capacity": 100,
-        "category": "Intake",
-        "target": 75
+        "actual": 6.8,
+        "capacity": 8,
+        "category": "North",
+        "target": 6
       },
       {
-        "actual": 82,
-        "capacity": 100,
-        "category": "Review",
-        "target": 80
+        "actual": 5.1,
+        "capacity": 8,
+        "category": "South",
+        "target": 6.5
+      },
+      {
+        "actual": 3.9,
+        "capacity": 8,
+        "category": "East",
+        "target": 3.5
+      },
+      {
+        "actual": 6.2,
+        "capacity": 8,
+        "category": "West",
+        "target": 6.2
+      },
+      {
+        "actual": 2.4,
+        "capacity": 8,
+        "category": "Abroad",
+        "target": 4
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "million euros"
     },
     "parameters": {
       "showCapacity": true

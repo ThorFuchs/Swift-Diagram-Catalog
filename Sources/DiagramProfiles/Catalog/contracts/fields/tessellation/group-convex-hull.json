@@ -133,40 +133,145 @@
   "example": {
     "data": [
       {
-        "group": "A",
-        "x": 0,
-        "y": 0
+        "group": "Marten",
+        "x": 48.5,
+        "y": 9
       },
       {
-        "group": "A",
-        "x": 2,
-        "y": 0
+        "group": "Marten",
+        "x": 41.7,
+        "y": 10.4
       },
       {
-        "group": "A",
-        "x": 1,
-        "y": 2
+        "group": "Marten",
+        "x": 45.5,
+        "y": 6.5
       },
       {
-        "group": "B",
-        "x": 1,
-        "y": 1
+        "group": "Marten",
+        "x": 48.6,
+        "y": 11.2
       },
       {
-        "group": "B",
-        "x": 3,
-        "y": 1
+        "group": "Marten",
+        "x": 38.7,
+        "y": 8.5
       },
       {
-        "group": "B",
-        "x": 2,
-        "y": 3
+        "group": "Marten",
+        "x": 50.8,
+        "y": 7.3
+      },
+      {
+        "group": "Marten",
+        "x": 43.1,
+        "y": 12.3
+      },
+      {
+        "group": "Marten",
+        "x": 41.5,
+        "y": 5.8
+      },
+      {
+        "group": "Marten",
+        "x": 52.5,
+        "y": 10.3
+      },
+      {
+        "group": "Fox",
+        "x": 71.5,
+        "y": 14
+      },
+      {
+        "group": "Fox",
+        "x": 64.7,
+        "y": 15.4
+      },
+      {
+        "group": "Fox",
+        "x": 68.5,
+        "y": 11.5
+      },
+      {
+        "group": "Fox",
+        "x": 71.6,
+        "y": 16.2
+      },
+      {
+        "group": "Fox",
+        "x": 61.7,
+        "y": 13.5
+      },
+      {
+        "group": "Fox",
+        "x": 73.8,
+        "y": 12.3
+      },
+      {
+        "group": "Fox",
+        "x": 66.1,
+        "y": 17.3
+      },
+      {
+        "group": "Fox",
+        "x": 64.5,
+        "y": 10.8
+      },
+      {
+        "group": "Fox",
+        "x": 75.5,
+        "y": 15.3
+      },
+      {
+        "group": "Badger",
+        "x": 77.5,
+        "y": 27
+      },
+      {
+        "group": "Badger",
+        "x": 70.7,
+        "y": 28.4
+      },
+      {
+        "group": "Badger",
+        "x": 74.5,
+        "y": 24.5
+      },
+      {
+        "group": "Badger",
+        "x": 77.6,
+        "y": 29.2
+      },
+      {
+        "group": "Badger",
+        "x": 67.7,
+        "y": 26.5
+      },
+      {
+        "group": "Badger",
+        "x": 79.8,
+        "y": 25.3
+      },
+      {
+        "group": "Badger",
+        "x": 72.1,
+        "y": 30.3
+      },
+      {
+        "group": "Badger",
+        "x": 70.5,
+        "y": 23.8
+      },
+      {
+        "group": "Badger",
+        "x": 81.5,
+        "y": 28.3
       }
     ],
     "context": {
       "metric": "planar",
-      "xUnit": "m",
-      "yUnit": "m"
+      "xUnit": "length of the body in cm",
+      "yUnit": "height in cm"
     },
     "parameters": {
       "opacity": 0.18

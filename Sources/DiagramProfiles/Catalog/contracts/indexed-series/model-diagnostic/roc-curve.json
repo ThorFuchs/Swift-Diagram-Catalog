@@ -131,29 +131,64 @@
         "tpr": 0
       },
       {
-        "fpr": 0.1,
+        "fpr": 0.01,
         "order": 1,
-        "tpr": 0.55
+        "tpr": 0.28
       },
       {
-        "fpr": 0.3,
+        "fpr": 0.03,
         "order": 2,
-        "tpr": 0.8
+        "tpr": 0.47
       },
       {
-        "fpr": 0.6,
+        "fpr": 0.06,
         "order": 3,
-        "tpr": 0.92
+        "tpr": 0.62
+      },
+      {
+        "fpr": 0.1,
+        "order": 4,
+        "tpr": 0.73
+      },
+      {
+        "fpr": 0.16,
+        "order": 5,
+        "tpr": 0.82
+      },
+      {
+        "fpr": 0.24,
+        "order": 6,
+        "tpr": 0.89
+      },
+      {
+        "fpr": 0.35,
+        "order": 7,
+        "tpr": 0.94
+      },
+      {
+        "fpr": 0.49,
+        "order": 8,
+        "tpr": 0.97
+      },
+      {
+        "fpr": 0.66,
+        "order": 9,
+        "tpr": 0.99
+      },
+      {
+        "fpr": 0.84,
+        "order": 10,
+        "tpr": 1
       },
       {
         "fpr": 1,
-        "order": 4,
+        "order": 11,
         "tpr": 1
       }
     ],
     "context": {
-      "population": "synthetic held-out population",
-      "positiveLabel": "positive",
+      "population": "400 patients who were not used for fitting",
+      "positiveLabel": "has the disease",
       "thresholdOrder": "descending"
     },
     "parameters": {}

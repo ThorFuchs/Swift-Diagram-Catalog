@@ -152,32 +152,88 @@
   "example": {
     "data": [
       {
-        "source": "A",
-        "target": "B",
-        "x1": 0,
+        "source": "Home",
+        "target": "Shop",
+        "x1": 3,
         "x2": 1,
-        "y1": 0,
-        "y2": 1
+        "y1": 4,
+        "y2": 3
       },
       {
-        "source": "B",
-        "target": "C",
+        "source": "Home",
+        "target": "Journal",
+        "x1": 3,
+        "x2": 3,
+        "y1": 4,
+        "y2": 2.6
+      },
+      {
+        "source": "Home",
+        "target": "About us",
+        "x1": 3,
+        "x2": 5,
+        "y1": 4,
+        "y2": 3
+      },
+      {
+        "source": "Shop",
+        "target": "Tents",
+        "x1": 1,
+        "x2": 0,
+        "y1": 3,
+        "y2": 1.5
+      },
+      {
+        "source": "Shop",
+        "target": "Boots",
         "x1": 1,
         "x2": 2,
-        "y1": 1,
+        "y1": 3,
+        "y2": 1.5
+      },
+      {
+        "source": "Journal",
+        "target": "Boots",
+        "x1": 3,
+        "x2": 2,
+        "y1": 2.6,
+        "y2": 1.5
+      },
+      {
+        "source": "About us",
+        "target": "Contact",
+        "x1": 5,
+        "x2": 5,
+        "y1": 3,
+        "y2": 1.5
+      },
+      {
+        "source": "Journal",
+        "target": "Contact",
+        "x1": 3,
+        "x2": 5,
+        "y1": 2.6,
+        "y2": 1.5
+      },
+      {
+        "source": "Tents",
+        "target": "Basket",
+        "x1": 0,
+        "x2": 1,
+        "y1": 1.5,
         "y2": 0
       },
       {
-        "source": "A",
-        "target": "C",
-        "x1": 0,
-        "x2": 2,
-        "y1": 0,
+        "source": "Boots",
+        "target": "Basket",
+        "x1": 2,
+        "x2": 1,
+        "y1": 1.5,
         "y2": 0
       }
     ],
     "context": {
-      "layout": "prepared Cartesian"
+      "layout": "pages in levels below the home page"
     },
     "parameters": {
       "nodeRadius": 7

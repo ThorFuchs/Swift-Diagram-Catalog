@@ -124,24 +124,64 @@
   "example": {
     "data": [
       {
-        "actual": 10,
-        "reference": 10,
+        "actual": 120,
+        "reference": 120,
         "x": 0
       },
       {
-        "actual": 8,
-        "reference": 7,
+        "actual": 114,
+        "reference": 108,
         "x": 1
       },
       {
-        "actual": 5,
-        "reference": 4,
+        "actual": 109,
+        "reference": 96,
         "x": 2
+      },
+      {
+        "actual": 92,
+        "reference": 84,
+        "x": 3
+      },
+      {
+        "actual": 88,
+        "reference": 72,
+        "x": 4
+      },
+      {
+        "actual": 85,
+        "reference": 60,
+        "x": 5
+      },
+      {
+        "actual": 63,
+        "reference": 48,
+        "x": 6
+      },
+      {
+        "actual": 51,
+        "reference": 36,
+        "x": 7
+      },
+      {
+        "actual": 30,
+        "reference": 24,
+        "x": 8
+      },
+      {
+        "actual": 17,
+        "reference": 12,
+        "x": 9
+      },
+      {
+        "actual": 4,
+        "reference": 0,
+        "x": 10
       }
     ],
     "context": {
-      "referenceMethod": "declared plan",
-      "unit": "count"
+      "referenceMethod": "the same amount every day",
+      "unit": "hours of work left"
     },
     "parameters": {
       "showReference": true

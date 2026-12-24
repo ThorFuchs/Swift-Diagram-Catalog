@@ -137,27 +137,81 @@
   "example": {
     "data": [
       {
+        "column": 1,
+        "region": "North",
+        "row": 0,
+        "value": 71
+      },
+      {
+        "column": 2,
+        "region": "Cape",
+        "row": 0,
+        "value": 64
+      },
+      {
         "column": 0,
-        "region": "A",
-        "row": 0,
-        "value": 3
-      },
-      {
-        "column": 1,
-        "region": "B",
-        "row": 0,
-        "value": 5
-      },
-      {
-        "column": 1,
-        "region": "C",
+        "region": "West",
         "row": 1,
-        "value": 12
+        "value": 68
+      },
+      {
+        "column": 1,
+        "region": "Lakes",
+        "row": 1,
+        "value": 77
+      },
+      {
+        "column": 2,
+        "region": "Hills",
+        "row": 1,
+        "value": 74
+      },
+      {
+        "column": 3,
+        "region": "Coast",
+        "row": 1,
+        "value": 66
+      },
+      {
+        "column": 0,
+        "region": "Moor",
+        "row": 2,
+        "value": 59
+      },
+      {
+        "column": 1,
+        "region": "Centre",
+        "row": 2,
+        "value": 81
+      },
+      {
+        "column": 2,
+        "region": "Park",
+        "row": 2,
+        "value": 79
+      },
+      {
+        "column": 3,
+        "region": "East",
+        "row": 2,
+        "value": 62
+      },
+      {
+        "column": 1,
+        "region": "Mill",
+        "row": 3,
+        "value": 70
+      },
+      {
+        "column": 2,
+        "region": "South",
+        "row": 3,
+        "value": 57
       }
     ],
     "context": {
       "layout": "schematic tile map",
-      "unit": "per 1000"
+      "unit": "% of the voters took part"
     },
     "parameters": {
       "showLabels": true

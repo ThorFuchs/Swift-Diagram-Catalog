@@ -119,28 +119,68 @@
   "example": {
     "data": [
       {
-        "category": "A",
-        "component": "labor",
-        "value": 6
+        "category": "Lakeside",
+        "component": "Car",
+        "value": 412
       },
       {
-        "category": "A",
-        "component": "material",
-        "value": 4
+        "category": "Lakeside",
+        "component": "Bus and train",
+        "value": 131
       },
       {
-        "category": "B",
-        "component": "labor",
-        "value": 4
+        "category": "Lakeside",
+        "component": "Bicycle and on foot",
+        "value": 257
       },
       {
-        "category": "B",
-        "component": "material",
-        "value": 5
+        "category": "Hillford",
+        "component": "Car",
+        "value": 538
+      },
+      {
+        "category": "Hillford",
+        "component": "Bus and train",
+        "value": 96
+      },
+      {
+        "category": "Hillford",
+        "component": "Bicycle and on foot",
+        "value": 118
+      },
+      {
+        "category": "Port Allen",
+        "component": "Car",
+        "value": 287
+      },
+      {
+        "category": "Port Allen",
+        "component": "Bus and train",
+        "value": 342
+      },
+      {
+        "category": "Port Allen",
+        "component": "Bicycle and on foot",
+        "value": 231
+      },
+      {
+        "category": "Marlow",
+        "component": "Car",
+        "value": 455
+      },
+      {
+        "category": "Marlow",
+        "component": "Bus and train",
+        "value": 204
+      },
+      {
+        "category": "Marlow",
+        "component": "Bicycle and on foot",
+        "value": 189
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "commuters"
     },
     "parameters": {
       "showLegend": true

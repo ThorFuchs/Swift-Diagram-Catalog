@@ -125,49 +125,154 @@
   "example": {
     "data": [
       {
-        "entity": "A",
-        "rank": 1,
-        "stage": 0
-      },
-      {
-        "entity": "B",
-        "rank": 2,
-        "stage": 0
-      },
-      {
-        "entity": "C",
-        "rank": 3,
-        "stage": 0
-      },
-      {
-        "entity": "A",
-        "rank": 2,
-        "stage": 1
-      },
-      {
-        "entity": "B",
-        "rank": 1,
-        "stage": 1
-      },
-      {
-        "entity": "C",
+        "entity": "Rovers",
         "rank": 3,
         "stage": 1
       },
       {
-        "entity": "A",
+        "entity": "United",
+        "rank": 1,
+        "stage": 1
+      },
+      {
+        "entity": "Athletic",
+        "rank": 2,
+        "stage": 1
+      },
+      {
+        "entity": "Rovers",
         "rank": 3,
         "stage": 2
       },
       {
-        "entity": "B",
+        "entity": "United",
         "rank": 1,
         "stage": 2
       },
       {
-        "entity": "C",
+        "entity": "Athletic",
         "rank": 2,
         "stage": 2
+      },
+      {
+        "entity": "Rovers",
+        "rank": 2,
+        "stage": 3
+      },
+      {
+        "entity": "United",
+        "rank": 1,
+        "stage": 3
+      },
+      {
+        "entity": "Athletic",
+        "rank": 3,
+        "stage": 3
+      },
+      {
+        "entity": "Rovers",
+        "rank": 2,
+        "stage": 4
+      },
+      {
+        "entity": "United",
+        "rank": 3,
+        "stage": 4
+      },
+      {
+        "entity": "Athletic",
+        "rank": 1,
+        "stage": 4
+      },
+      {
+        "entity": "Rovers",
+        "rank": 1,
+        "stage": 5
+      },
+      {
+        "entity": "United",
+        "rank": 3,
+        "stage": 5
+      },
+      {
+        "entity": "Athletic",
+        "rank": 2,
+        "stage": 5
+      },
+      {
+        "entity": "Rovers",
+        "rank": 1,
+        "stage": 6
+      },
+      {
+        "entity": "United",
+        "rank": 2,
+        "stage": 6
+      },
+      {
+        "entity": "Athletic",
+        "rank": 3,
+        "stage": 6
+      },
+      {
+        "entity": "Rovers",
+        "rank": 2,
+        "stage": 7
+      },
+      {
+        "entity": "United",
+        "rank": 1,
+        "stage": 7
+      },
+      {
+        "entity": "Athletic",
+        "rank": 3,
+        "stage": 7
+      },
+      {
+        "entity": "Rovers",
+        "rank": 1,
+        "stage": 8
+      },
+      {
+        "entity": "United",
+        "rank": 2,
+        "stage": 8
+      },
+      {
+        "entity": "Athletic",
+        "rank": 3,
+        "stage": 8
+      },
+      {
+        "entity": "Rovers",
+        "rank": 1,
+        "stage": 9
+      },
+      {
+        "entity": "United",
+        "rank": 3,
+        "stage": 9
+      },
+      {
+        "entity": "Athletic",
+        "rank": 2,
+        "stage": 9
+      },
+      {
+        "entity": "Rovers",
+        "rank": 1,
+        "stage": 10
+      },
+      {
+        "entity": "United",
+        "rank": 3,
+        "stage": 10
+      },
+      {
+        "entity": "Athletic",
+        "rank": 2,
+        "stage": 10
       }
     ],
     "context": {

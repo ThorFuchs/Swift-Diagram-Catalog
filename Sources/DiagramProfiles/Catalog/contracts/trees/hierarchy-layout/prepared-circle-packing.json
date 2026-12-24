@@ -180,37 +180,154 @@
     "data": [
       {
         "depth": 0,
-        "node": "root",
+        "node": "Zoo",
         "parent": "ROOT",
-        "r": 130,
-        "weight": 5,
+        "r": 156,
+        "weight": 138,
         "x": 160,
         "y": 160
       },
       {
         "depth": 1,
-        "node": "A",
-        "parent": "root",
-        "r": 64,
-        "weight": 4,
-        "x": 120,
-        "y": 160
+        "node": "Mammals",
+        "parent": "Zoo",
+        "r": 76.729,
+        "weight": 52,
+        "x": 84.137,
+        "y": 148.409
+      },
+      {
+        "depth": 2,
+        "node": "Cats",
+        "parent": "Mammals",
+        "r": 25.2732,
+        "weight": 9,
+        "x": 93.47,
+        "y": 196.01
+      },
+      {
+        "depth": 2,
+        "node": "Apes",
+        "parent": "Mammals",
+        "r": 31.5213,
+        "weight": 14,
+        "x": 123.168,
+        "y": 145.143
+      },
+      {
+        "depth": 2,
+        "node": "Hoofed",
+        "parent": "Mammals",
+        "r": 39.514,
+        "weight": 22,
+        "x": 50.026,
+        "y": 145.143
+      },
+      {
+        "depth": 2,
+        "node": "Rodents",
+        "parent": "Mammals",
+        "r": 22.2889,
+        "weight": 7,
+        "x": 92.79,
+        "y": 97.65
       },
       {
         "depth": 1,
-        "node": "B",
-        "parent": "root",
-        "r": 32,
-        "weight": 1,
-        "x": 226,
-        "y": 160
+        "node": "Birds",
+        "parent": "Zoo",
+        "r": 68.926,
+        "weight": 36,
+        "x": 232.319,
+        "y": 148.409
+      },
+      {
+        "depth": 2,
+        "node": "Parrots",
+        "parent": "Birds",
+        "r": 35.7418,
+        "weight": 18,
+        "x": 202.083,
+        "y": 148.409
+      },
+      {
+        "depth": 2,
+        "node": "Owls",
+        "parent": "Birds",
+        "r": 20.6355,
+        "weight": 6,
+        "x": 240.835,
+        "y": 192.21
+      },
+      {
+        "depth": 2,
+        "node": "Waders",
+        "parent": "Birds",
+        "r": 29.183,
+        "weight": 12,
+        "x": 269.114,
+        "y": 148.409
+      },
+      {
+        "depth": 1,
+        "node": "Reptiles",
+        "parent": "Zoo",
+        "r": 56.125,
+        "weight": 24,
+        "x": 164.664,
+        "y": 257.236
+      },
+      {
+        "depth": 2,
+        "node": "Snakes",
+        "parent": "Reptiles",
+        "r": 27.9406,
+        "weight": 11,
+        "x": 139.811,
+        "y": 252.862
+      },
+      {
+        "depth": 2,
+        "node": "Lizards",
+        "parent": "Reptiles",
+        "r": 23.8278,
+        "weight": 8,
+        "x": 193.685,
+        "y": 252.862
+      },
+      {
+        "depth": 2,
+        "node": "Turtles",
+        "parent": "Reptiles",
+        "r": 18.8376,
+        "weight": 5,
+        "x": 170.242,
+        "y": 291.119
+      },
+      {
+        "depth": 1,
+        "node": "Fish",
+        "parent": "Zoo",
+        "r": 45.905,
+        "weight": 26,
+        "x": 164.588,
+        "y": 52.53
+      },
+      {
+        "depth": 2,
+        "node": "Coral fish",
+        "parent": "Fish",
+        "r": 42.9562,
+        "weight": 26,
+        "x": 164.588,
+        "y": 52.53
       }
     ],
     "context": {
       "coordinateSpace": "320 by 320 inner pixels",
-      "layout": "external circle pack",
+      "layout": "circles packed from the largest to the smallest",
       "rootSentinel": "ROOT",
-      "weightUnit": "items"
+      "weightUnit": "species"
     },
     "parameters": {}
   }

@@ -138,27 +138,39 @@
   "example": {
     "data": [
       {
-        "category": "A",
-        "estimate": 7,
-        "lower": 5,
-        "upper": 10
+        "category": "Town list",
+        "estimate": 31.5,
+        "lower": 28.6,
+        "upper": 34.4
       },
       {
-        "category": "B",
-        "estimate": 4,
-        "lower": 1,
-        "upper": 6
+        "category": "Harbour party",
+        "estimate": 38.2,
+        "lower": 35.2,
+        "upper": 41.2
       },
       {
-        "category": "C",
-        "estimate": 9,
-        "lower": 7,
-        "upper": 12
+        "category": "Independents",
+        "estimate": 17.4,
+        "lower": 15.1,
+        "upper": 19.7
+      },
+      {
+        "category": "Youth list",
+        "estimate": 8.1,
+        "lower": 6.4,
+        "upper": 9.8
+      },
+      {
+        "category": "Others",
+        "estimate": 4.8,
+        "lower": 3.5,
+        "upper": 6.1
       }
     ],
     "context": {
-      "intervalMeaning": "prepared 95% confidence interval",
-      "unit": "score"
+      "intervalMeaning": "95% margin of error of the poll",
+      "unit": "% of the voters asked"
     },
     "parameters": {
       "dotRadius": 5

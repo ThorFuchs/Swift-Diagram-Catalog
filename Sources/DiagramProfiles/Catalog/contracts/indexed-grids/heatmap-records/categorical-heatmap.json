@@ -118,28 +118,148 @@
   "example": {
     "data": [
       {
-        "column": "N",
-        "row": "A",
-        "value": 5
+        "column": "Mon",
+        "row": "North",
+        "value": 42
       },
       {
-        "column": "S",
-        "row": "A",
-        "value": 2
+        "column": "Tue",
+        "row": "North",
+        "value": 45
       },
       {
-        "column": "N",
-        "row": "B",
-        "value": 8
+        "column": "Wed",
+        "row": "North",
+        "value": 39
       },
       {
-        "column": "S",
-        "row": "B",
-        "value": 3
+        "column": "Thu",
+        "row": "North",
+        "value": 51
+      },
+      {
+        "column": "Fri",
+        "row": "North",
+        "value": 66
+      },
+      {
+        "column": "Sat",
+        "row": "North",
+        "value": 88
+      },
+      {
+        "column": "Sun",
+        "row": "North",
+        "value": 31
+      },
+      {
+        "column": "Mon",
+        "row": "South",
+        "value": 58
+      },
+      {
+        "column": "Tue",
+        "row": "South",
+        "value": 55
+      },
+      {
+        "column": "Wed",
+        "row": "South",
+        "value": 61
+      },
+      {
+        "column": "Thu",
+        "row": "South",
+        "value": 64
+      },
+      {
+        "column": "Fri",
+        "row": "South",
+        "value": 92
+      },
+      {
+        "column": "Sat",
+        "row": "South",
+        "value": 121
+      },
+      {
+        "column": "Sun",
+        "row": "South",
+        "value": 47
+      },
+      {
+        "column": "Mon",
+        "row": "East",
+        "value": 23
+      },
+      {
+        "column": "Tue",
+        "row": "East",
+        "value": 21
+      },
+      {
+        "column": "Wed",
+        "row": "East",
+        "value": 28
+      },
+      {
+        "column": "Thu",
+        "row": "East",
+        "value": 26
+      },
+      {
+        "column": "Fri",
+        "row": "East",
+        "value": 37
+      },
+      {
+        "column": "Sat",
+        "row": "East",
+        "value": 44
+      },
+      {
+        "column": "Sun",
+        "row": "East",
+        "value": 12
+      },
+      {
+        "column": "Mon",
+        "row": "West",
+        "value": 49
+      },
+      {
+        "column": "Tue",
+        "row": "West",
+        "value": 52
+      },
+      {
+        "column": "Wed",
+        "row": "West",
+        "value": 47
+      },
+      {
+        "column": "Thu",
+        "row": "West",
+        "value": 58
+      },
+      {
+        "column": "Fri",
+        "row": "West",
+        "value": 71
+      },
+      {
+        "column": "Sat",
+        "row": "West",
+        "value": 97
+      },
+      {
+        "column": "Sun",
+        "row": "West",
+        "value": 36
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "orders"
     },
     "parameters": {
       "showLegend": true

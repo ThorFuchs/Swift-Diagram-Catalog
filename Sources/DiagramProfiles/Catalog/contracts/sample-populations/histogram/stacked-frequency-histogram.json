@@ -131,32 +131,134 @@
   "example": {
     "data": [
       {
-        "component": "A",
-        "count": 3,
-        "hi": 1,
+        "component": "Shop",
+        "count": 38,
+        "hi": 20,
         "lo": 0
       },
       {
-        "component": "B",
-        "count": 2,
-        "hi": 1,
+        "component": "Online",
+        "count": 21,
+        "hi": 20,
         "lo": 0
       },
       {
-        "component": "A",
+        "component": "Phone",
         "count": 4,
-        "hi": 2,
-        "lo": 1
+        "hi": 20,
+        "lo": 0
       },
       {
-        "component": "B",
+        "component": "Shop",
+        "count": 52,
+        "hi": 40,
+        "lo": 20
+      },
+      {
+        "component": "Online",
+        "count": 47,
+        "hi": 40,
+        "lo": 20
+      },
+      {
+        "component": "Phone",
+        "count": 9,
+        "hi": 40,
+        "lo": 20
+      },
+      {
+        "component": "Shop",
+        "count": 31,
+        "hi": 60,
+        "lo": 40
+      },
+      {
+        "component": "Online",
+        "count": 58,
+        "hi": 60,
+        "lo": 40
+      },
+      {
+        "component": "Phone",
+        "count": 12,
+        "hi": 60,
+        "lo": 40
+      },
+      {
+        "component": "Shop",
+        "count": 14,
+        "hi": 80,
+        "lo": 60
+      },
+      {
+        "component": "Online",
+        "count": 39,
+        "hi": 80,
+        "lo": 60
+      },
+      {
+        "component": "Phone",
+        "count": 11,
+        "hi": 80,
+        "lo": 60
+      },
+      {
+        "component": "Shop",
+        "count": 6,
+        "hi": 100,
+        "lo": 80
+      },
+      {
+        "component": "Online",
+        "count": 22,
+        "hi": 100,
+        "lo": 80
+      },
+      {
+        "component": "Phone",
+        "count": 7,
+        "hi": 100,
+        "lo": 80
+      },
+      {
+        "component": "Shop",
+        "count": 3,
+        "hi": 120,
+        "lo": 100
+      },
+      {
+        "component": "Online",
+        "count": 12,
+        "hi": 120,
+        "lo": 100
+      },
+      {
+        "component": "Phone",
+        "count": 4,
+        "hi": 120,
+        "lo": 100
+      },
+      {
+        "component": "Shop",
+        "count": 1,
+        "hi": 140,
+        "lo": 120
+      },
+      {
+        "component": "Online",
         "count": 5,
-        "hi": 2,
-        "lo": 1
+        "hi": 140,
+        "lo": 120
+      },
+      {
+        "component": "Phone",
+        "count": 2,
+        "hi": 140,
+        "lo": 120
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "euros per order"
     },
     "parameters": {
       "showZeroRule": true

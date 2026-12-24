@@ -107,28 +107,112 @@
   "example": {
     "data": [
       {
-        "category": "A",
+        "category": "Northmark",
         "position": 0
       },
       {
-        "category": "A",
+        "category": "Northmark",
         "position": 1
       },
       {
-        "category": "B",
+        "category": "Northmark",
+        "position": 2
+      },
+      {
+        "category": "Northmark",
+        "position": 3
+      },
+      {
+        "category": "Northmark",
+        "position": 4
+      },
+      {
+        "category": "Northmark",
+        "position": 5
+      },
+      {
+        "category": "Northmark",
+        "position": 6
+      },
+      {
+        "category": "Northmark",
+        "position": 7
+      },
+      {
+        "category": "Lakeland",
         "position": 0
       },
       {
-        "category": "B",
+        "category": "Lakeland",
         "position": 1
       },
       {
-        "category": "B",
+        "category": "Lakeland",
+        "position": 2
+      },
+      {
+        "category": "Lakeland",
+        "position": 3
+      },
+      {
+        "category": "Lakeland",
+        "position": 4
+      },
+      {
+        "category": "Lakeland",
+        "position": 5
+      },
+      {
+        "category": "Highmoor",
+        "position": 0
+      },
+      {
+        "category": "Highmoor",
+        "position": 1
+      },
+      {
+        "category": "Highmoor",
+        "position": 2
+      },
+      {
+        "category": "Highmoor",
+        "position": 3
+      },
+      {
+        "category": "Highmoor",
+        "position": 4
+      },
+      {
+        "category": "Westshore",
+        "position": 0
+      },
+      {
+        "category": "Westshore",
+        "position": 1
+      },
+      {
+        "category": "Westshore",
+        "position": 2
+      },
+      {
+        "category": "Westshore",
+        "position": 3
+      },
+      {
+        "category": "Midvale",
+        "position": 0
+      },
+      {
+        "category": "Midvale",
+        "position": 1
+      },
+      {
+        "category": "Midvale",
         "position": 2
       }
     ],
     "context": {
-      "unitPerGlyph": "1 item"
+      "unitPerGlyph": "1 hospital bed per 1,000 people"
     },
     "parameters": {
       "glyphSize": 18

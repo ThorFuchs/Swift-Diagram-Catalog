@@ -125,29 +125,189 @@
   "example": {
     "data": [
       {
-        "group": "A",
-        "x": 1,
-        "y": 3
+        "group": "Setosa",
+        "x": 1.4,
+        "y": 0.26
       },
       {
-        "group": "A",
-        "x": 2,
-        "y": 5
+        "group": "Setosa",
+        "x": 1.4,
+        "y": 0.18
       },
       {
-        "group": "B",
-        "x": 1,
-        "y": 6
+        "group": "Setosa",
+        "x": 1.4,
+        "y": 0.13
       },
       {
-        "group": "B",
-        "x": 3,
-        "y": 8
+        "group": "Setosa",
+        "x": 1.5,
+        "y": 0.19
+      },
+      {
+        "group": "Setosa",
+        "x": 1.6,
+        "y": 0.16
+      },
+      {
+        "group": "Setosa",
+        "x": 1.5,
+        "y": 0.24
+      },
+      {
+        "group": "Setosa",
+        "x": 1.2,
+        "y": 0.18
+      },
+      {
+        "group": "Setosa",
+        "x": 1.5,
+        "y": 0.13
+      },
+      {
+        "group": "Setosa",
+        "x": 1.4,
+        "y": 0.21
+      },
+      {
+        "group": "Setosa",
+        "x": 1.4,
+        "y": 0.26
+      },
+      {
+        "group": "Setosa",
+        "x": 1.6,
+        "y": 0.32
+      },
+      {
+        "group": "Setosa",
+        "x": 1.5,
+        "y": 0.33
+      },
+      {
+        "group": "Versicolor",
+        "x": 4.6,
+        "y": 1.47
+      },
+      {
+        "group": "Versicolor",
+        "x": 3.5,
+        "y": 1.19
+      },
+      {
+        "group": "Versicolor",
+        "x": 4.8,
+        "y": 1.48
+      },
+      {
+        "group": "Versicolor",
+        "x": 4.1,
+        "y": 1.49
+      },
+      {
+        "group": "Versicolor",
+        "x": 3.6,
+        "y": 1.19
+      },
+      {
+        "group": "Versicolor",
+        "x": 5.3,
+        "y": 1.54
+      },
+      {
+        "group": "Versicolor",
+        "x": 4.6,
+        "y": 1.62
+      },
+      {
+        "group": "Versicolor",
+        "x": 4.3,
+        "y": 1.39
+      },
+      {
+        "group": "Versicolor",
+        "x": 4.7,
+        "y": 1.37
+      },
+      {
+        "group": "Versicolor",
+        "x": 4.3,
+        "y": 1.37
+      },
+      {
+        "group": "Versicolor",
+        "x": 4.6,
+        "y": 1.44
+      },
+      {
+        "group": "Versicolor",
+        "x": 4.2,
+        "y": 1.22
+      },
+      {
+        "group": "Virginica",
+        "x": 5.4,
+        "y": 2.11
+      },
+      {
+        "group": "Virginica",
+        "x": 5.6,
+        "y": 1.95
+      },
+      {
+        "group": "Virginica",
+        "x": 5.2,
+        "y": 2.27
+      },
+      {
+        "group": "Virginica",
+        "x": 6.1,
+        "y": 2.31
+      },
+      {
+        "group": "Virginica",
+        "x": 4.4,
+        "y": 1.73
+      },
+      {
+        "group": "Virginica",
+        "x": 5.8,
+        "y": 2.35
+      },
+      {
+        "group": "Virginica",
+        "x": 5.8,
+        "y": 2.11
+      },
+      {
+        "group": "Virginica",
+        "x": 5.8,
+        "y": 1.87
+      },
+      {
+        "group": "Virginica",
+        "x": 6.1,
+        "y": 2.25
+      },
+      {
+        "group": "Virginica",
+        "x": 5.3,
+        "y": 2.12
+      },
+      {
+        "group": "Virginica",
+        "x": 6.4,
+        "y": 2.14
+      },
+      {
+        "group": "Virginica",
+        "x": 5.3,
+        "y": 1.99
       }
     ],
     "context": {
-      "xUnit": "seconds",
-      "yUnit": "count"
+      "xUnit": "length of the petals in cm",
+      "yUnit": "width of the petals in cm"
     },
     "parameters": {
       "symbolEncoding": true

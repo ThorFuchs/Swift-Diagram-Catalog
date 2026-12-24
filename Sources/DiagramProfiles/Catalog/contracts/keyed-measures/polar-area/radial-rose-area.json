@@ -126,29 +126,69 @@
   "example": {
     "data": [
       {
-        "category": "North",
+        "category": "Jan",
         "sector": 0,
+        "value": 14
+      },
+      {
+        "category": "Feb",
+        "sector": 1,
+        "value": 11
+      },
+      {
+        "category": "Mar",
+        "sector": 2,
+        "value": 10
+      },
+      {
+        "category": "Apr",
+        "sector": 3,
+        "value": 6
+      },
+      {
+        "category": "May",
+        "sector": 4,
         "value": 4
       },
       {
-        "category": "East",
-        "sector": 1,
-        "value": 9
-      },
-      {
-        "category": "South",
-        "sector": 2,
+        "category": "Jun",
+        "sector": 5,
         "value": 2
       },
       {
-        "category": "West",
-        "sector": 3,
-        "value": 6
+        "category": "Jul",
+        "sector": 6,
+        "value": 3
+      },
+      {
+        "category": "Aug",
+        "sector": 7,
+        "value": 2
+      },
+      {
+        "category": "Sep",
+        "sector": 8,
+        "value": 5
+      },
+      {
+        "category": "Oct",
+        "sector": 9,
+        "value": 9
+      },
+      {
+        "category": "Nov",
+        "sector": 10,
+        "value": 12
+      },
+      {
+        "category": "Dec",
+        "sector": 11,
+        "value": 15
       }
     ],
     "context": {
-      "sectorOrder": "North,East,South,West",
-      "unit": "count"
+      "sectorOrder": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec",
+      "unit": "days with a storm"
     },
     "parameters": {
       "showLegend": true

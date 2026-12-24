@@ -120,23 +120,158 @@
   "example": {
     "data": [
       {
-        "column": "A",
-        "magnitude": 4,
-        "row": "X"
+        "column": "8:00",
+        "magnitude": 3,
+        "row": "Mon"
       },
       {
-        "column": "B",
+        "column": "10:00",
+        "magnitude": 14,
+        "row": "Mon"
+      },
+      {
+        "column": "12:00",
         "magnitude": 9,
-        "row": "X"
+        "row": "Mon"
       },
       {
-        "column": "A",
-        "magnitude": 16,
-        "row": "Y"
+        "column": "14:00",
+        "magnitude": 17,
+        "row": "Mon"
+      },
+      {
+        "column": "16:00",
+        "magnitude": 8,
+        "row": "Mon"
+      },
+      {
+        "column": "18:00",
+        "magnitude": 2,
+        "row": "Mon"
+      },
+      {
+        "column": "8:00",
+        "magnitude": 5,
+        "row": "Tue"
+      },
+      {
+        "column": "10:00",
+        "magnitude": 19,
+        "row": "Tue"
+      },
+      {
+        "column": "12:00",
+        "magnitude": 12,
+        "row": "Tue"
+      },
+      {
+        "column": "14:00",
+        "magnitude": 21,
+        "row": "Tue"
+      },
+      {
+        "column": "16:00",
+        "magnitude": 11,
+        "row": "Tue"
+      },
+      {
+        "column": "18:00",
+        "magnitude": 4,
+        "row": "Tue"
+      },
+      {
+        "column": "8:00",
+        "magnitude": 4,
+        "row": "Wed"
+      },
+      {
+        "column": "10:00",
+        "magnitude": 22,
+        "row": "Wed"
+      },
+      {
+        "column": "12:00",
+        "magnitude": 10,
+        "row": "Wed"
+      },
+      {
+        "column": "14:00",
+        "magnitude": 24,
+        "row": "Wed"
+      },
+      {
+        "column": "16:00",
+        "magnitude": 13,
+        "row": "Wed"
+      },
+      {
+        "column": "18:00",
+        "magnitude": 3,
+        "row": "Wed"
+      },
+      {
+        "column": "8:00",
+        "magnitude": 6,
+        "row": "Thu"
+      },
+      {
+        "column": "10:00",
+        "magnitude": 17,
+        "row": "Thu"
+      },
+      {
+        "column": "12:00",
+        "magnitude": 14,
+        "row": "Thu"
+      },
+      {
+        "column": "14:00",
+        "magnitude": 19,
+        "row": "Thu"
+      },
+      {
+        "column": "16:00",
+        "magnitude": 9,
+        "row": "Thu"
+      },
+      {
+        "column": "18:00",
+        "magnitude": 6,
+        "row": "Thu"
+      },
+      {
+        "column": "8:00",
+        "magnitude": 2,
+        "row": "Fri"
+      },
+      {
+        "column": "10:00",
+        "magnitude": 11,
+        "row": "Fri"
+      },
+      {
+        "column": "12:00",
+        "magnitude": 7,
+        "row": "Fri"
+      },
+      {
+        "column": "14:00",
+        "magnitude": 8,
+        "row": "Fri"
+      },
+      {
+        "column": "16:00",
+        "magnitude": 3,
+        "row": "Fri"
+      },
+      {
+        "column": "18:00",
+        "magnitude": 1,
+        "row": "Fri"
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "commits"
     },
     "parameters": {
       "maxRadius": 15

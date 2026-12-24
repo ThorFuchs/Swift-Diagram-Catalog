@@ -125,29 +125,69 @@
   "example": {
     "data": [
       {
-        "entity": "A",
-        "stage": "before",
-        "value": 3
+        "entity": "Northmark",
+        "stage": "1990",
+        "value": 38
       },
       {
-        "entity": "A",
-        "stage": "after",
-        "value": 5
+        "entity": "Northmark",
+        "stage": "2020",
+        "value": 45
       },
       {
-        "entity": "B",
-        "stage": "before",
-        "value": 6
+        "entity": "Lakeland",
+        "stage": "1990",
+        "value": 12
       },
       {
-        "entity": "B",
-        "stage": "after",
+        "entity": "Lakeland",
+        "stage": "2020",
+        "value": 36
+      },
+      {
+        "entity": "Highmoor",
+        "stage": "1990",
+        "value": 7
+      },
+      {
+        "entity": "Highmoor",
+        "stage": "2020",
+        "value": 29
+      },
+      {
+        "entity": "Westshore",
+        "stage": "1990",
+        "value": 21
+      },
+      {
+        "entity": "Westshore",
+        "stage": "2020",
+        "value": 24
+      },
+      {
+        "entity": "Midvale",
+        "stage": "1990",
         "value": 4
+      },
+      {
+        "entity": "Midvale",
+        "stage": "2020",
+        "value": 18
+      },
+      {
+        "entity": "Eastmark",
+        "stage": "1990",
+        "value": 30
+      },
+      {
+        "entity": "Eastmark",
+        "stage": "2020",
+        "value": 41
       }
     ],
     "context": {
-      "stageOrder": "before,after",
-      "unit": "score"
+      "stageOrder": "1990,2020",
+      "unit": "% of the seats held by women"
     },
     "parameters": {
       "showMarkers": true

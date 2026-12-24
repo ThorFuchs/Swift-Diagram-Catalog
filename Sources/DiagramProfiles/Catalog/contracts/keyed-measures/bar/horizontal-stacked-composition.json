@@ -114,28 +114,83 @@
   "example": {
     "data": [
       {
-        "category": "Plan A",
-        "component": "labor",
-        "value": 6
+        "category": "Schools",
+        "component": "Staff",
+        "value": 620
       },
       {
-        "category": "Plan A",
-        "component": "material",
-        "value": 4
+        "category": "Schools",
+        "component": "Material",
+        "value": 140
       },
       {
-        "category": "Plan B",
-        "component": "labor",
-        "value": 4
+        "category": "Schools",
+        "component": "Services",
+        "value": 95
       },
       {
-        "category": "Plan B",
-        "component": "material",
-        "value": 5
+        "category": "Roads",
+        "component": "Staff",
+        "value": 180
+      },
+      {
+        "category": "Roads",
+        "component": "Material",
+        "value": 410
+      },
+      {
+        "category": "Roads",
+        "component": "Services",
+        "value": 130
+      },
+      {
+        "category": "Culture",
+        "component": "Staff",
+        "value": 210
+      },
+      {
+        "category": "Culture",
+        "component": "Material",
+        "value": 60
+      },
+      {
+        "category": "Culture",
+        "component": "Services",
+        "value": 85
+      },
+      {
+        "category": "Parks",
+        "component": "Staff",
+        "value": 150
+      },
+      {
+        "category": "Parks",
+        "component": "Material",
+        "value": 75
+      },
+      {
+        "category": "Parks",
+        "component": "Services",
+        "value": 40
+      },
+      {
+        "category": "Administration",
+        "component": "Staff",
+        "value": 340
+      },
+      {
+        "category": "Administration",
+        "component": "Material",
+        "value": 30
+      },
+      {
+        "category": "Administration",
+        "component": "Services",
+        "value": 110
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "thousand euros"
     },
     "parameters": {}
   }

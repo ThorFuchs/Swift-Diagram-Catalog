@@ -130,30 +130,100 @@
     "data": [
       {
         "brick": 0,
-        "close": 12,
-        "open": 10
+        "close": 109,
+        "open": 108
       },
       {
         "brick": 1,
-        "close": 14,
-        "open": 12
+        "close": 110,
+        "open": 109
       },
       {
         "brick": 2,
-        "close": 12,
-        "open": 14
+        "close": 111,
+        "open": 110
       },
       {
         "brick": 3,
-        "close": 10,
-        "open": 12
+        "close": 110,
+        "open": 111
+      },
+      {
+        "brick": 4,
+        "close": 111,
+        "open": 110
+      },
+      {
+        "brick": 5,
+        "close": 112,
+        "open": 111
+      },
+      {
+        "brick": 6,
+        "close": 111,
+        "open": 112
+      },
+      {
+        "brick": 7,
+        "close": 110,
+        "open": 111
+      },
+      {
+        "brick": 8,
+        "close": 109,
+        "open": 110
+      },
+      {
+        "brick": 9,
+        "close": 108,
+        "open": 109
+      },
+      {
+        "brick": 10,
+        "close": 109,
+        "open": 108
+      },
+      {
+        "brick": 11,
+        "close": 108,
+        "open": 109
+      },
+      {
+        "brick": 12,
+        "close": 109,
+        "open": 108
+      },
+      {
+        "brick": 13,
+        "close": 110,
+        "open": 109
+      },
+      {
+        "brick": 14,
+        "close": 111,
+        "open": 110
+      },
+      {
+        "brick": 15,
+        "close": 112,
+        "open": 111
+      },
+      {
+        "brick": 16,
+        "close": 113,
+        "open": 112
+      },
+      {
+        "brick": 17,
+        "close": 112,
+        "open": 113
       }
     ],
     "context": {
-      "brickSize": "2",
-      "priceBasis": "prepared synthetic price",
-      "reversalRule": "one-brick illustration",
-      "unit": "currency units"
+      "brickSize": "1",
+      "priceBasis": "closing rates",
+      "reversalRule": "one brick",
+      "unit": "US cents per euro"
     },
     "parameters": {}
   }

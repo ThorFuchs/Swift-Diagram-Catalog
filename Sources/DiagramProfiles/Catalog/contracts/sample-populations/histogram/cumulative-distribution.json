@@ -111,20 +111,44 @@
         "threshold": 0
       },
       {
-        "fraction": 0.25,
+        "fraction": 0.08,
+        "threshold": 1
+      },
+      {
+        "fraction": 0.31,
         "threshold": 2
       },
       {
-        "fraction": 0.6,
+        "fraction": 0.56,
+        "threshold": 3
+      },
+      {
+        "fraction": 0.74,
         "threshold": 4
       },
       {
-        "fraction": 1,
+        "fraction": 0.86,
+        "threshold": 5
+      },
+      {
+        "fraction": 0.93,
         "threshold": 6
+      },
+      {
+        "fraction": 0.97,
+        "threshold": 7
+      },
+      {
+        "fraction": 0.99,
+        "threshold": 8
+      },
+      {
+        "fraction": 1,
+        "threshold": 9
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "days until delivery"
     },
     "parameters": {
       "showMarkers": true

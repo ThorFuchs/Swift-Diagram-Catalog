@@ -127,38 +127,58 @@
     "data": [
       {
         "axis": 0,
-        "series": "A",
-        "value": 0.4
+        "series": "Travel laptop",
+        "value": 0.9
       },
       {
         "axis": 1,
-        "series": "A",
-        "value": 0.8
+        "series": "Travel laptop",
+        "value": 0.55
       },
       {
         "axis": 2,
-        "series": "A",
+        "series": "Travel laptop",
+        "value": 0.95
+      },
+      {
+        "axis": 3,
+        "series": "Travel laptop",
+        "value": 0.5
+      },
+      {
+        "axis": 4,
+        "series": "Travel laptop",
         "value": 0.6
       },
       {
         "axis": 0,
-        "series": "B",
-        "value": 0.7
+        "series": "Desk laptop",
+        "value": 0.45
       },
       {
         "axis": 1,
-        "series": "B",
-        "value": 0.5
+        "series": "Desk laptop",
+        "value": 0.9
       },
       {
         "axis": 2,
-        "series": "B",
-        "value": 0.9
+        "series": "Desk laptop",
+        "value": 0.35
+      },
+      {
+        "axis": 3,
+        "series": "Desk laptop",
+        "value": 0.92
+      },
+      {
+        "axis": 4,
+        "series": "Desk laptop",
+        "value": 0.4
       }
     ],
     "context": {
-      "axisOrder": "0: speed; 1: quality; 2: reliability",
-      "normalization": "share of independently declared reference"
+      "axisOrder": "0: Battery; 1: Screen; 2: Weight; 3: Speed; 4: Price",
+      "normalization": "rating from 0 to 1, higher is better"
     },
     "parameters": {
       "showMarkers": true

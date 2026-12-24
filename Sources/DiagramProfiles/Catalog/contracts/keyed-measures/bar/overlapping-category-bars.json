@@ -122,28 +122,58 @@
   "example": {
     "data": [
       {
-        "category": "A",
-        "group": "Plan",
-        "value": 5
+        "category": "Tents",
+        "group": "Last year",
+        "value": 310
       },
       {
-        "category": "A",
-        "group": "Actual",
-        "value": 7
+        "category": "Tents",
+        "group": "This year",
+        "value": 365
       },
       {
-        "category": "B",
-        "group": "Plan",
-        "value": 8
+        "category": "Backpacks",
+        "group": "Last year",
+        "value": 540
       },
       {
-        "category": "B",
-        "group": "Actual",
-        "value": 3
+        "category": "Backpacks",
+        "group": "This year",
+        "value": 498
+      },
+      {
+        "category": "Boots",
+        "group": "Last year",
+        "value": 425
+      },
+      {
+        "category": "Boots",
+        "group": "This year",
+        "value": 610
+      },
+      {
+        "category": "Jackets",
+        "group": "Last year",
+        "value": 380
+      },
+      {
+        "category": "Jackets",
+        "group": "This year",
+        "value": 402
+      },
+      {
+        "category": "Stoves",
+        "group": "Last year",
+        "value": 145
+      },
+      {
+        "category": "Stoves",
+        "group": "This year",
+        "value": 96
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "items sold"
     },
     "parameters": {
       "opacity": 0.4

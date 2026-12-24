@@ -124,33 +124,173 @@
   "example": {
     "data": [
       {
-        "empirical": 0.06,
+        "empirical": 0.0024,
+        "reference": 0.0001,
+        "x": -4
+      },
+      {
+        "empirical": 0.0039,
+        "reference": 0.0004,
+        "x": -3.75
+      },
+      {
+        "empirical": 0.0062,
+        "reference": 0.0009,
+        "x": -3.5
+      },
+      {
+        "empirical": 0.0094,
+        "reference": 0.002,
+        "x": -3.25
+      },
+      {
+        "empirical": 0.0139,
+        "reference": 0.0044,
+        "x": -3
+      },
+      {
+        "empirical": 0.02,
+        "reference": 0.0091,
+        "x": -2.75
+      },
+      {
+        "empirical": 0.0278,
+        "reference": 0.0175,
+        "x": -2.5
+      },
+      {
+        "empirical": 0.0375,
+        "reference": 0.0317,
+        "x": -2.25
+      },
+      {
+        "empirical": 0.0497,
         "reference": 0.054,
         "x": -2
       },
       {
-        "empirical": 0.22,
+        "empirical": 0.0654,
+        "reference": 0.0863,
+        "x": -1.75
+      },
+      {
+        "empirical": 0.088,
+        "reference": 0.1295,
+        "x": -1.5
+      },
+      {
+        "empirical": 0.1238,
+        "reference": 0.1826,
+        "x": -1.25
+      },
+      {
+        "empirical": 0.1809,
         "reference": 0.242,
         "x": -1
       },
       {
-        "empirical": 0.48,
-        "reference": 0.399,
+        "empirical": 0.2635,
+        "reference": 0.3011,
+        "x": -0.75
+      },
+      {
+        "empirical": 0.362,
+        "reference": 0.3521,
+        "x": -0.5
+      },
+      {
+        "empirical": 0.4497,
+        "reference": 0.3867,
+        "x": -0.25
+      },
+      {
+        "empirical": 0.4926,
+        "reference": 0.3989,
         "x": 0
       },
       {
-        "empirical": 0.19,
+        "empirical": 0.4713,
+        "reference": 0.3867,
+        "x": 0.25
+      },
+      {
+        "empirical": 0.3948,
+        "reference": 0.3521,
+        "x": 0.5
+      },
+      {
+        "empirical": 0.2941,
+        "reference": 0.3011,
+        "x": 0.75
+      },
+      {
+        "empirical": 0.2012,
         "reference": 0.242,
         "x": 1
       },
       {
-        "empirical": 0.05,
+        "empirical": 0.1328,
+        "reference": 0.1826,
+        "x": 1.25
+      },
+      {
+        "empirical": 0.0892,
+        "reference": 0.1295,
+        "x": 1.5
+      },
+      {
+        "empirical": 0.0627,
+        "reference": 0.0863,
+        "x": 1.75
+      },
+      {
+        "empirical": 0.0458,
         "reference": 0.054,
         "x": 2
+      },
+      {
+        "empirical": 0.0337,
+        "reference": 0.0317,
+        "x": 2.25
+      },
+      {
+        "empirical": 0.0245,
+        "reference": 0.0175,
+        "x": 2.5
+      },
+      {
+        "empirical": 0.0174,
+        "reference": 0.0091,
+        "x": 2.75
+      },
+      {
+        "empirical": 0.012,
+        "reference": 0.0044,
+        "x": 3
+      },
+      {
+        "empirical": 0.008,
+        "reference": 0.002,
+        "x": 3.25
+      },
+      {
+        "empirical": 0.0051,
+        "reference": 0.0009,
+        "x": 3.5
+      },
+      {
+        "empirical": 0.0032,
+        "reference": 0.0004,
+        "x": 3.75
+      },
+      {
+        "empirical": 0.002,
+        "reference": 0.0001,
+        "x": 4
       }
     ],
     "context": {
-      "estimator": "synthetic prepared KDE",
+      "estimator": "kernel density of 2,500 daily returns",
       "referenceModel": "standard normal",
       "unit": "density per standard unit"
     },

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Swift-Diagram-Engine and Swift-Chart-Graphics take their contracts from this package now. The script that imported them is gone, and contracts are edited here only.
+- 103 chart types have a meaningful example now: named things, a real unit and enough rows to show what the type is for. The numbers are invented; the dates of the philosophers and of the terms of office are real. Schemas and constraints are unchanged.
 
 ## 0.1.0
 

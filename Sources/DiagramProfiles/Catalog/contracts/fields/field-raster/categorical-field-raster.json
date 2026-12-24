@@ -131,33 +131,598 @@
   "example": {
     "data": [
       {
-        "class": "A",
+        "class": "Beech",
         "x": 0,
         "y": 0
       },
       {
-        "class": "B",
+        "class": "Beech",
         "x": 1,
         "y": 0
       },
       {
-        "class": "A",
+        "class": "Beech",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "class": "Beech",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "class": "Beech",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "class": "Oak",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "class": "Oak",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "class": "Oak",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "class": "Oak",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "class": "Oak",
+        "x": 9,
+        "y": 0
+      },
+      {
+        "class": "Oak",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "class": "Oak",
+        "x": 11,
+        "y": 0
+      },
+      {
+        "class": "Pine",
+        "x": 12,
+        "y": 0
+      },
+      {
+        "class": "Beech",
         "x": 0,
         "y": 1
       },
       {
-        "class": "C",
+        "class": "Beech",
         "x": 1,
         "y": 1
+      },
+      {
+        "class": "Beech",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "class": "Beech",
+        "x": 3,
+        "y": 1
+      },
+      {
+        "class": "Beech",
+        "x": 4,
+        "y": 1
+      },
+      {
+        "class": "Oak",
+        "x": 5,
+        "y": 1
+      },
+      {
+        "class": "Oak",
+        "x": 6,
+        "y": 1
+      },
+      {
+        "class": "Oak",
+        "x": 7,
+        "y": 1
+      },
+      {
+        "class": "Oak",
+        "x": 8,
+        "y": 1
+      },
+      {
+        "class": "Oak",
+        "x": 9,
+        "y": 1
+      },
+      {
+        "class": "Oak",
+        "x": 10,
+        "y": 1
+      },
+      {
+        "class": "Pine",
+        "x": 11,
+        "y": 1
+      },
+      {
+        "class": "Pine",
+        "x": 12,
+        "y": 1
+      },
+      {
+        "class": "Beech",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "class": "Beech",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "class": "Beech",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "class": "Beech",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "class": "Beech",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "class": "Oak",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "class": "Oak",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "class": "Oak",
+        "x": 7,
+        "y": 2
+      },
+      {
+        "class": "Oak",
+        "x": 8,
+        "y": 2
+      },
+      {
+        "class": "Oak",
+        "x": 9,
+        "y": 2
+      },
+      {
+        "class": "Oak",
+        "x": 10,
+        "y": 2
+      },
+      {
+        "class": "Pine",
+        "x": 11,
+        "y": 2
+      },
+      {
+        "class": "Pine",
+        "x": 12,
+        "y": 2
+      },
+      {
+        "class": "Beech",
+        "x": 0,
+        "y": 3
+      },
+      {
+        "class": "Beech",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "class": "Beech",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "class": "Beech",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "class": "Beech",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "class": "Oak",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "class": "Oak",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "class": "Oak",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "class": "Oak",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "class": "Oak",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "class": "Pine",
+        "x": 10,
+        "y": 3
+      },
+      {
+        "class": "Pine",
+        "x": 11,
+        "y": 3
+      },
+      {
+        "class": "Pine",
+        "x": 12,
+        "y": 3
+      },
+      {
+        "class": "Beech",
+        "x": 0,
+        "y": 4
+      },
+      {
+        "class": "Beech",
+        "x": 1,
+        "y": 4
+      },
+      {
+        "class": "Beech",
+        "x": 2,
+        "y": 4
+      },
+      {
+        "class": "Beech",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "class": "Beech",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "class": "Oak",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "class": "Oak",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "class": "Oak",
+        "x": 7,
+        "y": 4
+      },
+      {
+        "class": "Oak",
+        "x": 8,
+        "y": 4
+      },
+      {
+        "class": "Pine",
+        "x": 9,
+        "y": 4
+      },
+      {
+        "class": "Pine",
+        "x": 10,
+        "y": 4
+      },
+      {
+        "class": "Pine",
+        "x": 11,
+        "y": 4
+      },
+      {
+        "class": "Pine",
+        "x": 12,
+        "y": 4
+      },
+      {
+        "class": "Beech",
+        "x": 0,
+        "y": 5
+      },
+      {
+        "class": "Beech",
+        "x": 1,
+        "y": 5
+      },
+      {
+        "class": "Beech",
+        "x": 2,
+        "y": 5
+      },
+      {
+        "class": "Beech",
+        "x": 3,
+        "y": 5
+      },
+      {
+        "class": "Beech",
+        "x": 4,
+        "y": 5
+      },
+      {
+        "class": "Beech",
+        "x": 5,
+        "y": 5
+      },
+      {
+        "class": "Oak",
+        "x": 6,
+        "y": 5
+      },
+      {
+        "class": "Oak",
+        "x": 7,
+        "y": 5
+      },
+      {
+        "class": "Oak",
+        "x": 8,
+        "y": 5
+      },
+      {
+        "class": "Pine",
+        "x": 9,
+        "y": 5
+      },
+      {
+        "class": "Pine",
+        "x": 10,
+        "y": 5
+      },
+      {
+        "class": "Pine",
+        "x": 11,
+        "y": 5
+      },
+      {
+        "class": "Pine",
+        "x": 12,
+        "y": 5
+      },
+      {
+        "class": "Beech",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "class": "Beech",
+        "x": 1,
+        "y": 6
+      },
+      {
+        "class": "Beech",
+        "x": 2,
+        "y": 6
+      },
+      {
+        "class": "Beech",
+        "x": 3,
+        "y": 6
+      },
+      {
+        "class": "Beech",
+        "x": 4,
+        "y": 6
+      },
+      {
+        "class": "Beech",
+        "x": 5,
+        "y": 6
+      },
+      {
+        "class": "Beech",
+        "x": 6,
+        "y": 6
+      },
+      {
+        "class": "Oak",
+        "x": 7,
+        "y": 6
+      },
+      {
+        "class": "Pine",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "class": "Pine",
+        "x": 9,
+        "y": 6
+      },
+      {
+        "class": "Pine",
+        "x": 10,
+        "y": 6
+      },
+      {
+        "class": "Pine",
+        "x": 11,
+        "y": 6
+      },
+      {
+        "class": "Pine",
+        "x": 12,
+        "y": 6
+      },
+      {
+        "class": "Beech",
+        "x": 0,
+        "y": 7
+      },
+      {
+        "class": "Beech",
+        "x": 1,
+        "y": 7
+      },
+      {
+        "class": "Beech",
+        "x": 2,
+        "y": 7
+      },
+      {
+        "class": "Beech",
+        "x": 3,
+        "y": 7
+      },
+      {
+        "class": "Beech",
+        "x": 4,
+        "y": 7
+      },
+      {
+        "class": "Beech",
+        "x": 5,
+        "y": 7
+      },
+      {
+        "class": "Beech",
+        "x": 6,
+        "y": 7
+      },
+      {
+        "class": "Pine",
+        "x": 7,
+        "y": 7
+      },
+      {
+        "class": "Pine",
+        "x": 8,
+        "y": 7
+      },
+      {
+        "class": "Pine",
+        "x": 9,
+        "y": 7
+      },
+      {
+        "class": "Pine",
+        "x": 10,
+        "y": 7
+      },
+      {
+        "class": "Pine",
+        "x": 11,
+        "y": 7
+      },
+      {
+        "class": "Pine",
+        "x": 12,
+        "y": 7
+      },
+      {
+        "class": "Beech",
+        "x": 0,
+        "y": 8
+      },
+      {
+        "class": "Beech",
+        "x": 1,
+        "y": 8
+      },
+      {
+        "class": "Beech",
+        "x": 2,
+        "y": 8
+      },
+      {
+        "class": "Beech",
+        "x": 3,
+        "y": 8
+      },
+      {
+        "class": "Beech",
+        "x": 4,
+        "y": 8
+      },
+      {
+        "class": "Beech",
+        "x": 5,
+        "y": 8
+      },
+      {
+        "class": "Beech",
+        "x": 6,
+        "y": 8
+      },
+      {
+        "class": "Pine",
+        "x": 7,
+        "y": 8
+      },
+      {
+        "class": "Pine",
+        "x": 8,
+        "y": 8
+      },
+      {
+        "class": "Pine",
+        "x": 9,
+        "y": 8
+      },
+      {
+        "class": "Pine",
+        "x": 10,
+        "y": 8
+      },
+      {
+        "class": "Pine",
+        "x": 11,
+        "y": 8
+      },
+      {
+        "class": "Pine",
+        "x": 12,
+        "y": 8
       }
     ],
     "context": {
       "classification": "nearest sample",
-      "xUnit": "m",
-      "yUnit": "m"
+      "xUnit": "10 m to the east",
+      "yUnit": "10 m to the north"
     },
     "parameters": {
-      "showSamples": true
+      "showSamples": false
     }
   }
 }

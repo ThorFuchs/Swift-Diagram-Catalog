@@ -157,40 +157,120 @@
   "example": {
     "data": [
       {
-        "child": "A",
-        "parent": "root",
+        "child": "Romance",
+        "parent": "Languages",
         "x1": 0,
         "x2": 1,
-        "y1": 1,
+        "y1": 4,
+        "y2": 1.75
+      },
+      {
+        "child": "Iberian",
+        "parent": "Romance",
+        "x1": 1,
+        "x2": 2,
+        "y1": 1.75,
         "y2": 0.5
       },
       {
-        "child": "B",
-        "parent": "root",
-        "x1": 0,
-        "x2": 2,
-        "y1": 1,
-        "y2": 1.5
-      },
-      {
-        "child": "a",
-        "parent": "A",
-        "x1": 1,
-        "x2": 2,
+        "child": "Spanish",
+        "parent": "Iberian",
+        "x1": 2,
+        "x2": 3,
         "y1": 0.5,
         "y2": 0
       },
       {
-        "child": "b",
-        "parent": "A",
-        "x1": 1,
-        "x2": 2,
+        "child": "Portuguese",
+        "parent": "Iberian",
+        "x1": 2,
+        "x2": 3,
         "y1": 0.5,
         "y2": 1
+      },
+      {
+        "child": "Italian",
+        "parent": "Romance",
+        "x1": 1,
+        "x2": 3,
+        "y1": 1.75,
+        "y2": 2
+      },
+      {
+        "child": "French",
+        "parent": "Romance",
+        "x1": 1,
+        "x2": 3,
+        "y1": 1.75,
+        "y2": 3
+      },
+      {
+        "child": "Germanic",
+        "parent": "Languages",
+        "x1": 0,
+        "x2": 1,
+        "y1": 4,
+        "y2": 6.25
+      },
+      {
+        "child": "West",
+        "parent": "Germanic",
+        "x1": 1,
+        "x2": 2,
+        "y1": 6.25,
+        "y2": 5
+      },
+      {
+        "child": "German",
+        "parent": "West",
+        "x1": 2,
+        "x2": 3,
+        "y1": 5,
+        "y2": 4
+      },
+      {
+        "child": "Dutch",
+        "parent": "West",
+        "x1": 2,
+        "x2": 3,
+        "y1": 5,
+        "y2": 5
+      },
+      {
+        "child": "English",
+        "parent": "West",
+        "x1": 2,
+        "x2": 3,
+        "y1": 5,
+        "y2": 6
+      },
+      {
+        "child": "North",
+        "parent": "Germanic",
+        "x1": 1,
+        "x2": 2,
+        "y1": 6.25,
+        "y2": 7.5
+      },
+      {
+        "child": "Swedish",
+        "parent": "North",
+        "x1": 2,
+        "x2": 3,
+        "y1": 7.5,
+        "y2": 7
+      },
+      {
+        "child": "Danish",
+        "parent": "North",
+        "x1": 2,
+        "x2": 3,
+        "y1": 7.5,
+        "y2": 8
       }
     ],
     "context": {
-      "branchMeaning": "topological depth",
+      "branchMeaning": "steps of grouping, not a distance",
       "layout": "aligned-leaf"
     },
     "parameters": {

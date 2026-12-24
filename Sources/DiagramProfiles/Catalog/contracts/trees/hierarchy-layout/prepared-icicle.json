@@ -164,49 +164,113 @@
     "data": [
       {
         "depth": 0,
-        "node": "root",
+        "node": "Program",
         "parent": "ROOT",
-        "weight": 10,
+        "weight": 800,
         "x0": 0,
         "x1": 1
       },
       {
         "depth": 1,
-        "node": "Sensors",
-        "parent": "root",
-        "weight": 6,
+        "node": "Load",
+        "parent": "Program",
+        "weight": 240,
         "x0": 0,
-        "x1": 0.6
+        "x1": 0.3
+      },
+      {
+        "depth": 2,
+        "node": "Read file",
+        "parent": "Load",
+        "weight": 90,
+        "x0": 0,
+        "x1": 0.1125
+      },
+      {
+        "depth": 2,
+        "node": "Parse",
+        "parent": "Load",
+        "weight": 150,
+        "x0": 0.1125,
+        "x1": 0.3
       },
       {
         "depth": 1,
-        "node": "Control",
-        "parent": "root",
-        "weight": 4,
-        "x0": 0.6,
+        "node": "Compute",
+        "parent": "Program",
+        "weight": 380,
+        "x0": 0.3,
+        "x1": 0.775
+      },
+      {
+        "depth": 2,
+        "node": "Sort",
+        "parent": "Compute",
+        "weight": 80,
+        "x0": 0.3,
+        "x1": 0.4
+      },
+      {
+        "depth": 2,
+        "node": "Filter",
+        "parent": "Compute",
+        "weight": 60,
+        "x0": 0.4,
+        "x1": 0.475
+      },
+      {
+        "depth": 2,
+        "node": "Join",
+        "parent": "Compute",
+        "weight": 240,
+        "x0": 0.475,
+        "x1": 0.775
+      },
+      {
+        "depth": 3,
+        "node": "Hash",
+        "parent": "Join",
+        "weight": 110,
+        "x0": 0.475,
+        "x1": 0.6125
+      },
+      {
+        "depth": 3,
+        "node": "Match",
+        "parent": "Join",
+        "weight": 130,
+        "x0": 0.6125,
+        "x1": 0.775
+      },
+      {
+        "depth": 1,
+        "node": "Draw",
+        "parent": "Program",
+        "weight": 180,
+        "x0": 0.775,
         "x1": 1
       },
       {
         "depth": 2,
-        "node": "Indoor",
-        "parent": "Sensors",
-        "weight": 2,
-        "x0": 0,
-        "x1": 0.2
+        "node": "Layout",
+        "parent": "Draw",
+        "weight": 120,
+        "x0": 0.775,
+        "x1": 0.925
       },
       {
         "depth": 2,
-        "node": "Outdoor",
-        "parent": "Sensors",
-        "weight": 4,
-        "x0": 0.2,
-        "x1": 0.6
+        "node": "Paint",
+        "parent": "Draw",
+        "weight": 60,
+        "x0": 0.925,
+        "x1": 1
       }
     ],
     "context": {
-      "layout": "external weighted depth partition",
+      "layout": "intervals in the order of the calls",
       "rootSentinel": "ROOT",
-      "weightUnit": "items"
+      "weightUnit": "ms"
     },
     "parameters": {}
   }

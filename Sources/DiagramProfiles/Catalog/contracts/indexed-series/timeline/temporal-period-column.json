@@ -131,20 +131,45 @@
   "example": {
     "data": [
       {
-        "end": "2026-02-01",
-        "start": "2026-01-01",
-        "value": 9
+        "end": "2002-10-22",
+        "start": "1998-10-27",
+        "value": 1.9
       },
       {
-        "end": "2026-03-01",
-        "start": "2026-02-01",
-        "value": 13
+        "end": "2005-11-22",
+        "start": "2002-10-22",
+        "value": 0.4
+      },
+      {
+        "end": "2009-10-28",
+        "start": "2005-11-22",
+        "value": 0.9
+      },
+      {
+        "end": "2013-12-17",
+        "start": "2009-10-28",
+        "value": 2.1
+      },
+      {
+        "end": "2018-03-14",
+        "start": "2013-12-17",
+        "value": 1.8
+      },
+      {
+        "end": "2021-12-08",
+        "start": "2018-03-14",
+        "value": 1.0
+      },
+      {
+        "end": "2025-05-06",
+        "start": "2021-12-08",
+        "value": 0.2
       }
     ],
     "context": {
       "calendar": "gregorian",
       "timeZone": "UTC",
-      "unit": "count"
+      "unit": "% growth per year"
     },
     "parameters": {
       "showZeroRule": true

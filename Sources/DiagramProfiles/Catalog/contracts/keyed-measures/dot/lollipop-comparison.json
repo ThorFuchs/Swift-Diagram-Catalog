@@ -107,20 +107,48 @@
   "example": {
     "data": [
       {
-        "category": "Alpha",
-        "value": 3
+        "category": "Rowing",
+        "value": 17
       },
       {
-        "category": "Beta",
+        "category": "Judo",
+        "value": 14
+      },
+      {
+        "category": "Swimming",
+        "value": 12
+      },
+      {
+        "category": "Cycling",
+        "value": 11
+      },
+      {
+        "category": "Fencing",
         "value": 8
       },
       {
-        "category": "Gamma",
+        "category": "Sailing",
+        "value": 7
+      },
+      {
+        "category": "Archery",
         "value": 5
+      },
+      {
+        "category": "Diving",
+        "value": 4
+      },
+      {
+        "category": "Boxing",
+        "value": 3
+      },
+      {
+        "category": "Tennis",
+        "value": 2
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "medals"
     },
     "parameters": {
       "dotRadius": 5

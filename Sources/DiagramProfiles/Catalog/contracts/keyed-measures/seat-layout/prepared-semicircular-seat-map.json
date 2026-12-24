@@ -134,45 +134,243 @@
   "example": {
     "data": [
       {
-        "group": "A",
+        "group": "Town list",
         "seat": "s1",
-        "x": -0.8,
-        "y": 0.2
-      },
-      {
-        "group": "A",
-        "seat": "s2",
         "x": -0.5,
-        "y": 0.6
+        "y": 0
       },
       {
-        "group": "A",
+        "group": "Town list",
+        "seat": "s2",
+        "x": -0.7,
+        "y": 0
+      },
+      {
+        "group": "Town list",
         "seat": "s3",
-        "x": 0,
-        "y": 0.8
+        "x": -0.9,
+        "y": 0
       },
       {
-        "group": "B",
+        "group": "Town list",
         "seat": "s4",
-        "x": 0.5,
-        "y": 0.6
+        "x": -0.883,
+        "y": 0.176
       },
       {
-        "group": "B",
+        "group": "Town list",
         "seat": "s5",
-        "x": 0.8,
-        "y": 0.2
+        "x": -0.676,
+        "y": 0.181
       },
       {
-        "group": "C",
+        "group": "Town list",
         "seat": "s6",
+        "x": -0.462,
+        "y": 0.191
+      },
+      {
+        "group": "Town list",
+        "seat": "s7",
+        "x": -0.831,
+        "y": 0.344
+      },
+      {
+        "group": "Town list",
+        "seat": "s8",
+        "x": -0.606,
+        "y": 0.35
+      },
+      {
+        "group": "Town list",
+        "seat": "s9",
+        "x": -0.748,
+        "y": 0.5
+      },
+      {
+        "group": "Town list",
+        "seat": "s10",
+        "x": -0.354,
+        "y": 0.354
+      },
+      {
+        "group": "Town list",
+        "seat": "s11",
+        "x": -0.495,
+        "y": 0.495
+      },
+      {
+        "group": "Town list",
+        "seat": "s12",
+        "x": -0.636,
+        "y": 0.636
+      },
+      {
+        "group": "Town list",
+        "seat": "s13",
+        "x": -0.5,
+        "y": 0.748
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s14",
+        "x": -0.35,
+        "y": 0.606
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s15",
+        "x": -0.191,
+        "y": 0.462
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s16",
+        "x": -0.344,
+        "y": 0.831
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s17",
+        "x": -0.181,
+        "y": 0.676
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s18",
+        "x": -0.176,
+        "y": 0.883
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s19",
         "x": 0,
-        "y": 0.4
+        "y": 0.5
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s20",
+        "x": 0,
+        "y": 0.7
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s21",
+        "x": 0,
+        "y": 0.9
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s22",
+        "x": 0.176,
+        "y": 0.883
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s23",
+        "x": 0.181,
+        "y": 0.676
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s24",
+        "x": 0.191,
+        "y": 0.462
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s25",
+        "x": 0.344,
+        "y": 0.831
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s26",
+        "x": 0.35,
+        "y": 0.606
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s27",
+        "x": 0.5,
+        "y": 0.748
+      },
+      {
+        "group": "Harbour party",
+        "seat": "s28",
+        "x": 0.354,
+        "y": 0.354
+      },
+      {
+        "group": "Independents",
+        "seat": "s29",
+        "x": 0.495,
+        "y": 0.495
+      },
+      {
+        "group": "Independents",
+        "seat": "s30",
+        "x": 0.636,
+        "y": 0.636
+      },
+      {
+        "group": "Independents",
+        "seat": "s31",
+        "x": 0.748,
+        "y": 0.5
+      },
+      {
+        "group": "Independents",
+        "seat": "s32",
+        "x": 0.606,
+        "y": 0.35
+      },
+      {
+        "group": "Independents",
+        "seat": "s33",
+        "x": 0.462,
+        "y": 0.191
+      },
+      {
+        "group": "Independents",
+        "seat": "s34",
+        "x": 0.831,
+        "y": 0.344
+      },
+      {
+        "group": "Independents",
+        "seat": "s35",
+        "x": 0.676,
+        "y": 0.181
+      },
+      {
+        "group": "Independents",
+        "seat": "s36",
+        "x": 0.883,
+        "y": 0.176
+      },
+      {
+        "group": "Independents",
+        "seat": "s37",
+        "x": 0.5,
+        "y": 0
+      },
+      {
+        "group": "Independents",
+        "seat": "s38",
+        "x": 0.7,
+        "y": 0
+      },
+      {
+        "group": "Independents",
+        "seat": "s39",
+        "x": 0.9,
+        "y": 0
       }
     ],
     "context": {
-      "layout": "external semicircular arrangement",
-      "ordering": "declared group order",
+      "layout": "three semicircular rows",
+      "ordering": "party by party from left to right",
       "unit": "seat"
     },
     "parameters": {}

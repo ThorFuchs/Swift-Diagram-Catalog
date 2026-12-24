@@ -135,38 +135,68 @@
       {
         "distance": 0,
         "minute": 0,
-        "trip": "A"
+        "trip": "Express 1"
       },
       {
-        "distance": 10,
-        "minute": 15,
-        "trip": "A"
+        "distance": 155,
+        "minute": 58,
+        "trip": "Express 1"
       },
       {
-        "distance": 20,
-        "minute": 30,
-        "trip": "A"
+        "distance": 392,
+        "minute": 118,
+        "trip": "Express 1"
       },
       {
         "distance": 0,
-        "minute": 5,
-        "trip": "B"
+        "minute": 10,
+        "trip": "Regional 7"
       },
       {
-        "distance": 10,
-        "minute": 20,
-        "trip": "B"
+        "distance": 62,
+        "minute": 47,
+        "trip": "Regional 7"
       },
       {
-        "distance": 20,
-        "minute": 35,
-        "trip": "B"
+        "distance": 118,
+        "minute": 83,
+        "trip": "Regional 7"
+      },
+      {
+        "distance": 155,
+        "minute": 112,
+        "trip": "Regional 7"
+      },
+      {
+        "distance": 246,
+        "minute": 176,
+        "trip": "Regional 7"
+      },
+      {
+        "distance": 392,
+        "minute": 250,
+        "trip": "Regional 7"
+      },
+      {
+        "distance": 0,
+        "minute": 75,
+        "trip": "Express 3"
+      },
+      {
+        "distance": 155,
+        "minute": 133,
+        "trip": "Express 3"
+      },
+      {
+        "distance": 392,
+        "minute": 193,
+        "trip": "Express 3"
       }
     ],
     "context": {
-      "distanceUnit": "km",
-      "routeIdentity": "synthetic route A",
-      "timeUnit": "minutes"
+      "distanceUnit": "km from Lakeside",
+      "routeIdentity": "Lakeside to Port Allen",
+      "timeUnit": "minutes after 8:00"
     },
     "parameters": {
       "showStops": true

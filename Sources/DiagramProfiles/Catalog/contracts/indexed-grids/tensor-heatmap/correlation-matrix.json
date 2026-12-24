@@ -126,24 +126,184 @@
   "example": {
     "data": [
       {
-        "column": "X",
+        "column": "Rent",
         "correlation": 1,
-        "row": "X"
+        "row": "Rent"
       },
       {
-        "column": "Y",
+        "column": "Floor area",
+        "correlation": 0.58,
+        "row": "Rent"
+      },
+      {
+        "column": "Age",
+        "correlation": -0.54,
+        "row": "Rent"
+      },
+      {
+        "column": "Noise",
+        "correlation": 0.03,
+        "row": "Rent"
+      },
+      {
+        "column": "Light",
+        "correlation": 0.27,
+        "row": "Rent"
+      },
+      {
+        "column": "Distance",
         "correlation": -0.6,
-        "row": "X"
+        "row": "Rent"
       },
       {
-        "column": "X",
-        "correlation": -0.6,
-        "row": "Y"
+        "column": "Rent",
+        "correlation": 0.58,
+        "row": "Floor area"
       },
       {
-        "column": "Y",
+        "column": "Floor area",
         "correlation": 1,
-        "row": "Y"
+        "row": "Floor area"
+      },
+      {
+        "column": "Age",
+        "correlation": -0.6,
+        "row": "Floor area"
+      },
+      {
+        "column": "Noise",
+        "correlation": -0.35,
+        "row": "Floor area"
+      },
+      {
+        "column": "Light",
+        "correlation": 0.5,
+        "row": "Floor area"
+      },
+      {
+        "column": "Distance",
+        "correlation": -0.31,
+        "row": "Floor area"
+      },
+      {
+        "column": "Rent",
+        "correlation": -0.54,
+        "row": "Age"
+      },
+      {
+        "column": "Floor area",
+        "correlation": -0.6,
+        "row": "Age"
+      },
+      {
+        "column": "Age",
+        "correlation": 1,
+        "row": "Age"
+      },
+      {
+        "column": "Noise",
+        "correlation": 0.3,
+        "row": "Age"
+      },
+      {
+        "column": "Light",
+        "correlation": -0.45,
+        "row": "Age"
+      },
+      {
+        "column": "Distance",
+        "correlation": 0.31,
+        "row": "Age"
+      },
+      {
+        "column": "Rent",
+        "correlation": 0.03,
+        "row": "Noise"
+      },
+      {
+        "column": "Floor area",
+        "correlation": -0.35,
+        "row": "Noise"
+      },
+      {
+        "column": "Age",
+        "correlation": 0.3,
+        "row": "Noise"
+      },
+      {
+        "column": "Noise",
+        "correlation": 1,
+        "row": "Noise"
+      },
+      {
+        "column": "Light",
+        "correlation": -0.51,
+        "row": "Noise"
+      },
+      {
+        "column": "Distance",
+        "correlation": -0.27,
+        "row": "Noise"
+      },
+      {
+        "column": "Rent",
+        "correlation": 0.27,
+        "row": "Light"
+      },
+      {
+        "column": "Floor area",
+        "correlation": 0.5,
+        "row": "Light"
+      },
+      {
+        "column": "Age",
+        "correlation": -0.45,
+        "row": "Light"
+      },
+      {
+        "column": "Noise",
+        "correlation": -0.51,
+        "row": "Light"
+      },
+      {
+        "column": "Light",
+        "correlation": 1,
+        "row": "Light"
+      },
+      {
+        "column": "Distance",
+        "correlation": -0.02,
+        "row": "Light"
+      },
+      {
+        "column": "Rent",
+        "correlation": -0.6,
+        "row": "Distance"
+      },
+      {
+        "column": "Floor area",
+        "correlation": -0.31,
+        "row": "Distance"
+      },
+      {
+        "column": "Age",
+        "correlation": 0.31,
+        "row": "Distance"
+      },
+      {
+        "column": "Noise",
+        "correlation": -0.27,
+        "row": "Distance"
+      },
+      {
+        "column": "Light",
+        "correlation": -0.02,
+        "row": "Distance"
+      },
+      {
+        "column": "Distance",
+        "correlation": 1,
+        "row": "Distance"
       }
     ],
     "context": {

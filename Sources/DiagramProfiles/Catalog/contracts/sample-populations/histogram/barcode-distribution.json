@@ -109,28 +109,132 @@
   "example": {
     "data": [
       {
-        "group": "A",
-        "value": 1
-      },
-      {
-        "group": "A",
+        "group": "Pump",
         "value": 1.2
       },
       {
-        "group": "A",
-        "value": 2
+        "group": "Pump",
+        "value": 1.4
       },
       {
-        "group": "B",
+        "group": "Pump",
         "value": 1.5
       },
       {
-        "group": "B",
-        "value": 3
+        "group": "Pump",
+        "value": 1.9
+      },
+      {
+        "group": "Pump",
+        "value": 2.1
+      },
+      {
+        "group": "Pump",
+        "value": 2.2
+      },
+      {
+        "group": "Pump",
+        "value": 2.6
+      },
+      {
+        "group": "Pump",
+        "value": 3.1
+      },
+      {
+        "group": "Pump",
+        "value": 14.2
+      },
+      {
+        "group": "Pump",
+        "value": 20.8
+      },
+      {
+        "group": "Fan",
+        "value": 6.8
+      },
+      {
+        "group": "Fan",
+        "value": 8.1
+      },
+      {
+        "group": "Fan",
+        "value": 9.5
+      },
+      {
+        "group": "Fan",
+        "value": 11.9
+      },
+      {
+        "group": "Fan",
+        "value": 12.4
+      },
+      {
+        "group": "Fan",
+        "value": 13.8
+      },
+      {
+        "group": "Fan",
+        "value": 15.1
+      },
+      {
+        "group": "Fan",
+        "value": 16.7
+      },
+      {
+        "group": "Fan",
+        "value": 18.2
+      },
+      {
+        "group": "Fan",
+        "value": 19.9
+      },
+      {
+        "group": "Fan",
+        "value": 21.3
+      },
+      {
+        "group": "Valve",
+        "value": 7.9
+      },
+      {
+        "group": "Valve",
+        "value": 8.0
+      },
+      {
+        "group": "Valve",
+        "value": 8.1
+      },
+      {
+        "group": "Valve",
+        "value": 8.2
+      },
+      {
+        "group": "Valve",
+        "value": 12.0
+      },
+      {
+        "group": "Valve",
+        "value": 12.1
+      },
+      {
+        "group": "Valve",
+        "value": 12.2
+      },
+      {
+        "group": "Valve",
+        "value": 16.0
+      },
+      {
+        "group": "Valve",
+        "value": 16.1
+      },
+      {
+        "group": "Valve",
+        "value": 16.3
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "hour of the day"
     },
     "parameters": {
       "tickOpacity": 0.8

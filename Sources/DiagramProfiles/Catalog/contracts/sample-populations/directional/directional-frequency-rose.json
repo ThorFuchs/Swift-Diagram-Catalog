@@ -115,25 +115,41 @@
     "data": [
       {
         "bearing": 0,
-        "count": 9
+        "count": 12
+      },
+      {
+        "bearing": 45,
+        "count": 7
       },
       {
         "bearing": 90,
-        "count": 4
+        "count": 9
+      },
+      {
+        "bearing": 135,
+        "count": 34
       },
       {
         "bearing": 180,
-        "count": 1
+        "count": 96
+      },
+      {
+        "bearing": 225,
+        "count": 141
       },
       {
         "bearing": 270,
-        "count": 6
+        "count": 58
+      },
+      {
+        "bearing": 315,
+        "count": 19
       }
     ],
     "context": {
       "bearingConvention": "north clockwise degrees",
-      "sectorWidthDeg": "90",
-      "weightUnit": "count"
+      "sectorWidthDeg": "45",
+      "weightUnit": "birds"
     },
     "parameters": {}
   }

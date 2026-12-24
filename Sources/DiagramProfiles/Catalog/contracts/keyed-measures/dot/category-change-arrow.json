@@ -123,25 +123,40 @@
   "example": {
     "data": [
       {
-        "after": 5,
-        "before": 8,
-        "category": "A"
+        "after": 6.1,
+        "before": 9.4,
+        "category": "Northmark"
       },
       {
-        "after": 7,
-        "before": 4,
-        "category": "B"
+        "after": 5.8,
+        "before": 7.2,
+        "category": "Lakeland"
       },
       {
-        "after": 6,
-        "before": 6,
-        "category": "C"
+        "after": 6.5,
+        "before": 6.5,
+        "category": "Highmoor"
+      },
+      {
+        "after": 5.9,
+        "before": 5.1,
+        "category": "Westshore"
+      },
+      {
+        "after": 4.7,
+        "before": 8.3,
+        "category": "Midvale"
+      },
+      {
+        "after": 3.6,
+        "before": 4.4,
+        "category": "Eastmark"
       }
     ],
     "context": {
-      "earlier": "baseline",
-      "later": "comparison",
-      "unit": "count"
+      "earlier": "2015",
+      "later": "2025",
+      "unit": "% unemployed"
     },
     "parameters": {}
   }

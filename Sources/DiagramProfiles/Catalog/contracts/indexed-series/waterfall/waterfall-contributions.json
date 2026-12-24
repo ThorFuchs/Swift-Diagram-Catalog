@@ -131,32 +131,56 @@
   "example": {
     "data": [
       {
-        "end": 10,
+        "end": 480,
         "kind": "total",
         "start": 0,
-        "step": "Opening"
+        "step": "Revenue"
       },
       {
-        "end": 17,
+        "end": 310,
         "kind": "change",
-        "start": 10,
-        "step": "Service"
+        "start": 480,
+        "step": "Material"
       },
       {
-        "end": 14,
+        "end": 170,
         "kind": "change",
-        "start": 17,
-        "step": "Returns"
+        "start": 310,
+        "step": "Staff"
       },
       {
-        "end": 14,
+        "end": 135,
+        "kind": "change",
+        "start": 170,
+        "step": "Rent"
+      },
+      {
+        "end": 110,
+        "kind": "change",
+        "start": 135,
+        "step": "Energy"
+      },
+      {
+        "end": 130,
+        "kind": "change",
+        "start": 110,
+        "step": "Other income"
+      },
+      {
+        "end": 90,
+        "kind": "change",
+        "start": 130,
+        "step": "Taxes"
+      },
+      {
+        "end": 90,
         "kind": "total",
         "start": 0,
-        "step": "Closing"
+        "step": "Profit"
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "thousand euros"
     },
     "parameters": {
       "showZeroRule": true

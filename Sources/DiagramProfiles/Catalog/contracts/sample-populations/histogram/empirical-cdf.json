@@ -105,36 +105,200 @@
   "example": {
     "data": [
       {
-        "group": "A",
-        "value": 1
+        "group": "Before the update",
+        "value": 117
       },
       {
-        "group": "A",
-        "value": 1
+        "group": "Before the update",
+        "value": 163
       },
       {
-        "group": "A",
-        "value": 3
+        "group": "Before the update",
+        "value": 187
       },
       {
-        "group": "A",
-        "value": 5
+        "group": "Before the update",
+        "value": 215
       },
       {
-        "group": "B",
-        "value": 2
+        "group": "Before the update",
+        "value": 217
       },
       {
-        "group": "B",
-        "value": 4
+        "group": "Before the update",
+        "value": 218
       },
       {
-        "group": "B",
-        "value": 6
+        "group": "Before the update",
+        "value": 221
+      },
+      {
+        "group": "Before the update",
+        "value": 224
+      },
+      {
+        "group": "Before the update",
+        "value": 225
+      },
+      {
+        "group": "Before the update",
+        "value": 230
+      },
+      {
+        "group": "Before the update",
+        "value": 236
+      },
+      {
+        "group": "Before the update",
+        "value": 237
+      },
+      {
+        "group": "Before the update",
+        "value": 237
+      },
+      {
+        "group": "Before the update",
+        "value": 251
+      },
+      {
+        "group": "Before the update",
+        "value": 253
+      },
+      {
+        "group": "Before the update",
+        "value": 256
+      },
+      {
+        "group": "Before the update",
+        "value": 268
+      },
+      {
+        "group": "Before the update",
+        "value": 269
+      },
+      {
+        "group": "Before the update",
+        "value": 279
+      },
+      {
+        "group": "Before the update",
+        "value": 283
+      },
+      {
+        "group": "Before the update",
+        "value": 285
+      },
+      {
+        "group": "Before the update",
+        "value": 289
+      },
+      {
+        "group": "Before the update",
+        "value": 307
+      },
+      {
+        "group": "Before the update",
+        "value": 349
+      },
+      {
+        "group": "After the update",
+        "value": 70
+      },
+      {
+        "group": "After the update",
+        "value": 112
+      },
+      {
+        "group": "After the update",
+        "value": 113
+      },
+      {
+        "group": "After the update",
+        "value": 115
+      },
+      {
+        "group": "After the update",
+        "value": 126
+      },
+      {
+        "group": "After the update",
+        "value": 159
+      },
+      {
+        "group": "After the update",
+        "value": 160
+      },
+      {
+        "group": "After the update",
+        "value": 164
+      },
+      {
+        "group": "After the update",
+        "value": 167
+      },
+      {
+        "group": "After the update",
+        "value": 175
+      },
+      {
+        "group": "After the update",
+        "value": 175
+      },
+      {
+        "group": "After the update",
+        "value": 177
+      },
+      {
+        "group": "After the update",
+        "value": 177
+      },
+      {
+        "group": "After the update",
+        "value": 178
+      },
+      {
+        "group": "After the update",
+        "value": 194
+      },
+      {
+        "group": "After the update",
+        "value": 196
+      },
+      {
+        "group": "After the update",
+        "value": 197
+      },
+      {
+        "group": "After the update",
+        "value": 200
+      },
+      {
+        "group": "After the update",
+        "value": 205
+      },
+      {
+        "group": "After the update",
+        "value": 210
+      },
+      {
+        "group": "After the update",
+        "value": 211
+      },
+      {
+        "group": "After the update",
+        "value": 215
+      },
+      {
+        "group": "After the update",
+        "value": 228
+      },
+      {
+        "group": "After the update",
+        "value": 274
       }
     ],
     "context": {
-      "unit": "declared sample unit",
+      "unit": "ms",
       "weightPolicy": "one row one observation"
     },
     "parameters": {}

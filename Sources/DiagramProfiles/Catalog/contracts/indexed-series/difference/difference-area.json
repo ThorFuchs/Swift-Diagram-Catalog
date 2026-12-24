@@ -118,23 +118,68 @@
   "example": {
     "data": [
       {
-        "actual": 3,
-        "reference": 4,
-        "x": 0
+        "actual": 188,
+        "reference": 212,
+        "x": 2013
       },
       {
-        "actual": 5,
-        "reference": 4,
-        "x": 1
+        "actual": 197,
+        "reference": 224,
+        "x": 2014
       },
       {
-        "actual": 2,
-        "reference": 4,
-        "x": 2
+        "actual": 215,
+        "reference": 231,
+        "x": 2015
+      },
+      {
+        "actual": 226,
+        "reference": 219,
+        "x": 2016
+      },
+      {
+        "actual": 241,
+        "reference": 238,
+        "x": 2017
+      },
+      {
+        "actual": 249,
+        "reference": 252,
+        "x": 2018
+      },
+      {
+        "actual": 240,
+        "reference": 261,
+        "x": 2019
+      },
+      {
+        "actual": 228,
+        "reference": 247,
+        "x": 2020
+      },
+      {
+        "actual": 262,
+        "reference": 276,
+        "x": 2021
+      },
+      {
+        "actual": 296,
+        "reference": 301,
+        "x": 2022
+      },
+      {
+        "actual": 331,
+        "reference": 322,
+        "x": 2023
+      },
+      {
+        "actual": 342,
+        "reference": 315,
+        "x": 2024
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "billion euros"
     },
     "parameters": {
       "showReference": true

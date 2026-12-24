@@ -133,30 +133,135 @@
   "example": {
     "data": [
       {
-        "source": "A",
-        "target": "A",
+        "source": "Sales",
+        "target": "Sales",
         "weight": 0
       },
       {
-        "source": "A",
-        "target": "B",
+        "source": "Sales",
+        "target": "Support",
+        "weight": 64
+      },
+      {
+        "source": "Sales",
+        "target": "Design",
+        "weight": 21
+      },
+      {
+        "source": "Sales",
+        "target": "Research",
+        "weight": 8
+      },
+      {
+        "source": "Sales",
+        "target": "Finance",
+        "weight": 37
+      },
+      {
+        "source": "Support",
+        "target": "Sales",
+        "weight": 58
+      },
+      {
+        "source": "Support",
+        "target": "Support",
+        "weight": 0
+      },
+      {
+        "source": "Support",
+        "target": "Design",
+        "weight": 14
+      },
+      {
+        "source": "Support",
+        "target": "Research",
+        "weight": 26
+      },
+      {
+        "source": "Support",
+        "target": "Finance",
+        "weight": 9
+      },
+      {
+        "source": "Design",
+        "target": "Sales",
+        "weight": 24
+      },
+      {
+        "source": "Design",
+        "target": "Support",
+        "weight": 11
+      },
+      {
+        "source": "Design",
+        "target": "Design",
+        "weight": 0
+      },
+      {
+        "source": "Design",
+        "target": "Research",
+        "weight": 49
+      },
+      {
+        "source": "Design",
+        "target": "Finance",
+        "weight": 3
+      },
+      {
+        "source": "Research",
+        "target": "Sales",
+        "weight": 6
+      },
+      {
+        "source": "Research",
+        "target": "Support",
+        "weight": 31
+      },
+      {
+        "source": "Research",
+        "target": "Design",
+        "weight": 52
+      },
+      {
+        "source": "Research",
+        "target": "Research",
+        "weight": 0
+      },
+      {
+        "source": "Research",
+        "target": "Finance",
+        "weight": 0
+      },
+      {
+        "source": "Finance",
+        "target": "Sales",
+        "weight": 29
+      },
+      {
+        "source": "Finance",
+        "target": "Support",
+        "weight": 4
+      },
+      {
+        "source": "Finance",
+        "target": "Design",
+        "weight": 0
+      },
+      {
+        "source": "Finance",
+        "target": "Research",
         "weight": 5
       },
       {
-        "source": "B",
-        "target": "A",
-        "weight": 2
-      },
-      {
-        "source": "B",
-        "target": "B",
+        "source": "Finance",
+        "target": "Finance",
         "weight": 0
       }
     ],
     "context": {
-      "nodeOrder": "A,B",
+      "nodeOrder": "Sales,Support,Design,Research,Finance",
       "selfEdgePolicy": "allowed",
-      "unit": "edge weight"
+      "unit": "mails per day"
     },
     "parameters": {
       "showLabels": true

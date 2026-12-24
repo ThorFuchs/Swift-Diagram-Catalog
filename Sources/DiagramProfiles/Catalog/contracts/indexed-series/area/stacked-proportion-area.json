@@ -119,28 +119,143 @@
   "example": {
     "data": [
       {
-        "series": "A",
-        "value": 2,
-        "x": 0
+        "series": "Farming",
+        "value": 56,
+        "x": 1850
       },
       {
-        "series": "B",
+        "series": "Industry",
+        "value": 24,
+        "x": 1850
+      },
+      {
+        "series": "Services",
+        "value": 20,
+        "x": 1850
+      },
+      {
+        "series": "Farming",
+        "value": 49,
+        "x": 1870
+      },
+      {
+        "series": "Industry",
+        "value": 29,
+        "x": 1870
+      },
+      {
+        "series": "Services",
+        "value": 22,
+        "x": 1870
+      },
+      {
+        "series": "Farming",
+        "value": 41,
+        "x": 1890
+      },
+      {
+        "series": "Industry",
+        "value": 35,
+        "x": 1890
+      },
+      {
+        "series": "Services",
+        "value": 24,
+        "x": 1890
+      },
+      {
+        "series": "Farming",
+        "value": 34,
+        "x": 1910
+      },
+      {
+        "series": "Industry",
+        "value": 39,
+        "x": 1910
+      },
+      {
+        "series": "Services",
+        "value": 27,
+        "x": 1910
+      },
+      {
+        "series": "Farming",
+        "value": 25,
+        "x": 1930
+      },
+      {
+        "series": "Industry",
+        "value": 43,
+        "x": 1930
+      },
+      {
+        "series": "Services",
+        "value": 32,
+        "x": 1930
+      },
+      {
+        "series": "Farming",
+        "value": 14,
+        "x": 1950
+      },
+      {
+        "series": "Industry",
+        "value": 46,
+        "x": 1950
+      },
+      {
+        "series": "Services",
+        "value": 40,
+        "x": 1950
+      },
+      {
+        "series": "Farming",
+        "value": 6,
+        "x": 1980
+      },
+      {
+        "series": "Industry",
+        "value": 38,
+        "x": 1980
+      },
+      {
+        "series": "Services",
+        "value": 56,
+        "x": 1980
+      },
+      {
+        "series": "Farming",
         "value": 3,
-        "x": 0
+        "x": 2000
       },
       {
-        "series": "A",
-        "value": 4,
-        "x": 1
+        "series": "Industry",
+        "value": 27,
+        "x": 2000
       },
       {
-        "series": "B",
+        "series": "Services",
+        "value": 70,
+        "x": 2000
+      },
+      {
+        "series": "Farming",
         "value": 2,
-        "x": 1
+        "x": 2020
+      },
+      {
+        "series": "Industry",
+        "value": 24,
+        "x": 2020
+      },
+      {
+        "series": "Services",
+        "value": 74,
+        "x": 2020
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "people out of 100 at work"
     },
     "parameters": {
       "showLegend": true

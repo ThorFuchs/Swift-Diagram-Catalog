@@ -108,24 +108,232 @@
   "example": {
     "data": [
       {
-        "category": "early",
-        "value": 2
+        "category": "Old Town",
+        "value": 360
       },
       {
-        "category": "early",
-        "value": 3
+        "category": "Old Town",
+        "value": 400
       },
       {
-        "category": "later",
-        "value": 5
+        "category": "Old Town",
+        "value": 460
       },
       {
-        "category": "later",
-        "value": 7
+        "category": "Old Town",
+        "value": 460
+      },
+      {
+        "category": "Old Town",
+        "value": 500
+      },
+      {
+        "category": "Old Town",
+        "value": 510
+      },
+      {
+        "category": "Old Town",
+        "value": 530
+      },
+      {
+        "category": "Old Town",
+        "value": 550
+      },
+      {
+        "category": "Old Town",
+        "value": 570
+      },
+      {
+        "category": "Old Town",
+        "value": 580
+      },
+      {
+        "category": "Old Town",
+        "value": 600
+      },
+      {
+        "category": "Old Town",
+        "value": 610
+      },
+      {
+        "category": "Old Town",
+        "value": 620
+      },
+      {
+        "category": "Old Town",
+        "value": 660
+      },
+      {
+        "category": "Harbour",
+        "value": 360
+      },
+      {
+        "category": "Harbour",
+        "value": 390
+      },
+      {
+        "category": "Harbour",
+        "value": 400
+      },
+      {
+        "category": "Harbour",
+        "value": 430
+      },
+      {
+        "category": "Harbour",
+        "value": 430
+      },
+      {
+        "category": "Harbour",
+        "value": 440
+      },
+      {
+        "category": "Harbour",
+        "value": 450
+      },
+      {
+        "category": "Harbour",
+        "value": 450
+      },
+      {
+        "category": "Harbour",
+        "value": 470
+      },
+      {
+        "category": "Harbour",
+        "value": 540
+      },
+      {
+        "category": "Harbour",
+        "value": 540
+      },
+      {
+        "category": "Harbour",
+        "value": 560
+      },
+      {
+        "category": "Harbour",
+        "value": 570
+      },
+      {
+        "category": "Harbour",
+        "value": 570
+      },
+      {
+        "category": "Riverside",
+        "value": 330
+      },
+      {
+        "category": "Riverside",
+        "value": 360
+      },
+      {
+        "category": "Riverside",
+        "value": 400
+      },
+      {
+        "category": "Riverside",
+        "value": 410
+      },
+      {
+        "category": "Riverside",
+        "value": 420
+      },
+      {
+        "category": "Riverside",
+        "value": 420
+      },
+      {
+        "category": "Riverside",
+        "value": 430
+      },
+      {
+        "category": "Riverside",
+        "value": 430
+      },
+      {
+        "category": "Riverside",
+        "value": 440
+      },
+      {
+        "category": "Riverside",
+        "value": 440
+      },
+      {
+        "category": "Riverside",
+        "value": 450
+      },
+      {
+        "category": "Riverside",
+        "value": 460
+      },
+      {
+        "category": "Riverside",
+        "value": 460
+      },
+      {
+        "category": "Riverside",
+        "value": 480
+      },
+      {
+        "category": "Eastfield",
+        "value": 200
+      },
+      {
+        "category": "Eastfield",
+        "value": 260
+      },
+      {
+        "category": "Eastfield",
+        "value": 300
+      },
+      {
+        "category": "Eastfield",
+        "value": 300
+      },
+      {
+        "category": "Eastfield",
+        "value": 300
+      },
+      {
+        "category": "Eastfield",
+        "value": 310
+      },
+      {
+        "category": "Eastfield",
+        "value": 330
+      },
+      {
+        "category": "Eastfield",
+        "value": 330
+      },
+      {
+        "category": "Eastfield",
+        "value": 330
+      },
+      {
+        "category": "Eastfield",
+        "value": 330
+      },
+      {
+        "category": "Eastfield",
+        "value": 340
+      },
+      {
+        "category": "Eastfield",
+        "value": 360
+      },
+      {
+        "category": "Eastfield",
+        "value": 400
+      },
+      {
+        "category": "Eastfield",
+        "value": 410
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "thousand euros for a flat"
     },
     "parameters": {
       "dotRadius": 3

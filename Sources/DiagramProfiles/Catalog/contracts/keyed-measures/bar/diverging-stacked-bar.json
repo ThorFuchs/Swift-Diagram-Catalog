@@ -119,28 +119,83 @@
   "example": {
     "data": [
       {
-        "category": "A",
-        "component": "loss",
-        "value": -2
+        "category": "Meetings are useful",
+        "component": "Disagree",
+        "value": -46
       },
       {
-        "category": "A",
-        "component": "gain",
-        "value": 4
+        "category": "Meetings are useful",
+        "component": "Agree",
+        "value": 38
       },
       {
-        "category": "B",
-        "component": "loss",
-        "value": -3
+        "category": "Meetings are useful",
+        "component": "Strongly agree",
+        "value": 16
       },
       {
-        "category": "B",
-        "component": "gain",
-        "value": 2
+        "category": "My tasks are clear",
+        "component": "Disagree",
+        "value": -18
+      },
+      {
+        "category": "My tasks are clear",
+        "component": "Agree",
+        "value": 51
+      },
+      {
+        "category": "My tasks are clear",
+        "component": "Strongly agree",
+        "value": 31
+      },
+      {
+        "category": "I can plan my own day",
+        "component": "Disagree",
+        "value": -22
+      },
+      {
+        "category": "I can plan my own day",
+        "component": "Agree",
+        "value": 43
+      },
+      {
+        "category": "I can plan my own day",
+        "component": "Strongly agree",
+        "value": 35
+      },
+      {
+        "category": "My team shares what it knows",
+        "component": "Disagree",
+        "value": -12
+      },
+      {
+        "category": "My team shares what it knows",
+        "component": "Agree",
+        "value": 52
+      },
+      {
+        "category": "My team shares what it knows",
+        "component": "Strongly agree",
+        "value": 36
+      },
+      {
+        "category": "I would recommend working here",
+        "component": "Disagree",
+        "value": -27
+      },
+      {
+        "category": "I would recommend working here",
+        "component": "Agree",
+        "value": 45
+      },
+      {
+        "category": "I would recommend working here",
+        "component": "Strongly agree",
+        "value": 28
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "answers out of 100"
     },
     "parameters": {
       "showZeroRule": true
