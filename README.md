@@ -2,7 +2,11 @@
 
 What every diagram type says, which data it takes, and what has to be computed first. The common ground below the packages that draw diagrams.
 
-**Status: in development, no release yet.** Taken over so far from [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) and [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics), which still use their own copies.
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "0.1.0")
+```
+
+**Status:** before 1.0, see the [changelog](CHANGELOG.md). Taken over so far from [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) and [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics), which still use their own copies.
 
 | | Types |
 |---|---:|
@@ -84,5 +88,7 @@ Swift 6.2 or later. The only dependency is [Swift-JSON](https://github.com/ThorF
 ```sh
 swift test
 ```
+
+To release, merge a pull request that changes `VERSION` and adds the section to `CHANGELOG.md`. The workflow *Release* then creates the tag and the GitHub release. Tags are never moved or deleted.
 
 Apache License 2.0.
