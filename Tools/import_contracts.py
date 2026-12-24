@@ -6,8 +6,9 @@
 
 Until both packages read their contracts from here, they are still edited
 there. Running this again brings the changes over. Cards and preparations are
-written here and stay as they are. Delete this file once the packages have
-moved.
+written here and stay as they are, and so do the types whose contract names
+this package as its origin, until the engine has the same contract. Delete this
+file once the packages have moved.
 """
 import json
 import subprocess
@@ -16,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "Sources/DiagramProfiles/Catalog"
+HERE = "Swift-Diagram-Catalog"
 
 
 def write(path: Path, value) -> None:
@@ -66,6 +68,32 @@ def chart_contract(selector: str, contract: dict) -> dict:
     )
 
 
+def written_here() -> list[str]:
+    contracts = (json.loads(path.read_text(encoding="utf-8")) for path in (CATALOG / "contracts").rglob("*.json"))
+    return sorted(contract["type"] for contract in contracts if contract["origin"] == HERE)
+
+
+def place(items: list[dict], source: list[dict], id: str, **changes) -> dict:
+    """The entry with this id, taken over from `source` in alphabetical order if it is missing."""
+    found = next((item for item in items if item["id"] == id), None)
+    if found is None:
+        found = next(item for item in source if item["id"] == id) | changes
+        items.insert(next((i for i, item in enumerate(items) if item["id"] > id), len(items)), found)
+    return found
+
+
+def keep(models: list[dict], selectors: list[str]) -> None:
+    """Add the types written here to an imported taxonomy."""
+    current = json.loads((CATALOG / "taxonomy.json").read_text(encoding="utf-8"))["models"]
+    for selector in selectors:
+        items, source = models, current
+        for id, children in zip(selector.split("/"), ("families", "profiles", None)):
+            entry = place(items, source, id, **({children: []} if children else {}))
+            if children:
+                source = next(item for item in source if item["id"] == id)[children]
+                items = entry[children]
+
+
 def main() -> None:
     engine, charts = map(Path, sys.argv[1:3])
     models = taxonomy(engine)
@@ -80,15 +108,23 @@ def main() -> None:
         if selector not in contracts:
             contracts[selector] = chart_contract(selector, contract)
             continue
-        mine = contracts[selector]
+        imported = contracts[selector]
         for key in ("dataSchema", "contextSchema", "parameterSchema", "constraints"):
-            if contract[key] != mine.get(key):
+            if contract[key] != imported.get(key):
                 raise SystemExit(f"{selector}: {key} differs between the two packages")
+
+    mine = written_here()
+    for selector in [selector for selector in mine if selector in known]:
+        own = json.loads((CATALOG / "contracts" / f"{selector}.json").read_text(encoding="utf-8"))
+        if own | {"origin": ""} != contracts.get(selector, {}) | {"origin": ""}:
+            raise SystemExit(f"{selector}: the engine describes this type differently, decide which contract counts")
+        mine.remove(selector)
+    keep(models, mine)
 
     unknown = sorted(set(contracts) - known)
     if unknown:
         raise SystemExit(f"contracts without a type: {unknown}")
-    wanted = {CATALOG / "contracts" / f"{selector}.json" for selector in contracts}
+    wanted = {CATALOG / "contracts" / f"{selector}.json" for selector in [*contracts, *mine]}
     for path in (CATALOG / "contracts").rglob("*.json"):
         if path not in wanted:
             path.unlink()
@@ -96,7 +132,7 @@ def main() -> None:
         write(CATALOG / "contracts" / f"{selector}.json", contract)
     write(CATALOG / "taxonomy.json", {"models": models})
     write(ROOT / "Tools/imported.json", {"Swift-Diagram-Engine": revision(engine), "Swift-Chart-Graphics": revision(charts)})
-    print(f"{len(known)} types, {len(contracts)} contracts")
+    print(f"{len(known)} types, {len(contracts)} contracts, and {len(mine)} types written here")
 
 
 if __name__ == "__main__":

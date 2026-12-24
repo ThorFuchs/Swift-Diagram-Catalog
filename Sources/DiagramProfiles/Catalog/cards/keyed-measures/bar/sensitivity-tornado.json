@@ -1,0 +1,49 @@
+{
+  "type": "keyed-measures/bar/sensitivity-tornado",
+  "answers": [
+    "Which assumption moves the result most?",
+    "Which assumptions hardly matter?"
+  ],
+  "notFor": [
+    {
+      "need": "Show departures of categories from a reference",
+      "instead": "keyed-measures/bar/diverging-bar"
+    },
+    {
+      "need": "Show how parts add up to a result",
+      "instead": "indexed-series/waterfall/waterfall-contributions"
+    },
+    {
+      "need": "Show the uncertainty of an estimate",
+      "instead": "keyed-measures/dot/point-interval-estimate"
+    },
+    {
+      "need": "Compare two population groups by age",
+      "instead": "keyed-measures/bar/population-pyramid"
+    }
+  ],
+  "reading": "The line in the middle is the result with all assumptions as planned. Each bar shows how far it moves when one assumption is set to its low and its high value and the rest stays put. The widest bar is on top.",
+  "emphasizes": [
+    "The assumptions worth checking first",
+    "Whether a factor helps or harms"
+  ],
+  "hides": [
+    "What happens when several assumptions change together",
+    "How likely the low and high values are",
+    "What happens between them"
+  ],
+  "misuse": [
+    "Varying one factor by 5 % and another by 50 % without saying so",
+    "Adding the bars up to a worst case",
+    "Reading the ends as a confidence interval",
+    "Leaving out the values that were assumed"
+  ],
+  "related": [
+    "keyed-measures/bar/diverging-bar",
+    "keyed-measures/dot/category-range-comparison",
+    "keyed-measures/dot/point-interval-estimate",
+    "indexed-series/waterfall/waterfall-contributions"
+  ],
+  "caption": "{outcome} depends most on {factor}: between {low} and {high}, it moves from {value} to {value}.",
+  "example": "Annual profit when price, cost and sales each vary by ten percent."
+}

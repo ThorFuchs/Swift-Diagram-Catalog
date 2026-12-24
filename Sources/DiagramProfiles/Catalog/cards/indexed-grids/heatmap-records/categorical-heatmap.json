@@ -16,6 +16,10 @@
     {
       "need": "Compare a few subgroups precisely",
       "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Show judgements on a scale with a few named steps",
+      "instead": "indexed-grids/assessment-matrix/criteria-rating-matrix"
     }
   ],
   "reading": "Every cell is one combination, and its colour is the value on the scale beside it. An empty cell has no data, which is not zero.",
@@ -36,7 +40,8 @@
     "indexed-grids/heatmap-records/temporal-heatmap",
     "indexed-grids/raster-grid/continuous-grid-heatmap",
     "indexed-grids/scatter/ordinal-bubble-matrix",
-    "keyed-measures/bar/grouped-column"
+    "keyed-measures/bar/grouped-column",
+    "indexed-grids/assessment-matrix/criteria-rating-matrix"
   ],
   "caption": "{measure} is highest for {row} and {column}.",
   "example": "Orders by weekday and region."

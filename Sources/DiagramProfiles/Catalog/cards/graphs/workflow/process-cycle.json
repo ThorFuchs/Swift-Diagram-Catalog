@@ -1,0 +1,43 @@
+{
+  "type": "graphs/workflow/process-cycle",
+  "answers": [
+    "Which steps repeat, and in which order?",
+    "What brings the end back to the beginning?"
+  ],
+  "notFor": [
+    {
+      "need": "Show steps that come to an end",
+      "instead": "graphs/workflow/process-chain"
+    },
+    {
+      "need": "Show decisions and exits",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Compare values across a recurring period",
+      "instead": "indexed-series/line/seasonal-cycle-plot"
+    }
+  ],
+  "reading": "The steps stand on a circle, and each arrow leads to the next. After the last step it starts over. Angles and distances mean nothing.",
+  "emphasizes": [
+    "Repetition",
+    "The way back to the start"
+  ],
+  "hides": [
+    "How long a step or a round takes",
+    "Exits and exceptions",
+    "What changes from round to round"
+  ],
+  "misuse": [
+    "Bending a process with an end into a circle",
+    "Placing topics on a circle that don't follow from each other",
+    "Letting equal spacing pass for equal duration"
+  ],
+  "related": [
+    "graphs/workflow/process-chain",
+    "graphs/workflow/control-flow",
+    "graphs/state-machine/state-transition"
+  ],
+  "caption": "After {step}, {transition} leads back to {step}.",
+  "example": "The water cycle."
+}

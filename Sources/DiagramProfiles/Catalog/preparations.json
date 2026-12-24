@@ -185,6 +185,13 @@
         "complete"
       ]
     },
+    "graphs/workflow/process-cycle": {
+      "kind": "geometric",
+      "note": "circular layout"
+    },
+    "indexed-grids/assessment-matrix/criteria-rating-matrix": {
+      "kind": "none"
+    },
     "indexed-grids/heatmap-records/categorical-heatmap": {
       "kind": "none"
     },
@@ -385,6 +392,13 @@
     "keyed-measures/bar/population-pyramid": {
       "kind": "none"
     },
+    "keyed-measures/bar/sensitivity-tornado": {
+      "kind": "tabular",
+      "operations": [
+        "difference",
+        "sort"
+      ]
+    },
     "keyed-measures/bar/stacked-absolute-column": {
       "kind": "geometric",
       "note": "stack"
@@ -530,6 +544,9 @@
     "role-structured/categorical-flow/prepared-parallel-sets": {
       "kind": "geometric",
       "note": "flow layout"
+    },
+    "role-structured/responsibility/responsibility-assignment-matrix": {
+      "kind": "none"
     },
     "role-structured/set-intersections/upset-intersections": {
       "kind": "tabular",

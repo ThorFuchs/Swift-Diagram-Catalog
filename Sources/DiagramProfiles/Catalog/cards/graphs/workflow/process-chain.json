@@ -15,6 +15,10 @@
     {
       "need": "Show amounts lost on the way",
       "instead": "indexed-series/funnel/ordered-stage-funnel"
+    },
+    {
+      "need": "Show steps that start over after the last one",
+      "instead": "graphs/workflow/process-cycle"
     }
   ],
   "reading": "Steps stand in order, and each arrow leads to the next. Size and distance mean nothing.",
@@ -32,7 +36,8 @@
   "related": [
     "graphs/workflow/control-flow",
     "graphs/workflow/swimlane-process",
-    "indexed-series/timeline/gantt-task-schedule"
+    "indexed-series/timeline/gantt-task-schedule",
+    "graphs/workflow/process-cycle"
   ],
   "caption": "{result} takes {number} steps, from {step} to {step}.",
   "example": "From bean to cup."

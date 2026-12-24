@@ -63,6 +63,11 @@
               "purpose": "Compare two cohorts across the same ordered strata using mirrored bars."
             },
             {
+              "id": "sensitivity-tornado",
+              "name": "Sensitivity tornado",
+              "purpose": "Compare how far each assumption, varied alone, moves a result away from its baseline."
+            },
+            {
               "id": "stacked-absolute-column",
               "name": "Stacked absolute column",
               "purpose": "Compare additive totals and their component magnitudes across categories."
@@ -1071,6 +1076,18 @@
       "selectionBoundary": "Axis/cell meaning survives flattening; a record table's row and column layout alone is not a semantic grid.",
       "families": [
         {
+          "id": "assessment-matrix",
+          "name": "Assessment matrix",
+          "purpose": "Show judgements on an ordered scale at the intersections of assessed items and criteria.",
+          "profiles": [
+            {
+              "id": "criteria-rating-matrix",
+              "name": "Criteria rating matrix",
+              "purpose": "Compare options by their rating on several criteria, all on one ordered scale."
+            }
+          ]
+        },
+        {
           "id": "heatmap-records",
           "name": "Categorical / Binned Heatmap",
           "purpose": "Show a response at intersections of two record dimensions.",
@@ -1271,6 +1288,18 @@
               "id": "railroad-regex",
               "name": "Railroad regex",
               "purpose": "Expose alternatives, groups and repetition in a regular-expression dialect."
+            }
+          ]
+        },
+        {
+          "id": "responsibility",
+          "name": "Responsibility assignment",
+          "purpose": "Expose which roles take which declared part in each task.",
+          "profiles": [
+            {
+              "id": "responsibility-assignment-matrix",
+              "name": "Responsibility assignment matrix",
+              "purpose": "Show who is responsible, accountable, consulted and informed for each task."
             }
           ]
         },
@@ -1756,6 +1785,11 @@
               "id": "process-chain",
               "name": "Process chain",
               "purpose": "Trace dependencies along a chain of process steps."
+            },
+            {
+              "id": "process-cycle",
+              "name": "Process cycle",
+              "purpose": "Show steps that follow each other and start over after the last one."
             },
             {
               "id": "swimlane-process",
