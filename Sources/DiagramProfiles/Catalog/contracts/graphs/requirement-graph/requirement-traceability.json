@@ -1,0 +1,273 @@
+{
+  "type": "graphs/requirement-graph/requirement-traceability",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only a list is needed; use a table."
+    ],
+    "purpose": "Show requirements, what fulfils them and how they depend on each other.",
+    "recommendWhen": [
+      "It has to be shown that every requirement is met and tested."
+    ],
+    "relations": [
+      "One row is one requirement.",
+      "A relation reads from source to target."
+    ]
+  },
+  "constraints": [
+    "Requirements and elements each have a name of their own.",
+    "Relations name requirements and elements.",
+    "contains, derives, refines and copies join two requirements; satisfies and verifies lead to one.",
+    "No requirement contains itself, directly or through others.",
+    "Each relation appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "requirement",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "risk",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "verification",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "What sort of requirement it is; requirement if left out.",
+          "enum": [
+            "requirement",
+            "functional",
+            "interface",
+            "performance",
+            "physical",
+            "designConstraint"
+          ],
+          "type": "string"
+        },
+        "requirement": {
+          "description": "Its name or number.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "risk": {
+          "description": "How much depends on it.",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "description": "What is required.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "verification": {
+          "description": "How it is checked.",
+          "enum": [
+            "analysis",
+            "inspection",
+            "test",
+            "demonstration"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement",
+        "text"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "elements": {
+        "description": "What fulfils or checks requirements, such as a part or a test.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "element": {
+              "description": "Its name.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "type": {
+              "description": "What it is.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "element"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      },
+      "relations": {
+        "description": "How requirements and elements relate.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "description": "contains, derives, refines and copies join two requirements. satisfies and verifies lead to a requirement. traces joins any two.",
+              "enum": [
+                "contains",
+                "derives",
+                "refines",
+                "copies",
+                "satisfies",
+                "verifies",
+                "traces"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "description": "A requirement or an element.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "target": {
+              "description": "A requirement or an element.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "target",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "requirement": "R1",
+        "risk": "high",
+        "text": "The kettle is safe",
+        "verification": "inspection"
+      },
+      {
+        "kind": "functional",
+        "requirement": "R1.1",
+        "risk": "high",
+        "text": "It switches off when the water boils",
+        "verification": "test"
+      },
+      {
+        "kind": "performance",
+        "requirement": "R2",
+        "risk": "medium",
+        "text": "One litre boils in three minutes",
+        "verification": "analysis"
+      }
+    ],
+    "context": {
+      "elements": [
+        {
+          "element": "Thermostat",
+          "type": "part"
+        },
+        {
+          "element": "Boil test",
+          "type": "test"
+        }
+      ],
+      "relations": [
+        {
+          "kind": "contains",
+          "source": "R1",
+          "target": "R1.1"
+        },
+        {
+          "kind": "satisfies",
+          "source": "Thermostat",
+          "target": "R1.1"
+        },
+        {
+          "kind": "verifies",
+          "source": "Boil test",
+          "target": "R1.1"
+        },
+        {
+          "kind": "verifies",
+          "source": "Boil test",
+          "target": "R2"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

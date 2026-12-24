@@ -104,14 +104,16 @@ def main() -> None:
     if len(contracts) != len(specimens):
         raise SystemExit("two specimens describe the same type")
     local = json.loads((charts / "Sources/ChartGraphicsCore/Contracts.json").read_text(encoding="utf-8"))
+    different = []
     for selector, contract in local.items():
         if selector not in contracts:
             contracts[selector] = chart_contract(selector, contract)
             continue
-        imported = contracts[selector]
-        for key in ("dataSchema", "contextSchema", "parameterSchema", "constraints"):
-            if contract[key] != imported.get(key):
-                raise SystemExit(f"{selector}: {key} differs between the two packages")
+        # The engine's contract counts: diagram documents are written against it,
+        # and the engine translates them for Chart Graphics.
+        parts = ("dataSchema", "contextSchema", "parameterSchema", "constraints")
+        if any(contract[part] != contracts[selector].get(part) for part in parts):
+            different.append(selector)
 
     mine = written_here()
     for selector in [selector for selector in mine if selector in known]:
@@ -131,8 +133,12 @@ def main() -> None:
     for selector, contract in contracts.items():
         write(CATALOG / "contracts" / f"{selector}.json", contract)
     write(CATALOG / "taxonomy.json", {"models": models})
-    write(ROOT / "Tools/imported.json", {"Swift-Diagram-Engine": revision(engine), "Swift-Chart-Graphics": revision(charts)})
+    write(ROOT / "Tools/imported.json", {
+        "Swift-Diagram-Engine": revision(engine), "Swift-Chart-Graphics": revision(charts),
+        "differentInChartGraphics": sorted(different),
+    })
     print(f"{len(known)} types, {len(contracts)} contracts, and {len(mine)} types written here")
+    print(f"{len(different)} contracts differ in Swift-Chart-Graphics, see Tools/imported.json")
 
 
 if __name__ == "__main__":

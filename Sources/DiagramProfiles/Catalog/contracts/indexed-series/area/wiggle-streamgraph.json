@@ -12,15 +12,13 @@
       "A compact qualitative comparison of many additive series is desired."
     ],
     "relations": [
-      "stacked layer thickness",
-      "relative evolution",
-      "composition over ordered domain"
+      "The thickness of a layer is its value; its height in the drawing has no meaning.",
+      "The layers add up to the thickness of the stream."
     ]
   },
   "constraints": [
-    "Complete shared x grid for each series; unique (series,x), per-series x ascending.",
-    "Same additive unit; stack order and offset are declared.",
-    "No implicit fill for absent observations; not an absolute-level chart."
+    "Each layer has one value at every x, and at least two of them.",
+    "Every layer is in the declared order, and every declared layer has values."
   ],
   "roles": [
     {
@@ -47,27 +45,26 @@
   ],
   "options": [],
   "presentation": {
-    "grid": "grid",
     "height": "height",
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Explicit wiggle stacking selected; stacking qualification and order deferred.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "series": {
-          "description": "Stable series or subgroup identity.",
+          "description": "The layer.",
           "minLength": 1,
           "type": "string"
         },
         "x": {
-          "description": "Independent numeric domain value; not row index.",
+          "description": "The position along the stream, such as a year.",
           "type": "number"
         },
         "y": {
-          "description": "Nonnegative additive measure.",
+          "description": "The thickness of the layer there.",
           "minimum": 0,
           "type": "number"
         }
@@ -79,14 +76,14 @@
       ],
       "type": "object"
     },
-    "minItems": 4,
+    "minItems": 1,
     "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
       "seriesOrder": {
-        "description": "Declared stable series order for visual encoding; does not assert stack order where a special offset determines it.",
+        "description": "The layers in the order in which they are stacked.",
         "items": {
           "minLength": 1,
           "type": "string"
@@ -96,12 +93,12 @@
         "uniqueItems": true
       },
       "xUnit": {
-        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "description": "What x measures, with its unit.",
         "minLength": 1,
         "type": "string"
       },
       "yUnit": {
-        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "description": "What y measures, with its unit.",
         "minLength": 1,
         "type": "string"
       }
@@ -116,26 +113,21 @@
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
-      "grid": {
-        "default": true,
-        "description": "Display value-axis grid lines.",
-        "type": "boolean"
-      },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "Show series legend.",
+        "description": "Show which colour is which layer.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -146,43 +138,235 @@
   "example": {
     "data": [
       {
-        "series": "Amber",
-        "x": 1,
-        "y": 6
+        "series": "Rock",
+        "x": 1970,
+        "y": 33
       },
       {
-        "series": "Amber",
-        "x": 2,
-        "y": 9
+        "series": "Rock",
+        "x": 1975,
+        "y": 37
       },
       {
-        "series": "Amber",
-        "x": 3,
-        "y": 8
+        "series": "Rock",
+        "x": 1980,
+        "y": 41
       },
       {
-        "series": "Slate",
-        "x": 1,
+        "series": "Rock",
+        "x": 1985,
+        "y": 48
+      },
+      {
+        "series": "Rock",
+        "x": 1990,
+        "y": 49
+      },
+      {
+        "series": "Rock",
+        "x": 1995,
+        "y": 47
+      },
+      {
+        "series": "Rock",
+        "x": 2000,
+        "y": 42
+      },
+      {
+        "series": "Rock",
+        "x": 2005,
+        "y": 38
+      },
+      {
+        "series": "Rock",
+        "x": 2010,
+        "y": 34
+      },
+      {
+        "series": "Rock",
+        "x": 2015,
+        "y": 26
+      },
+      {
+        "series": "Rock",
+        "x": 2020,
+        "y": 23
+      },
+      {
+        "series": "Pop",
+        "x": 1970,
+        "y": 40
+      },
+      {
+        "series": "Pop",
+        "x": 1975,
+        "y": 31
+      },
+      {
+        "series": "Pop",
+        "x": 1980,
+        "y": 29
+      },
+      {
+        "series": "Pop",
+        "x": 1985,
+        "y": 23
+      },
+      {
+        "series": "Pop",
+        "x": 1990,
+        "y": 18
+      },
+      {
+        "series": "Pop",
+        "x": 1995,
+        "y": 16
+      },
+      {
+        "series": "Pop",
+        "x": 2000,
+        "y": 18
+      },
+      {
+        "series": "Pop",
+        "x": 2005,
+        "y": 21
+      },
+      {
+        "series": "Pop",
+        "x": 2010,
+        "y": 27
+      },
+      {
+        "series": "Pop",
+        "x": 2015,
+        "y": 32
+      },
+      {
+        "series": "Pop",
+        "x": 2020,
+        "y": 36
+      },
+      {
+        "series": "Jazz",
+        "x": 1970,
+        "y": 12
+      },
+      {
+        "series": "Jazz",
+        "x": 1975,
         "y": 11
       },
       {
-        "series": "Slate",
-        "x": 2,
+        "series": "Jazz",
+        "x": 1980,
+        "y": 11
+      },
+      {
+        "series": "Jazz",
+        "x": 1985,
+        "y": 11
+      },
+      {
+        "series": "Jazz",
+        "x": 1990,
+        "y": 15
+      },
+      {
+        "series": "Jazz",
+        "x": 1995,
+        "y": 13
+      },
+      {
+        "series": "Jazz",
+        "x": 2000,
+        "y": 17
+      },
+      {
+        "series": "Jazz",
+        "x": 2005,
+        "y": 19
+      },
+      {
+        "series": "Jazz",
+        "x": 2010,
+        "y": 19
+      },
+      {
+        "series": "Jazz",
+        "x": 2015,
+        "y": 22
+      },
+      {
+        "series": "Jazz",
+        "x": 2020,
+        "y": 23
+      },
+      {
+        "series": "Folk",
+        "x": 1970,
+        "y": 19
+      },
+      {
+        "series": "Folk",
+        "x": 1975,
+        "y": 20
+      },
+      {
+        "series": "Folk",
+        "x": 1980,
+        "y": 18
+      },
+      {
+        "series": "Folk",
+        "x": 1985,
+        "y": 16
+      },
+      {
+        "series": "Folk",
+        "x": 1990,
+        "y": 13
+      },
+      {
+        "series": "Folk",
+        "x": 1995,
+        "y": 9
+      },
+      {
+        "series": "Folk",
+        "x": 2000,
         "y": 10
       },
       {
-        "series": "Slate",
-        "x": 3,
+        "series": "Folk",
+        "x": 2005,
+        "y": 11
+      },
+      {
+        "series": "Folk",
+        "x": 2010,
+        "y": 12
+      },
+      {
+        "series": "Folk",
+        "x": 2015,
         "y": 14
+      },
+      {
+        "series": "Folk",
+        "x": 2020,
+        "y": 17
       }
     ],
     "context": {
       "seriesOrder": [
-        "Amber",
-        "Slate"
+        "Rock",
+        "Pop",
+        "Jazz",
+        "Folk"
       ],
-      "xUnit": "day-index",
-      "yUnit": "count"
+      "xUnit": "year",
+      "yUnit": "albums in the shop window"
     },
     "parameters": {}
   }

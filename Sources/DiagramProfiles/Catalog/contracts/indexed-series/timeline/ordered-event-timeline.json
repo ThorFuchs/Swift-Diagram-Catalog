@@ -1,52 +1,84 @@
 {
   "type": "indexed-series/timeline/ordered-event-timeline",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Locate dated or ordinal events in meaningful order.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "The distance in time matters; use a time axis."
+    ],
+    "purpose": "Show what happened in which period, in order.",
+    "recommendWhen": [
+      "A story or a history is told."
+    ],
+    "relations": [
+      "One row is one event.",
+      "The periods follow the order of the rows; their distance has no meaning."
+    ]
   },
   "constraints": [
-    "Ordered ordinal positions. Preserve tied input order."
+    "The events of a period follow one another.",
+    "The periods of a section follow one another.",
+    "A period has each event once.",
+    "Either every event has a section or none has."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "event",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "section",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "none",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "index": {
-          "type": "number"
-        },
-        "label": {
+        "event": {
+          "description": "What happened.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "period": {
+          "description": "When it happened, such as 1998 or Morning.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "section": {
+          "description": "The larger part the period belongs to.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
           "type": "string"
         }
       },
       "required": [
-        "index",
-        "label"
+        "period",
+        "event"
       ],
       "type": "object"
     },
+    "maxItems": 200,
     "minItems": 1,
     "type": "array"
-  },
-  "contextSchema": {
-    "additionalProperties": false,
-    "properties": {
-      "domain": {
-        "minLength": 1,
-        "type": "string"
-      }
-    },
-    "required": [
-      "domain"
-    ],
-    "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
@@ -54,17 +86,36 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "domain": "ordinal"
-    },
     "data": [
       {
-        "index": 1,
-        "label": "A"
+        "event": "Club meets in a garage",
+        "period": "1998",
+        "section": "Founding"
       },
       {
-        "index": 2,
-        "label": "B"
+        "event": "Land donated",
+        "period": "2003",
+        "section": "Founding"
+      },
+      {
+        "event": "First concert",
+        "period": "2003",
+        "section": "Founding"
+      },
+      {
+        "event": "Dome built",
+        "period": "2006",
+        "section": "Building"
+      },
+      {
+        "event": "Telescope installed",
+        "period": "2008",
+        "section": "Building"
+      },
+      {
+        "event": "School programme",
+        "period": "2014",
+        "section": "Growing"
       }
     ],
     "parameters": {}

@@ -1,0 +1,115 @@
+{
+  "type": "keyed-measures/gauge/concentric-progress-rings",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Compare independently bounded progress values using concentric rings.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "Unique names, at most 6 rings, lower below upper in every ring.",
+    "Every ring has its own range, so only the reached shares can be compared."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lower": {
+          "description": "Value of an empty ring",
+          "type": "number"
+        },
+        "name": {
+          "description": "Ring identity",
+          "minLength": 1,
+          "type": "string"
+        },
+        "unit": {
+          "description": "Unit of this ring",
+          "minLength": 1,
+          "type": "string"
+        },
+        "upper": {
+          "description": "Value of a full ring",
+          "type": "number"
+        },
+        "value": {
+          "description": "Reached value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "lower",
+        "upper",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "overflowPolicy": {
+        "description": "A value beyond a bound is an error, or its arc ends at the bound and the plan reports it.",
+        "enum": [
+          "reject",
+          "mark"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "overflowPolicy"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "overflowPolicy": "reject"
+    },
+    "data": [
+      {
+        "lower": 0,
+        "name": "Distance",
+        "unit": "km",
+        "upper": 8,
+        "value": 6
+      },
+      {
+        "lower": 0,
+        "name": "Reading",
+        "unit": "pages",
+        "upper": 30,
+        "value": 18
+      },
+      {
+        "lower": 0,
+        "name": "Water",
+        "unit": "l",
+        "upper": 1.6,
+        "value": 1.2
+      },
+      {
+        "lower": 0,
+        "name": "Sleep",
+        "unit": "h",
+        "upper": 8,
+        "value": 4
+      }
+    ],
+    "parameters": {}
+  }
+}

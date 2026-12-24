@@ -1,0 +1,215 @@
+{
+  "type": "graphs/workflow/agent-workflow",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "No tools or sources are involved; use a control flow."
+    ],
+    "purpose": "Show what an agent does, which tools it uses and where it decides.",
+    "recommendWhen": [
+      "The work of an agent is explained or agreed."
+    ],
+    "relations": [
+      "One row is one way from a step to the next."
+    ]
+  },
+  "constraints": [
+    "Each way appears once.",
+    "nodes lists each step once, and every source and target.",
+    "No way leads into an input.",
+    "A decision has at least two ways out, each with its own label."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "When the way is taken, such as yes or no.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "description": "The step the way starts at.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The step it leads to.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "description": "The name of the workflow.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+      },
+      "nodes": {
+        "description": "Every step with its role.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "description": "input: what it starts with. task: the agent works. tool: it calls a tool. decision: the way parts. document: it reads or writes a source. action: it acts on the outside.",
+              "enum": [
+                "input",
+                "task",
+                "tool",
+                "decision",
+                "document",
+                "action"
+              ],
+              "type": "string"
+            },
+            "label": {
+              "description": "The text in the drawing; without it, the name.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "node": {
+              "description": "The step, as the rows name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "node",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "nodes"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Request",
+        "target": "Draft a plan"
+      },
+      {
+        "source": "Travel guide",
+        "target": "Draft a plan"
+      },
+      {
+        "source": "Draft a plan",
+        "target": "Look up trains"
+      },
+      {
+        "source": "Look up trains",
+        "target": "Within budget?"
+      },
+      {
+        "label": "no",
+        "source": "Within budget?",
+        "target": "Draft a plan"
+      },
+      {
+        "label": "yes",
+        "source": "Within budget?",
+        "target": "Send the plan"
+      }
+    ],
+    "context": {
+      "name": "Trip planner",
+      "nodes": [
+        {
+          "kind": "input",
+          "node": "Request"
+        },
+        {
+          "kind": "document",
+          "node": "Travel guide"
+        },
+        {
+          "kind": "task",
+          "node": "Draft a plan"
+        },
+        {
+          "kind": "tool",
+          "node": "Look up trains"
+        },
+        {
+          "kind": "decision",
+          "node": "Within budget?"
+        },
+        {
+          "kind": "action",
+          "node": "Send the plan"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

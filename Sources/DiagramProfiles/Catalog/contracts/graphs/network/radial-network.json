@@ -1,0 +1,142 @@
+{
+  "type": "graphs/network/radial-network",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "No node is the centre; use a force network."
+    ],
+    "purpose": "Show a network in rings around one node.",
+    "recommendWhen": [
+      "How far things are from one centre matters."
+    ],
+    "relations": [
+      "One row is one link.",
+      "The ring is the number of links to the centre."
+    ]
+  },
+  "constraints": [
+    "Each link appears once; without a direction, it is the same link either way round.",
+    "center is a node of the rows.",
+    "Every node is linked to the center, directly or through others."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What the link means.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "description": "One end of the link; its start if links have a direction.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The other end.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "center": {
+        "description": "The node in the middle.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+      },
+      "directed": {
+        "description": "Whether a link leads from its source to its target. Without it, links have no direction.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "center"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Router",
+        "target": "Laptop"
+      },
+      {
+        "source": "Router",
+        "target": "Phone"
+      },
+      {
+        "source": "Router",
+        "target": "Television"
+      },
+      {
+        "source": "Router",
+        "target": "Extender"
+      },
+      {
+        "source": "Extender",
+        "target": "Printer"
+      },
+      {
+        "source": "Extender",
+        "target": "Thermostat"
+      },
+      {
+        "source": "Extender",
+        "target": "Door bell"
+      }
+    ],
+    "context": {
+      "center": "Router"
+    },
+    "parameters": {}
+  }
+}

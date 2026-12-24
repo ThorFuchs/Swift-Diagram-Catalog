@@ -11,15 +11,15 @@
       "Reveal how a scalar quantity changes along an ordered route on a map."
     ],
     "relations": [
-      "geographic path",
-      "ordered segment",
-      "scalar color"
+      "One row is one point of a route.",
+      "A value belongs to the way from its point to the next; the value of the last point is not drawn.",
+      "Two points are joined by the shortest way on the globe, not by a road."
     ]
   },
   "constraints": [
-    "At least two distinct ordered waypoints per route; unique order.",
-    "Value associates with outgoing segment; terminal value retained but does not assert another segment.",
-    "Declare shortest spherical segment interpolation and missing/antimeridian policy."
+    "A route has each order once and at least two points.",
+    "Two points in a row differ and are not opposite each other on the globe.",
+    "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
   ],
   "roles": [
     {
@@ -54,12 +54,16 @@
       "unit": "unit"
     }
   ],
-  "options": [],
+  "options": [
+    "projection"
+  ],
   "presentation": {
+    "extent": "extent",
     "height": "height",
+    "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Host supplies validated ordered route; Plot handles projected geodesic line and stroke segmentation.",
+  "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -106,46 +110,167 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "crs": {
-        "description": "Declared crs",
-        "minLength": 1,
+      "coordinateSystem": {
+        "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+        "enum": [
+          "WGS84"
+        ],
         "type": "string"
       },
-      "projection": {
-        "description": "Declared projection",
-        "minLength": 1,
-        "type": "string"
-      },
-      "segmentPolicy": {
-        "description": "Declared segmentPolicy",
-        "minLength": 1,
-        "type": "string"
+      "outlines": {
+        "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "geometry": {
+              "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coordinates": {
+                      "items": {
+                        "items": {
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "prefixItems": [
+                            {
+                              "maximum": 180,
+                              "minimum": -180,
+                              "type": "number"
+                            },
+                            {
+                              "maximum": 90,
+                              "minimum": -90,
+                              "type": "number"
+                            }
+                          ],
+                          "type": "array"
+                        },
+                        "minItems": 4,
+                        "type": "array"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "type": {
+                      "const": "Polygon"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coordinates": {
+                      "items": {
+                        "items": {
+                          "items": {
+                            "maxItems": 2,
+                            "minItems": 2,
+                            "prefixItems": [
+                              {
+                                "maximum": 180,
+                                "minimum": -180,
+                                "type": "number"
+                              },
+                              {
+                                "maximum": 90,
+                                "minimum": -90,
+                                "type": "number"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          "minItems": 4,
+                          "type": "array"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "type": {
+                      "const": "MultiPolygon"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "place": {
+              "description": "What the shape is.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "geometry"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
       },
       "unit": {
-        "description": "Declared unit",
+        "description": "The unit of the values.",
         "minLength": 1,
         "type": "string"
       }
     },
     "required": [
-      "crs",
-      "unit",
-      "segmentPolicy",
-      "projection"
+      "coordinateSystem",
+      "unit"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
+      "extent": {
+        "default": "data",
+        "description": "Show the surroundings of the data, or the whole world.",
+        "enum": [
+          "data",
+          "world"
+        ],
+        "type": "string"
+      },
       "height": {
-        "default": 360,
+        "default": 440,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
+      "projection": {
+        "default": "equal-area",
+        "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
+        "enum": [
+          "equal-area",
+          "equirectangular",
+          "orthographic"
+        ],
+        "type": "string"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Show what the colours mean.",
+        "type": "boolean"
+      },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -156,39 +281,181 @@
   "example": {
     "data": [
       {
-        "lat": 18,
-        "lon": -65,
+        "lat": 64.15,
+        "lon": -21.94,
         "order": 0,
-        "route": "survey",
-        "value": 3
+        "route": "Ring road",
+        "value": 8
       },
       {
-        "lat": 31,
-        "lon": -42,
+        "lat": 64.54,
+        "lon": -21.92,
         "order": 1,
-        "route": "survey",
+        "route": "Ring road",
+        "value": 5
+      },
+      {
+        "lat": 65.68,
+        "lon": -18.09,
+        "order": 2,
+        "route": "Ring road",
+        "value": 6
+      },
+      {
+        "lat": 66.04,
+        "lon": -17.34,
+        "order": 3,
+        "route": "Ring road",
         "value": 9
       },
       {
-        "lat": 37,
-        "lon": -17,
-        "order": 2,
-        "route": "survey",
-        "value": 5
+        "lat": 65.26,
+        "lon": -14.39,
+        "order": 4,
+        "route": "Ring road",
+        "value": 7
       },
       {
-        "lat": 42,
-        "lon": 4,
-        "order": 3,
-        "route": "survey",
-        "value": 5
+        "lat": 64.25,
+        "lon": -15.21,
+        "order": 5,
+        "route": "Ring road",
+        "value": 14
+      },
+      {
+        "lat": 63.42,
+        "lon": -19.0,
+        "order": 6,
+        "route": "Ring road",
+        "value": 11
+      },
+      {
+        "lat": 64.15,
+        "lon": -21.94,
+        "order": 7,
+        "route": "Ring road",
+        "value": 8
       }
     ],
     "context": {
-      "crs": "WGS84 longitude/latitude",
-      "projection": "equal-earth",
-      "segmentPolicy": "outgoing-vertex",
-      "unit": "measurement-units"
+      "coordinateSystem": "WGS84",
+      "outlines": [
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                [
+                  -24.3,
+                  65.6
+                ],
+                [
+                  -23.2,
+                  66.3
+                ],
+                [
+                  -22.4,
+                  66.4
+                ],
+                [
+                  -21.4,
+                  65.9
+                ],
+                [
+                  -21.6,
+                  65.4
+                ],
+                [
+                  -20.3,
+                  65.7
+                ],
+                [
+                  -20.2,
+                  66.1
+                ],
+                [
+                  -19.0,
+                  66.05
+                ],
+                [
+                  -18.3,
+                  66.1
+                ],
+                [
+                  -17.0,
+                  66.15
+                ],
+                [
+                  -16.2,
+                  66.5
+                ],
+                [
+                  -14.9,
+                  66.3
+                ],
+                [
+                  -14.6,
+                  65.7
+                ],
+                [
+                  -13.6,
+                  65.1
+                ],
+                [
+                  -14.6,
+                  64.4
+                ],
+                [
+                  -16.4,
+                  63.9
+                ],
+                [
+                  -18.0,
+                  63.5
+                ],
+                [
+                  -19.1,
+                  63.4
+                ],
+                [
+                  -20.3,
+                  63.6
+                ],
+                [
+                  -21.4,
+                  63.9
+                ],
+                [
+                  -22.6,
+                  63.85
+                ],
+                [
+                  -21.9,
+                  64.4
+                ],
+                [
+                  -23.8,
+                  64.8
+                ],
+                [
+                  -22.2,
+                  65.1
+                ],
+                [
+                  -22.4,
+                  65.5
+                ],
+                [
+                  -24.3,
+                  65.6
+                ]
+              ]
+            ],
+            "type": "Polygon"
+          },
+          "place": "Iceland, simplified"
+        }
+      ],
+      "unit": "wind in m/s"
     },
     "parameters": {}
   }

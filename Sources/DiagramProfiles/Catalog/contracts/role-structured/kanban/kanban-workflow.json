@@ -1,0 +1,166 @@
+{
+  "type": "role-structured/kanban/kanban-workflow",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Dates or durations matter; use a schedule."
+    ],
+    "purpose": "Show which pieces of work are in which state.",
+    "recommendWhen": [
+      "The state of current work is shared."
+    ],
+    "relations": [
+      "One row is one card.",
+      "A card is in one column."
+    ]
+  },
+  "constraints": [
+    "Each card appears once.",
+    "columns lists every column of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "assignee",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "card",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "column",
+      "order": "columns",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "priority",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "ticket",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "assignee": {
+          "description": "Who works on it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "card": {
+          "description": "The piece of work.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "column": {
+          "description": "The state the work is in.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "priority": {
+          "description": "How urgent it is.",
+          "enum": [
+            "veryHigh",
+            "high",
+            "low",
+            "veryLow"
+          ],
+          "type": "string"
+        },
+        "ticket": {
+          "description": "Its number elsewhere.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column",
+        "card"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "description": "The columns from left to right, including empty ones. Without it, they appear in the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "card": "Night trains",
+        "column": "Ideas"
+      },
+      {
+        "card": "Urban beekeeping",
+        "column": "Ideas",
+        "priority": "low"
+      },
+      {
+        "assignee": "Mia",
+        "card": "Ferry captains",
+        "column": "Recording",
+        "priority": "high",
+        "ticket": "POD-6"
+      },
+      {
+        "card": "Street musicians",
+        "column": "Published"
+      }
+    ],
+    "context": {
+      "columns": [
+        "Ideas",
+        "Research",
+        "Recording",
+        "Published"
+      ]
+    },
+    "parameters": {}
+  }
+}

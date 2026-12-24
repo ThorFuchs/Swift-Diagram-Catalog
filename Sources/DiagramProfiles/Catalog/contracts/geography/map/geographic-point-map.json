@@ -17,8 +17,7 @@
     ]
   },
   "constraints": [
-    "Geographic coordinates are WGS84; geographic projection and clipping explicit.",
-    "Labels identify points; centroids require declared derivation."
+    "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
   ],
   "roles": [
     {
@@ -44,11 +43,12 @@
     "projection"
   ],
   "presentation": {
+    "extent": "extent",
     "height": "height",
     "labels": "showLabels",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -84,51 +84,161 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "centroidPolicy": {
-        "description": "Explicit centroidPolicy identity; not inferred from labels or values.",
-        "minLength": 1,
+      "coordinateSystem": {
+        "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+        "enum": [
+          "WGS84"
+        ],
         "type": "string"
       },
-      "coordinateSystem": {
-        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+      "outlines": {
+        "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "geometry": {
+              "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coordinates": {
+                      "items": {
+                        "items": {
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "prefixItems": [
+                            {
+                              "maximum": 180,
+                              "minimum": -180,
+                              "type": "number"
+                            },
+                            {
+                              "maximum": 90,
+                              "minimum": -90,
+                              "type": "number"
+                            }
+                          ],
+                          "type": "array"
+                        },
+                        "minItems": 4,
+                        "type": "array"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "type": {
+                      "const": "Polygon"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coordinates": {
+                      "items": {
+                        "items": {
+                          "items": {
+                            "maxItems": 2,
+                            "minItems": 2,
+                            "prefixItems": [
+                              {
+                                "maximum": 180,
+                                "minimum": -180,
+                                "type": "number"
+                              },
+                              {
+                                "maximum": 90,
+                                "minimum": -90,
+                                "type": "number"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          "minItems": 4,
+                          "type": "array"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "type": {
+                      "const": "MultiPolygon"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "place": {
+              "description": "What the shape is.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "geometry"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
       }
     },
     "required": [
-      "coordinateSystem",
-      "centroidPolicy"
+      "coordinateSystem"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
+      "extent": {
+        "default": "data",
+        "description": "Show the surroundings of the data, or the whole world.",
+        "enum": [
+          "data",
+          "world"
+        ],
+        "type": "string"
+      },
       "height": {
-        "default": 360,
-        "description": "Plot outer height in pixels.",
+        "default": 440,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "projection": {
-        "default": "equal-earth",
-        "description": "projection; chosen presentation mode.",
+        "default": "equal-area",
+        "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around the data), a plain grid of degrees, or a view of the globe.",
         "enum": [
-          "equal-earth",
-          "mercator",
+          "equal-area",
+          "equirectangular",
           "orthographic"
         ],
         "type": "string"
       },
       "showLabels": {
         "default": true,
-        "description": "showLabels; presentation option.",
+        "description": "Write the names beside the places.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -139,28 +249,155 @@
   "example": {
     "data": [
       {
-        "label": "West",
-        "lat": 45,
-        "lon": -8
+        "label": "Reykjavík",
+        "lat": 64.15,
+        "lon": -21.94
       },
       {
-        "label": "East",
-        "lat": 52,
-        "lon": 11
+        "label": "Ísafjörður",
+        "lat": 66.07,
+        "lon": -23.12
       },
       {
-        "label": "South",
-        "lat": 42,
-        "lon": 2
+        "label": "Akureyri",
+        "lat": 65.68,
+        "lon": -18.09
+      },
+      {
+        "label": "Egilsstaðir",
+        "lat": 65.26,
+        "lon": -14.39
+      },
+      {
+        "label": "Höfn",
+        "lat": 64.25,
+        "lon": -15.21
+      },
+      {
+        "label": "Vík",
+        "lat": 63.42,
+        "lon": -19.0
       }
     ],
     "context": {
-      "centroidPolicy": "not applicable",
-      "coordinateSystem": "WGS84 longitude latitude"
+      "coordinateSystem": "WGS84",
+      "outlines": [
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                [
+                  -24.3,
+                  65.6
+                ],
+                [
+                  -23.2,
+                  66.3
+                ],
+                [
+                  -22.4,
+                  66.4
+                ],
+                [
+                  -21.4,
+                  65.9
+                ],
+                [
+                  -21.6,
+                  65.4
+                ],
+                [
+                  -20.3,
+                  65.7
+                ],
+                [
+                  -20.2,
+                  66.1
+                ],
+                [
+                  -19.0,
+                  66.05
+                ],
+                [
+                  -18.3,
+                  66.1
+                ],
+                [
+                  -17.0,
+                  66.15
+                ],
+                [
+                  -16.2,
+                  66.5
+                ],
+                [
+                  -14.9,
+                  66.3
+                ],
+                [
+                  -14.6,
+                  65.7
+                ],
+                [
+                  -13.6,
+                  65.1
+                ],
+                [
+                  -14.6,
+                  64.4
+                ],
+                [
+                  -16.4,
+                  63.9
+                ],
+                [
+                  -18.0,
+                  63.5
+                ],
+                [
+                  -19.1,
+                  63.4
+                ],
+                [
+                  -20.3,
+                  63.6
+                ],
+                [
+                  -21.4,
+                  63.9
+                ],
+                [
+                  -22.6,
+                  63.85
+                ],
+                [
+                  -21.9,
+                  64.4
+                ],
+                [
+                  -23.8,
+                  64.8
+                ],
+                [
+                  -22.2,
+                  65.1
+                ],
+                [
+                  -22.4,
+                  65.5
+                ],
+                [
+                  -24.3,
+                  65.6
+                ]
+              ]
+            ],
+            "type": "Polygon"
+          },
+          "place": "Iceland, simplified"
+        }
+      ]
     },
-    "parameters": {
-      "projection": "equal-earth",
-      "showLabels": true
-    }
+    "parameters": {}
   }
 }

@@ -1,0 +1,228 @@
+{
+  "type": "graphs/architecture/c4-container",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only its surroundings matter; use the system context."
+    ],
+    "purpose": "Show the applications and stores a system consists of and how they talk.",
+    "recommendWhen": [
+      "The parts of a system are explained to its developers."
+    ],
+    "relations": [
+      "One row is one relation.",
+      "Containers, databases and queues are inside the system."
+    ]
+  },
+  "constraints": [
+    "Each relation appears once.",
+    "elements lists each one once, and every source and target.",
+    "There is at least one container, database or queue.",
+    "Only containers, databases and queues have a technology."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "technology",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What for.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "source": {
+          "description": "Who or what uses the other.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "What is used.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "technology": {
+          "description": "How, such as HTTPS.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "label"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "elements": {
+        "description": "Everything in the drawing, in order.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "description": {
+              "description": "What it does.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "element": {
+              "description": "Its name, as the rows use it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "kind": {
+              "description": "Containers, databases and queues are parts of the system.",
+              "enum": [
+                "person",
+                "container",
+                "database",
+                "queue",
+                "externalPerson",
+                "externalSystem"
+              ],
+              "type": "string"
+            },
+            "technology": {
+              "description": "What a part is built with.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "element",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
+      },
+      "system": {
+        "description": "The name of the system.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "elements",
+      "system"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "Searches",
+        "source": "Member",
+        "target": "Web catalogue",
+        "technology": "HTTPS"
+      },
+      {
+        "label": "Reads",
+        "source": "Web catalogue",
+        "target": "Catalogue service",
+        "technology": "JSON"
+      },
+      {
+        "label": "Stores",
+        "source": "Catalogue service",
+        "target": "Catalogue",
+        "technology": "SQL"
+      },
+      {
+        "label": "Sends reminders",
+        "source": "Catalogue service",
+        "target": "Mail service"
+      }
+    ],
+    "context": {
+      "elements": [
+        {
+          "description": "Reserves books",
+          "element": "Member",
+          "kind": "person"
+        },
+        {
+          "description": "Search and reservations",
+          "element": "Web catalogue",
+          "kind": "container",
+          "technology": "TypeScript"
+        },
+        {
+          "description": "Books and loans",
+          "element": "Catalogue service",
+          "kind": "container",
+          "technology": "Swift"
+        },
+        {
+          "description": "Titles and members",
+          "element": "Catalogue",
+          "kind": "database",
+          "technology": "PostgreSQL"
+        },
+        {
+          "description": "Sends mail",
+          "element": "Mail service",
+          "kind": "externalSystem"
+        }
+      ],
+      "system": "Library platform"
+    },
+    "parameters": {}
+  }
+}

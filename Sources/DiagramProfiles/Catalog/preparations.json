@@ -97,6 +97,9 @@
       "kind": "domain",
       "note": "function samples"
     },
+    "fields/planar-path/planar-route-paths": {
+      "kind": "none"
+    },
     "fields/tessellation/delaunay-neighborhood": {
       "kind": "geometric",
       "note": "tessellation"
@@ -108,6 +111,9 @@
     "fields/tessellation/planar-voronoi": {
       "kind": "geometric",
       "note": "tessellation"
+    },
+    "fields/tile-map/tile-grid-map": {
+      "kind": "none"
     },
     "fields/vector-field/vector-field": {
       "kind": "none"
@@ -167,15 +173,86 @@
     "geography/symbol-map/proportional-symbol-map": {
       "kind": "none"
     },
+    "graphs/architecture/block-layout": {
+      "kind": "geometric",
+      "note": "grid layout"
+    },
+    "graphs/architecture/c4-container": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/architecture/c4-deployment": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/architecture/c4-system-context": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/architecture/deployment-topology": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/architecture/enterprise-architecture": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/component-diagram/component-interface": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/component-diagram/record-port-network": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/entity-relationship/entity-relationship": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/entity-relationship/entity-relationship-chen": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
     "graphs/flow-network/prepared-sankey": {
       "kind": "geometric",
       "note": "flow layout"
+    },
+    "graphs/linked-structure/linked-data-structure": {
+      "kind": "geometric",
+      "note": "graph layout"
     },
     "graphs/network/arc-network": {
       "kind": "geometric",
       "note": "node order"
     },
+    "graphs/network/circular-network": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/network/clustered-network": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/network/force-network": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/network/network-topology": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/network/positioned-network": {
+      "kind": "none"
+    },
     "graphs/network/prepared-directed-network": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/network/radial-network": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/network/rank-constrained-network": {
       "kind": "geometric",
       "note": "graph layout"
     },
@@ -185,9 +262,48 @@
         "complete"
       ]
     },
+    "graphs/requirement-graph/requirement-traceability": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/schematic-route/positioned-routes": {
+      "kind": "none"
+    },
+    "graphs/state-machine/state-transition": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/uml-class/uml-class": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/uml-object/object-instance": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/use-case/use-case": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/version-history/commit-history": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/workflow/agent-workflow": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
+    "graphs/workflow/control-flow": {
+      "kind": "geometric",
+      "note": "graph layout"
+    },
     "graphs/workflow/process-cycle": {
       "kind": "geometric",
       "note": "circular layout"
+    },
+    "graphs/workflow/swimlane-process": {
+      "kind": "geometric",
+      "note": "graph layout"
     },
     "indexed-grids/assessment-matrix/criteria-rating-matrix": {
       "kind": "none"
@@ -198,10 +314,16 @@
     "indexed-grids/heatmap-records/temporal-heatmap": {
       "kind": "none"
     },
+    "indexed-grids/matrix-of-views/matrix-of-views": {
+      "kind": "none"
+    },
     "indexed-grids/raster-grid/continuous-grid-heatmap": {
       "kind": "none"
     },
     "indexed-grids/scatter/ordinal-bubble-matrix": {
+      "kind": "none"
+    },
+    "indexed-grids/seat-grid/seat-grid": {
       "kind": "none"
     },
     "indexed-grids/tensor-heatmap/correlation-matrix": {
@@ -211,6 +333,9 @@
       ]
     },
     "indexed-series/area/centered-streamgraph": {
+      "kind": "none"
+    },
+    "indexed-series/area/faceted-area-series": {
       "kind": "none"
     },
     "indexed-series/area/gapped-area": {
@@ -242,7 +367,13 @@
     "indexed-series/area/zero-baseline-area": {
       "kind": "none"
     },
+    "indexed-series/bar/consecutive-period-change": {
+      "kind": "none"
+    },
     "indexed-series/bar/ordinal-period-column": {
+      "kind": "none"
+    },
+    "indexed-series/bar/radial-seasonal-bars": {
       "kind": "none"
     },
     "indexed-series/connected-scatter/connected-scatter": {
@@ -250,6 +381,20 @@
     },
     "indexed-series/difference/difference-area": {
       "kind": "none"
+    },
+    "indexed-series/difference/forecast-interval-bands": {
+      "kind": "statistical",
+      "operations": [
+        "fit",
+        "interval"
+      ]
+    },
+    "indexed-series/difference/interval-range-series": {
+      "kind": "tabular",
+      "operations": [
+        "group"
+      ],
+      "note": "lowest and highest value per position"
     },
     "indexed-series/difference/line-with-band": {
       "kind": "statistical",
@@ -271,6 +416,12 @@
         "sequence"
       ]
     },
+    "indexed-series/funnel/ordered-stage-funnel": {
+      "kind": "none"
+    },
+    "indexed-series/funnel/stage-funnel-comparison": {
+      "kind": "none"
+    },
     "indexed-series/horizon/folded-horizon-series": {
       "kind": "geometric",
       "note": "band folding"
@@ -286,6 +437,9 @@
       "operations": [
         "cumulative"
       ]
+    },
+    "indexed-series/line/faceted-series": {
+      "kind": "none"
     },
     "indexed-series/line/gapped-line": {
       "kind": "none"
@@ -313,6 +467,9 @@
       "operations": [
         "window"
       ]
+    },
+    "indexed-series/line/weighted-series-path": {
+      "kind": "none"
     },
     "indexed-series/model-diagnostic/roc-curve": {
       "kind": "tabular",
@@ -347,11 +504,24 @@
     "indexed-series/signal-ridge/ordered-signal-ridgeline": {
       "kind": "none"
     },
+    "indexed-series/state-timing/state-timing-traces": {
+      "kind": "none"
+    },
     "indexed-series/tensor-heatmap/diverging-value-stripes": {
+      "kind": "none"
+    },
+    "indexed-series/timeline/gantt-task-schedule": {
       "kind": "none"
     },
     "indexed-series/timeline/interval-timeline": {
       "kind": "none"
+    },
+    "indexed-series/timeline/ordered-event-timeline": {
+      "kind": "none"
+    },
+    "indexed-series/timeline/rank-constrained-event-timeline": {
+      "kind": "geometric",
+      "note": "graph layout"
     },
     "indexed-series/timeline/route-time-diagram": {
       "kind": "none"
@@ -371,6 +541,9 @@
     "keyed-measures/bar/diverging-stacked-bar": {
       "kind": "none"
     },
+    "keyed-measures/bar/faceted-category-column": {
+      "kind": "none"
+    },
     "keyed-measures/bar/grouped-column": {
       "kind": "none"
     },
@@ -387,6 +560,9 @@
       ]
     },
     "keyed-measures/bar/overlapping-category-bars": {
+      "kind": "none"
+    },
+    "keyed-measures/bar/pictorial-magnitude-bar": {
       "kind": "none"
     },
     "keyed-measures/bar/population-pyramid": {
@@ -448,11 +624,24 @@
         "interval"
       ]
     },
+    "keyed-measures/gauge/bounded-value-gauge": {
+      "kind": "none"
+    },
+    "keyed-measures/gauge/concentric-progress-rings": {
+      "kind": "none"
+    },
     "keyed-measures/marimekko/marimekko": {
       "kind": "tabular",
       "operations": [
         "share",
         "cumulative"
+      ]
+    },
+    "keyed-measures/polar-area/directional-frequency-rose": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count"
       ]
     },
     "keyed-measures/polar-area/radial-rose-area": {
@@ -514,7 +703,13 @@
         "unpivot"
       ]
     },
+    "multivariate-observations/scatter/bounded-observation-zones": {
+      "kind": "none"
+    },
     "multivariate-observations/scatter/diverging-color-scatter": {
+      "kind": "none"
+    },
+    "multivariate-observations/scatter/faceted-scatter": {
       "kind": "none"
     },
     "multivariate-observations/scatter/grouped-scatter": {
@@ -523,10 +718,16 @@
     "multivariate-observations/scatter/image-scatter": {
       "kind": "none"
     },
+    "multivariate-observations/scatter/polar-position-scatter": {
+      "kind": "none"
+    },
     "multivariate-observations/scatter/proportional-area-bubble": {
       "kind": "none"
     },
     "multivariate-observations/scatter/quadrant-reference-scatter": {
+      "kind": "none"
+    },
+    "multivariate-observations/scatter/text-scatter": {
       "kind": "none"
     },
     "multivariate-observations/scatter/xy-scatter": {
@@ -545,8 +746,24 @@
       "kind": "geometric",
       "note": "flow layout"
     },
+    "role-structured/cynefin/cynefin-context-framework": {
+      "kind": "none"
+    },
+    "role-structured/journey/user-journey": {
+      "kind": "none"
+    },
+    "role-structured/kanban/kanban-workflow": {
+      "kind": "none"
+    },
+    "role-structured/packet/packet-layout": {
+      "kind": "none"
+    },
     "role-structured/responsibility/responsibility-assignment-matrix": {
       "kind": "none"
+    },
+    "role-structured/sequence/sequence-interaction": {
+      "kind": "geometric",
+      "note": "sequence layout"
     },
     "role-structured/set-intersections/upset-intersections": {
       "kind": "tabular",
@@ -555,7 +772,19 @@
         "count"
       ]
     },
+    "role-structured/venn/venn-membership-regions": {
+      "kind": "none"
+    },
+    "role-structured/wardley/wardley-map": {
+      "kind": "none"
+    },
     "sample-populations/box/grouped-sample-boxplot": {
+      "kind": "statistical",
+      "operations": [
+        "quantile"
+      ]
+    },
+    "sample-populations/box/prepared-boxplot": {
       "kind": "statistical",
       "operations": [
         "quantile"
@@ -593,6 +822,12 @@
         "density"
       ]
     },
+    "sample-populations/density/violin-density": {
+      "kind": "statistical",
+      "operations": [
+        "density"
+      ]
+    },
     "sample-populations/density/weighted-density-contours": {
       "kind": "statistical",
       "operations": [
@@ -616,6 +851,25 @@
     },
     "sample-populations/dot/ordinal-strip-plot": {
       "kind": "none"
+    },
+    "sample-populations/estimate-interval/forest-effect-interval": {
+      "kind": "statistical",
+      "operations": [
+        "interval"
+      ]
+    },
+    "sample-populations/estimate-interval/mean-error-band": {
+      "kind": "statistical",
+      "operations": [
+        "mean",
+        "interval"
+      ]
+    },
+    "sample-populations/estimate-interval/point-interval-estimate": {
+      "kind": "statistical",
+      "operations": [
+        "interval"
+      ]
     },
     "sample-populations/hexbin/bivariate-hexbin": {
       "kind": "geometric",
@@ -668,6 +922,13 @@
         "bin",
         "count",
         "share"
+      ]
+    },
+    "sample-populations/histogram/repeated-histograms": {
+      "kind": "tabular",
+      "operations": [
+        "bin",
+        "count"
       ]
     },
     "sample-populations/histogram/sample-frequency-histogram": {
@@ -732,6 +993,14 @@
         "rank"
       ]
     },
+    "trees/cause-effect/ishikawa-cause-effect": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
+    "trees/containment-layout/packed-containment": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
     "trees/hierarchy-layout/prepared-circle-packing": {
       "kind": "geometric",
       "note": "tree layout"
@@ -744,6 +1013,18 @@
       "kind": "geometric",
       "note": "tree layout"
     },
+    "trees/hierarchy-layout/radial-hierarchy": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
+    "trees/mindmap/mindmap": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
+    "trees/tournament/tournament-bracket": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
     "trees/tree/cluster-dendrogram": {
       "kind": "geometric",
       "note": "tree layout"
@@ -752,7 +1033,15 @@
       "kind": "geometric",
       "note": "tree order"
     },
+    "trees/tree/radial-node-tree": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
     "trees/tree/tidy-tree": {
+      "kind": "geometric",
+      "note": "tree layout"
+    },
+    "trees/work-breakdown/work-breakdown": {
       "kind": "geometric",
       "note": "tree layout"
     },

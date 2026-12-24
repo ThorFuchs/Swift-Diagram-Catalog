@@ -1,34 +1,77 @@
 {
   "type": "sample-populations/histogram/repeated-histograms",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare frequency distributions across groups via repetition.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Groups differ much in size; compare shares or densities."
+    ],
+    "purpose": "Compare the distributions of several groups in panels.",
+    "recommendWhen": [
+      "Groups are compared by shape."
+    ],
+    "relations": [
+      "One row is one bin of one group.",
+      "All panels share both scales.",
+      "A bin without observations has the count 0."
+    ]
   },
   "constraints": [
-    "Require common increasing bins, identical boundaries and nonnegative counts."
+    "The bins of a group follow each other without a gap or an overlap, and all are equally wide.",
+    "Every group has the same bins."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "hi",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "lo",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "count": {
-          "type": "number"
+          "description": "How many observations lie in it.",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
         },
         "group": {
+          "description": "The group; each has a panel.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "hi": {
+          "description": "The upper edge of the bin.",
           "type": "number"
         },
         "lo": {
+          "description": "The lower edge of the bin.",
           "type": "number"
         }
       },
@@ -40,6 +83,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -47,7 +91,11 @@
     "additionalProperties": false,
     "properties": {
       "closure": {
-        "minLength": 1,
+        "description": "Which edge belongs to a bin.",
+        "enum": [
+          "left",
+          "right"
+        ],
         "type": "string"
       }
     },
@@ -62,35 +110,101 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "closure": "left"
-    },
     "data": [
       {
-        "count": 2,
-        "group": "A",
-        "hi": 1,
+        "count": 4,
+        "group": "Year 1",
+        "hi": 10,
         "lo": 0
       },
       {
-        "count": 6,
-        "group": "A",
-        "hi": 2,
-        "lo": 1
+        "count": 9,
+        "group": "Year 1",
+        "hi": 20,
+        "lo": 10
+      },
+      {
+        "count": 15,
+        "group": "Year 1",
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "count": 8,
+        "group": "Year 1",
+        "hi": 40,
+        "lo": 30
+      },
+      {
+        "count": 2,
+        "group": "Year 1",
+        "hi": 50,
+        "lo": 40
+      },
+      {
+        "count": 1,
+        "group": "Year 2",
+        "hi": 10,
+        "lo": 0
+      },
+      {
+        "count": 5,
+        "group": "Year 2",
+        "hi": 20,
+        "lo": 10
+      },
+      {
+        "count": 12,
+        "group": "Year 2",
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "count": 16,
+        "group": "Year 2",
+        "hi": 40,
+        "lo": 30
+      },
+      {
+        "count": 9,
+        "group": "Year 2",
+        "hi": 50,
+        "lo": 40
+      },
+      {
+        "count": 0,
+        "group": "Year 3",
+        "hi": 10,
+        "lo": 0
       },
       {
         "count": 3,
-        "group": "B",
-        "hi": 1,
-        "lo": 0
+        "group": "Year 3",
+        "hi": 20,
+        "lo": 10
       },
       {
-        "count": 4,
-        "group": "B",
-        "hi": 2,
-        "lo": 1
+        "count": 7,
+        "group": "Year 3",
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "count": 13,
+        "group": "Year 3",
+        "hi": 40,
+        "lo": 30
+      },
+      {
+        "count": 17,
+        "group": "Year 3",
+        "hi": 50,
+        "lo": 40
       }
     ],
+    "context": {
+      "closure": "left"
+    },
     "parameters": {}
   }
 }

@@ -1,40 +1,99 @@
 {
   "type": "sample-populations/box/prepared-boxplot",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare prepared quartile and whisker summaries, without implying raw-sample computation.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "A group has few observations or two peaks; show the observations."
+    ],
+    "purpose": "Compare distributions by quartiles that were computed before.",
+    "recommendWhen": [
+      "The observations are too many or are not available."
+    ],
+    "relations": [
+      "One row is one group.",
+      "Half of the observations lie in the box."
+    ]
   },
   "constraints": [
-    "Require nondecreasing prepared five-number summaries. Preserve whisker policy."
+    "A group occurs once.",
+    "The five values of a group do not fall from low over q1, median and q3 to high."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "high",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "low",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "median",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "q1",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "q3",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "group": {
+          "description": "The group.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "high": {
+          "description": "Where the upper whisker ends.",
           "type": "number"
         },
         "low": {
+          "description": "Where the lower whisker ends.",
           "type": "number"
         },
         "median": {
+          "description": "The median.",
           "type": "number"
         },
         "q1": {
+          "description": "The first quartile.",
           "type": "number"
         },
         "q3": {
+          "description": "The third quartile.",
           "type": "number"
         }
       },
@@ -48,6 +107,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -55,17 +115,23 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "whiskers": {
+        "description": "What the whiskers show, such as minimum and maximum.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "whiskers",
-      "unit"
+      "unit",
+      "whiskers"
     ],
     "type": "object"
   },
@@ -75,28 +141,36 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "unit": "ms",
-      "whiskers": "min-max"
-    },
     "data": [
       {
-        "group": "A",
-        "high": 8,
-        "low": 1,
-        "median": 4,
-        "q1": 2,
-        "q3": 5
+        "group": "Bus",
+        "high": 52,
+        "low": 12,
+        "median": 26,
+        "q1": 21,
+        "q3": 34
       },
       {
-        "group": "B",
-        "high": 9,
-        "low": 2,
-        "median": 4,
-        "q1": 3,
-        "q3": 6
+        "group": "Tram",
+        "high": 33,
+        "low": 14,
+        "median": 22,
+        "q1": 19,
+        "q3": 25
+      },
+      {
+        "group": "Bicycle",
+        "high": 35,
+        "low": 9,
+        "median": 16,
+        "q1": 13,
+        "q3": 21
       }
     ],
+    "context": {
+      "unit": "minutes to work",
+      "whiskers": "minimum to maximum"
+    },
     "parameters": {}
   }
 }

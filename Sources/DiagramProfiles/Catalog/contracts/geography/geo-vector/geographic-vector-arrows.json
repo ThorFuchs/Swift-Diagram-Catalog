@@ -11,14 +11,13 @@
       "Indicate local direction and magnitude for georeferenced vector observations."
     ],
     "relations": [
-      "geographic location",
-      "direction",
-      "magnitude"
+      "One row is one arrow, centred on its place.",
+      "A direction is an angle clockwise from north; the map is a Mercator map, which keeps angles."
     ]
   },
   "constraints": [
-    "Direction within [0,360); magnitude common unit.",
-    "Projection rotation and local vector orientation require explicit host correction; fixture is schematic and not geodesic."
+    "No point is beyond 85 degrees north or south, where a Mercator map ends.",
+    "Outlines have closed rings that do not cross themselves, with holes inside, and are split at the 180th meridian."
   ],
   "roles": [
     {
@@ -49,11 +48,12 @@
   ],
   "options": [],
   "presentation": {
+    "extent": "extent",
     "height": "height",
     "vectorScale": "vectorScale",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies places, shapes and values; no map data is looked up.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -97,47 +97,167 @@
     "additionalProperties": false,
     "properties": {
       "coordinateSystem": {
-        "description": "Explicit coordinateSystem identity; not inferred from labels or values.",
-        "minLength": 1,
+        "description": "Longitude and latitude in degrees on WGS 84, as GPS and GeoJSON use them.",
+        "enum": [
+          "WGS84"
+        ],
         "type": "string"
       },
       "directionConvention": {
-        "description": "Explicit directionConvention identity; not inferred from labels or values.",
-        "minLength": 1,
+        "description": "Whether a direction says where something goes, as for currents, or where it comes from, as for wind.",
+        "enum": [
+          "towards",
+          "from"
+        ],
         "type": "string"
       },
       "magnitudeUnit": {
-        "description": "Explicit magnitudeUnit identity; not inferred from labels or values.",
+        "description": "The unit of the magnitudes.",
         "minLength": 1,
         "type": "string"
+      },
+      "outlines": {
+        "description": "Land or borders drawn below the data. Supply them; nothing is looked up.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "geometry": {
+              "description": "The border as GeoJSON: a Polygon, or a MultiPolygon for a place with islands. Each polygon lists its outer ring first, then its holes.",
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coordinates": {
+                      "items": {
+                        "items": {
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "prefixItems": [
+                            {
+                              "maximum": 180,
+                              "minimum": -180,
+                              "type": "number"
+                            },
+                            {
+                              "maximum": 90,
+                              "minimum": -90,
+                              "type": "number"
+                            }
+                          ],
+                          "type": "array"
+                        },
+                        "minItems": 4,
+                        "type": "array"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "type": {
+                      "const": "Polygon"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coordinates": {
+                      "items": {
+                        "items": {
+                          "items": {
+                            "maxItems": 2,
+                            "minItems": 2,
+                            "prefixItems": [
+                              {
+                                "maximum": 180,
+                                "minimum": -180,
+                                "type": "number"
+                              },
+                              {
+                                "maximum": 90,
+                                "minimum": -90,
+                                "type": "number"
+                              }
+                            ],
+                            "type": "array"
+                          },
+                          "minItems": 4,
+                          "type": "array"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "type": {
+                      "const": "MultiPolygon"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "place": {
+              "description": "What the shape is.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "geometry"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
       }
     },
     "required": [
       "coordinateSystem",
-      "directionConvention",
-      "magnitudeUnit"
+      "magnitudeUnit",
+      "directionConvention"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
+      "extent": {
+        "default": "data",
+        "description": "Show the surroundings of the data, or the whole world.",
+        "enum": [
+          "data",
+          "world"
+        ],
+        "type": "string"
+      },
       "height": {
-        "default": 360,
-        "description": "Plot outer height in pixels.",
+        "default": 440,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "vectorScale": {
         "default": 1,
-        "description": "vectorScale; numeric drawing or estimator setting.",
+        "description": "How long the arrows are; at 1, the longest has 32 points.",
         "exclusiveMinimum": 0,
+        "maximum": 16,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -148,31 +268,169 @@
   "example": {
     "data": [
       {
+        "direction": 120,
+        "lat": 64.15,
+        "lon": -21.94,
+        "magnitude": 8
+      },
+      {
         "direction": 45,
-        "lat": 49,
-        "lon": 1,
+        "lat": 66.07,
+        "lon": -23.12,
+        "magnitude": 12
+      },
+      {
+        "direction": 170,
+        "lat": 65.68,
+        "lon": -18.09,
         "magnitude": 4
       },
       {
-        "direction": 180,
-        "lat": 50,
-        "lon": 4,
-        "magnitude": 7
+        "direction": 200,
+        "lat": 66.04,
+        "lon": -17.34,
+        "magnitude": 6
       },
       {
-        "direction": 300,
-        "lat": 48,
-        "lon": 6,
-        "magnitude": 3
+        "direction": 240,
+        "lat": 65.26,
+        "lon": -14.39,
+        "magnitude": 5
+      },
+      {
+        "direction": 80,
+        "lat": 64.25,
+        "lon": -15.21,
+        "magnitude": 11
+      },
+      {
+        "direction": 95,
+        "lat": 63.42,
+        "lon": -19.0,
+        "magnitude": 15
       }
     ],
     "context": {
-      "coordinateSystem": "WGS84 longitude latitude",
-      "directionConvention": "clockwise from north",
-      "magnitudeUnit": "m/s"
+      "coordinateSystem": "WGS84",
+      "directionConvention": "from",
+      "magnitudeUnit": "m/s",
+      "outlines": [
+        {
+          "geometry": {
+            "coordinates": [
+              [
+                [
+                  -24.3,
+                  65.6
+                ],
+                [
+                  -23.2,
+                  66.3
+                ],
+                [
+                  -22.4,
+                  66.4
+                ],
+                [
+                  -21.4,
+                  65.9
+                ],
+                [
+                  -21.6,
+                  65.4
+                ],
+                [
+                  -20.3,
+                  65.7
+                ],
+                [
+                  -20.2,
+                  66.1
+                ],
+                [
+                  -19.0,
+                  66.05
+                ],
+                [
+                  -18.3,
+                  66.1
+                ],
+                [
+                  -17.0,
+                  66.15
+                ],
+                [
+                  -16.2,
+                  66.5
+                ],
+                [
+                  -14.9,
+                  66.3
+                ],
+                [
+                  -14.6,
+                  65.7
+                ],
+                [
+                  -13.6,
+                  65.1
+                ],
+                [
+                  -14.6,
+                  64.4
+                ],
+                [
+                  -16.4,
+                  63.9
+                ],
+                [
+                  -18.0,
+                  63.5
+                ],
+                [
+                  -19.1,
+                  63.4
+                ],
+                [
+                  -20.3,
+                  63.6
+                ],
+                [
+                  -21.4,
+                  63.9
+                ],
+                [
+                  -22.6,
+                  63.85
+                ],
+                [
+                  -21.9,
+                  64.4
+                ],
+                [
+                  -23.8,
+                  64.8
+                ],
+                [
+                  -22.2,
+                  65.1
+                ],
+                [
+                  -22.4,
+                  65.5
+                ],
+                [
+                  -24.3,
+                  65.6
+                ]
+              ]
+            ],
+            "type": "Polygon"
+          },
+          "place": "Iceland, simplified"
+        }
+      ]
     },
-    "parameters": {
-      "vectorScale": 1
-    }
+    "parameters": {}
   }
 }

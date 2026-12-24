@@ -1,0 +1,137 @@
+{
+  "type": "trees/hierarchy-layout/radial-hierarchy",
+  "origin": "Swift-Chart-Graphics",
+  "status": "draft",
+  "semantics": {
+    "purpose": "Expose nested hierarchy and relative weights with radial sectors.",
+    "relations": [],
+    "recommendWhen": [],
+    "avoidWhen": []
+  },
+  "constraints": [
+    "One root, unique nodes, acyclic ancestry; depth is one more than the depth of the parent.",
+    "The weight of an inner node is the sum of its children.",
+    "Angles are shares of the parent's angle, children in input order, clockwise from the top. At most 8 levels."
+  ],
+  "roles": [],
+  "options": [],
+  "presentation": {},
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "description": "Level, 0 for the root",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "node": {
+          "description": "Node ID",
+          "minLength": 1,
+          "type": "string"
+        },
+        "parent": {
+          "description": "Parent ID or root sentinel",
+          "minLength": 1,
+          "type": "string"
+        },
+        "weight": {
+          "description": "Aggregate weight",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "node",
+        "parent",
+        "depth",
+        "weight"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "rootSentinel": {
+        "description": "Parent of the root",
+        "minLength": 1,
+        "type": "string"
+      },
+      "weightUnit": {
+        "description": "Unit of the weights",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "rootSentinel",
+      "weightUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "context": {
+      "rootSentinel": "-",
+      "weightUnit": "visits"
+    },
+    "data": [
+      {
+        "depth": 0,
+        "node": "All",
+        "parent": "-",
+        "weight": 20
+      },
+      {
+        "depth": 1,
+        "node": "Search",
+        "parent": "All",
+        "weight": 9
+      },
+      {
+        "depth": 1,
+        "node": "Library",
+        "parent": "All",
+        "weight": 7
+      },
+      {
+        "depth": 1,
+        "node": "Share",
+        "parent": "All",
+        "weight": 4
+      },
+      {
+        "depth": 2,
+        "node": "Text",
+        "parent": "Search",
+        "weight": 5
+      },
+      {
+        "depth": 2,
+        "node": "Image",
+        "parent": "Search",
+        "weight": 4
+      },
+      {
+        "depth": 2,
+        "node": "Books",
+        "parent": "Library",
+        "weight": 4
+      },
+      {
+        "depth": 2,
+        "node": "Maps",
+        "parent": "Library",
+        "weight": 3
+      }
+    ],
+    "parameters": {}
+  }
+}

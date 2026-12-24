@@ -1,27 +1,56 @@
 {
   "type": "indexed-series/bar/radial-seasonal-bars",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare indexed magnitudes across a cyclical seasonal domain.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Values are compared exactly; use columns."
+    ],
+    "purpose": "Compare the phases of a cycle around a circle.",
+    "recommendWhen": [
+      "The phases repeat, such as months or hours."
+    ],
+    "relations": [
+      "One row is one phase.",
+      "The length of a bar from the inner circle is the value.",
+      "A phase without a row stays empty; it is not zero."
+    ]
   },
   "constraints": [
-    "One value per phase. Preserve cyclic order and a common radial baseline."
+    "A phase occurs once.",
+    "Every phase lies within the declared cycle."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "phase",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "phase": {
-          "type": "number"
+          "description": "The phase, such as the month.",
+          "maximum": 1000000000,
+          "minimum": -1000000000,
+          "type": "integer"
         },
         "value": {
+          "description": "The value of the phase.",
+          "minimum": 0,
           "type": "number"
         }
       },
@@ -31,6 +60,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 366,
     "minItems": 1,
     "type": "array"
   },
@@ -38,13 +68,22 @@
     "additionalProperties": false,
     "properties": {
       "cycle": {
-        "type": "number"
+        "description": "How many phases the cycle has.",
+        "maximum": 366,
+        "minimum": 2,
+        "type": "integer"
       },
       "firstPhase": {
-        "type": "number"
+        "description": "The number of the first phase, drawn at the top.",
+        "maximum": 1000000000,
+        "minimum": -1000000000,
+        "type": "integer"
       },
       "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -61,29 +100,61 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "cycle": 4,
-      "firstPhase": 1,
-      "unit": "items"
-    },
     "data": [
       {
         "phase": 1,
-        "value": 2
+        "value": 42
       },
       {
         "phase": 2,
-        "value": 4
+        "value": 38
       },
       {
         "phase": 3,
-        "value": 3
+        "value": 44
       },
       {
         "phase": 4,
-        "value": 1
+        "value": 48
+      },
+      {
+        "phase": 5,
+        "value": 66
+      },
+      {
+        "phase": 6,
+        "value": 74
+      },
+      {
+        "phase": 7,
+        "value": 80
+      },
+      {
+        "phase": 8,
+        "value": 72
+      },
+      {
+        "phase": 9,
+        "value": 53
+      },
+      {
+        "phase": 10,
+        "value": 50
+      },
+      {
+        "phase": 11,
+        "value": 49
+      },
+      {
+        "phase": 12,
+        "value": 47
       }
     ],
+    "context": {
+      "cycle": 12,
+      "firstPhase": 1,
+      "unit": "mm of rain"
+    },
     "parameters": {}
   }
 }

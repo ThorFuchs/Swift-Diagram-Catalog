@@ -1,0 +1,223 @@
+{
+  "type": "graphs/architecture/enterprise-architecture",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only one system matters; use its containers."
+    ],
+    "purpose": "Show how goals, work, applications and technology support each other.",
+    "recommendWhen": [
+      "It is explained why a system exists and what carries it."
+    ],
+    "relations": [
+      "One row is one relation between two elements.",
+      "Each element is in one layer."
+    ]
+  },
+  "constraints": [
+    "Each relation appears once.",
+    "elements lists each one once, and every source and target.",
+    "The kind belongs to the layer: motivation: stakeholder, goal, requirement; business: actor, role, process, service, object; application: component, service, data-object; technology: node, device, service, artifact."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What the relation means, such as serves or realises.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "source": {
+          "description": "The element the relation starts at.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The other element.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "elements": {
+        "description": "Every element with its layer and kind.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "element": {
+              "description": "Its name, as the rows use it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "kind": {
+              "description": "What it is within its layer.",
+              "enum": [
+                "actor",
+                "artifact",
+                "component",
+                "data-object",
+                "device",
+                "goal",
+                "node",
+                "object",
+                "process",
+                "requirement",
+                "role",
+                "service",
+                "stakeholder"
+              ],
+              "type": "string"
+            },
+            "layer": {
+              "description": "The layer it is in. The layers are drawn in this order.",
+              "enum": [
+                "motivation",
+                "business",
+                "application",
+                "technology"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "element",
+            "layer",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "elements"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "realises",
+        "source": "Lending",
+        "target": "Reading for all"
+      },
+      {
+        "label": "uses",
+        "source": "Member",
+        "target": "Lending"
+      },
+      {
+        "label": "realises",
+        "source": "Reserve and collect",
+        "target": "Lending"
+      },
+      {
+        "label": "serves",
+        "source": "Search",
+        "target": "Reserve and collect"
+      },
+      {
+        "label": "realises",
+        "source": "Catalogue",
+        "target": "Search"
+      },
+      {
+        "label": "carries",
+        "source": "Library server",
+        "target": "Catalogue"
+      }
+    ],
+    "context": {
+      "elements": [
+        {
+          "element": "Reading for all",
+          "kind": "goal",
+          "layer": "motivation"
+        },
+        {
+          "element": "Member",
+          "kind": "actor",
+          "layer": "business"
+        },
+        {
+          "element": "Lending",
+          "kind": "service",
+          "layer": "business"
+        },
+        {
+          "element": "Reserve and collect",
+          "kind": "process",
+          "layer": "business"
+        },
+        {
+          "element": "Search",
+          "kind": "service",
+          "layer": "application"
+        },
+        {
+          "element": "Catalogue",
+          "kind": "component",
+          "layer": "application"
+        },
+        {
+          "element": "Library server",
+          "kind": "node",
+          "layer": "technology"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

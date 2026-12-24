@@ -1,30 +1,62 @@
 {
   "type": "indexed-series/line/weighted-series-path",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Trace ordered movement or response while encoding a second measure along the path.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "The second measure is read exactly; draw a line of its own."
+    ],
+    "purpose": "Show a second measure as the width of a line.",
+    "recommendWhen": [
+      "One course carries a second amount."
+    ],
+    "relations": [
+      "One row is one point of the line.",
+      "The width of a piece is proportional to its weight."
+    ]
   },
   "constraints": [
-    "Strictly increasing x. Nonnegative weights on vertices. Specify segment mapping."
+    "The values of x rise from row to row, and there are at least two of them.",
+    "At least one piece of the line has a weight above zero."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "weight",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "weight": {
+          "description": "The second measure there.",
+          "minimum": 0,
           "type": "number"
         },
         "x": {
+          "description": "The place on the horizontal scale.",
           "type": "number"
         },
         "y": {
+          "description": "The value there.",
           "type": "number"
         }
       },
@@ -35,6 +67,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -42,7 +75,12 @@
     "additionalProperties": false,
     "properties": {
       "segmentWeight": {
-        "minLength": 1,
+        "description": "Which weight a piece of the line has: that of its start, that of its end or their mean.",
+        "enum": [
+          "source",
+          "target",
+          "mean"
+        ],
         "type": "string"
       }
     },
@@ -57,26 +95,46 @@
     "type": "object"
   },
   "example": {
+    "data": [
+      {
+        "weight": 30,
+        "x": 0,
+        "y": 120
+      },
+      {
+        "weight": 42,
+        "x": 5,
+        "y": 180
+      },
+      {
+        "weight": 55,
+        "x": 10,
+        "y": 260
+      },
+      {
+        "weight": 38,
+        "x": 15,
+        "y": 240
+      },
+      {
+        "weight": 20,
+        "x": 20,
+        "y": 310
+      },
+      {
+        "weight": 12,
+        "x": 25,
+        "y": 420
+      },
+      {
+        "weight": 12,
+        "x": 30,
+        "y": 400
+      }
+    ],
     "context": {
       "segmentWeight": "source"
     },
-    "data": [
-      {
-        "weight": 3,
-        "x": 1,
-        "y": 2
-      },
-      {
-        "weight": 1,
-        "x": 2,
-        "y": 3
-      },
-      {
-        "weight": 4,
-        "x": 3,
-        "y": 1
-      }
-    ],
     "parameters": {}
   }
 }

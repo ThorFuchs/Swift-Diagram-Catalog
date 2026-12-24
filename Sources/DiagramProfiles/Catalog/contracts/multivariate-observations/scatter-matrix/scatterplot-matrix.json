@@ -11,15 +11,15 @@
       "Inspect pairwise associations among several quantitative variables for the same observations."
     ],
     "relations": [
-      "paired observations",
-      "variable-pair cell",
-      "consistent per-variable domain"
+      "One row is one measured value.",
+      "Every dimension has a scale of its own from its smallest to its largest value, the same in all cells.",
+      "A cell pairs its column with its row; the diagonal names the dimension and its range."
     ]
   },
   "constraints": [
-    "One value per identity and dimension; numeric dimensions, at least two; complete observations for this draft.",
-    "Per-dimension min/max normalization fixed across all cells; reject constant domain or declare handling.",
-    "Off-diagonal only; diagonal summary is another composition choice. Missing data must not silently change pair populations."
+    "Each observation has one value for every dimension.",
+    "There are at least two dimensions, and at least two observations.",
+    "A dimension has at least two different values."
   ],
   "roles": [
     {
@@ -44,25 +44,26 @@
   "options": [],
   "presentation": {
     "height": "height",
+    "radius": "radius",
     "width": "width"
   },
-  "derivationBoundary": "Host role alignment and per-variable scale normalization; Plot facets render the pairs.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "dimension": {
-          "description": "Measurement role",
+          "description": "What was measured, with its unit.",
           "minLength": 1,
           "type": "string"
         },
         "id": {
-          "description": "Observation identity",
+          "description": "The observation.",
           "minLength": 1,
           "type": "string"
         },
         "value": {
-          "description": "Observed numeric value",
+          "description": "The measured value.",
           "type": "number"
         }
       },
@@ -79,26 +80,14 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "diagonalPolicy": {
-        "description": "Declared diagonalPolicy",
-        "minLength": 1,
-        "type": "string"
-      },
-      "dimensionDomains": {
-        "description": "Declared dimensionDomains",
-        "minLength": 1,
-        "type": "string"
-      },
-      "missingPolicy": {
-        "description": "Declared missingPolicy",
+      "observation": {
+        "description": "What one observation is, such as a day.",
         "minLength": 1,
         "type": "string"
       }
     },
     "required": [
-      "dimensionDomains",
-      "missingPolicy",
-      "diagonalPolicy"
+      "observation"
     ],
     "type": "object"
   },
@@ -107,12 +96,21 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
+      "radius": {
+        "default": 2.5,
+        "description": "The radius of a dot, in points.",
+        "exclusiveMinimum": 0,
+        "maximum": 64,
+        "type": "number"
+      },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -123,55 +121,548 @@
   "example": {
     "data": [
       {
-        "dimension": "Heat",
-        "id": "a",
+        "dimension": "Temperature in °C",
+        "id": "day 1",
+        "value": 20.4
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 1",
+        "value": 140
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 1",
+        "value": 16
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 2",
+        "value": 14.6
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 2",
+        "value": 109
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 2",
+        "value": 12
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 3",
+        "value": 18.1
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 3",
+        "value": 113
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 3",
         "value": 10
       },
       {
-        "dimension": "Output",
-        "id": "a",
-        "value": 3
+        "dimension": "Temperature in °C",
+        "id": "day 4",
+        "value": 21.8
       },
       {
-        "dimension": "Load",
-        "id": "a",
-        "value": 7
+        "dimension": "Ice creams sold",
+        "id": "day 4",
+        "value": 99
       },
       {
-        "dimension": "Heat",
-        "id": "b",
-        "value": 20
+        "dimension": "Umbrellas sold",
+        "id": "day 4",
+        "value": 21
       },
       {
-        "dimension": "Output",
-        "id": "b",
+        "dimension": "Temperature in °C",
+        "id": "day 5",
+        "value": 25.0
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 5",
+        "value": 172
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 5",
         "value": 4
       },
       {
-        "dimension": "Load",
-        "id": "b",
-        "value": 9
+        "dimension": "Temperature in °C",
+        "id": "day 6",
+        "value": 12.3
       },
       {
-        "dimension": "Heat",
-        "id": "c",
-        "value": 15
+        "dimension": "Ice creams sold",
+        "id": "day 6",
+        "value": 68
       },
       {
-        "dimension": "Output",
-        "id": "c",
+        "dimension": "Umbrellas sold",
+        "id": "day 6",
+        "value": 26
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 7",
+        "value": 16.4
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 7",
+        "value": 55
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 7",
+        "value": 13
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 8",
+        "value": 22.5
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 8",
+        "value": 101
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 8",
+        "value": 3
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 9",
+        "value": 20.6
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 9",
+        "value": 145
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 9",
+        "value": 20
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 10",
+        "value": 22.0
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 10",
+        "value": 118
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 10",
+        "value": 10
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 11",
+        "value": 15.6
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 11",
+        "value": 139
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 11",
+        "value": 10
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 12",
+        "value": 25.1
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 12",
+        "value": 171
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 12",
+        "value": 8
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 13",
+        "value": 14.7
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 13",
+        "value": 118
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 13",
+        "value": 14
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 14",
+        "value": 17.8
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 14",
+        "value": 117
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 14",
+        "value": 10
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 15",
+        "value": 21.3
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 15",
+        "value": 144
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 15",
+        "value": 6
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 16",
+        "value": 28.0
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 16",
+        "value": 208
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 16",
+        "value": 12
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 17",
+        "value": 22.5
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 17",
+        "value": 161
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 17",
+        "value": 14
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 18",
+        "value": 19.6
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 18",
+        "value": 114
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 18",
+        "value": 17
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 19",
+        "value": 23.8
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 19",
+        "value": 157
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 19",
+        "value": 0
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 20",
+        "value": 14.5
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 20",
+        "value": 30
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 20",
         "value": 7
       },
       {
-        "dimension": "Load",
-        "id": "c",
-        "value": 5
+        "dimension": "Temperature in °C",
+        "id": "day 21",
+        "value": 19.6
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 21",
+        "value": 138
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 21",
+        "value": 15
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 22",
+        "value": 14.9
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 22",
+        "value": 80
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 22",
+        "value": 18
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 23",
+        "value": 11.9
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 23",
+        "value": 14
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 23",
+        "value": 21
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 24",
+        "value": 15.0
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 24",
+        "value": 77
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 24",
+        "value": 12
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 25",
+        "value": 25.6
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 25",
+        "value": 191
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 25",
+        "value": 4
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 26",
+        "value": 26.8
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 26",
+        "value": 143
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 26",
+        "value": 0
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 27",
+        "value": 18.0
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 27",
+        "value": 119
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 27",
+        "value": 21
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 28",
+        "value": 12.2
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 28",
+        "value": 58
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 28",
+        "value": 35
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 29",
+        "value": 21.3
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 29",
+        "value": 118
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 29",
+        "value": 11
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 30",
+        "value": 21.0
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 30",
+        "value": 111
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 30",
+        "value": 4
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 31",
+        "value": 19.4
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 31",
+        "value": 149
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 31",
+        "value": 16
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 32",
+        "value": 8.3
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 32",
+        "value": 52
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 32",
+        "value": 30
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 33",
+        "value": 17.2
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 33",
+        "value": 92
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 33",
+        "value": 17
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 34",
+        "value": 10.6
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 34",
+        "value": 61
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 34",
+        "value": 29
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 35",
+        "value": 15.7
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 35",
+        "value": 84
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 35",
+        "value": 21
+      },
+      {
+        "dimension": "Temperature in °C",
+        "id": "day 36",
+        "value": 10.6
+      },
+      {
+        "dimension": "Ice creams sold",
+        "id": "day 36",
+        "value": 11
+      },
+      {
+        "dimension": "Umbrellas sold",
+        "id": "day 36",
+        "value": 30
       }
     ],
     "context": {
-      "diagonalPolicy": "blank",
-      "dimensionDomains": "min-max per selected variable",
-      "missingPolicy": "complete records only"
+      "observation": "day"
     },
     "parameters": {}
   }

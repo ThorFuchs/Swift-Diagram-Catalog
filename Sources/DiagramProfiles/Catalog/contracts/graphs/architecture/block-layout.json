@@ -1,0 +1,210 @@
+{
+  "type": "graphs/architecture/block-layout",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The layout should follow from the links; use a clustered network."
+    ],
+    "purpose": "Show the parts of something in given places.",
+    "recommendWhen": [
+      "The position of the parts means something."
+    ],
+    "relations": [
+      "One row is one block.",
+      "The blocks fill the rows of the grid in order, from left to right."
+    ]
+  },
+  "constraints": [
+    "Each block appears once.",
+    "No block is wider than the grid, or reaches beyond the end of its row.",
+    "Links name blocks of the rows and appear once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "block",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "gap",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "shape",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "layout",
+      "name": "span",
+      "required": false,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "description": "The block. It has to be unique; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "gap": {
+          "description": "How many columns stay empty before it.",
+          "maximum": 240,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "label": {
+          "description": "The text in the drawing; without it, the block.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "shape": {
+          "description": "Its shape; box if left out.",
+          "enum": [
+            "box",
+            "rounded",
+            "database",
+            "hexagon"
+          ],
+          "type": "string"
+        },
+        "span": {
+          "description": "How many columns it covers; one if left out.",
+          "maximum": 24,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "block"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "description": "The number of columns.",
+        "maximum": 24,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "links": {
+        "description": "Which blocks are linked.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "What the link means.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "source": {
+              "description": "The block the link starts at.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "target": {
+              "description": "The other block.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "target"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [
+      "columns"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "block": "Sensors",
+        "shape": "rounded",
+        "span": 2
+      },
+      {
+        "block": "Clock"
+      },
+      {
+        "block": "Controller",
+        "span": 3
+      },
+      {
+        "block": "Battery",
+        "shape": "database"
+      },
+      {
+        "block": "Radio",
+        "gap": 1,
+        "shape": "hexagon"
+      }
+    ],
+    "context": {
+      "columns": 3,
+      "links": [
+        {
+          "source": "Sensors",
+          "target": "Controller"
+        },
+        {
+          "source": "Clock",
+          "target": "Controller"
+        },
+        {
+          "label": "3.3 V",
+          "source": "Battery",
+          "target": "Radio"
+        },
+        {
+          "source": "Controller",
+          "target": "Radio"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

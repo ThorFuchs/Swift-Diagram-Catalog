@@ -1,0 +1,140 @@
+{
+  "type": "graphs/linked-structure/linked-data-structure",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Classes matter, not single records; use a class diagram."
+    ],
+    "purpose": "Show records in memory and what their pointers point to.",
+    "recommendWhen": [
+      "A list, a tree or a table of a program is explained."
+    ],
+    "relations": [
+      "One row is one field of a record.",
+      "A field holds a value or points to a record."
+    ]
+  },
+  "constraints": [
+    "A record has each field once.",
+    "A field has a value or a target, not both. Without either, it points nowhere.",
+    "Every target is a record of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "field",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "value",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "description": "Its field.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "node": {
+          "description": "The record.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The record it points to.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "value": {
+          "description": "What the field holds.",
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        }
+      },
+      "required": [
+        "node",
+        "field"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "field": "first",
+        "node": "head",
+        "target": "A"
+      },
+      {
+        "field": "key",
+        "node": "A",
+        "value": "apple"
+      },
+      {
+        "field": "next",
+        "node": "A",
+        "target": "B"
+      },
+      {
+        "field": "key",
+        "node": "B",
+        "value": "kiwi"
+      },
+      {
+        "field": "next",
+        "node": "B",
+        "target": "C"
+      },
+      {
+        "field": "key",
+        "node": "C",
+        "value": "pear"
+      },
+      {
+        "field": "next",
+        "node": "C"
+      }
+    ],
+    "parameters": {}
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "type": "role-structured/sequence/sequence-interaction",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The order does not matter; use a network."
+    ],
+    "purpose": "Show who sends which message to whom, in order.",
+    "recommendWhen": [
+      "The order of messages between a few participants matters."
+    ],
+    "relations": [
+      "One row is one message.",
+      "The order of the rows is the order in time."
+    ]
+  },
+  "constraints": [
+    "participants lists each one once, and every source and target.",
+    "A reply answers an earlier call in the other direction that has no reply yet."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "numbered": "numbered"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "A call that waits, a message that does not, or the reply to a call; call if left out.",
+          "enum": [
+            "call",
+            "message",
+            "reply"
+          ],
+          "type": "string"
+        },
+        "source": {
+          "description": "Who sends the message.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "Who receives it; the sender itself for a step of its own.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What the message says.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "text"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "participants": {
+        "description": "The participants from left to right. Without it, they appear in the order of the rows. If it is given, it lists everyone.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "description": "A person or a system; system if left out.",
+              "enum": [
+                "person",
+                "system"
+              ],
+              "type": "string"
+            },
+            "label": {
+              "description": "The text in the drawing; without it, the name.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "participant": {
+              "description": "The name the rows use.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "participant"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "numbered": {
+        "default": false,
+        "description": "Number the messages.",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Reader",
+        "target": "Library app",
+        "text": "Search for a book"
+      },
+      {
+        "source": "Library app",
+        "target": "Catalogue",
+        "text": "Look up title"
+      },
+      {
+        "kind": "reply",
+        "source": "Catalogue",
+        "target": "Library app",
+        "text": "3 editions"
+      },
+      {
+        "kind": "reply",
+        "source": "Library app",
+        "target": "Reader",
+        "text": "Show the results"
+      },
+      {
+        "kind": "message",
+        "source": "Library app",
+        "target": "Statistics",
+        "text": "Count the search"
+      }
+    ],
+    "context": {
+      "participants": [
+        {
+          "kind": "person",
+          "participant": "Reader"
+        },
+        {
+          "participant": "Library app"
+        },
+        {
+          "participant": "Catalogue"
+        },
+        {
+          "participant": "Statistics"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

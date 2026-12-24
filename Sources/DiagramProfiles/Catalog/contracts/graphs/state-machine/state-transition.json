@@ -1,0 +1,186 @@
+{
+  "type": "graphs/state-machine/state-transition",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Steps are done by people one after the other; use a control flow."
+    ],
+    "purpose": "Show the states of a thing and what moves it from one to another.",
+    "recommendWhen": [
+      "Something is always in exactly one state."
+    ],
+    "relations": [
+      "One row is one transition.",
+      "The machine starts in the initial state and may end in a final one."
+    ]
+  },
+  "constraints": [
+    "initial and final name states of the rows.",
+    "No transition leaves a final state.",
+    "One state, event and guard lead to one transition.",
+    "Every state can be reached from the initial one."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "action",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "event",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "guard",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "What is done on the way.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "event": {
+          "description": "What triggers the transition.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "guard": {
+          "description": "The condition under which it happens.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "source": {
+          "description": "The state before.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The state after.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "final": {
+        "description": "States in which it ends.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 64,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "initial": {
+        "description": "The state it starts in.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "initial"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "event": "submit",
+        "source": "Draft",
+        "target": "In review"
+      },
+      {
+        "event": "request changes",
+        "source": "In review",
+        "target": "Draft"
+      },
+      {
+        "action": "notify authors",
+        "event": "approve",
+        "guard": "two reviewers",
+        "source": "In review",
+        "target": "Published"
+      },
+      {
+        "event": "withdraw",
+        "source": "Published",
+        "target": "Archived"
+      }
+    ],
+    "context": {
+      "final": [
+        "Archived"
+      ],
+      "initial": "Draft"
+    },
+    "parameters": {}
+  }
+}

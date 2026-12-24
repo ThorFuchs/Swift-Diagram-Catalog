@@ -7,8 +7,8 @@ What every diagram type says, which data it takes, and what has to be computed f
 | | Types |
 |---|---:|
 | Taxonomy: `model/family/profile` | 352 |
-| Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 204 |
-| Preparation: what has to be computed from raw rows | 174 |
+| Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 248 |
+| Preparation: what has to be computed from raw rows | 248 |
 | Card: what the diagram says and what it is not for | 352 |
 
 ## Same bars, different diagrams
@@ -65,7 +65,7 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 
 ### Until the other packages have moved
 
-The engine and Chart Graphics still edit their contracts themselves. `Tools/import_contracts.py` brings their changes over; [`Tools/imported.json`](Tools/imported.json) names the revisions. It stops if the two packages contradict each other. Cards and preparations are written here.
+The engine and Chart Graphics still edit their contracts themselves. `Tools/import_contracts.py` brings their changes over; [`Tools/imported.json`](Tools/imported.json) names the revisions. Where the two differ, the engine's contract counts, and the same file lists the type. Cards and preparations are written here.
 
 A new type can also start here. Its contract then names `Swift-Diagram-Catalog` as its `origin`, and the import leaves it alone. Once the engine has the same contract, the import takes it from there; if the two differ, it stops. So far there are four:
 
@@ -76,10 +76,10 @@ A new type can also start here. Its contract then names `Swift-Diagram-Catalog` 
 
 ## Known gaps
 
-- 148 types have no contract.
+- 104 types have no contract.
 - No released package draws the four types that started here yet.
 - The contracts still carry the engine's `recommendWhen` and `avoidWhen`. For people who choose a diagram, the card counts.
-- The 30 contracts that exist only in Chart Graphics have no preparation and no roles.
+- The three contracts that exist only in Chart Graphics have no roles.
 - Preparations were assigned by reading the contracts. Of the operations they name, Swift-Pivot has `bin`, `count`, `share`, `cumulative`, `rank`, `difference`, `date-part`, `sort`, `complete` and `group` so far. `unpivot`, `pivot`, `normalize`, `allocate`, `ratio`, `sequence`, `window` and all statistical ones are missing.
 - Most constraints are prose. The engine has executable rules for some types.
 

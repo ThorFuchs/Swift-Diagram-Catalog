@@ -11,15 +11,11 @@
       "Compare spatial concentration of distinct populations within a common projected grid."
     ],
     "relations": [
-      "spatial binning",
-      "group membership",
-      "independent counts"
+      "One row is one observation; equal ones count separately.",
+      "Each group is counted on its own in the same hexagons; hexagons of two groups may lie on each other."
     ]
   },
-  "constraints": [
-    "Identical view and bin width for every group.",
-    "Groups are separately reduced; overlapping symbols do not imply total count."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -46,25 +42,27 @@
     "binWidth"
   ],
   "presentation": {
+    "grid": "grid",
     "height": "height",
+    "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Explicit grouping and bin count transform.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "group": {
-          "description": "Nominal population",
+          "description": "The group it belongs to.",
           "minLength": 1,
           "type": "string"
         },
         "x": {
-          "description": "Independent coordinate",
+          "description": "The horizontal position.",
           "type": "number"
         },
         "y": {
-          "description": "Dependent coordinate",
+          "description": "The vertical position.",
           "type": "number"
         }
       },
@@ -82,12 +80,12 @@
     "additionalProperties": false,
     "properties": {
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
         "minLength": 1,
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
         "minLength": 1,
         "type": "string"
       }
@@ -102,21 +100,32 @@
     "additionalProperties": false,
     "properties": {
       "binWidth": {
-        "default": 24,
-        "description": "binWidth; numeric drawing or estimator setting.",
-        "exclusiveMinimum": 0,
+        "default": 28,
+        "description": "The distance between two hexagons, in points of the drawing.",
+        "maximum": 512,
+        "minimum": 4,
         "type": "number"
+      },
+      "grid": {
+        "default": true,
+        "description": "Draw grid lines.",
+        "type": "boolean"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
+      "showLegend": {
+        "default": true,
+        "description": "Show what the colours mean.",
+        "type": "boolean"
+      },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -127,37 +136,485 @@
   "example": {
     "data": [
       {
-        "group": "A",
-        "x": 0,
-        "y": 1
+        "group": "Oak",
+        "x": 11.9,
+        "y": 11.9
       },
       {
-        "group": "B",
-        "x": 0.1,
-        "y": 1.1
+        "group": "Oak",
+        "x": 11.2,
+        "y": 19.0
       },
       {
-        "group": "A",
-        "x": 1,
-        "y": 2
+        "group": "Oak",
+        "x": 6.8,
+        "y": 14.0
       },
       {
-        "group": "B",
-        "x": 2,
-        "y": 3
+        "group": "Oak",
+        "x": 8.1,
+        "y": 17.5
       },
       {
-        "group": "A",
-        "x": 2.1,
-        "y": 3.2
+        "group": "Oak",
+        "x": 5.0,
+        "y": 13.0
+      },
+      {
+        "group": "Oak",
+        "x": 13.0,
+        "y": 12.9
+      },
+      {
+        "group": "Oak",
+        "x": 15.1,
+        "y": 12.2
+      },
+      {
+        "group": "Oak",
+        "x": 9.4,
+        "y": 11.5
+      },
+      {
+        "group": "Oak",
+        "x": 9.2,
+        "y": 19.1
+      },
+      {
+        "group": "Oak",
+        "x": 14.0,
+        "y": 13.7
+      },
+      {
+        "group": "Oak",
+        "x": 5.9,
+        "y": 16.3
+      },
+      {
+        "group": "Oak",
+        "x": 15.5,
+        "y": 6.6
+      },
+      {
+        "group": "Oak",
+        "x": 10.4,
+        "y": 14.1
+      },
+      {
+        "group": "Oak",
+        "x": 20.3,
+        "y": 11.1
+      },
+      {
+        "group": "Oak",
+        "x": 7.6,
+        "y": 13.4
+      },
+      {
+        "group": "Oak",
+        "x": 5.4,
+        "y": 15.7
+      },
+      {
+        "group": "Oak",
+        "x": 12.4,
+        "y": 15.7
+      },
+      {
+        "group": "Oak",
+        "x": 13.9,
+        "y": 13.7
+      },
+      {
+        "group": "Oak",
+        "x": 14.8,
+        "y": 9.9
+      },
+      {
+        "group": "Oak",
+        "x": 16.8,
+        "y": 8.8
+      },
+      {
+        "group": "Oak",
+        "x": 18.0,
+        "y": 16.6
+      },
+      {
+        "group": "Oak",
+        "x": 14.1,
+        "y": 14.0
+      },
+      {
+        "group": "Oak",
+        "x": 11.0,
+        "y": 13.6
+      },
+      {
+        "group": "Oak",
+        "x": 9.8,
+        "y": 6.5
+      },
+      {
+        "group": "Oak",
+        "x": 8.6,
+        "y": 11.4
+      },
+      {
+        "group": "Oak",
+        "x": 5.7,
+        "y": 16.0
+      },
+      {
+        "group": "Oak",
+        "x": 14.7,
+        "y": 15.5
+      },
+      {
+        "group": "Oak",
+        "x": 14.4,
+        "y": 13.3
+      },
+      {
+        "group": "Oak",
+        "x": 11.5,
+        "y": 19.3
+      },
+      {
+        "group": "Oak",
+        "x": 17.0,
+        "y": 14.0
+      },
+      {
+        "group": "Oak",
+        "x": 15.2,
+        "y": 13.9
+      },
+      {
+        "group": "Oak",
+        "x": 8.9,
+        "y": 19.2
+      },
+      {
+        "group": "Oak",
+        "x": 12.2,
+        "y": 17.7
+      },
+      {
+        "group": "Oak",
+        "x": 11.1,
+        "y": 13.8
+      },
+      {
+        "group": "Oak",
+        "x": 7.1,
+        "y": 16.3
+      },
+      {
+        "group": "Oak",
+        "x": 14.5,
+        "y": 14.7
+      },
+      {
+        "group": "Oak",
+        "x": 16.3,
+        "y": 11.1
+      },
+      {
+        "group": "Oak",
+        "x": 14.5,
+        "y": 15.1
+      },
+      {
+        "group": "Oak",
+        "x": 8.6,
+        "y": 15.3
+      },
+      {
+        "group": "Oak",
+        "x": 5.8,
+        "y": 14.2
+      },
+      {
+        "group": "Oak",
+        "x": 11.2,
+        "y": 11.2
+      },
+      {
+        "group": "Oak",
+        "x": 11.6,
+        "y": 14.2
+      },
+      {
+        "group": "Oak",
+        "x": 10.0,
+        "y": 19.6
+      },
+      {
+        "group": "Oak",
+        "x": 16.3,
+        "y": 15.4
+      },
+      {
+        "group": "Oak",
+        "x": 14.1,
+        "y": 18.9
+      },
+      {
+        "group": "Oak",
+        "x": 13.5,
+        "y": 17.1
+      },
+      {
+        "group": "Oak",
+        "x": 11.2,
+        "y": 20.3
+      },
+      {
+        "group": "Oak",
+        "x": 16.3,
+        "y": 16.7
+      },
+      {
+        "group": "Oak",
+        "x": 5.4,
+        "y": 9.9
+      },
+      {
+        "group": "Oak",
+        "x": 3.3,
+        "y": 14.6
+      },
+      {
+        "group": "Birch",
+        "x": 27.0,
+        "y": 19.4
+      },
+      {
+        "group": "Birch",
+        "x": 23.2,
+        "y": 17.5
+      },
+      {
+        "group": "Birch",
+        "x": 27.3,
+        "y": 18.6
+      },
+      {
+        "group": "Birch",
+        "x": 16.6,
+        "y": 20.4
+      },
+      {
+        "group": "Birch",
+        "x": 23.8,
+        "y": 21.0
+      },
+      {
+        "group": "Birch",
+        "x": 21.2,
+        "y": 15.5
+      },
+      {
+        "group": "Birch",
+        "x": 23.2,
+        "y": 18.8
+      },
+      {
+        "group": "Birch",
+        "x": 23.3,
+        "y": 19.7
+      },
+      {
+        "group": "Birch",
+        "x": 19.2,
+        "y": 15.0
+      },
+      {
+        "group": "Birch",
+        "x": 18.6,
+        "y": 18.5
+      },
+      {
+        "group": "Birch",
+        "x": 20.8,
+        "y": 12.3
+      },
+      {
+        "group": "Birch",
+        "x": 26.3,
+        "y": 17.7
+      },
+      {
+        "group": "Birch",
+        "x": 23.3,
+        "y": 18.8
+      },
+      {
+        "group": "Birch",
+        "x": 25.7,
+        "y": 19.5
+      },
+      {
+        "group": "Birch",
+        "x": 25.9,
+        "y": 15.5
+      },
+      {
+        "group": "Birch",
+        "x": 22.2,
+        "y": 15.1
+      },
+      {
+        "group": "Birch",
+        "x": 22.4,
+        "y": 15.4
+      },
+      {
+        "group": "Birch",
+        "x": 22.6,
+        "y": 16.8
+      },
+      {
+        "group": "Birch",
+        "x": 21.3,
+        "y": 16.1
+      },
+      {
+        "group": "Birch",
+        "x": 17.8,
+        "y": 17.2
+      },
+      {
+        "group": "Birch",
+        "x": 19.1,
+        "y": 22.4
+      },
+      {
+        "group": "Birch",
+        "x": 16.4,
+        "y": 18.7
+      },
+      {
+        "group": "Birch",
+        "x": 22.1,
+        "y": 22.2
+      },
+      {
+        "group": "Birch",
+        "x": 18.8,
+        "y": 19.6
+      },
+      {
+        "group": "Birch",
+        "x": 15.0,
+        "y": 19.2
+      },
+      {
+        "group": "Birch",
+        "x": 24.4,
+        "y": 18.8
+      },
+      {
+        "group": "Birch",
+        "x": 27.0,
+        "y": 19.6
+      },
+      {
+        "group": "Birch",
+        "x": 19.6,
+        "y": 20.1
+      },
+      {
+        "group": "Birch",
+        "x": 23.1,
+        "y": 17.7
+      },
+      {
+        "group": "Birch",
+        "x": 21.9,
+        "y": 13.4
+      },
+      {
+        "group": "Birch",
+        "x": 25.0,
+        "y": 16.8
+      },
+      {
+        "group": "Birch",
+        "x": 21.0,
+        "y": 14.0
+      },
+      {
+        "group": "Birch",
+        "x": 25.3,
+        "y": 11.2
+      },
+      {
+        "group": "Birch",
+        "x": 28.9,
+        "y": 20.2
+      },
+      {
+        "group": "Birch",
+        "x": 27.0,
+        "y": 21.0
+      },
+      {
+        "group": "Birch",
+        "x": 15.2,
+        "y": 19.1
+      },
+      {
+        "group": "Birch",
+        "x": 24.2,
+        "y": 11.6
+      },
+      {
+        "group": "Birch",
+        "x": 22.8,
+        "y": 16.5
+      },
+      {
+        "group": "Birch",
+        "x": 21.5,
+        "y": 18.0
+      },
+      {
+        "group": "Birch",
+        "x": 25.1,
+        "y": 16.9
+      },
+      {
+        "group": "Birch",
+        "x": 21.2,
+        "y": 16.4
+      },
+      {
+        "group": "Birch",
+        "x": 22.7,
+        "y": 23.9
+      },
+      {
+        "group": "Birch",
+        "x": 15.2,
+        "y": 19.3
+      },
+      {
+        "group": "Birch",
+        "x": 18.0,
+        "y": 16.0
+      },
+      {
+        "group": "Birch",
+        "x": 20.2,
+        "y": 19.1
       }
     ],
     "context": {
-      "xUnit": "score",
-      "yUnit": "score"
+      "xUnit": "trunk diameter in cm",
+      "yUnit": "height in m"
     },
-    "parameters": {
-      "binWidth": 24
-    }
+    "parameters": {}
   }
 }

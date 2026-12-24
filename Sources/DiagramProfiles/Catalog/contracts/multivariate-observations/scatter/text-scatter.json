@@ -1,41 +1,72 @@
 {
   "type": "multivariate-observations/scatter/text-scatter",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Locate labeled observations primarily by their paired coordinate values.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "There are many names; use points."
+    ],
+    "purpose": "Place names by two measures.",
+    "recommendWhen": [
+      "The names matter more than the exact places."
+    ],
+    "relations": [
+      "One row is one name.",
+      "A name stays at its place, even when it touches another."
+    ]
   },
-  "constraints": [
-    "Require nonempty labels. Diagnose collisions without moving anchors."
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+    }
   ],
-  "roles": [],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "label": {
+          "description": "The name, written at its place.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "x": {
+          "description": "The horizontal position.",
           "type": "number"
         },
         "y": {
+          "description": "The vertical position.",
           "type": "number"
         }
       },
       "required": [
+        "label",
         "x",
-        "y",
-        "label"
+        "y"
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -43,11 +74,16 @@
     "additionalProperties": false,
     "properties": {
       "axisUnits": {
+        "description": "What x and what y measure, each with its unit.",
         "items": {
+          "description": "The title of one axis.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
-        "minItems": 1,
+        "maxItems": 2,
+        "minItems": 2,
         "type": "array"
       }
     },
@@ -62,24 +98,44 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "axisUnits": [
-        "s",
-        "m"
-      ]
-    },
     "data": [
       {
-        "label": "A",
-        "x": 1,
-        "y": 3
+        "label": "Hare",
+        "x": 4,
+        "y": 70
       },
       {
-        "label": "B",
-        "x": 2,
-        "y": 2
+        "label": "Fox",
+        "x": 6,
+        "y": 50
+      },
+      {
+        "label": "Deer",
+        "x": 30,
+        "y": 76
+      },
+      {
+        "label": "Wolf",
+        "x": 45,
+        "y": 60
+      },
+      {
+        "label": "Horse",
+        "x": 62,
+        "y": 71
+      },
+      {
+        "label": "Bear",
+        "x": 70,
+        "y": 48
       }
     ],
+    "context": {
+      "axisUnits": [
+        "weight as a rank",
+        "top speed in km/h"
+      ]
+    },
     "parameters": {}
   }
 }

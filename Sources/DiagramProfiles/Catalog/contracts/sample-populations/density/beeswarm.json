@@ -11,15 +11,11 @@
       "Make individual samples and their local concentration visible without overplotting."
     ],
     "relations": [
-      "quantitative position",
-      "individual identity",
-      "local density"
+      "One row is one observation; equal ones count separately.",
+      "Dots are moved aside so that none hides another; that shift has no meaning."
     ]
   },
-  "constraints": [
-    "Retain all repeated samples.",
-    "Dodge dimension is visual separation only and carries no numeric meaning."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -37,22 +33,23 @@
   ],
   "options": [],
   "presentation": {
+    "grid": "grid",
     "height": "height",
     "radius": "radius",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "group": {
-          "description": "Comparable sample group",
+          "description": "The group it belongs to.",
           "minLength": 1,
           "type": "string"
         },
         "value": {
-          "description": "Observed value",
+          "description": "The observed value.",
           "type": "number"
         }
       },
@@ -69,7 +66,7 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
         "minLength": 1,
         "type": "string"
       }
@@ -82,22 +79,28 @@
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
+      "grid": {
+        "default": true,
+        "description": "Draw grid lines.",
+        "type": "boolean"
+      },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "radius": {
         "default": 4,
-        "description": "radius; numeric drawing or estimator setting.",
+        "description": "The radius of a dot, in points.",
         "exclusiveMinimum": 0,
+        "maximum": 64,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -108,31 +111,345 @@
   "example": {
     "data": [
       {
-        "group": "A",
-        "value": 1
+        "group": "Tea",
+        "value": 34.7
       },
       {
-        "group": "A",
-        "value": 1
+        "group": "Tea",
+        "value": 38.6
       },
       {
-        "group": "A",
-        "value": 2
+        "group": "Tea",
+        "value": 34.9
       },
       {
-        "group": "B",
-        "value": 1.5
+        "group": "Tea",
+        "value": 34.4
       },
       {
-        "group": "B",
-        "value": 3
+        "group": "Tea",
+        "value": 31.3
+      },
+      {
+        "group": "Tea",
+        "value": 34.9
+      },
+      {
+        "group": "Tea",
+        "value": 41.6
+      },
+      {
+        "group": "Tea",
+        "value": 38.1
+      },
+      {
+        "group": "Tea",
+        "value": 41.2
+      },
+      {
+        "group": "Tea",
+        "value": 37.2
+      },
+      {
+        "group": "Tea",
+        "value": 38.0
+      },
+      {
+        "group": "Tea",
+        "value": 36.9
+      },
+      {
+        "group": "Tea",
+        "value": 27.7
+      },
+      {
+        "group": "Tea",
+        "value": 40.3
+      },
+      {
+        "group": "Tea",
+        "value": 38.5
+      },
+      {
+        "group": "Tea",
+        "value": 38.5
+      },
+      {
+        "group": "Tea",
+        "value": 27.5
+      },
+      {
+        "group": "Tea",
+        "value": 27.3
+      },
+      {
+        "group": "Tea",
+        "value": 31.6
+      },
+      {
+        "group": "Tea",
+        "value": 33.7
+      },
+      {
+        "group": "Tea",
+        "value": 37.5
+      },
+      {
+        "group": "Tea",
+        "value": 35.8
+      },
+      {
+        "group": "Tea",
+        "value": 38.6
+      },
+      {
+        "group": "Tea",
+        "value": 32.8
+      },
+      {
+        "group": "Tea",
+        "value": 37.5
+      },
+      {
+        "group": "Tea",
+        "value": 38.0
+      },
+      {
+        "group": "Tea",
+        "value": 32.7
+      },
+      {
+        "group": "Tea",
+        "value": 44.6
+      },
+      {
+        "group": "Coffee",
+        "value": 48.9
+      },
+      {
+        "group": "Coffee",
+        "value": 53.4
+      },
+      {
+        "group": "Coffee",
+        "value": 40.7
+      },
+      {
+        "group": "Coffee",
+        "value": 39.8
+      },
+      {
+        "group": "Coffee",
+        "value": 42.6
+      },
+      {
+        "group": "Coffee",
+        "value": 44.3
+      },
+      {
+        "group": "Coffee",
+        "value": 49.4
+      },
+      {
+        "group": "Coffee",
+        "value": 46.7
+      },
+      {
+        "group": "Coffee",
+        "value": 41.9
+      },
+      {
+        "group": "Coffee",
+        "value": 38.3
+      },
+      {
+        "group": "Coffee",
+        "value": 41.4
+      },
+      {
+        "group": "Coffee",
+        "value": 53.5
+      },
+      {
+        "group": "Coffee",
+        "value": 39.3
+      },
+      {
+        "group": "Coffee",
+        "value": 46.7
+      },
+      {
+        "group": "Coffee",
+        "value": 48.0
+      },
+      {
+        "group": "Coffee",
+        "value": 34.6
+      },
+      {
+        "group": "Coffee",
+        "value": 45.3
+      },
+      {
+        "group": "Coffee",
+        "value": 54.1
+      },
+      {
+        "group": "Coffee",
+        "value": 30.9
+      },
+      {
+        "group": "Coffee",
+        "value": 42.7
+      },
+      {
+        "group": "Coffee",
+        "value": 44.3
+      },
+      {
+        "group": "Coffee",
+        "value": 39.3
+      },
+      {
+        "group": "Coffee",
+        "value": 48.5
+      },
+      {
+        "group": "Coffee",
+        "value": 44.6
+      },
+      {
+        "group": "Coffee",
+        "value": 34.7
+      },
+      {
+        "group": "Coffee",
+        "value": 50.8
+      },
+      {
+        "group": "Coffee",
+        "value": 49.7
+      },
+      {
+        "group": "Coffee",
+        "value": 51.6
+      },
+      {
+        "group": "Coffee",
+        "value": 55.1
+      },
+      {
+        "group": "Coffee",
+        "value": 47.5
+      },
+      {
+        "group": "Coffee",
+        "value": 45.8
+      },
+      {
+        "group": "Coffee",
+        "value": 35.9
+      },
+      {
+        "group": "Coffee",
+        "value": 49.3
+      },
+      {
+        "group": "Coffee",
+        "value": 40.7
+      },
+      {
+        "group": "Water",
+        "value": 28.2
+      },
+      {
+        "group": "Water",
+        "value": 24.9
+      },
+      {
+        "group": "Water",
+        "value": 26.1
+      },
+      {
+        "group": "Water",
+        "value": 27.9
+      },
+      {
+        "group": "Water",
+        "value": 35.2
+      },
+      {
+        "group": "Water",
+        "value": 21.9
+      },
+      {
+        "group": "Water",
+        "value": 24.2
+      },
+      {
+        "group": "Water",
+        "value": 31.0
+      },
+      {
+        "group": "Water",
+        "value": 35.8
+      },
+      {
+        "group": "Water",
+        "value": 32.3
+      },
+      {
+        "group": "Water",
+        "value": 22.4
+      },
+      {
+        "group": "Water",
+        "value": 19.9
+      },
+      {
+        "group": "Water",
+        "value": 31.4
+      },
+      {
+        "group": "Water",
+        "value": 27.1
+      },
+      {
+        "group": "Water",
+        "value": 25.5
+      },
+      {
+        "group": "Water",
+        "value": 33.9
+      },
+      {
+        "group": "Water",
+        "value": 34.4
+      },
+      {
+        "group": "Water",
+        "value": 30.6
+      },
+      {
+        "group": "Water",
+        "value": 31.0
+      },
+      {
+        "group": "Water",
+        "value": 31.7
+      },
+      {
+        "group": "Water",
+        "value": 36.4
+      },
+      {
+        "group": "Water",
+        "value": 32.5
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "minutes at the table"
     },
-    "parameters": {
-      "radius": 4
-    }
+    "parameters": {}
   }
 }

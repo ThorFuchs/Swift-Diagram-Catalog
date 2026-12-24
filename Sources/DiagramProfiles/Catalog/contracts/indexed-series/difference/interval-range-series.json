@@ -1,30 +1,63 @@
 {
   "type": "indexed-series/difference/interval-range-series",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Show lower and upper response values along an indexed domain.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "A typical value matters; use a line with a band."
+    ],
+    "purpose": "Show the lowest and the highest value along a scale.",
+    "recommendWhen": [
+      "Only the ends of a range are known."
+    ],
+    "relations": [
+      "One row is one place with its range.",
+      "No middle is drawn, because none is supplied."
+    ]
   },
   "constraints": [
-    "Increasing x and ordered bounds. Do not invent a center."
+    "The values of x rise from row to row.",
+    "The lowest value is not above the highest."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "lower": {
+          "description": "The lowest value there.",
           "type": "number"
         },
         "upper": {
+          "description": "The highest value there.",
           "type": "number"
         },
         "x": {
+          "description": "The place on the horizontal scale, such as a month.",
           "type": "number"
         }
       },
@@ -35,6 +68,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -42,7 +76,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -57,21 +94,71 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "unit": "ms"
-    },
     "data": [
       {
-        "lower": 0,
+        "lower": -3,
         "upper": 3,
         "x": 1
       },
       {
-        "lower": 2,
-        "upper": 4,
+        "lower": -2,
+        "upper": 5,
         "x": 2
+      },
+      {
+        "lower": 1,
+        "upper": 10,
+        "x": 3
+      },
+      {
+        "lower": 4,
+        "upper": 15,
+        "x": 4
+      },
+      {
+        "lower": 8,
+        "upper": 20,
+        "x": 5
+      },
+      {
+        "lower": 12,
+        "upper": 23,
+        "x": 6
+      },
+      {
+        "lower": 14,
+        "upper": 25,
+        "x": 7
+      },
+      {
+        "lower": 13,
+        "upper": 25,
+        "x": 8
+      },
+      {
+        "lower": 10,
+        "upper": 20,
+        "x": 9
+      },
+      {
+        "lower": 6,
+        "upper": 14,
+        "x": 10
+      },
+      {
+        "lower": 1,
+        "upper": 8,
+        "x": 11
+      },
+      {
+        "lower": -1,
+        "upper": 4,
+        "x": 12
       }
     ],
+    "context": {
+      "unit": "°C"
+    },
     "parameters": {}
   }
 }

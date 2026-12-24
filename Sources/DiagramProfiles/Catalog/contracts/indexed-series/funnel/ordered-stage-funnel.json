@@ -1,28 +1,58 @@
 {
   "type": "indexed-series/funnel/ordered-stage-funnel",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare magnitudes across an explicitly ordered sequence of stages.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "The stages have no order; use columns."
+    ],
+    "purpose": "Show how much is left at each stage of a process.",
+    "recommendWhen": [
+      "Every stage is a part of the one before."
+    ],
+    "relations": [
+      "One row is one stage.",
+      "The width of a stage is its value; no rate is computed."
+    ]
   },
   "constraints": [
-    "Honor explicit order and nonnegative widths. Do not infer conversion."
+    "A stage occurs once.",
+    "Every stage is in the declared order, and every declared stage has a row.",
+    "At least one value is above zero."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "stage",
+      "order": "order",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "stage": {
+          "description": "The stage.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "value": {
+          "description": "How much reaches it.",
+          "minimum": 0,
           "type": "number"
         }
       },
@@ -32,6 +62,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -39,15 +70,22 @@
     "additionalProperties": false,
     "properties": {
       "order": {
+        "description": "The stages from first to last.",
         "items": {
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "minItems": 1,
-        "type": "array"
+        "type": "array",
+        "uniqueItems": true
       },
       "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -63,23 +101,33 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "order": [
-        "A",
-        "B"
-      ],
-      "unit": "items"
-    },
     "data": [
       {
-        "stage": "A",
-        "value": 12
+        "stage": "Visited",
+        "value": 1200
       },
       {
-        "stage": "B",
-        "value": 8
+        "stage": "Tried",
+        "value": 640
+      },
+      {
+        "stage": "Ordered",
+        "value": 210
+      },
+      {
+        "stage": "Came back",
+        "value": 95
       }
     ],
+    "context": {
+      "order": [
+        "Visited",
+        "Tried",
+        "Ordered",
+        "Came back"
+      ],
+      "unit": "people"
+    },
     "parameters": {}
   }
 }

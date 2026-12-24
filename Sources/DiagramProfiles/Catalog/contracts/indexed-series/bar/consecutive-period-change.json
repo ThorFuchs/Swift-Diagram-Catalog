@@ -1,27 +1,53 @@
 {
   "type": "indexed-series/bar/consecutive-period-change",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare period magnitudes and annotate changes between observed periods.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Periods are missing."
+    ],
+    "purpose": "Show periods with the change from each to the next.",
+    "recommendWhen": [
+      "The step from period to period matters."
+    ],
+    "relations": [
+      "One row is one period.",
+      "A label is the difference from the period before, in the unit of the values."
+    ]
   },
   "constraints": [
-    "Adjacent periods only. Annotate signed absolute differences after the first period."
+    "Every period follows the one before by the declared distance."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "period": {
-          "type": "number"
+          "description": "The period, such as a year.",
+          "maximum": 1000000000,
+          "minimum": -1000000000,
+          "type": "integer"
         },
         "value": {
+          "description": "The value of the period.",
           "type": "number"
         }
       },
@@ -31,6 +57,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -38,10 +65,16 @@
     "additionalProperties": false,
     "properties": {
       "stride": {
-        "type": "number"
+        "description": "The distance from one period to the next.",
+        "maximum": 1000000,
+        "minimum": 1,
+        "type": "integer"
       },
       "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -57,24 +90,36 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "stride": 1,
-      "unit": "items"
-    },
     "data": [
       {
-        "period": 1,
-        "value": 2
+        "period": 2019,
+        "value": 128
       },
       {
-        "period": 2,
-        "value": 5
+        "period": 2020,
+        "value": 94
       },
       {
-        "period": 3,
-        "value": 4
+        "period": 2021,
+        "value": 103
+      },
+      {
+        "period": 2022,
+        "value": 137
+      },
+      {
+        "period": 2023,
+        "value": 151
+      },
+      {
+        "period": 2024,
+        "value": 146
       }
     ],
+    "context": {
+      "stride": 1,
+      "unit": "concerts"
+    },
     "parameters": {}
   }
 }

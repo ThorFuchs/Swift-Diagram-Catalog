@@ -1,0 +1,135 @@
+{
+  "type": "trees/cause-effect/ishikawa-cause-effect",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "One cause leads to several effects; use a network."
+    ],
+    "purpose": "Show the possible causes of one effect, sorted into groups.",
+    "recommendWhen": [
+      "The causes of a problem are collected."
+    ],
+    "relations": [
+      "The root is the effect.",
+      "Its children are the groups of causes; what is below them are causes and their reasons."
+    ]
+  },
+  "constraints": [
+    "Each node appears once.",
+    "Exactly one row has no parent.",
+    "Every parent is a node of the rows.",
+    "No node is below itself.",
+    "The effect has at least one group."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "The text in the drawing; without it, the node.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "node": {
+          "description": "The effect, group or cause. It has to be unique; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The effect, group or cause above it; the root has none.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "node": "Trains arrive late"
+      },
+      {
+        "node": "Track",
+        "parent": "Trains arrive late"
+      },
+      {
+        "node": "Single line",
+        "parent": "Track"
+      },
+      {
+        "node": "Old signals",
+        "parent": "Track"
+      },
+      {
+        "node": "Trains",
+        "parent": "Trains arrive late"
+      },
+      {
+        "node": "Door faults",
+        "parent": "Trains"
+      },
+      {
+        "node": "Few spares",
+        "parent": "Trains"
+      },
+      {
+        "node": "People",
+        "parent": "Trains arrive late"
+      },
+      {
+        "node": "Driver shortage",
+        "parent": "People"
+      },
+      {
+        "node": "Weather",
+        "parent": "Trains arrive late"
+      },
+      {
+        "node": "Leaves on the line",
+        "parent": "Weather"
+      }
+    ],
+    "parameters": {}
+  }
+}

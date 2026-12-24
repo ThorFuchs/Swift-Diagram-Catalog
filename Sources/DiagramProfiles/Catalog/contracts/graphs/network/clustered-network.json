@@ -1,0 +1,201 @@
+{
+  "type": "graphs/network/clustered-network",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Groups overlap; a node is in one group only."
+    ],
+    "purpose": "Show a network whose nodes belong to groups.",
+    "recommendWhen": [
+      "Links within and between groups are compared."
+    ],
+    "relations": [
+      "One row is one link.",
+      "A frame holds the nodes of one group."
+    ]
+  },
+  "constraints": [
+    "Each link appears once; without a direction, it is the same link either way round.",
+    "nodes lists each node once, and every source and target.",
+    "At least one node has a group."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What the link means.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "description": "One end of the link; its start if links have a direction.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The other end.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "directed": {
+        "description": "Whether a link leads from its source to its target. Without it, links have no direction.",
+        "type": "boolean"
+      },
+      "nodes": {
+        "description": "Every node with its group.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "group": {
+              "description": "The group it belongs to; without it, none.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "label": {
+              "description": "The text in the drawing; without it, the name.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "node": {
+              "description": "The node, as the rows name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "node"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "nodes"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Page",
+        "target": "Script"
+      },
+      {
+        "label": "fetch",
+        "source": "Script",
+        "target": "Service"
+      },
+      {
+        "source": "Service",
+        "target": "Orders"
+      },
+      {
+        "source": "Service",
+        "target": "Stock"
+      },
+      {
+        "source": "Orders",
+        "target": "Mailer"
+      }
+    ],
+    "context": {
+      "directed": true,
+      "nodes": [
+        {
+          "group": "Browser",
+          "node": "Page"
+        },
+        {
+          "group": "Browser",
+          "node": "Script"
+        },
+        {
+          "group": "Server",
+          "node": "Service"
+        },
+        {
+          "group": "Server",
+          "node": "Mailer"
+        },
+        {
+          "group": "Storage",
+          "node": "Orders"
+        },
+        {
+          "group": "Storage",
+          "node": "Stock"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

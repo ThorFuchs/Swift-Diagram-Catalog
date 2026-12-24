@@ -1,31 +1,68 @@
 {
   "type": "indexed-grids/seat-grid/seat-grid",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Show seat states and spatial adjacency including aisle gaps.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Only the number of each state matters; use columns."
+    ],
+    "purpose": "Show the state of every seat in a room with aisles.",
+    "recommendWhen": [
+      "Places next to each other matter."
+    ],
+    "relations": [
+      "One row is one seat.",
+      "A place without a row has no seat."
+    ]
   },
   "constraints": [
-    "Keep aisle positions empty. Unique integer coordinates."
+    "A seat occurs once.",
+    "No seat stands in an aisle."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "layout",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "layout",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "dimension",
+      "name": "state",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "column": {
-          "type": "number"
+          "description": "The column, aisles included.",
+          "maximum": 999,
+          "minimum": 1,
+          "type": "integer"
         },
         "row": {
-          "type": "number"
+          "description": "The row, counted from the front.",
+          "maximum": 999,
+          "minimum": 1,
+          "type": "integer"
         },
         "state": {
+          "description": "The state of the seat.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         }
       },
@@ -36,6 +73,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -43,11 +81,15 @@
     "additionalProperties": false,
     "properties": {
       "aisles": {
+        "description": "The columns without seats.",
         "items": {
-          "type": "number"
+          "maximum": 999,
+          "minimum": 1,
+          "type": "integer"
         },
         "minItems": 1,
-        "type": "array"
+        "type": "array",
+        "uniqueItems": true
       }
     },
     "required": [
@@ -61,23 +103,264 @@
     "type": "object"
   },
   "example": {
-    "context": {
-      "aisles": [
-        2
-      ]
-    },
     "data": [
       {
         "column": 1,
         "row": 1,
-        "state": "free"
+        "state": "Free"
+      },
+      {
+        "column": 2,
+        "row": 1,
+        "state": "Free"
       },
       {
         "column": 3,
         "row": 1,
-        "state": "taken"
+        "state": "Free"
+      },
+      {
+        "column": 5,
+        "row": 1,
+        "state": "Taken"
+      },
+      {
+        "column": 6,
+        "row": 1,
+        "state": "Free"
+      },
+      {
+        "column": 7,
+        "row": 1,
+        "state": "Taken"
+      },
+      {
+        "column": 8,
+        "row": 1,
+        "state": "Free"
+      },
+      {
+        "column": 10,
+        "row": 1,
+        "state": "Free"
+      },
+      {
+        "column": 11,
+        "row": 1,
+        "state": "Taken"
+      },
+      {
+        "column": 12,
+        "row": 1,
+        "state": "Taken"
+      },
+      {
+        "column": 1,
+        "row": 2,
+        "state": "Free"
+      },
+      {
+        "column": 2,
+        "row": 2,
+        "state": "Taken"
+      },
+      {
+        "column": 3,
+        "row": 2,
+        "state": "Taken"
+      },
+      {
+        "column": 5,
+        "row": 2,
+        "state": "Taken"
+      },
+      {
+        "column": 6,
+        "row": 2,
+        "state": "Free"
+      },
+      {
+        "column": 7,
+        "row": 2,
+        "state": "Free"
+      },
+      {
+        "column": 8,
+        "row": 2,
+        "state": "Free"
+      },
+      {
+        "column": 10,
+        "row": 2,
+        "state": "Taken"
+      },
+      {
+        "column": 11,
+        "row": 2,
+        "state": "Free"
+      },
+      {
+        "column": 12,
+        "row": 2,
+        "state": "Taken"
+      },
+      {
+        "column": 1,
+        "row": 3,
+        "state": "Taken"
+      },
+      {
+        "column": 2,
+        "row": 3,
+        "state": "Free"
+      },
+      {
+        "column": 3,
+        "row": 3,
+        "state": "Taken"
+      },
+      {
+        "column": 5,
+        "row": 3,
+        "state": "Free"
+      },
+      {
+        "column": 6,
+        "row": 3,
+        "state": "Free"
+      },
+      {
+        "column": 7,
+        "row": 3,
+        "state": "Taken"
+      },
+      {
+        "column": 8,
+        "row": 3,
+        "state": "Taken"
+      },
+      {
+        "column": 10,
+        "row": 3,
+        "state": "Taken"
+      },
+      {
+        "column": 11,
+        "row": 3,
+        "state": "Free"
+      },
+      {
+        "column": 12,
+        "row": 3,
+        "state": "Free"
+      },
+      {
+        "column": 1,
+        "row": 4,
+        "state": "Taken"
+      },
+      {
+        "column": 2,
+        "row": 4,
+        "state": "Reserved"
+      },
+      {
+        "column": 3,
+        "row": 4,
+        "state": "Free"
+      },
+      {
+        "column": 5,
+        "row": 4,
+        "state": "Taken"
+      },
+      {
+        "column": 6,
+        "row": 4,
+        "state": "Taken"
+      },
+      {
+        "column": 7,
+        "row": 4,
+        "state": "Free"
+      },
+      {
+        "column": 8,
+        "row": 4,
+        "state": "Taken"
+      },
+      {
+        "column": 10,
+        "row": 4,
+        "state": "Free"
+      },
+      {
+        "column": 11,
+        "row": 4,
+        "state": "Free"
+      },
+      {
+        "column": 12,
+        "row": 4,
+        "state": "Taken"
+      },
+      {
+        "column": 1,
+        "row": 5,
+        "state": "Reserved"
+      },
+      {
+        "column": 2,
+        "row": 5,
+        "state": "Free"
+      },
+      {
+        "column": 3,
+        "row": 5,
+        "state": "Taken"
+      },
+      {
+        "column": 5,
+        "row": 5,
+        "state": "Free"
+      },
+      {
+        "column": 6,
+        "row": 5,
+        "state": "Taken"
+      },
+      {
+        "column": 7,
+        "row": 5,
+        "state": "Reserved"
+      },
+      {
+        "column": 8,
+        "row": 5,
+        "state": "Free"
+      },
+      {
+        "column": 10,
+        "row": 5,
+        "state": "Taken"
+      },
+      {
+        "column": 11,
+        "row": 5,
+        "state": "Taken"
+      },
+      {
+        "column": 12,
+        "row": 5,
+        "state": "Free"
       }
     ],
+    "context": {
+      "aisles": [
+        4,
+        9
+      ]
+    },
     "parameters": {}
   }
 }

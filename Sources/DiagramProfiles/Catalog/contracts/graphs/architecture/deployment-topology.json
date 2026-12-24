@@ -1,0 +1,211 @@
+{
+  "type": "graphs/architecture/deployment-topology",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Where it runs does not matter; use its containers."
+    ],
+    "purpose": "Show what runs where.",
+    "recommendWhen": [
+      "Operation of a system is explained."
+    ],
+    "relations": [
+      "One row is one node or artifact.",
+      "A node can stand inside another."
+    ]
+  },
+  "constraints": [
+    "Each node appears once.",
+    "Every parent is a node of the rows.",
+    "No node is below itself.",
+    "Nothing runs in an artifact.",
+    "Links name nodes of the rows.",
+    "Each link appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "What it is.",
+          "enum": [
+            "node",
+            "cloud",
+            "database",
+            "queue",
+            "storage",
+            "artifact"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "description": "The text in the drawing; without it, the node.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "node": {
+          "description": "Its name; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "What it runs in, if anything.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "links": {
+        "description": "How the nodes are connected.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "What the connection carries.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "source": {
+              "description": "One node.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "target": {
+              "description": "The other node.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "target"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Which way the drawing runs.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "kind": "cloud",
+        "node": "Visitors"
+      },
+      {
+        "kind": "node",
+        "node": "Web server"
+      },
+      {
+        "kind": "artifact",
+        "node": "Blog",
+        "parent": "Web server"
+      },
+      {
+        "kind": "node",
+        "node": "Data centre"
+      },
+      {
+        "kind": "database",
+        "node": "Posts",
+        "parent": "Data centre"
+      },
+      {
+        "kind": "storage",
+        "node": "Photos",
+        "parent": "Data centre"
+      }
+    ],
+    "context": {
+      "links": [
+        {
+          "label": "HTTPS",
+          "source": "Visitors",
+          "target": "Web server"
+        },
+        {
+          "label": "SQL",
+          "source": "Blog",
+          "target": "Posts"
+        },
+        {
+          "source": "Blog",
+          "target": "Photos"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

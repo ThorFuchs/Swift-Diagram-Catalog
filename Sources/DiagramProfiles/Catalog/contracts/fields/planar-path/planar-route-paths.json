@@ -1,34 +1,75 @@
 {
   "type": "fields/planar-path/planar-route-paths",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Trace supplied routes through a planar reference frame.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "The places are on the earth; use a map."
+    ],
+    "purpose": "Compare paths through a plane.",
+    "recommendWhen": [
+      "Paths were measured in a room or on a field."
+    ],
+    "relations": [
+      "One row is one place of one path.",
+      "Both axes have the same scale."
+    ]
   },
   "constraints": [
-    "Group by route and preserve sequence. Keep aspect ratio. No geographic inference."
+    "The order rises within a route, which has at least two places."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "route",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "sequence",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "geometry",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
   "options": [],
   "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "route": {
+          "description": "The route.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "sequence": {
-          "type": "number"
+          "description": "The order along the route.",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
         },
         "x": {
+          "description": "The horizontal place.",
           "type": "number"
         },
         "y": {
+          "description": "The vertical place; it grows upwards.",
           "type": "number"
         }
       },
@@ -40,6 +81,7 @@
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -47,7 +89,10 @@
     "additionalProperties": false,
     "properties": {
       "frame": {
-        "minLength": 1,
+        "description": "How the places are given: by x and y.",
+        "enum": [
+          "cartesian"
+        ],
         "type": "string"
       }
     },
@@ -62,29 +107,71 @@
     "type": "object"
   },
   "example": {
+    "data": [
+      {
+        "route": "Visitor A",
+        "sequence": 1,
+        "x": 1,
+        "y": 1
+      },
+      {
+        "route": "Visitor A",
+        "sequence": 2,
+        "x": 3,
+        "y": 1.5
+      },
+      {
+        "route": "Visitor A",
+        "sequence": 3,
+        "x": 4,
+        "y": 4
+      },
+      {
+        "route": "Visitor A",
+        "sequence": 4,
+        "x": 7,
+        "y": 4.5
+      },
+      {
+        "route": "Visitor A",
+        "sequence": 5,
+        "x": 9,
+        "y": 7
+      },
+      {
+        "route": "Visitor B",
+        "sequence": 1,
+        "x": 1,
+        "y": 1
+      },
+      {
+        "route": "Visitor B",
+        "sequence": 2,
+        "x": 1.5,
+        "y": 4
+      },
+      {
+        "route": "Visitor B",
+        "sequence": 3,
+        "x": 3,
+        "y": 6.5
+      },
+      {
+        "route": "Visitor B",
+        "sequence": 4,
+        "x": 6,
+        "y": 7
+      },
+      {
+        "route": "Visitor B",
+        "sequence": 5,
+        "x": 9,
+        "y": 7
+      }
+    ],
     "context": {
       "frame": "cartesian"
     },
-    "data": [
-      {
-        "route": "L",
-        "sequence": 0,
-        "x": 0,
-        "y": 0
-      },
-      {
-        "route": "L",
-        "sequence": 1,
-        "x": 1,
-        "y": 2
-      },
-      {
-        "route": "L",
-        "sequence": 2,
-        "x": 3,
-        "y": 2
-      }
-    ],
     "parameters": {}
   }
 }

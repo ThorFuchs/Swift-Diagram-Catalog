@@ -1,0 +1,196 @@
+{
+  "type": "graphs/version-history/commit-history",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The real history is long; show a section of it."
+    ],
+    "purpose": "Show how the branches of a repository part and meet.",
+    "recommendWhen": [
+      "A way of working with branches is explained."
+    ],
+    "relations": [
+      "One row is one commit.",
+      "The order of the rows is the order in time."
+    ]
+  },
+  "constraints": [
+    "Each commit appears once.",
+    "branches lists every branch but that of the first row, once.",
+    "A branch leaves and merges only branches that have a commit already.",
+    "No branch merges itself."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "branch",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "commit",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "merges",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "tag",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "description": "The branch it is on: letters, digits and . _ / -.",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+          "type": "string"
+        },
+        "commit": {
+          "description": "The commit, such as its number or subject.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "merges": {
+          "description": "The branch it brings in, if it is a merge.",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+          "type": "string"
+        },
+        "tag": {
+          "description": "A tag on it, such as a version.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commit",
+        "branch"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "branches": {
+        "description": "Where the branches begin. The branch of the first row is the main one and isn't listed.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "branch": {
+              "description": "The new branch.",
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+              "type": "string"
+            },
+            "from": {
+              "description": "The branch it leaves, at the last commit before its own first one.",
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "branch",
+            "from"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "branch": "main",
+        "commit": "Start",
+        "tag": "1.0"
+      },
+      {
+        "branch": "develop",
+        "commit": "New theme"
+      },
+      {
+        "branch": "feature/export",
+        "commit": "Export PDF"
+      },
+      {
+        "branch": "feature/export",
+        "commit": "Export PNG"
+      },
+      {
+        "branch": "develop",
+        "commit": "Take in export",
+        "merges": "feature/export"
+      },
+      {
+        "branch": "hotfix",
+        "commit": "Fix crash"
+      },
+      {
+        "branch": "main",
+        "commit": "Take in fix",
+        "merges": "hotfix",
+        "tag": "1.0.1"
+      },
+      {
+        "branch": "main",
+        "commit": "Release",
+        "merges": "develop",
+        "tag": "1.1"
+      }
+    ],
+    "context": {
+      "branches": [
+        {
+          "branch": "develop",
+          "from": "main"
+        },
+        {
+          "branch": "feature/export",
+          "from": "develop"
+        },
+        {
+          "branch": "hotfix",
+          "from": "main"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

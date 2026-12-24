@@ -1,0 +1,239 @@
+{
+  "type": "graphs/architecture/c4-deployment",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only the parts matter; use the containers."
+    ],
+    "purpose": "Show on which nodes the parts of a system run.",
+    "recommendWhen": [
+      "Operation of a system is explained in terms of its containers."
+    ],
+    "relations": [
+      "One row is one node or part.",
+      "A part stands inside the node it runs on."
+    ]
+  },
+  "constraints": [
+    "Each node appears once.",
+    "Every parent is a node of the rows.",
+    "No node is below itself.",
+    "Only nodes carry others.",
+    "Every part of the system runs on a node.",
+    "Links join parts of the system and appear once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "description",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "technology",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "description": "What it does.",
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "description": "A node carries others; containers, databases and queues are parts of the system.",
+          "enum": [
+            "node",
+            "container",
+            "database",
+            "queue"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "description": "The text in the drawing; without it, the node.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "node": {
+          "description": "Its name; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The node it is on, if any.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        },
+        "technology": {
+          "description": "What it is built with or runs.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "links": {
+        "description": "How the parts talk.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "What for.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "source": {
+              "description": "Who uses the other.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "target": {
+              "description": "What is used.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "technology": {
+              "description": "How, such as HTTPS.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "target",
+            "label"
+          ],
+          "type": "object"
+        },
+        "maxItems": 512,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "kind": "node",
+        "node": "Phone",
+        "technology": "iOS"
+      },
+      {
+        "description": "Tickets and departures",
+        "kind": "container",
+        "node": "Ferry app",
+        "parent": "Phone",
+        "technology": "Swift"
+      },
+      {
+        "kind": "node",
+        "node": "Harbour cloud",
+        "technology": "Two regions"
+      },
+      {
+        "kind": "node",
+        "node": "Cluster",
+        "parent": "Harbour cloud",
+        "technology": "Containers"
+      },
+      {
+        "description": "Sells tickets",
+        "kind": "container",
+        "node": "Ticket service",
+        "parent": "Cluster",
+        "technology": "Swift"
+      },
+      {
+        "description": "Bookings",
+        "kind": "database",
+        "node": "Tickets",
+        "parent": "Harbour cloud",
+        "technology": "PostgreSQL"
+      }
+    ],
+    "context": {
+      "links": [
+        {
+          "label": "Buys",
+          "source": "Ferry app",
+          "target": "Ticket service",
+          "technology": "HTTPS"
+        },
+        {
+          "label": "Stores",
+          "source": "Ticket service",
+          "target": "Tickets"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}
