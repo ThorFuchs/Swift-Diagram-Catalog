@@ -29,7 +29,8 @@
   "misuse": [
     "Drawing missing combinations in the colour of zero",
     "Using a scale with a midpoint for values without a meaningful middle",
-    "Ordering rows alphabetically where another order would show the pattern"
+    "Ordering rows alphabetically where another order would show the pattern",
+    "Using a rainbow scale, which shows edges that aren't there"
   ],
   "related": [
     "indexed-grids/heatmap-records/temporal-heatmap",

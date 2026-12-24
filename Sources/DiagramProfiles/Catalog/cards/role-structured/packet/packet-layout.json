@@ -28,7 +28,8 @@
   ],
   "misuse": [
     "Drawing widths that don't match the bit count",
-    "Leaving out where counting starts"
+    "Leaving out where counting starts",
+    "Drawing a field of variable length as if it were fixed"
   ],
   "related": [
     "role-structured/sequence/sequence-interaction",

@@ -33,7 +33,8 @@
   "misuse": [
     "Cutting the axis without saying so",
     "Joining points that have no order",
-    "Placing uneven distances in time evenly"
+    "Placing uneven distances in time evenly",
+    "Choosing a start that makes a short rise look like a trend"
   ],
   "related": [
     "indexed-series/line/numeric-multiseries-line",
