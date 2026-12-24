@@ -1,0 +1,39 @@
+{
+  "type": "composition/comparison/composition.comparison-card",
+  "answers": [
+    "Which of the two is larger, and by how much?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare more than two",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Compare before and after",
+      "instead": "composition/comparison/composition.before-after"
+    },
+    {
+      "need": "Compare with a goal",
+      "instead": "composition/comparison/composition.scorecard"
+    }
+  ],
+  "reading": "Both numbers have the same rank and the same unit. The difference stands between them, if given.",
+  "emphasizes": [
+    "Two numbers"
+  ],
+  "hides": [
+    "Reasons",
+    "All others"
+  ],
+  "misuse": [
+    "Comparing different periods or units",
+    "Making one side larger without a reason"
+  ],
+  "related": [
+    "composition/comparison/composition.side-by-side",
+    "composition/scalar/composition.delta-card",
+    "keyed-measures/bar/overlapping-category-bars"
+  ],
+  "caption": "{label A} has {value}, {label B} {value}.",
+  "example": "Area of Germany and Japan."
+}

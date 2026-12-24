@@ -1,0 +1,37 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.half-year",
+  "answers": [
+    "How are the dates of a half-year spread?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a quarter",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.quarter"
+    },
+    {
+      "need": "Show the whole year",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year"
+    },
+    {
+      "need": "Show entries with text",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.period-panels"
+    }
+  ],
+  "reading": "Six small months stand in order. The caption says when the half-year starts, since it need not be January.",
+  "emphasizes": [
+    "Overview of six months"
+  ],
+  "hides": [
+    "Details of single days"
+  ],
+  "misuse": [
+    "Not naming the start of a school or business year"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.quarter",
+    "civil-temporal-structure/calendar-period-grid/calendar.year",
+    "civil-temporal-structure/calendar-period-grid/calendar.multi-month"
+  ],
+  "caption": "{number} of the {events} fall into {month}.",
+  "example": "Holidays in the first half of a school year."
+}

@@ -1,0 +1,34 @@
+{
+  "type": "indexed-series/funnel/stage-funnel-comparison",
+  "answers": [
+    "At which stage does the result fall behind the reference?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one funnel",
+      "instead": "indexed-series/funnel/ordered-stage-funnel"
+    },
+    {
+      "need": "Compare values without stages",
+      "instead": "keyed-measures/bullet/target-bullet"
+    }
+  ],
+  "reading": "Two funnels lie on each other: the outline is the reference, the filled one the result. The gap is the difference at that stage.",
+  "emphasizes": [
+    "The stage with the largest gap"
+  ],
+  "hides": [
+    "Whether a gap began at an earlier stage"
+  ],
+  "misuse": [
+    "Leaving out what the reference is",
+    "Comparing absolute numbers when the starts differ in size"
+  ],
+  "related": [
+    "indexed-series/funnel/ordered-stage-funnel",
+    "keyed-measures/bullet/target-bullet",
+    "keyed-measures/bar/overlapping-category-bars"
+  ],
+  "caption": "At {stage}, {actual} remain instead of the {reference} expected.",
+  "example": "Applications in this year's hiring against last year's."
+}

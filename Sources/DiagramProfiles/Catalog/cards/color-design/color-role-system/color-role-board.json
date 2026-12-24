@@ -1,0 +1,40 @@
+{
+  "type": "color-design/color-role-system/color-role-board",
+  "answers": [
+    "Which colour does which job?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare light and dark",
+      "instead": "color-design/color-role-system/color-theme-matrix"
+    },
+    {
+      "need": "Show colours without a job",
+      "instead": "color-design/palette/color-palette"
+    },
+    {
+      "need": "Check pairs",
+      "instead": "color-design/color-pair-review/color-contrast-matrix"
+    }
+  ],
+  "reading": "Every field is a role, such as \"background\" or \"error\", with the colour it has now. Several roles may share a colour.",
+  "emphasizes": [
+    "Jobs of the colours",
+    "Roles without a colour"
+  ],
+  "hides": [
+    "Where a role is really used",
+    "Contrast between roles"
+  ],
+  "misuse": [
+    "Naming roles after their colour",
+    "Showing a single theme as if it were the only one"
+  ],
+  "related": [
+    "color-design/color-role-system/color-theme-matrix",
+    "color-design/palette/color-palette",
+    "color-design/color-pair-review/color-contrast-matrix"
+  ],
+  "caption": "{role} uses {colour}, as does {role}.",
+  "example": "Colour roles of a design system."
+}

@@ -1,0 +1,43 @@
+{
+  "type": "indexed-series/difference/forecast-interval-bands",
+  "answers": [
+    "What is expected, and how uncertain is it?",
+    "How fast does the uncertainty grow?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the uncertainty of a measured average",
+      "instead": "sample-populations/estimate-interval/mean-error-band"
+    },
+    {
+      "need": "Show possible single courses",
+      "instead": "sample-populations/uncertainty-frame/hypothetical-outcome-swarm"
+    },
+    {
+      "need": "Compare plan and result",
+      "instead": "indexed-series/line/series-with-reference"
+    }
+  ],
+  "reading": "Up to the mark the line is measured, after it expected. The bands say how likely the value is to stay within them. They widen with distance.",
+  "emphasizes": [
+    "Expected course",
+    "Growing uncertainty"
+  ],
+  "hides": [
+    "What could happen beyond the bands",
+    "The assumptions of the model"
+  ],
+  "misuse": [
+    "Drawing the forecast like measured data",
+    "Not stating the probability of a band",
+    "Leaving out earlier forecasts that failed"
+  ],
+  "related": [
+    "sample-populations/estimate-interval/mean-error-band",
+    "indexed-series/difference/line-with-band",
+    "indexed-series/line/numeric-line",
+    "indexed-series/line/series-with-reference"
+  ],
+  "caption": "{measure} is expected at {value} in {period}, with {probability} between {lower} and {upper}.",
+  "example": "Population of a city up to 2050."
+}

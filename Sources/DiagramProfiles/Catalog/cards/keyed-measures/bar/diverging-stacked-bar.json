@@ -1,0 +1,43 @@
+{
+  "type": "keyed-measures/bar/diverging-stacked-bar",
+  "answers": [
+    "Which side outweighs the other in each category?",
+    "What are the two sides made of?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare parts of a whole without two sides",
+      "instead": "keyed-measures/bar/horizontal-stacked-proportion"
+    },
+    {
+      "need": "Show one signed value per category",
+      "instead": "keyed-measures/bar/diverging-bar"
+    },
+    {
+      "need": "Compare one part exactly across categories",
+      "instead": "keyed-measures/bar/grouped-column"
+    }
+  ],
+  "reading": "Zero is in the middle. Parts that count against stack to one side, parts in favour to the other. Only the parts next to zero compare exactly.",
+  "emphasizes": [
+    "The balance of both sides",
+    "The parts next to zero"
+  ],
+  "hides": [
+    "The outer parts, which float",
+    "The net result, unless it is marked"
+  ],
+  "misuse": [
+    "Splitting a neutral answer between both sides without saying so",
+    "Leaving out \"don't know\"",
+    "Giving both sides different scales"
+  ],
+  "related": [
+    "keyed-measures/bar/diverging-bar",
+    "keyed-measures/bar/horizontal-stacked-proportion",
+    "keyed-measures/bar/population-pyramid",
+    "keyed-measures/bar/grouped-column"
+  ],
+  "caption": "For {category}, {positive side} outweighs {negative side}.",
+  "example": "Agreement with ten statements, from strongly disagree to strongly agree."
+}

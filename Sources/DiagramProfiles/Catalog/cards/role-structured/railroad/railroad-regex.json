@@ -1,0 +1,36 @@
+{
+  "type": "role-structured/railroad/railroad-regex",
+  "answers": [
+    "Which texts does the expression match?",
+    "Where may it repeat or branch?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the grammar of a language",
+      "instead": "role-structured/railroad/railroad-grammar"
+    },
+    {
+      "need": "Show the matches in a text",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    }
+  ],
+  "reading": "Every way from left to right is a text that matches. Loops repeat, bypasses may be skipped, frames are groups.",
+  "emphasizes": [
+    "Alternatives and repetition",
+    "Groups and their numbers"
+  ],
+  "hides": [
+    "How greedily it matches",
+    "How long matching takes"
+  ],
+  "misuse": [
+    "Leaving out the dialect",
+    "Leaving out anchors, which decide whether the whole text must match"
+  ],
+  "related": [
+    "role-structured/railroad/railroad-grammar",
+    "graphs/state-machine/state-transition"
+  ],
+  "caption": "The expression matches {part}, optionally followed by {part}.",
+  "example": "A pattern for dates such as 2026-12-24."
+}

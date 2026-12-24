@@ -1,0 +1,36 @@
+{
+  "type": "keyed-measures/unit-subset/count-proportion-unit-strip",
+  "answers": [
+    "How many are in each group, and how many of them qualify?",
+    "Is a high share resting on few cases?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare shares only",
+      "instead": "keyed-measures/bar/horizontal-stacked-proportion"
+    },
+    {
+      "need": "Show groups of thousands",
+      "instead": "keyed-measures/bar/horizontal-stacked-composition"
+    }
+  ],
+  "reading": "A strip is as long as its group is large. Every dot in it is one case that qualifies. Where the dots stand within the strip means nothing.",
+  "emphasizes": [
+    "Size of the groups",
+    "Single cases that qualify"
+  ],
+  "hides": [
+    "Exact percentages"
+  ],
+  "misuse": [
+    "Letting one dot stand for several cases without saying so",
+    "Leaving out the size of each group"
+  ],
+  "related": [
+    "keyed-measures/unit/isotype-unit",
+    "keyed-measures/unit/waffle-composition",
+    "keyed-measures/bar/horizontal-stacked-composition"
+  ],
+  "caption": "In {group}, {number} of {total} {units} {qualify}.",
+  "example": "Patients per clinic and how many of them recovered."
+}

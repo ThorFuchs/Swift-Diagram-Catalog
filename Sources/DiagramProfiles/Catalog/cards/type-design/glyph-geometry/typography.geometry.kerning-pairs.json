@@ -1,0 +1,35 @@
+{
+  "type": "type-design/glyph-geometry/typography.geometry.kerning-pairs",
+  "answers": [
+    "Which pairs are moved closer together or apart?",
+    "How much does it change?"
+  ],
+  "notFor": [
+    {
+      "need": "Show basic widths",
+      "instead": "type-design/glyph-geometry/typography.geometry.spacing"
+    },
+    {
+      "need": "Show joined letters",
+      "instead": "type-design/text-shaping/typography.shaping.ligatures"
+    }
+  ],
+  "reading": "The same pair stands once without and once with correction. The number is the change in units of the face, negative is closer.",
+  "emphasizes": [
+    "Gaps in pairs such as \"AV\""
+  ],
+  "hides": [
+    "Overall rhythm of a text"
+  ],
+  "misuse": [
+    "Showing only extreme pairs",
+    "Comparing units of faces with different grids"
+  ],
+  "related": [
+    "type-design/glyph-geometry/typography.geometry.spacing",
+    "type-design/text-shaping/typography.shaping.ligatures",
+    "type-design/text-shaping/typography.shaping.feature-proof"
+  ],
+  "caption": "Kerning moves {pair} closer by {value} units.",
+  "example": "\"AV\", \"To\" and \"LT\" in one face."
+}

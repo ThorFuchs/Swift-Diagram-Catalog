@@ -1,0 +1,37 @@
+{
+  "type": "multivariate-observations/scatter/text-scatter",
+  "answers": [
+    "Where does each named case lie?",
+    "Which names are close together?"
+  ],
+  "notFor": [
+    {
+      "need": "Show many cases",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Show recognizable pictures",
+      "instead": "multivariate-observations/scatter/image-scatter"
+    }
+  ],
+  "reading": "The middle of each word is its position. A long name takes more room but means no more.",
+  "emphasizes": [
+    "Names",
+    "Outliers that need no legend"
+  ],
+  "hides": [
+    "Exact positions",
+    "Names that overlap"
+  ],
+  "misuse": [
+    "Letting long names look important",
+    "Moving names without a line to the true position"
+  ],
+  "related": [
+    "multivariate-observations/scatter/image-scatter",
+    "multivariate-observations/scatter/xy-scatter",
+    "multivariate-observations/scatter/grouped-scatter"
+  ],
+  "caption": "{case} stands apart with {x} and {y}.",
+  "example": "Languages by number of speakers and number of countries."
+}

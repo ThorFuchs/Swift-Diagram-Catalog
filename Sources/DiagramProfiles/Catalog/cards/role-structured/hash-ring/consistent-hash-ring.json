@@ -1,0 +1,38 @@
+{
+  "type": "role-structured/hash-ring/consistent-hash-ring",
+  "answers": [
+    "Which node is responsible for a key?",
+    "What moves when a node is added or fails?"
+  ],
+  "notFor": [
+    {
+      "need": "Show which nodes talk to each other",
+      "instead": "graphs/network/circular-network"
+    },
+    {
+      "need": "Show how evenly keys are spread",
+      "instead": "keyed-measures/bar/vertical-category-column"
+    }
+  ],
+  "reading": "The ring holds all hash values. A key belongs to the next node in the stated direction, so each node owns the arc before it.",
+  "emphasizes": [
+    "Responsibility",
+    "That a change touches only neighbours"
+  ],
+  "hides": [
+    "Real load",
+    "Physical position of the nodes"
+  ],
+  "misuse": [
+    "Drawing nodes at even distances though they aren't",
+    "Leaving out the direction",
+    "Hiding virtual nodes"
+  ],
+  "related": [
+    "graphs/network/circular-network",
+    "keyed-measures/composition/radial-part-to-whole",
+    "graphs/architecture/deployment-topology"
+  ],
+  "caption": "When {node} fails, its keys pass to {node}.",
+  "example": "Four cache servers and the keys they hold."
+}

@@ -1,0 +1,43 @@
+{
+  "type": "composition/multi-figure/composition.dashboard-board",
+  "answers": [
+    "How do things stand overall?",
+    "Where should I look more closely?"
+  ],
+  "notFor": [
+    {
+      "need": "Make one statement",
+      "instead": "composition/editorial/composition.executive-summary"
+    },
+    {
+      "need": "Show figures only",
+      "instead": "composition/collection/composition.metric-grid"
+    },
+    {
+      "need": "Explain a finding",
+      "instead": "composition/multi-figure/composition.multi-panel-figure"
+    }
+  ],
+  "reading": "The most important things are at the top left. Each section answers its own question, and the time says how current it is.",
+  "emphasizes": [
+    "Many aspects at once",
+    "What needs attention"
+  ],
+  "hides": [
+    "Reasons",
+    "Connections between sections"
+  ],
+  "misuse": [
+    "Showing whatever data there is",
+    "No time of last update",
+    "Sections with different periods and no note"
+  ],
+  "related": [
+    "composition/collection/composition.metric-grid",
+    "composition/editorial/composition.executive-summary",
+    "composition/multi-figure/composition.figure-grid",
+    "composition/comparison/composition.scorecard"
+  ],
+  "caption": "As of {time}, {section} needs attention.",
+  "example": "Daily state of an online shop."
+}

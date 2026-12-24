@@ -1,0 +1,40 @@
+{
+  "type": "fields/tile-map/tile-grid-map",
+  "answers": [
+    "How do regions compare when each counts the same?",
+    "Do neighbours resemble each other?"
+  ],
+  "notFor": [
+    {
+      "need": "Show true borders",
+      "instead": "geography/choropleth/region-choropleth"
+    },
+    {
+      "need": "Compare values exactly",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Compare the shape on a geographic grid",
+      "instead": "geography/choropleth/grid-choropleth"
+    }
+  ],
+  "reading": "Every region is one equal tile, roughly where it lies on the map. Colour or number is the value.",
+  "emphasizes": [
+    "Small regions, which vanish on a real map",
+    "Broad regional patterns"
+  ],
+  "hides": [
+    "Area, distance and exact neighbourhood"
+  ],
+  "misuse": [
+    "Inventing an arrangement in which nobody finds their region",
+    "Leaving tiles without a short name"
+  ],
+  "related": [
+    "geography/choropleth/grid-choropleth",
+    "geography/choropleth/region-choropleth",
+    "indexed-grids/heatmap-records/categorical-heatmap"
+  ],
+  "caption": "{measure} is highest in {region} and its neighbours.",
+  "example": "Vaccination rate of the US states."
+}

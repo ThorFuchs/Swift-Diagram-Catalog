@@ -1,0 +1,38 @@
+{
+  "type": "geography/map/geographic-locator-map",
+  "answers": [
+    "Where is it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show several places",
+      "instead": "geography/map/geographic-point-map"
+    },
+    {
+      "need": "Show the shape alone",
+      "instead": "geography/map/geographic-place-outline"
+    },
+    {
+      "need": "Show values",
+      "instead": "geography/choropleth/region-choropleth"
+    }
+  ],
+  "reading": "One region or place is highlighted. The rest is there only to recognize the surroundings.",
+  "emphasizes": [
+    "Position"
+  ],
+  "hides": [
+    "Details of the place"
+  ],
+  "misuse": [
+    "Choosing surroundings that readers don't know",
+    "Highlighting a tiny region without a pointer"
+  ],
+  "related": [
+    "geography/map/geographic-locator-inset",
+    "geography/map/geographic-place-outline",
+    "geography/map/geographic-point-map"
+  ],
+  "caption": "{place} lies in {region}, {direction} of {known place}.",
+  "example": "Position of Luxembourg in Europe."
+}

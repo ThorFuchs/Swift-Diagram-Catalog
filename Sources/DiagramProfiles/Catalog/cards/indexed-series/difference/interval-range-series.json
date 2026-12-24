@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/difference/interval-range-series",
+  "answers": [
+    "Between which values does it move in each period?",
+    "When is the range wide?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a typical value too",
+      "instead": "indexed-series/difference/line-with-band"
+    },
+    {
+      "need": "Show open and close of trading",
+      "instead": "indexed-series/financial/ohlc-candlestick"
+    },
+    {
+      "need": "Show the start and end of activities",
+      "instead": "indexed-series/timeline/interval-timeline"
+    }
+  ],
+  "reading": "Each mark reaches from the lowest to the highest value of its period. Nothing is said about where between them most values lie.",
+  "emphasizes": [
+    "Extremes",
+    "Width of the range"
+  ],
+  "hides": [
+    "The typical value",
+    "How often the extremes occurred"
+  ],
+  "misuse": [
+    "Reading the middle as the average",
+    "Filling missing periods with a band"
+  ],
+  "related": [
+    "indexed-series/difference/line-with-band",
+    "indexed-series/financial/ohlc-candlestick",
+    "keyed-measures/dot/category-range-comparison"
+  ],
+  "caption": "In {period} {measure} ranges from {lower} to {upper}, the widest span.",
+  "example": "Lowest and highest temperature of each day."
+}

@@ -1,0 +1,35 @@
+{
+  "type": "type-design/font-variation/typography.variation.axis-strip",
+  "answers": [
+    "How does the face change along the axis?"
+  ],
+  "notFor": [
+    {
+      "need": "Show two axes",
+      "instead": "type-design/font-variation/typography.variation.axis-matrix"
+    },
+    {
+      "need": "Show the named styles",
+      "instead": "type-design/font-variation/typography.variation.named-instances"
+    }
+  ],
+  "reading": "The same text stands at rising values of one axis. All other axes stay fixed.",
+  "emphasizes": [
+    "Range of the axis",
+    "Even or sudden change"
+  ],
+  "hides": [
+    "Interplay with other axes"
+  ],
+  "misuse": [
+    "Leaving out the values",
+    "Showing values beyond the range, which change nothing"
+  ],
+  "related": [
+    "type-design/font-variation/typography.variation.axis-matrix",
+    "type-design/font-variation/typography.variation.named-instances",
+    "type-design/type-comparison/typography.comparison.face-grid"
+  ],
+  "caption": "Between {value} and {value}, {axis} changes most.",
+  "example": "Weight from 100 to 900."
+}

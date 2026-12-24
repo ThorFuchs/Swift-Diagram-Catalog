@@ -1,0 +1,40 @@
+{
+  "type": "composition/comparison/composition.scorecard",
+  "answers": [
+    "Which goals were met, and which were missed?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one goal",
+      "instead": "composition/scalar/composition.progress-card"
+    },
+    {
+      "need": "Compare goals on scales",
+      "instead": "keyed-measures/bullet/target-bullet"
+    },
+    {
+      "need": "Show values without goals",
+      "instead": "composition/collection/composition.metric-grid"
+    }
+  ],
+  "reading": "Every row has the actual value, the target and the direction that counts as good. A sign says whether it was met.",
+  "emphasizes": [
+    "Goals that were missed"
+  ],
+  "hides": [
+    "How narrowly, unless the difference stands beside it",
+    "Weight of the goals"
+  ],
+  "misuse": [
+    "Adding up an overall score nobody defined",
+    "Signalling with colour alone",
+    "Changing targets without a note"
+  ],
+  "related": [
+    "keyed-measures/bullet/target-bullet",
+    "composition/collection/composition.metric-grid",
+    "composition/scalar/composition.progress-card"
+  ],
+  "caption": "{number} of {total} targets were met; {measure} missed by {difference}.",
+  "example": "Quality goals of a hospital."
+}

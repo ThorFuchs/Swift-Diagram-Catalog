@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/state-timing/state-timing-traces",
+  "answers": [
+    "In which state is each line, and when does it change?",
+    "What happens at the same moment?"
+  ],
+  "notFor": [
+    {
+      "need": "Show tasks with a start and an end",
+      "instead": "indexed-series/timeline/interval-timeline"
+    },
+    {
+      "need": "Show measured values",
+      "instead": "indexed-series/line/faceted-series"
+    },
+    {
+      "need": "Show which changes are possible",
+      "instead": "graphs/state-machine/state-transition"
+    }
+  ],
+  "reading": "Every row is one signal. A step is a change of state, a long level a long duration. Vertical lines help to compare moments.",
+  "emphasizes": [
+    "Order of changes",
+    "Simultaneous changes"
+  ],
+  "hides": [
+    "What caused a change",
+    "Changes shorter than the drawing can show"
+  ],
+  "misuse": [
+    "Drawing slopes as if a state changed gradually",
+    "Using different time scales in the rows"
+  ],
+  "related": [
+    "indexed-series/timeline/interval-timeline",
+    "graphs/state-machine/state-transition",
+    "role-structured/sequence/sequence-interaction"
+  ],
+  "caption": "{signal} changes to {state} only after {signal} is {state}.",
+  "example": "Clock, request and answer lines of a circuit."
+}

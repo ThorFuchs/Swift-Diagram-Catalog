@@ -1,0 +1,40 @@
+{
+  "type": "sample-populations/density/violin-density",
+  "answers": [
+    "How are the values of each group distributed?",
+    "Does a group have several peaks?"
+  ],
+  "notFor": [
+    {
+      "need": "Show few values per group",
+      "instead": "sample-populations/dot/ordinal-strip-plot"
+    },
+    {
+      "need": "Compare medians simply",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    }
+  ],
+  "reading": "A violin is wide where values are dense. Both halves are the same curve, mirrored. A mark inside shows the median.",
+  "emphasizes": [
+    "Shape per group",
+    "Several peaks, which a box hides"
+  ],
+  "hides": [
+    "Single values",
+    "Group sizes",
+    "The strength of the smoothing"
+  ],
+  "misuse": [
+    "Drawing violins for small samples",
+    "Extending the tips beyond possible values",
+    "Scaling widths differently without saying so"
+  ],
+  "related": [
+    "sample-populations/box/grouped-sample-boxplot",
+    "sample-populations/density/raincloud-distribution",
+    "sample-populations/density/ridgeline-density",
+    "sample-populations/density/beeswarm"
+  ],
+  "caption": "{group} has two peaks, at {value} and {value}.",
+  "example": "Exam scores by school."
+}

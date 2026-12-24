@@ -1,0 +1,38 @@
+{
+  "type": "indexed-series/bar/radial-seasonal-bars",
+  "answers": [
+    "When in the cycle are the values high?",
+    "How does the end join the beginning?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare values exactly",
+      "instead": "keyed-measures/bar/vertical-category-column"
+    },
+    {
+      "need": "Compare several years",
+      "instead": "indexed-series/line/seasonal-cycle-plot"
+    }
+  ],
+  "reading": "The circle is one cycle, such as a year. A bar's length from the inner circle is its value. Bars farther out look wider without meaning more.",
+  "emphasizes": [
+    "The cycle, without a break at its end",
+    "Peak season"
+  ],
+  "hides": [
+    "Moderate differences",
+    "Exact values"
+  ],
+  "misuse": [
+    "Starting bars at the centre, where they merge",
+    "Using it for periods that don't repeat"
+  ],
+  "related": [
+    "keyed-measures/polar-area/radial-rose-area",
+    "indexed-series/line/seasonal-cycle-plot",
+    "keyed-measures/bar/vertical-category-column",
+    "civil-temporal-structure/calendar-wheel/calendar.radial-year"
+  ],
+  "caption": "{measure} peaks in {period} and is lowest in {period}.",
+  "example": "Average rainfall by month."
+}

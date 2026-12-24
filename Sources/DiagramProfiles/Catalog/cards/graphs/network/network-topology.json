@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/network-topology",
+  "answers": [
+    "How are the devices connected?",
+    "Where is there only one way?"
+  ],
+  "notFor": [
+    {
+      "need": "Show places on a map",
+      "instead": "geography/map/geographic-point-map"
+    },
+    {
+      "need": "Show which programs run where",
+      "instead": "graphs/architecture/deployment-topology"
+    },
+    {
+      "need": "Show the strength of links",
+      "instead": "graphs/network/weighted-adjacency-matrix"
+    }
+  ],
+  "reading": "Symbols are devices, bars or frames are networks, and lines say which device is on which network. Position is chosen for legibility and says nothing about place.",
+  "emphasizes": [
+    "Ways between devices",
+    "Bottlenecks"
+  ],
+  "hides": [
+    "Location and distance",
+    "Traffic"
+  ],
+  "misuse": [
+    "Mixing cables and logical connections in one kind of line",
+    "Publishing addresses that should stay internal"
+  ],
+  "related": [
+    "graphs/architecture/deployment-topology",
+    "graphs/architecture/architecture-topology",
+    "graphs/network/force-network"
+  ],
+  "caption": "All {devices} reach {network} through {device}.",
+  "example": "Network of an office with two floors."
+}

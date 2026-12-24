@@ -1,0 +1,41 @@
+{
+  "type": "trees/containment-layout/packed-containment",
+  "answers": [
+    "What belongs to what?",
+    "How deeply is it nested?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare sizes",
+      "instead": "trees/hierarchy-layout/prepared-treemap"
+    },
+    {
+      "need": "Show the path from the root",
+      "instead": "trees/tree/tidy-tree"
+    },
+    {
+      "need": "Show overlapping groups",
+      "instead": "role-structured/venn/venn-membership-regions"
+    }
+  ],
+  "reading": "A circle inside another belongs to it. The size of a circle follows from its content and is no value.",
+  "emphasizes": [
+    "Membership",
+    "Depth"
+  ],
+  "hides": [
+    "Order",
+    "Amounts"
+  ],
+  "misuse": [
+    "Reading size as an amount",
+    "Nesting so deeply that the inner circles vanish"
+  ],
+  "related": [
+    "trees/hierarchy-layout/prepared-circle-packing",
+    "trees/hierarchy-layout/weighted-packed-containment",
+    "trees/tree/tidy-tree"
+  ],
+  "caption": "{group} contains {group}, which contains {items}.",
+  "example": "Files in the folders of a project."
+}

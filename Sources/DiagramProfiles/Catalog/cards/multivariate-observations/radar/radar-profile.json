@@ -1,0 +1,42 @@
+{
+  "type": "multivariate-observations/radar/radar-profile",
+  "answers": [
+    "What is the profile of one case?",
+    "Where do two profiles differ?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare values exactly",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Compare more than about three cases",
+      "instead": "multivariate-observations/parallel-coordinates/parallel-coordinate-profile"
+    },
+    {
+      "need": "Show a value per compass direction",
+      "instead": "indexed-series/directional/directional-line-profile"
+    }
+  ],
+  "reading": "Every spoke is one measure on a common scale, outwards is more. Compare the points on the spokes, not the area.",
+  "emphasizes": [
+    "Strengths and weaknesses of one case",
+    "Clear differences between two"
+  ],
+  "hides": [
+    "Exact values",
+    "Which measure matters more"
+  ],
+  "misuse": [
+    "Reading the area, which depends on the order of the spokes",
+    "Mixing units without a common scale",
+    "Placing five profiles on top of each other"
+  ],
+  "related": [
+    "multivariate-observations/parallel-coordinates/parallel-coordinate-profile",
+    "indexed-series/directional/directional-line-profile",
+    "keyed-measures/bar/grouped-column"
+  ],
+  "caption": "{case} is strong in {dimension} and weak in {dimension}.",
+  "example": "Two laptops rated for battery, screen, weight, speed and price."
+}

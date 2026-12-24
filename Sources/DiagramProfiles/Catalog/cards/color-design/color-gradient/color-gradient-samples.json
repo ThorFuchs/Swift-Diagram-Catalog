@@ -1,0 +1,39 @@
+{
+  "type": "color-design/color-gradient/color-gradient-samples",
+  "answers": [
+    "Which colours do I get in a given number of steps?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the smooth transition",
+      "instead": "color-design/color-gradient/color-gradient-bar"
+    },
+    {
+      "need": "Show colours chosen by hand",
+      "instead": "color-design/palette/color-palette"
+    },
+    {
+      "need": "Show tones with fixed numbers",
+      "instead": "color-design/color-tone-scale/color-tone-scale"
+    }
+  ],
+  "reading": "Every field is one colour taken from the gradient at an even distance, unless marked otherwise.",
+  "emphasizes": [
+    "Usable single colours",
+    "Steps that look alike"
+  ],
+  "hides": [
+    "The transition between them"
+  ],
+  "misuse": [
+    "Assuming that even distances look even",
+    "Leaving out whether both ends are included"
+  ],
+  "related": [
+    "color-design/color-gradient/color-gradient-bar",
+    "color-design/color-tone-scale/color-tone-scale",
+    "color-design/palette/color-palette"
+  ],
+  "caption": "{number} steps from {colour} to {colour}; {step} and {step} are hard to tell apart.",
+  "example": "Seven classes for a map legend."
+}

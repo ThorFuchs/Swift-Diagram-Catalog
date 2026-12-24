@@ -1,0 +1,36 @@
+{
+  "type": "geography/map/geographic-centered-distance-map",
+  "answers": [
+    "How far is everything from one place, and in which direction?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the earth as usual",
+      "instead": "geography/map/layered-reference-map"
+    },
+    {
+      "need": "Show nearest sites",
+      "instead": "geography/geo-tessellation/projected-voronoi-map"
+    }
+  ],
+  "reading": "The chosen place is in the centre. Rings are equal distances from it. Distances between two other places are not true.",
+  "emphasizes": [
+    "Distance and direction from the centre"
+  ],
+  "hides": [
+    "Shape and size of far regions",
+    "Distances that don't start at the centre"
+  ],
+  "misuse": [
+    "Measuring between two outer places",
+    "Leaving out which place is the centre",
+    "Drawing rings on a projection that doesn't keep distances"
+  ],
+  "related": [
+    "geography/map/geographic-graticule-map",
+    "geography/map/geographic-locator-map",
+    "geography/geo-extent/geographic-bounding-boxes"
+  ],
+  "caption": "{place} lies within {distance} of {centre}.",
+  "example": "Places within 5,000 kilometres of Berlin."
+}

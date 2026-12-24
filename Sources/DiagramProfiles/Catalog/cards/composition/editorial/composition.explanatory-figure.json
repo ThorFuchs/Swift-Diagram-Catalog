@@ -1,0 +1,39 @@
+{
+  "type": "composition/editorial/composition.explanatory-figure",
+  "answers": [
+    "How does it work, or how is it built?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the picture alone",
+      "instead": "composition/media/composition.figure-card"
+    },
+    {
+      "need": "Show steps without a picture",
+      "instead": "graphs/workflow/process-chain"
+    },
+    {
+      "need": "Compare several pictures",
+      "instead": "composition/multi-figure/composition.multi-panel-figure"
+    }
+  ],
+  "reading": "The main picture is in the centre of attention. Numbers in it lead to the explanations, which are best read in order.",
+  "emphasizes": [
+    "Parts and what they do"
+  ],
+  "hides": [
+    "Everything the explanation leaves out"
+  ],
+  "misuse": [
+    "More explanations than anyone will read",
+    "Numbers missing on one side",
+    "Simplifying until it is wrong"
+  ],
+  "related": [
+    "composition/media/composition.figure-card",
+    "composition/multi-figure/composition.multi-panel-figure",
+    "composition/editorial/composition.fact-board"
+  ],
+  "caption": "{subject} consists of {part}, {part} and {part}.",
+  "example": "How a heat pump works."
+}

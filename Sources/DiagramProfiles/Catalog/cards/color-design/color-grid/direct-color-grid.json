@@ -1,0 +1,39 @@
+{
+  "type": "color-design/color-grid/direct-color-grid",
+  "answers": [
+    "Which colour is in which cell?"
+  ],
+  "notFor": [
+    {
+      "need": "Show amounts as colour",
+      "instead": "indexed-grids/raster-grid/continuous-grid-heatmap"
+    },
+    {
+      "need": "Show named colours",
+      "instead": "color-design/palette/color-palette"
+    },
+    {
+      "need": "Show colours with their data",
+      "instead": "color-design/color-table/color-table"
+    }
+  ],
+  "reading": "Every cell shows exactly the given colour. There is no scale and no value behind it.",
+  "emphasizes": [
+    "Colours in their arrangement"
+  ],
+  "hides": [
+    "Names and values",
+    "Meaning"
+  ],
+  "misuse": [
+    "Letting it pass for a heatmap",
+    "Changing colours to make them look better"
+  ],
+  "related": [
+    "color-design/palette/color-palette",
+    "color-design/color-table/color-table",
+    "fields/field-raster/categorical-field-raster"
+  ],
+  "caption": "The grid holds {number} different colours, most of them {hue}.",
+  "example": "Pixels of a small icon."
+}

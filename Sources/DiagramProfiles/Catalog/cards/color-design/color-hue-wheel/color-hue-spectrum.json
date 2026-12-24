@@ -1,0 +1,37 @@
+{
+  "type": "color-design/color-hue-wheel/color-hue-spectrum",
+  "answers": [
+    "In which order do the hues follow?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a second property",
+      "instead": "color-design/color-hue-wheel/color-hue-wheel"
+    },
+    {
+      "need": "Show a gradient between given colours",
+      "instead": "color-design/color-gradient/color-gradient-bar"
+    },
+    {
+      "need": "Show wavelengths of light"
+    }
+  ],
+  "reading": "Hue changes along the strip at fixed lightness and saturation. A full sweep runs once around the colour circle, so its ends meet. It is not the spectrum of light: purple has no wavelength.",
+  "emphasizes": [
+    "Order of the hues",
+    "Position of a hue in degrees"
+  ],
+  "hides": [
+    "How lightness and saturation would change the colours"
+  ],
+  "misuse": [
+    "Labelling it with wavelengths",
+    "Leaving out the colour model, since degrees differ between them"
+  ],
+  "related": [
+    "color-design/color-hue-wheel/color-hue-wheel",
+    "color-design/color-gradient/color-gradient-bar"
+  ],
+  "caption": "{colour} lies at {angle} degrees in {colour model}.",
+  "example": "The hues of the OKLCH colour space."
+}

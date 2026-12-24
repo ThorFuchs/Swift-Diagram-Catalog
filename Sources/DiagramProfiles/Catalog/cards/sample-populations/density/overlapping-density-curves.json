@@ -1,0 +1,42 @@
+{
+  "type": "sample-populations/density/overlapping-density-curves",
+  "answers": [
+    "How do the shapes of a few distributions differ?",
+    "Do they overlap?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare more than about four groups",
+      "instead": "sample-populations/density/ridgeline-density"
+    },
+    {
+      "need": "Read counts",
+      "instead": "sample-populations/histogram/overlapping-frequency-histogram"
+    },
+    {
+      "need": "Compare the groups' sizes",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "A curve is high where values are dense. The area under every curve is the same, so its height says nothing about how many cases there are.",
+  "emphasizes": [
+    "Shifts, spread and peaks"
+  ],
+  "hides": [
+    "Group sizes",
+    "The smoothing that shaped the curve"
+  ],
+  "misuse": [
+    "Reading the height as a probability",
+    "Letting curves run beyond possible values, such as below zero",
+    "Smoothing groups differently without saying so"
+  ],
+  "related": [
+    "sample-populations/density/ridgeline-density",
+    "sample-populations/histogram/overlapping-frequency-histogram",
+    "sample-populations/density/violin-density",
+    "sample-populations/histogram/empirical-cdf"
+  ],
+  "caption": "{group} lies higher than {group}, but the two overlap between {lower} and {upper}.",
+  "example": "Height of women and men."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "composition/multi-figure/composition.small-multiples",
+  "answers": [
+    "How does the same picture change from group to group?",
+    "Which group is different?"
+  ],
+  "notFor": [
+    {
+      "need": "Show different diagrams",
+      "instead": "composition/multi-figure/composition.multi-panel-figure"
+    },
+    {
+      "need": "Compare a few groups exactly",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Vary two characteristics",
+      "instead": "indexed-grids/matrix-of-views/matrix-of-views"
+    }
+  ],
+  "reading": "All panels are built alike and share their scales, unless stated. So only what differs in the data differs in the picture.",
+  "emphasizes": [
+    "Patterns and exceptions across many groups"
+  ],
+  "hides": [
+    "Exact comparison between distant panels"
+  ],
+  "misuse": [
+    "Different scales without a note",
+    "Changing order or colour between panels",
+    "Panels in an order that hides the pattern"
+  ],
+  "related": [
+    "indexed-grids/matrix-of-views/matrix-of-views",
+    "indexed-series/line/faceted-series",
+    "keyed-measures/bar/faceted-category-column",
+    "composition/multi-figure/composition.figure-grid"
+  ],
+  "caption": "{pattern} appears in all {groups} except {group}.",
+  "example": "Unemployment in sixteen states, one small chart each."
+}

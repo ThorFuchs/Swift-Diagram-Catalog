@@ -1,0 +1,43 @@
+{
+  "type": "geography/choropleth/region-choropleth",
+  "answers": [
+    "How does a rate differ from region to region?",
+    "Are there clusters?"
+  ],
+  "notFor": [
+    {
+      "need": "Show totals",
+      "instead": "geography/symbol-map/proportional-symbol-map"
+    },
+    {
+      "need": "Compare values exactly",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Give every region the same weight",
+      "instead": "fields/tile-map/tile-grid-map"
+    }
+  ],
+  "reading": "Darker or stronger colour is a higher value, by the classes in the legend. Hatched or grey regions have no data.",
+  "emphasizes": [
+    "Regional patterns",
+    "Differences between neighbours"
+  ],
+  "hides": [
+    "How many people live there: large empty areas dominate",
+    "Differences within a region"
+  ],
+  "misuse": [
+    "Showing totals, which mostly shows where many people live",
+    "Choosing the classes that show the wanted picture",
+    "Colouring missing data like zero"
+  ],
+  "related": [
+    "geography/symbol-map/proportional-symbol-map",
+    "fields/tile-map/tile-grid-map",
+    "geography/choropleth/bivariate-region-choropleth",
+    "geography/choropleth/grid-choropleth"
+  ],
+  "caption": "{measure} is highest in {region} and falls towards {direction}.",
+  "example": "Unemployment rate by district."
+}

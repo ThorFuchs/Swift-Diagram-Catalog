@@ -1,0 +1,37 @@
+{
+  "type": "role-structured/venn/venn-weighted-overlap",
+  "answers": [
+    "How large is the overlap of two groups?"
+  ],
+  "notFor": [
+    {
+      "need": "Show more than three sets",
+      "instead": "role-structured/set-intersections/upset-intersections"
+    },
+    {
+      "need": "Show members, not amounts",
+      "instead": "role-structured/venn/venn-membership-regions"
+    },
+    {
+      "need": "Compare amounts exactly",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "Circles and overlap carry their numbers. The caption says whether areas are to scale; with three sets they often can only come close.",
+  "emphasizes": [
+    "Large or small overlap"
+  ],
+  "hides": [
+    "Exact comparison of areas"
+  ],
+  "misuse": [
+    "Drawing circles of equal size for unequal sets",
+    "Not saying whether a circle's number includes the overlap"
+  ],
+  "related": [
+    "role-structured/venn/venn-membership-regions",
+    "role-structured/set-intersections/upset-intersections"
+  ],
+  "caption": "{share} of {set} also belong to {set}.",
+  "example": "Readers of the printed and the digital edition."
+}

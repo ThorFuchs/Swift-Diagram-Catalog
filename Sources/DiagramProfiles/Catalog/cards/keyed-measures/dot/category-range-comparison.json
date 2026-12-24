@@ -1,0 +1,41 @@
+{
+  "type": "keyed-measures/dot/category-range-comparison",
+  "answers": [
+    "How large is the gap between the groups in each category?",
+    "Where is it widest?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the uncertainty of an estimate",
+      "instead": "keyed-measures/dot/point-interval-estimate"
+    },
+    {
+      "need": "Show a change with its direction",
+      "instead": "keyed-measures/dot/category-change-arrow"
+    },
+    {
+      "need": "Show the spread of single values",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    }
+  ],
+  "reading": "Each row holds one dot per group, joined by a line. The line is the gap, not a range in which values lie.",
+  "emphasizes": [
+    "Gaps and how they differ between categories",
+    "Who is ahead"
+  ],
+  "hides": [
+    "Values between the dots, of which there are none"
+  ],
+  "misuse": [
+    "Letting the line pass for a confidence interval",
+    "Sorting so that the widest gap gets lost"
+  ],
+  "related": [
+    "keyed-measures/dot/category-change-arrow",
+    "keyed-measures/dot/category-dot",
+    "keyed-measures/bar/overlapping-category-bars",
+    "indexed-series/rank-change/slope-comparison"
+  ],
+  "caption": "The gap between {group} and {group} is widest in {category}.",
+  "example": "Pay of women and men by occupation."
+}

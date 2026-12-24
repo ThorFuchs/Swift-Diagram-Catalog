@@ -1,0 +1,43 @@
+{
+  "type": "graphs/state-machine/state-transition",
+  "answers": [
+    "Which states are there?",
+    "What leads from one to the other, and what is impossible?"
+  ],
+  "notFor": [
+    {
+      "need": "Show steps of work",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Show messages",
+      "instead": "role-structured/sequence/sequence-interaction"
+    },
+    {
+      "need": "Show when states applied",
+      "instead": "indexed-series/state-timing/state-timing-traces"
+    }
+  ],
+  "reading": "A box is a state that lasts, an arrow a change with its trigger. A full dot is the start, a ringed one the end. Without an arrow there is no change.",
+  "emphasizes": [
+    "Permitted changes",
+    "Dead ends"
+  ],
+  "hides": [
+    "How often or how long",
+    "Who triggers it"
+  ],
+  "misuse": [
+    "Drawing actions as states",
+    "Arrows without a trigger",
+    "Leaving out the state after an error"
+  ],
+  "related": [
+    "graphs/workflow/control-flow",
+    "indexed-series/state-timing/state-timing-traces",
+    "role-structured/sequence/sequence-interaction",
+    "role-structured/event-model/event-model"
+  ],
+  "caption": "From {state}, only {trigger} leads back to {state}.",
+  "example": "An order from new to delivered or cancelled."
+}

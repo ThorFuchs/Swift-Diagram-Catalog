@@ -1,0 +1,37 @@
+{
+  "type": "keyed-measures/unit/isotype-unit",
+  "answers": [
+    "How many are there?",
+    "How does the count compare between a few groups?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare large or uneven numbers precisely",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show parts of a hundred",
+      "instead": "keyed-measures/unit/waffle-composition"
+    }
+  ],
+  "reading": "Every symbol stands for the same number, named in the legend. Count the symbols, or compare the length of the rows.",
+  "emphasizes": [
+    "That the numbers are people or things",
+    "Large differences"
+  ],
+  "hides": [
+    "Remainders smaller than a symbol"
+  ],
+  "misuse": [
+    "Changing the size of the symbols",
+    "Letting one symbol stand for different numbers",
+    "Leaving out what a symbol stands for"
+  ],
+  "related": [
+    "keyed-measures/bar/pictorial-magnitude-bar",
+    "keyed-measures/unit/waffle-composition",
+    "keyed-measures/unit-subset/count-proportion-unit-strip"
+  ],
+  "caption": "{group} counts {number} {units}, {factor} times as many as {group}.",
+  "example": "Hospital beds per 1,000 people in five countries, one symbol per bed."
+}

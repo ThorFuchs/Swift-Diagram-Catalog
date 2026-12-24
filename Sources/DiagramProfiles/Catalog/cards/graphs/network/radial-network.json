@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/radial-network",
+  "answers": [
+    "How far is everything from one node?",
+    "Who are its direct neighbours?"
+  ],
+  "notFor": [
+    {
+      "need": "Show no special node",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show a tree",
+      "instead": "trees/tree/radial-node-tree"
+    },
+    {
+      "need": "Show equal nodes",
+      "instead": "graphs/network/circular-network"
+    }
+  ],
+  "reading": "The chosen node is in the centre. Each ring is one step farther away. The angle means nothing.",
+  "emphasizes": [
+    "Steps from the centre",
+    "Direct neighbours"
+  ],
+  "hides": [
+    "Links far from the centre",
+    "That another centre gives another picture"
+  ],
+  "misuse": [
+    "Reading the centre as the most important, though it was chosen",
+    "Not naming the chosen node"
+  ],
+  "related": [
+    "trees/tree/radial-node-tree",
+    "graphs/network/force-network",
+    "graphs/network/circular-network"
+  ],
+  "caption": "{share} of all {nodes} are at most {number} steps from {node}.",
+  "example": "Acquaintances of one person."
+}

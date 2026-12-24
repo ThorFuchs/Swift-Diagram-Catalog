@@ -1,0 +1,40 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.continuous-week-grid",
+  "answers": [
+    "How do weeks run on across the end of a month?",
+    "How many weeks lie between two dates?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one month",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"
+    },
+    {
+      "need": "Show a full year",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid"
+    },
+    {
+      "need": "Show durations",
+      "instead": "indexed-series/timeline/interval-timeline"
+    }
+  ],
+  "reading": "Every row is a week, and the next follows without a gap. A line or shade marks where a new month begins.",
+  "emphasizes": [
+    "Periods across months",
+    "Whole weeks"
+  ],
+  "hides": [
+    "Months as units"
+  ],
+  "misuse": [
+    "Leaving out the marks of the months",
+    "Not saying on which day weeks start"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.month-grid",
+    "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid",
+    "civil-temporal-structure/calendar-period-grid/calendar.multi-month"
+  ],
+  "caption": "From {date} to {date} it is {number} weeks.",
+  "example": "Twelve weeks of training for a race."
+}

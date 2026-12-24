@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/bar/consecutive-period-change",
+  "answers": [
+    "How large was each period, and how much did it change from the one before?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how changes add up to a total",
+      "instead": "indexed-series/waterfall/waterfall-contributions"
+    },
+    {
+      "need": "Show the changes alone",
+      "instead": "keyed-measures/bar/diverging-bar"
+    },
+    {
+      "need": "Show many periods",
+      "instead": "indexed-series/line/numeric-line"
+    }
+  ],
+  "reading": "A column is the value of the period. The label between two columns is the change from the left to the right one.",
+  "emphasizes": [
+    "Values and steps together",
+    "Jumps"
+  ],
+  "hides": [
+    "The long trend",
+    "Seasonal effects between neighbouring periods"
+  ],
+  "misuse": [
+    "Comparing December with January without mentioning the season",
+    "Mixing percent and percentage points",
+    "Leaving out a period between two columns"
+  ],
+  "related": [
+    "indexed-series/waterfall/waterfall-contributions",
+    "indexed-series/bar/ordinal-period-column",
+    "keyed-measures/bar/diverging-bar"
+  ],
+  "caption": "{measure} grows by {change} from {period} to {period}, the largest step.",
+  "example": "Yearly revenue with growth in percent."
+}

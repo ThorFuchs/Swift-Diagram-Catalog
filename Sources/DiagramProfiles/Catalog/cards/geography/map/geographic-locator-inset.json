@@ -1,0 +1,38 @@
+{
+  "type": "geography/map/geographic-locator-inset",
+  "answers": [
+    "Where does the shown area lie in a larger one?"
+  ],
+  "notFor": [
+    {
+      "need": "Mark one place",
+      "instead": "geography/map/geographic-locator-map"
+    },
+    {
+      "need": "Show the details of a region",
+      "instead": "geography/map/layered-reference-map"
+    },
+    {
+      "need": "Compare two places of equal rank",
+      "instead": "composition/comparison/composition.side-by-side"
+    }
+  ],
+  "reading": "The small map shows the surroundings. The frame in it is the area of the large map. The two have different scales.",
+  "emphasizes": [
+    "Position within the larger area"
+  ],
+  "hides": [
+    "Scale of the small map"
+  ],
+  "misuse": [
+    "Leaving the frame out",
+    "Covering part of the large map that matters"
+  ],
+  "related": [
+    "geography/map/geographic-locator-map",
+    "geography/map/layered-reference-map",
+    "geography/geo-extent/geographic-bounding-boxes"
+  ],
+  "caption": "{area} lies in the {direction} of {larger area}.",
+  "example": "A map of Hamburg with its position in Germany."
+}

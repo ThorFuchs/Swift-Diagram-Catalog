@@ -1,0 +1,38 @@
+{
+  "type": "color-design/swatch/color-swatch",
+  "answers": [
+    "What does this colour look like, and what is it called?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare several colours",
+      "instead": "color-design/palette/color-palette"
+    },
+    {
+      "need": "Show all values of many",
+      "instead": "color-design/color-table/color-table"
+    },
+    {
+      "need": "Show its tones",
+      "instead": "color-design/color-tone-scale/color-tone-scale"
+    }
+  ],
+  "reading": "The field shows the colour as well as the screen can. Name and value beneath are what counts.",
+  "emphasizes": [
+    "One colour"
+  ],
+  "hides": [
+    "Effect next to other colours"
+  ],
+  "misuse": [
+    "Leaving out the colour space",
+    "Drawing a border that changes how it looks"
+  ],
+  "related": [
+    "color-design/palette/color-palette",
+    "color-design/color-table/color-table",
+    "color-design/color-tone-scale/color-tone-scale"
+  ],
+  "caption": "{name}: {value}.",
+  "example": "The red of a fire engine."
+}

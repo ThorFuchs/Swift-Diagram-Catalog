@@ -1,0 +1,40 @@
+{
+  "type": "composition/comparison/composition.before-after",
+  "answers": [
+    "What has changed?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare two different things",
+      "instead": "composition/comparison/composition.side-by-side"
+    },
+    {
+      "need": "Show more than two states",
+      "instead": "composition/multi-figure/composition.small-multiples"
+    },
+    {
+      "need": "Show the change as a number",
+      "instead": "composition/scalar/composition.delta-card"
+    }
+  ],
+  "reading": "Left is the earlier state, right the later one of the same thing, each with its date.",
+  "emphasizes": [
+    "Visible change"
+  ],
+  "hides": [
+    "What caused it",
+    "Steps in between"
+  ],
+  "misuse": [
+    "Different angle, light or crop",
+    "Leaving out the dates",
+    "Claiming a cause the pictures don't show"
+  ],
+  "related": [
+    "composition/comparison/composition.side-by-side",
+    "composition/scalar/composition.delta-card",
+    "indexed-series/rank-change/slope-comparison"
+  ],
+  "caption": "Between {date} and {date}, {change}.",
+  "example": "A glacier in 1950 and today."
+}

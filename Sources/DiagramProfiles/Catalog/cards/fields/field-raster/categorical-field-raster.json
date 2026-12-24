@@ -1,0 +1,39 @@
+{
+  "type": "fields/field-raster/categorical-field-raster",
+  "answers": [
+    "Which class applies where?"
+  ],
+  "notFor": [
+    {
+      "need": "Show amounts",
+      "instead": "fields/field-raster/sampled-field-raster"
+    },
+    {
+      "need": "Show administrative borders",
+      "instead": "geography/map/political-reference-map"
+    },
+    {
+      "need": "Compare named categories",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    }
+  ],
+  "reading": "Every colour is one class. A boundary lies where the class changes from one sample to the next, and is only as exact as the grid.",
+  "emphasizes": [
+    "Regions and their neighbours"
+  ],
+  "hides": [
+    "How clear or doubtful a class is",
+    "Regions smaller than the grid"
+  ],
+  "misuse": [
+    "Averaging classes between samples",
+    "Ordering the colours as if the classes were a scale"
+  ],
+  "related": [
+    "fields/field-raster/sampled-field-raster",
+    "fields/tessellation/planar-voronoi",
+    "fields/planar-region/planar-region-map"
+  ],
+  "caption": "{class} covers the area where {x} is above {value}.",
+  "example": "Decision areas of a classifier."
+}

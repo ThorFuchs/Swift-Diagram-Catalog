@@ -1,0 +1,40 @@
+{
+  "type": "indexed-series/timeline/route-time-diagram",
+  "answers": [
+    "When is each vehicle where?",
+    "Where do they meet or overtake?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the route on a map",
+      "instead": "geography/map/geographic-route-line"
+    },
+    {
+      "need": "Look up a departure",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Show events without a route",
+      "instead": "indexed-series/timeline/interval-timeline"
+    }
+  ],
+  "reading": "One axis is time, the other the distance along the route. A steep line is fast, a level one stands still, lines that cross meet.",
+  "emphasizes": [
+    "Speed, stops and meetings",
+    "Gaps in the service"
+  ],
+  "hides": [
+    "The shape of the route"
+  ],
+  "misuse": [
+    "Spacing stations evenly without saying so",
+    "Swapping the axes without mentioning which way is time"
+  ],
+  "related": [
+    "indexed-series/timeline/interval-timeline",
+    "geography/map/geographic-route-line",
+    "graphs/schematic-route/positioned-routes"
+  ],
+  "caption": "{vehicle} waits at {station} until {vehicle} has passed.",
+  "example": "Trains between Paris and Lyon on one day."
+}

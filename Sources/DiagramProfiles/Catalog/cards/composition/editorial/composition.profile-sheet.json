@@ -1,0 +1,39 @@
+{
+  "type": "composition/editorial/composition.profile-sheet",
+  "answers": [
+    "Who or what is it?",
+    "What is it known for?"
+  ],
+  "notFor": [
+    {
+      "need": "Show data only",
+      "instead": "composition/record/composition.fact-sheet"
+    },
+    {
+      "need": "Compare several",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Present a typeface",
+      "instead": "type-design/type-identity/typography.identity.font-card"
+    }
+  ],
+  "reading": "Name and picture are on top, key data beside them. The fields below each cover one side.",
+  "emphasizes": [
+    "One subject as a whole"
+  ],
+  "hides": [
+    "Comparison with others"
+  ],
+  "misuse": [
+    "Private details without need or consent",
+    "Praise instead of information"
+  ],
+  "related": [
+    "composition/record/composition.fact-sheet",
+    "composition/editorial/composition.fact-board",
+    "composition/record/composition.key-value-card"
+  ],
+  "caption": "{name}, {role}, {key fact}.",
+  "example": "Portrait of a mountain with height, first ascent and routes."
+}

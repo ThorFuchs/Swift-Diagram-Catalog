@@ -1,0 +1,38 @@
+{
+  "type": "composition/authored-composition/composition.freeform",
+  "answers": [
+    "What did the author want to show that no other form can?"
+  ],
+  "notFor": [
+    {
+      "need": "Show data",
+      "instead": "composition/multi-figure/composition.small-multiples"
+    },
+    {
+      "need": "Arrange cards",
+      "instead": "composition/collection/composition.card-collection"
+    },
+    {
+      "need": "Explain a picture",
+      "instead": "composition/editorial/composition.explanatory-figure"
+    }
+  ],
+  "reading": "Every element was placed by hand. Position and size mean only what the text says.",
+  "emphasizes": [
+    "Free design"
+  ],
+  "hides": [
+    "How it follows from data, since it doesn't"
+  ],
+  "misuse": [
+    "Drawing something that looks like a diagram of data",
+    "Choosing it where a known form would be understood faster"
+  ],
+  "related": [
+    "composition/editorial/composition.explanatory-figure",
+    "composition/collection/composition.card-collection",
+    "composition/media/composition.figure-card"
+  ],
+  "caption": "{title}: {message}.",
+  "example": "Title page of a report."
+}

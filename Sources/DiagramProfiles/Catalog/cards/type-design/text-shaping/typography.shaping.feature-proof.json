@@ -1,0 +1,38 @@
+{
+  "type": "type-design/text-shaping/typography.shaping.feature-proof",
+  "answers": [
+    "What does an OpenType feature change?"
+  ],
+  "notFor": [
+    {
+      "need": "Show ligatures only",
+      "instead": "type-design/text-shaping/typography.shaping.ligatures"
+    },
+    {
+      "need": "Show figures only",
+      "instead": "type-design/text-shaping/typography.shaping.numeral-styles"
+    },
+    {
+      "need": "Show axes of a variable face",
+      "instead": "type-design/font-variation/typography.variation.axis-strip"
+    }
+  ],
+  "reading": "The same text stands once without and once with the feature, whose four-letter name is given. If both are alike, the face lacks it or the text has no case for it.",
+  "emphasizes": [
+    "Effect of a feature"
+  ],
+  "hides": [
+    "Whether a program supports it"
+  ],
+  "misuse": [
+    "Using a text in which nothing can change",
+    "Switching on several features at once"
+  ],
+  "related": [
+    "type-design/text-shaping/typography.shaping.ligatures",
+    "type-design/text-shaping/typography.shaping.numeral-styles",
+    "type-design/text-shaping/typography.shaping.diacritics"
+  ],
+  "caption": "With {feature}, {face} changes {characters}.",
+  "example": "Small capitals and stylistic sets."
+}

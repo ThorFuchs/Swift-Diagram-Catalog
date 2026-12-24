@@ -1,0 +1,39 @@
+{
+  "type": "indexed-grids/scatter/ordinal-bubble-matrix",
+  "answers": [
+    "Which combinations of two characteristics weigh most?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare many cells quickly",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    },
+    {
+      "need": "Compare values exactly",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Show numeric axes",
+      "instead": "multivariate-observations/scatter/proportional-area-bubble"
+    }
+  ],
+  "reading": "Every circle stands at the crossing of a row and a column. Its area is the value. No circle means nothing there.",
+  "emphasizes": [
+    "Heavy combinations",
+    "Empty ones"
+  ],
+  "hides": [
+    "Moderate differences"
+  ],
+  "misuse": [
+    "Mapping the value to the diameter",
+    "Letting circles grow into neighbouring cells"
+  ],
+  "related": [
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "multivariate-observations/scatter/proportional-area-bubble",
+    "sample-populations/scatter/rectangular-binned-bubble"
+  ],
+  "caption": "{row} with {column} is the most common combination.",
+  "example": "Commits by weekday and hour."
+}

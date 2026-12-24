@@ -1,0 +1,34 @@
+{
+  "type": "type-design/text-shaping/typography.shaping.numeral-styles",
+  "answers": [
+    "Which figures suit tables, and which suit text?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the figures once",
+      "instead": "type-design/type-identity/typography.identity.numerals"
+    },
+    {
+      "need": "Show other features",
+      "instead": "type-design/text-shaping/typography.shaping.feature-proof"
+    }
+  ],
+  "reading": "The same numbers stand in each style. Tabular figures are all equally wide and form columns, old-style figures rise and fall like small letters.",
+  "emphasizes": [
+    "Alignment in columns",
+    "Fit in running text"
+  ],
+  "hides": [
+    "Which style a program uses by default"
+  ],
+  "misuse": [
+    "Setting columns of numbers in proportional figures",
+    "Naming styles the face doesn't have"
+  ],
+  "related": [
+    "type-design/type-identity/typography.identity.numerals",
+    "type-design/text-shaping/typography.shaping.feature-proof"
+  ],
+  "caption": "Tabular figures of {face} align {numbers}, proportional ones don't.",
+  "example": "Prices in a table and years in a sentence."
+}

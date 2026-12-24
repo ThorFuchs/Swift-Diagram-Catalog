@@ -1,0 +1,42 @@
+{
+  "type": "indexed-grids/indexed-table/typed-data-table",
+  "answers": [
+    "What exactly is the value?",
+    "Which entry is it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a pattern or trend",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Compare sizes at a glance",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show nested groups",
+      "instead": "indexed-grids/indexed-table/hierarchical-index-table"
+    }
+  ],
+  "reading": "Each row is one case, each column one property with its unit. Numbers align at the decimal point so that they can be compared.",
+  "emphasizes": [
+    "Exact values",
+    "Several units side by side"
+  ],
+  "hides": [
+    "Patterns and trends",
+    "Outliers in long tables"
+  ],
+  "misuse": [
+    "Showing more decimals than were measured",
+    "Leaving out units",
+    "Centring numbers"
+  ],
+  "related": [
+    "indexed-grids/indexed-table/hierarchical-index-table",
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "composition/record/composition.key-value-card"
+  ],
+  "caption": "{row} has the highest {column} with {value}.",
+  "example": "Technical data of five cameras."
+}

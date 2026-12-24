@@ -1,0 +1,37 @@
+{
+  "type": "multivariate-observations/scatter/image-scatter",
+  "answers": [
+    "Where does each well-known case lie?",
+    "Which are neighbours?"
+  ],
+  "notFor": [
+    {
+      "need": "Show many or unknown cases",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Name the cases in words",
+      "instead": "multivariate-observations/scatter/text-scatter"
+    }
+  ],
+  "reading": "The centre of each picture is the position of the case. The size of the picture means nothing.",
+  "emphasizes": [
+    "Who is where"
+  ],
+  "hides": [
+    "Exact positions",
+    "Cases behind other pictures"
+  ],
+  "misuse": [
+    "Using pictures of different size",
+    "Shifting pictures without a line to the true position",
+    "Describing nothing for people who can't see the pictures"
+  ],
+  "related": [
+    "multivariate-observations/scatter/text-scatter",
+    "multivariate-observations/scatter/xy-scatter",
+    "sample-populations/density/image-beeswarm"
+  ],
+  "caption": "{case} combines high {x} with low {y}.",
+  "example": "Football clubs, shown by their crest, by goals scored and conceded."
+}

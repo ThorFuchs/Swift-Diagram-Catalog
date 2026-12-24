@@ -1,0 +1,37 @@
+{
+  "type": "role-structured/cynefin/cynefin-context-framework",
+  "answers": [
+    "What kind of situation is this?",
+    "Which way of acting suits it?"
+  ],
+  "notFor": [
+    {
+      "need": "Rate things by two measures",
+      "instead": "multivariate-observations/scatter/quadrant-reference-scatter"
+    },
+    {
+      "need": "Show steps of a decision",
+      "instead": "graphs/workflow/control-flow"
+    }
+  ],
+  "reading": "Each domain is a kind of situation: clear, complicated, complex, chaotic, and confusion in the middle. The fields are not a scale, and no position within one is better.",
+  "emphasizes": [
+    "That situations need different ways of acting"
+  ],
+  "hides": [
+    "Degrees and measurements",
+    "Who made the assignment, and why"
+  ],
+  "misuse": [
+    "Reading it as a matrix with two axes",
+    "Assigning everything to the domain whose method one already likes",
+    "Leaving out which version of the terms is used"
+  ],
+  "related": [
+    "multivariate-observations/scatter/quadrant-reference-scatter",
+    "role-structured/wardley/wardley-map",
+    "graphs/workflow/control-flow"
+  ],
+  "caption": "{situation} is {domain}: {way of acting}.",
+  "example": "Tasks of a hospital sorted by kind of situation."
+}

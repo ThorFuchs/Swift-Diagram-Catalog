@@ -1,0 +1,41 @@
+{
+  "type": "geography/map/geographic-route-line",
+  "answers": [
+    "Which way does the route take, in which order?"
+  ],
+  "notFor": [
+    {
+      "need": "Show values along the way",
+      "instead": "geography/geo-vector/geographic-valued-route"
+    },
+    {
+      "need": "Show a line network",
+      "instead": "graphs/schematic-route/positioned-routes"
+    },
+    {
+      "need": "Show times",
+      "instead": "indexed-series/timeline/route-time-diagram"
+    }
+  ],
+  "reading": "The line joins the given points in order. Between them it takes the shortest way over the globe, which looks curved on many maps.",
+  "emphasizes": [
+    "Course",
+    "Order of the stops"
+  ],
+  "hides": [
+    "Time and speed",
+    "The real way between the points"
+  ],
+  "misuse": [
+    "Letting it pass for a road or flight track",
+    "Leaving out the direction"
+  ],
+  "related": [
+    "geography/geo-vector/geographic-valued-route",
+    "graphs/schematic-route/positioned-routes",
+    "geography/map/geographic-point-map",
+    "fields/planar-path/planar-route-paths"
+  ],
+  "caption": "The route leads from {place} by way of {place} to {place}.",
+  "example": "Magellan's voyage around the world."
+}

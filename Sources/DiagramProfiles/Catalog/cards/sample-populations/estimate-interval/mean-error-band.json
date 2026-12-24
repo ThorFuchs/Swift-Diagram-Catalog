@@ -1,0 +1,41 @@
+{
+  "type": "sample-populations/estimate-interval/mean-error-band",
+  "answers": [
+    "How does the average develop, and how sure is it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the range of single values",
+      "instead": "indexed-series/difference/line-with-band"
+    },
+    {
+      "need": "Show a forecast",
+      "instead": "indexed-series/difference/forecast-interval-bands"
+    },
+    {
+      "need": "Compare a few categories",
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
+    }
+  ],
+  "reading": "The line is the estimated mean, the band its uncertainty. The band narrows with more cases. Single values can lie far outside.",
+  "emphasizes": [
+    "The course of the mean",
+    "Where data is thin"
+  ],
+  "hides": [
+    "The spread of single values",
+    "The number of cases"
+  ],
+  "misuse": [
+    "Not saying what the band means",
+    "Reading the band as the range of the data"
+  ],
+  "related": [
+    "indexed-series/difference/line-with-band",
+    "indexed-series/difference/forecast-interval-bands",
+    "indexed-series/line/numeric-line",
+    "keyed-measures/dot/point-interval-estimate"
+  ],
+  "caption": "Average {measure} rises to {value} by {period}; the uncertainty is greatest at {period}.",
+  "example": "Average reaction time by age, with a 95 percent band."
+}

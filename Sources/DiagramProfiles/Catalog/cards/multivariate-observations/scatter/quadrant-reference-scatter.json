@@ -1,0 +1,37 @@
+{
+  "type": "multivariate-observations/scatter/quadrant-reference-scatter",
+  "answers": [
+    "Which of four types does each case belong to?",
+    "Which cases are good in both respects?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the relation without limits",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Place things without measuring them",
+      "instead": "role-structured/cynefin/cynefin-context-framework"
+    }
+  ],
+  "reading": "Two lines split the plane into four fields. The caption says what they stand for, such as the average of each measure.",
+  "emphasizes": [
+    "The four fields",
+    "Cases near a corner"
+  ],
+  "hides": [
+    "How close to a line a case lies, once only its field is named"
+  ],
+  "misuse": [
+    "Placing the lines where the wanted case looks good",
+    "Naming fields so that the judgement is already made",
+    "Placing cases by feel and drawing axes with numbers"
+  ],
+  "related": [
+    "multivariate-observations/scatter/xy-scatter",
+    "multivariate-observations/scatter/bounded-observation-zones",
+    "multivariate-observations/scatter/grouped-scatter"
+  ],
+  "caption": "{case} is above {reference} in both {x} and {y}.",
+  "example": "Products by market share and growth."
+}

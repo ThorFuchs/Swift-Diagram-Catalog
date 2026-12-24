@@ -1,0 +1,43 @@
+{
+  "type": "indexed-series/financial/ohlc-candlestick",
+  "answers": [
+    "Where did each trading period open, close and move?",
+    "Were there more gains or losses?"
+  ],
+  "notFor": [
+    {
+      "need": "Show closing prices only",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show the spread of values",
+      "instead": "sample-populations/box/prepared-boxplot"
+    },
+    {
+      "need": "Show price moves without time",
+      "instead": "indexed-series/financial/renko-price-chart"
+    }
+  ],
+  "reading": "The body reaches from the opening to the closing price, its colour says up or down. The thin line reaches to the highest and lowest price.",
+  "emphasizes": [
+    "Direction and range of each period",
+    "Unrest"
+  ],
+  "hides": [
+    "The order of events within a period",
+    "Traded volume"
+  ],
+  "misuse": [
+    "Leaving out which colour means up",
+    "Confusing it with a box plot",
+    "Reading a forecast into shapes"
+  ],
+  "related": [
+    "indexed-series/financial/renko-price-chart",
+    "indexed-series/difference/interval-range-series",
+    "indexed-series/line/numeric-line",
+    "sample-populations/box/prepared-boxplot"
+  ],
+  "caption": "In {period} the price closes at {value}, after ranging from {lower} to {upper}.",
+  "example": "A share price over sixty trading days."
+}

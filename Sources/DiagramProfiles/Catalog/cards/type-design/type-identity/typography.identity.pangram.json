@@ -1,0 +1,36 @@
+{
+  "type": "type-design/type-identity/typography.identity.pangram",
+  "answers": [
+    "How does the face look in a sentence that has every letter?"
+  ],
+  "notFor": [
+    {
+      "need": "Judge single letters",
+      "instead": "type-design/type-identity/typography.identity.alphabet"
+    },
+    {
+      "need": "Compare sizes",
+      "instead": "type-design/type-comparison/typography.comparison.waterfall"
+    }
+  ],
+  "reading": "One sentence holds every letter at least once. It shows words, but not a natural frequency of letters.",
+  "emphasizes": [
+    "Character in words",
+    "All letters in little space"
+  ],
+  "hides": [
+    "Effect in long text",
+    "Accents of other languages"
+  ],
+  "misuse": [
+    "Judging readability by one line",
+    "Using a sentence that lacks a letter"
+  ],
+  "related": [
+    "type-design/type-identity/typography.identity.alphabet",
+    "type-design/type-comparison/typography.comparison.waterfall",
+    "type-design/type-identity/typography.identity.font-card"
+  ],
+  "caption": "{face} in a sentence with all {number} letters.",
+  "example": "\"The quick brown fox jumps over the lazy dog\"."
+}

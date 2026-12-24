@@ -1,0 +1,42 @@
+{
+  "type": "indexed-grids/raster-grid/continuous-grid-heatmap",
+  "answers": [
+    "Where on the grid is the value high or low?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare named categories",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    },
+    {
+      "need": "Show a smooth surface",
+      "instead": "fields/field-raster/sampled-field-raster"
+    },
+    {
+      "need": "Show lines of equal value",
+      "instead": "fields/contour/sampled-contours"
+    }
+  ],
+  "reading": "Both axes are number lines, and every cell covers a stated range on each. Its colour is the value for that range.",
+  "emphasizes": [
+    "Regions of high and low values",
+    "Edges"
+  ],
+  "hides": [
+    "Exact values",
+    "Variation within a cell"
+  ],
+  "misuse": [
+    "Using a rainbow scale, which shows edges that aren't there",
+    "Leaving out the scale",
+    "Filling cells without data"
+  ],
+  "related": [
+    "fields/field-raster/sampled-field-raster",
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "fields/contour/sampled-contours",
+    "sample-populations/hexbin/hexbin-count"
+  ],
+  "caption": "{measure} is highest where {x} is around {value} and {y} around {value}.",
+  "example": "Yield of a reaction by temperature and pressure."
+}

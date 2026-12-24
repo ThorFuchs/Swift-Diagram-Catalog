@@ -1,0 +1,39 @@
+{
+  "type": "type-design/type-identity/typography.identity.font-card",
+  "answers": [
+    "Which face is it, and what is its character?"
+  ],
+  "notFor": [
+    {
+      "need": "Show all letters",
+      "instead": "type-design/type-identity/typography.identity.alphabet"
+    },
+    {
+      "need": "Compare faces",
+      "instead": "type-design/type-comparison/typography.comparison.family-grid"
+    },
+    {
+      "need": "Show the measures",
+      "instead": "type-design/glyph-geometry/typography.geometry.glyph-anatomy"
+    }
+  ],
+  "reading": "Large letters show the character, the lines beside them name, maker and key facts.",
+  "emphasizes": [
+    "Name and first impression"
+  ],
+  "hides": [
+    "Suitability for long texts",
+    "Coverage of languages"
+  ],
+  "misuse": [
+    "Showing only the prettiest letters",
+    "Leaving out the licence"
+  ],
+  "related": [
+    "type-design/type-identity/typography.identity.alphabet",
+    "type-design/type-identity/typography.identity.pangram",
+    "composition/record/composition.fact-sheet"
+  ],
+  "caption": "{face}, a {class} by {designer}, {year}.",
+  "example": "Overview card for Futura."
+}

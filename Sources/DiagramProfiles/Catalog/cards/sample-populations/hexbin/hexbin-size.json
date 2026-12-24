@@ -1,0 +1,36 @@
+{
+  "type": "sample-populations/hexbin/hexbin-size",
+  "answers": [
+    "Where are the points dense?",
+    "How does one more measure vary with it?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare densities finely",
+      "instead": "sample-populations/hexbin/hexbin-count"
+    },
+    {
+      "need": "Show single cases",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    }
+  ],
+  "reading": "Each symbol sits in the middle of its hexagon, and its area is the number of points there. Colour stays free for a second measure.",
+  "emphasizes": [
+    "Dense places"
+  ],
+  "hides": [
+    "Moderate differences, since areas are hard to compare",
+    "Single points"
+  ],
+  "misuse": [
+    "Mapping the count to the diameter",
+    "Letting symbols grow into the next hexagon"
+  ],
+  "related": [
+    "sample-populations/hexbin/hexbin-count",
+    "sample-populations/scatter/rectangular-binned-bubble",
+    "geography/geo-density/geographic-hexbin"
+  ],
+  "caption": "{cases} pile up at {x} and {y}.",
+  "example": "Shots in a basketball season, by place on the court."
+}

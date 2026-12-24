@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/signal-ridge/ordered-signal-ridgeline",
+  "answers": [
+    "How do repeated signals resemble each other?",
+    "Does a peak shift from one to the next?"
+  ],
+  "notFor": [
+    {
+      "need": "Show distributions",
+      "instead": "sample-populations/density/ridgeline-density"
+    },
+    {
+      "need": "Read values",
+      "instead": "indexed-series/line/faceted-series"
+    },
+    {
+      "need": "Show dozens of series in little space",
+      "instead": "indexed-series/horizon/folded-horizon-series"
+    }
+  ],
+  "reading": "Every line is one recording, shifted upwards by a fixed distance. Height above its own base is the signal.",
+  "emphasizes": [
+    "Recurring peaks",
+    "Gradual shifts"
+  ],
+  "hides": [
+    "Parts hidden behind the line in front",
+    "Exact values"
+  ],
+  "misuse": [
+    "Letting it pass for densities",
+    "Scaling every line by itself without saying so"
+  ],
+  "related": [
+    "sample-populations/density/ridgeline-density",
+    "indexed-series/horizon/folded-horizon-series",
+    "indexed-series/line/faceted-series"
+  ],
+  "caption": "The peak near {position} recurs in all {number} recordings.",
+  "example": "Eighty pulses of a pulsar."
+}

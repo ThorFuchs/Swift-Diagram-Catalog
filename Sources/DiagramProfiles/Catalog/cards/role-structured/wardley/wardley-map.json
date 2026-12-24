@@ -1,0 +1,42 @@
+{
+  "type": "role-structured/wardley/wardley-map",
+  "answers": [
+    "What does a user need depend on?",
+    "Which parts are new, and which are a commodity?"
+  ],
+  "notFor": [
+    {
+      "need": "Show technical connections",
+      "instead": "graphs/component-diagram/typed-component-network"
+    },
+    {
+      "need": "Show measured pairs",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Show steps",
+      "instead": "graphs/workflow/process-chain"
+    }
+  ],
+  "reading": "The user's need is at the top, and what it depends on lies below. The farther right, the more mature and interchangeable a part is.",
+  "emphasizes": [
+    "Dependencies",
+    "What could be bought instead of built"
+  ],
+  "hides": [
+    "Measured positions, since places are judged",
+    "Costs"
+  ],
+  "misuse": [
+    "Reading positions as data",
+    "Using it without a user at the top",
+    "Placing everything one builds oneself on the left"
+  ],
+  "related": [
+    "graphs/component-diagram/typed-component-network",
+    "role-structured/cynefin/cynefin-context-framework",
+    "multivariate-observations/scatter/quadrant-reference-scatter"
+  ],
+  "caption": "{component} is still built in-house though it has become a {stage}.",
+  "example": "What an online tea shop depends on."
+}

@@ -1,0 +1,40 @@
+{
+  "type": "civil-temporal-structure/calendar-schedule/calendar.week-timetable",
+  "answers": [
+    "What takes place on which weekday at what time?"
+  ],
+  "notFor": [
+    {
+      "need": "Show dates that don't repeat",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.multi-day-agenda"
+    },
+    {
+      "need": "Show values per hour",
+      "instead": "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix"
+    },
+    {
+      "need": "Show content without times",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.week-grid"
+    }
+  ],
+  "reading": "Columns are weekdays, time runs downwards. A block lasts from its upper to its lower edge. The caption says whether it is one week or every week.",
+  "emphasizes": [
+    "Fixed times",
+    "Free periods"
+  ],
+  "hides": [
+    "Exceptions in single weeks"
+  ],
+  "misuse": [
+    "Not saying whether the plan applies every week",
+    "Showing holidays like normal days"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-schedule/calendar.multi-day-agenda",
+    "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix",
+    "civil-temporal-structure/calendar-period-grid/calendar.week-grid",
+    "civil-temporal-structure/calendar-schedule/calendar.day-agenda"
+  ],
+  "caption": "{subject} takes place on {weekday} and {weekday}.",
+  "example": "Timetable of a school class."
+}

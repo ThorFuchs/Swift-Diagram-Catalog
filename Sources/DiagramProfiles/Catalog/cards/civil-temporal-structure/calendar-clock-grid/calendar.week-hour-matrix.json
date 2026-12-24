@@ -1,0 +1,39 @@
+{
+  "type": "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix",
+  "answers": [
+    "At which hours of which weekdays does it happen?"
+  ],
+  "notFor": [
+    {
+      "need": "Show appointments with a duration",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.week-timetable"
+    },
+    {
+      "need": "Show other units of time",
+      "instead": "indexed-grids/heatmap-records/temporal-heatmap"
+    },
+    {
+      "need": "Show one day",
+      "instead": "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid"
+    }
+  ],
+  "reading": "Columns are weekdays, rows are hours by the clock. Colour or a sign gives the value of that hour. Empty is no entry.",
+  "emphasizes": [
+    "Weekly rhythm"
+  ],
+  "hides": [
+    "Exact times",
+    "Differences between weeks"
+  ],
+  "misuse": [
+    "Drawing overlapping appointments in it",
+    "Leaving out the time zone"
+  ],
+  "related": [
+    "indexed-grids/heatmap-records/temporal-heatmap",
+    "civil-temporal-structure/calendar-schedule/calendar.week-timetable",
+    "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid"
+  ],
+  "caption": "{measure} is highest on {weekday} at {hour}.",
+  "example": "Opening hours of a library."
+}

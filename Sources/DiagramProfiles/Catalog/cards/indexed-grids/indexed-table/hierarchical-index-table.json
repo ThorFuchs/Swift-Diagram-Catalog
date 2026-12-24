@@ -1,0 +1,40 @@
+{
+  "type": "indexed-grids/indexed-table/hierarchical-index-table",
+  "answers": [
+    "What is the exact value for each combination of groups and subgroups?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a flat list",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Show a pattern",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    },
+    {
+      "need": "Show sizes in a hierarchy",
+      "instead": "trees/hierarchy-layout/prepared-treemap"
+    }
+  ],
+  "reading": "Headings are nested: a group spans its subgroups. A cell belongs to all headings above it and beside it.",
+  "emphasizes": [
+    "Exact values",
+    "Groups and subtotals"
+  ],
+  "hides": [
+    "Patterns",
+    "Differences between distant cells"
+  ],
+  "misuse": [
+    "Mixing subtotals with single values without a mark",
+    "Nesting so deeply that headings take more room than numbers"
+  ],
+  "related": [
+    "indexed-grids/indexed-table/typed-data-table",
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "trees/hierarchy-layout/prepared-treemap"
+  ],
+  "caption": "{group} reaches {value} in {column}, of which {value} comes from {subgroup}.",
+  "example": "Revenue by region and city, for each quarter."
+}

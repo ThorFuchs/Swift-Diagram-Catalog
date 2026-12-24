@@ -1,0 +1,38 @@
+{
+  "type": "multivariate-observations/scatter/diverging-color-scatter",
+  "answers": [
+    "Where do cases above and below a reference lie?",
+    "Is there a pattern in the departures?"
+  ],
+  "notFor": [
+    {
+      "need": "Show an amount without a reference",
+      "instead": "multivariate-observations/scatter/proportional-area-bubble"
+    },
+    {
+      "need": "Show groups",
+      "instead": "multivariate-observations/scatter/grouped-scatter"
+    }
+  ],
+  "reading": "Position gives two measures. The colour gives a third: one hue above the reference, another below, pale near it.",
+  "emphasizes": [
+    "Regions with the same sign",
+    "Strong departures"
+  ],
+  "hides": [
+    "Exact values of the third measure",
+    "Cases near the reference, which are pale"
+  ],
+  "misuse": [
+    "Placing the middle colour at a value without meaning",
+    "Using red and green alone, which many people can't tell apart"
+  ],
+  "related": [
+    "multivariate-observations/scatter/grouped-scatter",
+    "multivariate-observations/scatter/proportional-area-bubble",
+    "multivariate-observations/scatter/xy-scatter",
+    "keyed-measures/bar/diverging-bar"
+  ],
+  "caption": "{cases} above {reference} gather where {x} is high.",
+  "example": "Constituencies by income and age, coloured by the swing of the vote."
+}

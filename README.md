@@ -9,7 +9,7 @@ What every diagram type says, which data it takes, and what has to be computed f
 | Taxonomy: `model/family/profile` | 348 |
 | Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 200 |
 | Preparation: what has to be computed from raw rows | 170 |
-| Card: what the diagram says and what it is not for | 18 |
+| Card: what the diagram says and what it is not for | 348 |
 
 ## Same bars, different diagrams
 
@@ -61,7 +61,7 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 
 ### Writing a card
 
-`answers` holds questions a reader could ask. `notFor` names a need and the type that serves it better. `reading` explains the diagram to someone who has never seen it. `emphasizes` and `hides` belong together: a card without a drawback isn't finished. `misuse` lists ways to mislead with it, `caption` a sentence with the parts to fill in braces, `example` one typical use. No scores: a number for "supports comparison" can't be checked.
+`answers` holds questions a reader could ask. `notFor` names a need and the type that serves it better. `reading` explains the diagram to someone who has never seen it. `emphasizes` and `hides` belong together: a card without a drawback isn't finished. Every type has a card, and the tests fail for a new type without one. `misuse` lists ways to mislead with it, `caption` a sentence with the parts to fill in braces, `example` one typical use. No scores: a number for "supports comparison" can't be checked.
 
 ### Until the other packages have moved
 
@@ -69,7 +69,8 @@ The engine and Chart Graphics still edit their contracts themselves. `Tools/impo
 
 ## Known gaps
 
-- 330 types have no card, 148 no contract.
+- 148 types have no contract.
+- The contracts still carry the engine's `recommendWhen` and `avoidWhen`. For people who choose a diagram, the card counts.
 - The 30 contracts that exist only in Chart Graphics have no preparation and no roles.
 - Preparations were assigned by reading the contracts. Of the operations they name, Swift-Pivot has `bin`, `count`, `share`, `cumulative`, `rank`, `difference`, `date-part`, `sort`, `complete` and `group` so far. `unpivot`, `pivot`, `normalize`, `allocate`, `ratio`, `sequence`, `window` and all statistical ones are missing.
 - Most constraints are prose. The engine has executable rules for some types.

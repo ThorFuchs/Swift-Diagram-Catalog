@@ -1,0 +1,37 @@
+{
+  "type": "civil-temporal-structure/astronomical-calendar/astronomy.annual-track-matrix",
+  "answers": [
+    "Where do moon, earth's orbit and zodiac stand through the year?",
+    "How do the ways of counting the zodiac differ?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the events of one month",
+      "instead": "civil-temporal-structure/astronomical-calendar/astronomy.month-event-agenda"
+    },
+    {
+      "need": "Show ordinary dates",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year-day-matrix"
+    }
+  ],
+  "reading": "Every row is a month, each track in it one way of measuring the sky. Tracks named after zodiac signs differ because they start counting at different points.",
+  "emphasizes": [
+    "Several sky cycles side by side",
+    "Dates at which a sign changes"
+  ],
+  "hides": [
+    "Exact times",
+    "Why the tracks differ, unless explained"
+  ],
+  "misuse": [
+    "Mixing astronomical constellations with astrological signs",
+    "Leaving out the time zone and the year"
+  ],
+  "related": [
+    "civil-temporal-structure/astronomical-calendar/astronomy.month-event-agenda",
+    "civil-temporal-structure/calendar-period-grid/calendar.year-day-matrix",
+    "civil-temporal-structure/calendar-wheel/calendar.layered-year-wheel"
+  ],
+  "caption": "In {year}, the sun enters {sign} on {date} by one count and on {date} by another.",
+  "example": "The sky year 2027 with moon phases and zodiac."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "civil-temporal-structure/calendar-schedule/calendar.agenda-list",
+  "answers": [
+    "What comes next?",
+    "When does it start?"
+  ],
+  "notFor": [
+    {
+      "need": "Show overlaps and gaps",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.day-agenda"
+    },
+    {
+      "need": "Show every day of a month",
+      "instead": "civil-temporal-structure/calendar-period-strip/calendar.month-list"
+    },
+    {
+      "need": "Show long periods",
+      "instead": "indexed-series/timeline/interval-timeline"
+    }
+  ],
+  "reading": "Entries stand in order under their date. The distance between rows is not a length of time.",
+  "emphasizes": [
+    "Next entries",
+    "Details in words"
+  ],
+  "hides": [
+    "Free time",
+    "Overlaps"
+  ],
+  "misuse": [
+    "Leaving out time zones for people in several places",
+    "Shortening a list without a mark"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-schedule/calendar.day-agenda",
+    "civil-temporal-structure/calendar-period-strip/calendar.month-list",
+    "indexed-series/timeline/ordered-event-timeline"
+  ],
+  "caption": "Next is {entry} on {date} at {time}.",
+  "example": "Concerts of an orchestra in spring."
+}

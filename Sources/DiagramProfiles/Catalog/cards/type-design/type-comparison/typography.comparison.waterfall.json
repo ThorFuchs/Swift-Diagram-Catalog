@@ -1,0 +1,36 @@
+{
+  "type": "type-design/type-comparison/typography.comparison.waterfall",
+  "answers": [
+    "Down to which size is the face legible?",
+    "How does it change with size?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the sizes a design uses",
+      "instead": "type-design/type-comparison/typography.comparison.type-scale"
+    },
+    {
+      "need": "Compare faces",
+      "instead": "type-design/type-comparison/typography.comparison.family-grid"
+    }
+  ],
+  "reading": "The same line is repeated from small to large, with the size beside it.",
+  "emphasizes": [
+    "Limits of legibility",
+    "Details that appear only when large"
+  ],
+  "hides": [
+    "Legibility in long text",
+    "Behaviour on another screen or paper"
+  ],
+  "misuse": [
+    "Judging a print face on screen",
+    "Scaling a picture instead of setting the text"
+  ],
+  "related": [
+    "type-design/type-comparison/typography.comparison.type-scale",
+    "type-design/type-identity/typography.identity.pangram"
+  ],
+  "caption": "Below {size}, {detail} of {face} is lost.",
+  "example": "One sentence from 6 to 48 points."
+}

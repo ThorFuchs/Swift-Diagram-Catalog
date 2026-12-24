@@ -1,0 +1,36 @@
+{
+  "type": "sample-populations/dot/grouped-strip-with-summary",
+  "answers": [
+    "How do the single values lie around each group's average?",
+    "Is the average typical?"
+  ],
+  "notFor": [
+    {
+      "need": "Show hundreds of values per group",
+      "instead": "sample-populations/density/violin-density"
+    },
+    {
+      "need": "Compare estimates only",
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
+    }
+  ],
+  "reading": "Pale dots are single values, the strong mark is the stated summary, such as the mean. Sideways scatter has no meaning.",
+  "emphasizes": [
+    "The difference between summaries",
+    "How well a summary represents its group"
+  ],
+  "hides": [
+    "Shape, where dots overlap"
+  ],
+  "misuse": [
+    "Not saying whether the mark is a mean or a median",
+    "Hiding that a group has only a few values"
+  ],
+  "related": [
+    "sample-populations/dot/ordinal-strip-plot",
+    "sample-populations/density/raincloud-distribution",
+    "sample-populations/box/grouped-sample-boxplot"
+  ],
+  "caption": "{group} averages {value}, but its values range from {lower} to {upper}.",
+  "example": "Growth of plants under four fertilizers, with the mean."
+}

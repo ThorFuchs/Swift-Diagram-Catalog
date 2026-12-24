@@ -1,0 +1,40 @@
+{
+  "type": "keyed-measures/bar/horizontal-stacked-composition",
+  "answers": [
+    "How large is each total, and what is it made of?",
+    "Which part makes a total large?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare shares, whatever the totals",
+      "instead": "keyed-measures/bar/horizontal-stacked-proportion"
+    },
+    {
+      "need": "Compare every part across the categories",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Show changes over many periods",
+      "instead": "indexed-series/area/stacked-absolute-area"
+    }
+  ],
+  "reading": "The full length is the total. Only the part next to the axis starts at zero, so only it compares exactly between bars.",
+  "emphasizes": [
+    "Totals with long category names",
+    "The first part"
+  ],
+  "hides": [
+    "Differences in the inner parts, which float"
+  ],
+  "misuse": [
+    "Stacking averages, rates or overlapping groups",
+    "Changing the order of the parts from bar to bar"
+  ],
+  "related": [
+    "keyed-measures/bar/stacked-absolute-column",
+    "keyed-measures/bar/horizontal-stacked-proportion",
+    "keyed-measures/bar/grouped-column"
+  ],
+  "caption": "{category} has the largest total, {part} being the main reason.",
+  "example": "Budget per department, by kind of cost."
+}

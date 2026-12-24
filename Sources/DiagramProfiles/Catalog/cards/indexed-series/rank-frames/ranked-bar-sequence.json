@@ -1,0 +1,38 @@
+{
+  "type": "indexed-series/rank-frames/ranked-bar-sequence",
+  "answers": [
+    "Who leads at each point in time?",
+    "When does the order change?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the whole course at once",
+      "instead": "indexed-series/rank-change/rank-bump-series"
+    },
+    {
+      "need": "Compare exact values over time",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    }
+  ],
+  "reading": "Every frame is one point in time with the bars sorted by value. The same colour stays with the same entry, and all frames share one scale.",
+  "emphasizes": [
+    "Changes at the top",
+    "Growing distances"
+  ],
+  "hides": [
+    "What the viewer has already forgotten",
+    "Entries below the cut"
+  ],
+  "misuse": [
+    "Playing it so fast that nobody can follow",
+    "Changing the scale from frame to frame",
+    "Offering no way to stop it"
+  ],
+  "related": [
+    "indexed-series/rank-change/rank-bump-series",
+    "indexed-series/area/rank-ribbon",
+    "keyed-measures/bar/horizontal-ranked-bar"
+  ],
+  "caption": "In {period}, {entry} overtakes {entry}.",
+  "example": "The largest cities of the world from 1500 to today."
+}

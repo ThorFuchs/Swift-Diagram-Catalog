@@ -1,0 +1,40 @@
+{
+  "type": "geography/geo-tessellation/projected-voronoi-map",
+  "answers": [
+    "Which site is nearest on the map?",
+    "Where are sites far apart?"
+  ],
+  "notFor": [
+    {
+      "need": "Respect roads and travel time"
+    },
+    {
+      "need": "Show sites only",
+      "instead": "geography/map/geographic-point-map"
+    },
+    {
+      "need": "Show a plane without a map",
+      "instead": "fields/tessellation/planar-voronoi"
+    }
+  ],
+  "reading": "Every cell holds the places nearest to its site, measured on this map. Another projection can shift the borders.",
+  "emphasizes": [
+    "Areas around the sites",
+    "Poorly served areas"
+  ],
+  "hides": [
+    "Real distances over long ranges",
+    "Obstacles such as rivers"
+  ],
+  "misuse": [
+    "Calling cells official districts",
+    "Using it for the whole earth"
+  ],
+  "related": [
+    "fields/tessellation/planar-voronoi",
+    "geography/map/geographic-point-map",
+    "geography/choropleth/region-choropleth"
+  ],
+  "caption": "{site} has the largest area, around {place}.",
+  "example": "Hospitals of a state."
+}

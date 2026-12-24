@@ -1,0 +1,39 @@
+{
+  "type": "composition/text/composition.definition-card",
+  "answers": [
+    "What does the term mean?"
+  ],
+  "notFor": [
+    {
+      "need": "Show properties",
+      "instead": "composition/record/composition.key-value-card"
+    },
+    {
+      "need": "Show how terms relate",
+      "instead": "trees/mindmap/mindmap"
+    },
+    {
+      "need": "Quote someone",
+      "instead": "composition/text/composition.quotation-card"
+    }
+  ],
+  "reading": "The term is on top, its meaning beneath. The field says where this meaning applies.",
+  "emphasizes": [
+    "One meaning"
+  ],
+  "hides": [
+    "Other meanings"
+  ],
+  "misuse": [
+    "Explaining the term by itself",
+    "Using further terms that need explaining",
+    "Leaving out the field where meanings differ"
+  ],
+  "related": [
+    "composition/record/composition.key-value-card",
+    "composition/text/composition.quotation-card",
+    "composition/text/composition.callout-card"
+  ],
+  "caption": "{term}: {definition}.",
+  "example": "\"Median\" in a statistics course."
+}

@@ -1,0 +1,36 @@
+{
+  "type": "color-design/color-pair-review/color-contrast-matrix",
+  "answers": [
+    "Which text colour is legible on which background?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how colours look to colour-blind people",
+      "instead": "color-design/color-vision-preview/color-vision-preview"
+    },
+    {
+      "need": "Show which colour has which task",
+      "instead": "color-design/color-role-system/color-role-board"
+    }
+  ],
+  "reading": "Rows are text colours, columns are backgrounds, or as labelled. Every cell shows a sample and its contrast. Whether it is enough depends on the stated rule and size of text.",
+  "emphasizes": [
+    "Permitted and forbidden pairs"
+  ],
+  "hides": [
+    "Legibility of a typeface",
+    "Pairs that nobody uses"
+  ],
+  "misuse": [
+    "Rounding 4.48 up to a pass",
+    "Leaving out the rule",
+    "Signs that rely on red and green alone"
+  ],
+  "related": [
+    "color-design/color-role-system/color-role-board",
+    "color-design/color-vision-preview/color-vision-preview",
+    "color-design/color-role-system/color-theme-matrix"
+  ],
+  "caption": "{colour} on {colour} reaches {ratio} and {verdict} {rule}.",
+  "example": "Text colours of an app against its backgrounds."
+}

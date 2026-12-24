@@ -1,0 +1,42 @@
+{
+  "type": "trees/tree/radial-node-tree",
+  "answers": [
+    "How does a large tree branch out?",
+    "Which branch is widest?"
+  ],
+  "notFor": [
+    {
+      "need": "Read names and paths",
+      "instead": "trees/tree/indented-tree"
+    },
+    {
+      "need": "Show amounts",
+      "instead": "trees/hierarchy-layout/radial-hierarchy"
+    },
+    {
+      "need": "Show a small tree",
+      "instead": "trees/tree/tidy-tree"
+    }
+  ],
+  "reading": "The root is in the centre, each ring one level. A line joins parent and child.",
+  "emphasizes": [
+    "Many ends in little space",
+    "Uneven branches"
+  ],
+  "hides": [
+    "Labels that stand at an angle",
+    "Order"
+  ],
+  "misuse": [
+    "Reading the closeness of two branches as kinship",
+    "Using it for a handful of nodes"
+  ],
+  "related": [
+    "trees/tree/tidy-tree",
+    "trees/hierarchy-layout/radial-hierarchy",
+    "trees/tree/cluster-dendrogram",
+    "graphs/network/radial-network"
+  ],
+  "caption": "{branch} has more {ends} than all others together.",
+  "example": "Families and genera of flowering plants."
+}

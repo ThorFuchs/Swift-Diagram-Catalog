@@ -1,0 +1,41 @@
+{
+  "type": "sample-populations/hexbin/hexbin-count",
+  "answers": [
+    "Where are the points dense, when there are too many to see?"
+  ],
+  "notFor": [
+    {
+      "need": "Show few points",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Show the course of density smoothly",
+      "instead": "sample-populations/density/bivariate-density-contours"
+    },
+    {
+      "need": "Show a regular grid of measurements",
+      "instead": "indexed-grids/raster-grid/continuous-grid-heatmap"
+    }
+  ],
+  "reading": "The plane is tiled with hexagons. The colour says how many points fall into each. Empty hexagons are left out.",
+  "emphasizes": [
+    "Dense areas",
+    "The overall shape"
+  ],
+  "hides": [
+    "Single points",
+    "Patterns smaller than a hexagon"
+  ],
+  "misuse": [
+    "Choosing the size of the hexagons that shows the wanted pattern",
+    "Using a linear colour scale where a few cells swallow everything"
+  ],
+  "related": [
+    "sample-populations/hexbin/hexbin-size",
+    "multivariate-observations/scatter/xy-scatter",
+    "sample-populations/scatter/rectangular-binned-bubble",
+    "sample-populations/density/bivariate-density-contours"
+  ],
+  "caption": "Most {cases} lie around {x} and {y}.",
+  "example": "Price and carat of 50,000 diamonds."
+}

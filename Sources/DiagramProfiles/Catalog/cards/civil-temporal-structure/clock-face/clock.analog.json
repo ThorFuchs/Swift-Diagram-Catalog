@@ -1,0 +1,40 @@
+{
+  "type": "civil-temporal-structure/clock-face/clock.analog",
+  "answers": [
+    "What time is it, or what time is meant?"
+  ],
+  "notFor": [
+    {
+      "need": "Tell morning from evening",
+      "instead": "civil-temporal-structure/clock-face/clock.digital"
+    },
+    {
+      "need": "Show periods of a day",
+      "instead": "civil-temporal-structure/clock-cycle/clock.day-cycle"
+    },
+    {
+      "need": "Compare places",
+      "instead": "civil-temporal-structure/world-clock/clock.world"
+    }
+  ],
+  "reading": "The short hand gives the hours, the long one the minutes. Without a second hand the seconds aren't known.",
+  "emphasizes": [
+    "The time at a glance",
+    "How long until the full hour"
+  ],
+  "hides": [
+    "Morning or evening",
+    "Date and time zone"
+  ],
+  "misuse": [
+    "Moving the hour hand only from hour to hour",
+    "Showing a fixed time as if it were the current one"
+  ],
+  "related": [
+    "civil-temporal-structure/clock-face/clock.digital",
+    "civil-temporal-structure/world-clock/clock.world",
+    "civil-temporal-structure/clock-cycle/clock.day-cycle"
+  ],
+  "caption": "{event} begins at {time}.",
+  "example": "Start of lessons on a school notice."
+}

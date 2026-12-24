@@ -1,0 +1,41 @@
+{
+  "type": "geography/choropleth/bivariate-region-choropleth",
+  "answers": [
+    "Where do two measures coincide, and where do they oppose each other?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one measure",
+      "instead": "geography/choropleth/region-choropleth"
+    },
+    {
+      "need": "Show the relation itself",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Compare values exactly",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    }
+  ],
+  "reading": "The square legend has one measure on each side. Its corners are the extremes: both low, both high, or only one of them.",
+  "emphasizes": [
+    "Regions where both are high",
+    "Opposites"
+  ],
+  "hides": [
+    "Exact values",
+    "Shades in the middle"
+  ],
+  "misuse": [
+    "Using more than three classes per measure",
+    "Leaving out the square legend",
+    "Using colours that look alike to many people"
+  ],
+  "related": [
+    "geography/choropleth/region-choropleth",
+    "multivariate-observations/scatter/xy-scatter",
+    "composition/multi-figure/composition.small-multiples"
+  ],
+  "caption": "High {measure} meets high {measure} mainly in {region}.",
+  "example": "Income and air pollution by district."
+}

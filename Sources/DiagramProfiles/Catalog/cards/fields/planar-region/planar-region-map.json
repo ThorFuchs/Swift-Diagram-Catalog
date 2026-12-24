@@ -1,0 +1,41 @@
+{
+  "type": "fields/planar-region/planar-region-map",
+  "answers": [
+    "What lies where, and next to what?"
+  ],
+  "notFor": [
+    {
+      "need": "Show regions of the earth",
+      "instead": "geography/map/political-reference-map"
+    },
+    {
+      "need": "Compare amounts",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show equal cells",
+      "instead": "fields/tile-map/tile-grid-map"
+    }
+  ],
+  "reading": "Shapes and positions are true to the stated plan. Colour or label says what a region is.",
+  "emphasizes": [
+    "Position and neighbours",
+    "Relative size"
+  ],
+  "hides": [
+    "Heights and floors",
+    "Use over time"
+  ],
+  "misuse": [
+    "Leaving out scale and orientation",
+    "Colouring totals of large and small regions as if they were comparable"
+  ],
+  "related": [
+    "indexed-grids/seat-grid/seat-grid",
+    "fields/field-raster/categorical-field-raster",
+    "geography/choropleth/region-choropleth",
+    "fields/planar-path/planar-route-paths"
+  ],
+  "caption": "{region} lies between {region} and {region}.",
+  "example": "Stands in an exhibition hall."
+}

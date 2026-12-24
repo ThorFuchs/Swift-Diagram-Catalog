@@ -1,0 +1,38 @@
+{
+  "type": "composition/scalar/composition.range-card",
+  "answers": [
+    "In which range does it lie, and what is normal?"
+  ],
+  "notFor": [
+    {
+      "need": "Show progress",
+      "instead": "composition/scalar/composition.progress-card"
+    },
+    {
+      "need": "Show uncertainty for several groups",
+      "instead": "keyed-measures/dot/point-interval-estimate"
+    },
+    {
+      "need": "Show one value on a dial",
+      "instead": "keyed-measures/gauge/bounded-value-gauge"
+    }
+  ],
+  "reading": "The track is the whole scale, the highlighted part the range. A mark on it is the reference value.",
+  "emphasizes": [
+    "Width and position of the range"
+  ],
+  "hides": [
+    "How values are spread within it"
+  ],
+  "misuse": [
+    "Not saying whether the range is a normal range, a forecast or a measurement",
+    "A track whose ends aren't named"
+  ],
+  "related": [
+    "keyed-measures/gauge/bounded-value-gauge",
+    "composition/scalar/composition.progress-card",
+    "indexed-series/difference/interval-range-series"
+  ],
+  "caption": "{label} lies between {lower} and {upper}, with {reference} as reference.",
+  "example": "Normal range of a blood value, with the result marked."
+}

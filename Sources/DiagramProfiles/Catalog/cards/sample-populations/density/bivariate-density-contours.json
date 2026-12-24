@@ -1,0 +1,42 @@
+{
+  "type": "sample-populations/density/bivariate-density-contours",
+  "answers": [
+    "Where do pairs of values concentrate?",
+    "Is there one centre or several?"
+  ],
+  "notFor": [
+    {
+      "need": "Show few points",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Read counts",
+      "instead": "sample-populations/hexbin/hexbin-count"
+    },
+    {
+      "need": "Show equal values of a measured surface",
+      "instead": "fields/contour/sampled-contours"
+    }
+  ],
+  "reading": "The lines work like contour lines on a map: closer to the innermost ring, points are denser. No line is a border of the data.",
+  "emphasizes": [
+    "Centres and the direction of the cloud"
+  ],
+  "hides": [
+    "Single points and outliers",
+    "How many points there are"
+  ],
+  "misuse": [
+    "Smoothing so strongly that two centres become one",
+    "Drawing contours for thirty points",
+    "Reading the outer line as the limit of the data"
+  ],
+  "related": [
+    "sample-populations/hexbin/hexbin-count",
+    "multivariate-observations/scatter/xy-scatter",
+    "sample-populations/density/weighted-density-contours",
+    "fields/contour/sampled-contours"
+  ],
+  "caption": "{x} and {y} concentrate around {value} and {value}.",
+  "example": "Eruption length and waiting time of a geyser."
+}

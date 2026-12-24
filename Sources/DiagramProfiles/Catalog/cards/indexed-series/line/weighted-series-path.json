@@ -1,0 +1,35 @@
+{
+  "type": "indexed-series/line/weighted-series-path",
+  "answers": [
+    "How does the course run, and how strong was it along the way?"
+  ],
+  "notFor": [
+    {
+      "need": "Show two measures exactly",
+      "instead": "indexed-series/line/faceted-series"
+    },
+    {
+      "need": "Show a route on a map",
+      "instead": "geography/geo-vector/geographic-valued-route"
+    }
+  ],
+  "reading": "The position of the line is the first measure, its thickness the second. The legend shows how thick is how much.",
+  "emphasizes": [
+    "Stretches with much weight"
+  ],
+  "hides": [
+    "Exact weights",
+    "Thickness on steep stretches, which looks different"
+  ],
+  "misuse": [
+    "Leaving out a key for the thickness",
+    "Letting a thick line cover its neighbours"
+  ],
+  "related": [
+    "indexed-series/line/numeric-line",
+    "indexed-series/connected-scatter/connected-scatter",
+    "geography/geo-vector/geographic-valued-route"
+  ],
+  "caption": "{measure} runs through {place} while {weight} drops to {value}.",
+  "example": "Position and number of soldiers in Napoleon's Russian campaign."
+}

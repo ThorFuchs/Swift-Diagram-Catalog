@@ -1,0 +1,36 @@
+{
+  "type": "trees/tournament/tournament-bracket",
+  "answers": [
+    "Who meets whom next?",
+    "How did the winner get there?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a league, where all meet all",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Show ranks over time",
+      "instead": "indexed-series/rank-change/rank-bump-series"
+    }
+  ],
+  "reading": "Every pair of lines is a match. The winner moves on towards the final.",
+  "emphasizes": [
+    "Way to the final",
+    "Possible matches"
+  ],
+  "hides": [
+    "Strength of those who lost early"
+  ],
+  "misuse": [
+    "Reading everyone knocked out in one round as equally good",
+    "Leaving out byes"
+  ],
+  "related": [
+    "trees/tree/tidy-tree",
+    "indexed-series/rank-change/rank-bump-series",
+    "trees/tree/cluster-dendrogram"
+  ],
+  "caption": "{winner} beats {opponent} in the final after {number} matches.",
+  "example": "Knockout rounds of a World Cup."
+}

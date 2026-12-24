@@ -1,0 +1,38 @@
+{
+  "type": "sample-populations/dot/ordinal-strip-plot",
+  "answers": [
+    "Which values occur in each group?",
+    "Are there gaps or outliers?"
+  ],
+  "notFor": [
+    {
+      "need": "Show many values per group",
+      "instead": "sample-populations/density/beeswarm"
+    },
+    {
+      "need": "Compare summaries",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    }
+  ],
+  "reading": "Every mark is one value on the shared axis. Each row is one group.",
+  "emphasizes": [
+    "Every single value",
+    "Small groups shown honestly"
+  ],
+  "hides": [
+    "Repeated values, which coincide",
+    "Median and quartiles"
+  ],
+  "misuse": [
+    "Scattering marks along the value axis to separate them",
+    "Reading darkness as an exact count"
+  ],
+  "related": [
+    "sample-populations/density/beeswarm",
+    "sample-populations/histogram/barcode-distribution",
+    "sample-populations/dot/grouped-strip-with-summary",
+    "sample-populations/box/grouped-sample-boxplot"
+  ],
+  "caption": "{group} has the widest range, from {lower} to {upper}.",
+  "example": "Prices of flats offered, by district."
+}

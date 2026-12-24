@@ -1,0 +1,40 @@
+{
+  "type": "keyed-measures/bar/overlapping-category-bars",
+  "answers": [
+    "How does each category compare with its reference value?",
+    "Where is the gap between the two largest?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare three or more groups",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Add the two values up",
+      "instead": "keyed-measures/bar/stacked-absolute-column"
+    },
+    {
+      "need": "Compare a value with a target and ranges",
+      "instead": "keyed-measures/bullet/target-bullet"
+    }
+  ],
+  "reading": "Two bars lie on top of each other and both start at zero. The narrow one is not a part of the wide one.",
+  "emphasizes": [
+    "The gap between the two values in a category"
+  ],
+  "hides": [
+    "The value of the bar behind, where the front one covers it"
+  ],
+  "misuse": [
+    "Letting it pass for a stacked bar",
+    "Swapping front and back between categories"
+  ],
+  "related": [
+    "keyed-measures/bar/grouped-column",
+    "keyed-measures/bullet/target-bullet",
+    "keyed-measures/dot/category-range-comparison",
+    "keyed-measures/dot/category-change-arrow"
+  ],
+  "caption": "{group A} exceeds {group B} in {category} by {difference}.",
+  "example": "This year's sales in front of last year's, by product."
+}

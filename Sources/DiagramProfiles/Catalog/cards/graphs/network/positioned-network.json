@@ -1,0 +1,40 @@
+{
+  "type": "graphs/network/positioned-network",
+  "answers": [
+    "What is connected at the given places?"
+  ],
+  "notFor": [
+    {
+      "need": "Let links decide the layout",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show routes on earth",
+      "instead": "geography/map/geographic-route-line"
+    },
+    {
+      "need": "Show a line network",
+      "instead": "graphs/schematic-route/positioned-routes"
+    }
+  ],
+  "reading": "The position of every node was given and has the stated meaning. Lines show links, not the way in between.",
+  "emphasizes": [
+    "Links and position together"
+  ],
+  "hides": [
+    "Ways between the nodes",
+    "Nodes that lie on each other"
+  ],
+  "misuse": [
+    "Leaving out what the position means",
+    "Reading lines as real paths"
+  ],
+  "related": [
+    "graphs/network/force-network",
+    "fields/planar-path/planar-route-paths",
+    "graphs/schematic-route/positioned-routes",
+    "fields/tessellation/delaunay-neighborhood"
+  ],
+  "caption": "{node} is linked to {number} nodes on the other side of {place}.",
+  "example": "Sensors in a building and their radio links."
+}

@@ -1,0 +1,43 @@
+{
+  "type": "trees/tree/tidy-tree",
+  "answers": [
+    "What descends from what?",
+    "How deep and wide is the hierarchy?"
+  ],
+  "notFor": [
+    {
+      "need": "Show amounts",
+      "instead": "trees/hierarchy-layout/prepared-treemap"
+    },
+    {
+      "need": "Show nodes with several parents",
+      "instead": "graphs/network/rank-constrained-network"
+    },
+    {
+      "need": "Show hundreds of names",
+      "instead": "trees/tree/indented-tree"
+    }
+  ],
+  "reading": "The root is at one end. Each level is one step away from it, children sit next to their parent. The length of a line means nothing.",
+  "emphasizes": [
+    "Paths and levels",
+    "Balance"
+  ],
+  "hides": [
+    "Size and importance",
+    "Links across branches"
+  ],
+  "misuse": [
+    "Forcing something with several parents into a tree",
+    "Reading place on a level as rank"
+  ],
+  "related": [
+    "trees/tree/indented-tree",
+    "trees/tree/radial-node-tree",
+    "trees/tree/cluster-dendrogram",
+    "trees/work-breakdown/work-breakdown",
+    "trees/mindmap/mindmap"
+  ],
+  "caption": "{node} has {number} children, among them {child}.",
+  "example": "Organization of a company."
+}

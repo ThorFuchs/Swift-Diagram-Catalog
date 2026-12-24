@@ -1,0 +1,43 @@
+{
+  "type": "sample-populations/density/beeswarm",
+  "answers": [
+    "Where does every single value lie?",
+    "Where do the values crowd?"
+  ],
+  "notFor": [
+    {
+      "need": "Show thousands of values",
+      "instead": "sample-populations/density/violin-density"
+    },
+    {
+      "need": "Read counts per range",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Compare only the summaries",
+      "instead": "sample-populations/box/grouped-sample-boxplot"
+    }
+  ],
+  "reading": "Every dot is one case, exact along the axis. Dots move sideways only to make room, so the width shows how many are close together.",
+  "emphasizes": [
+    "Single cases",
+    "Clusters, gaps and outliers"
+  ],
+  "hides": [
+    "Exact counts",
+    "Quartiles, unless they are marked"
+  ],
+  "misuse": [
+    "Reading the sideways position as a value",
+    "Letting dots spill into the neighbouring group"
+  ],
+  "related": [
+    "sample-populations/dot/ordinal-strip-plot",
+    "sample-populations/density/violin-density",
+    "sample-populations/density/raincloud-distribution",
+    "sample-populations/unit/stacked-observation-dots",
+    "sample-populations/density/image-beeswarm"
+  ],
+  "caption": "Most {cases} lie around {value}, {case} stands apart at {value}.",
+  "example": "Salaries of 200 employees by department."
+}

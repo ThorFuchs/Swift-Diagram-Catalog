@@ -1,0 +1,40 @@
+{
+  "type": "indexed-grids/matrix-of-views/matrix-of-views",
+  "answers": [
+    "How does a small diagram change with two characteristics at once?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one value per combination",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    },
+    {
+      "need": "Vary one characteristic",
+      "instead": "composition/multi-figure/composition.small-multiples"
+    },
+    {
+      "need": "Compare pairs of measures",
+      "instead": "multivariate-observations/scatter-matrix/scatterplot-matrix"
+    }
+  ],
+  "reading": "Row and column say which part of the data a cell shows. All cells are built alike and share their scales.",
+  "emphasizes": [
+    "Interaction of two characteristics",
+    "Unusual cells"
+  ],
+  "hides": [
+    "Details",
+    "Small differences between distant cells"
+  ],
+  "misuse": [
+    "Using different scales in the cells",
+    "Filling cells that rest on almost no data"
+  ],
+  "related": [
+    "composition/multi-figure/composition.small-multiples",
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "multivariate-observations/scatter-matrix/scatterplot-matrix"
+  ],
+  "caption": "The pattern of {measure} changes with {row}, but hardly with {column}.",
+  "example": "Daily course of traffic, by season and kind of road."
+}

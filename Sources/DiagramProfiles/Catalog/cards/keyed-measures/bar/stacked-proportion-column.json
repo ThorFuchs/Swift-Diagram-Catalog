@@ -1,0 +1,43 @@
+{
+  "type": "keyed-measures/bar/stacked-proportion-column",
+  "answers": [
+    "How do the shares change from category to category?",
+    "Which part gains and which loses?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the totals",
+      "instead": "keyed-measures/bar/stacked-absolute-column"
+    },
+    {
+      "need": "Compare a middle part exactly",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Show shares over many periods",
+      "instead": "indexed-series/area/stacked-proportion-area"
+    }
+  ],
+  "reading": "Every column is 100 percent. The height of a part is its share, not its amount. The lowest and the highest part compare exactly.",
+  "emphasizes": [
+    "Shifts in make-up",
+    "The parts at the top and bottom"
+  ],
+  "hides": [
+    "The size of the totals",
+    "Changes in the middle parts, which float"
+  ],
+  "misuse": [
+    "Reading a growing share as a growing amount",
+    "Leaving out how many cases a column rests on"
+  ],
+  "related": [
+    "keyed-measures/bar/horizontal-stacked-proportion",
+    "keyed-measures/bar/stacked-absolute-column",
+    "indexed-series/area/stacked-proportion-area",
+    "keyed-measures/composition/radial-part-to-whole",
+    "keyed-measures/marimekko/marimekko"
+  ],
+  "caption": "The share of {part} rises from {share} in {category} to {share} in {category}.",
+  "example": "Electricity by source for five years."
+}

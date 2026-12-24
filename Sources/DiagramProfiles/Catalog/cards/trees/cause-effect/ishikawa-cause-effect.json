@@ -1,0 +1,42 @@
+{
+  "type": "trees/cause-effect/ishikawa-cause-effect",
+  "answers": [
+    "What could have caused the problem?",
+    "Which kinds of causes were considered?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how often each cause occurs",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show loops of cause and effect",
+      "instead": "graphs/network/prepared-directed-network"
+    },
+    {
+      "need": "Collect ideas without a problem",
+      "instead": "trees/mindmap/mindmap"
+    }
+  ],
+  "reading": "The problem is at the head. The large bones are kinds of causes, the small ones possible causes within them.",
+  "emphasizes": [
+    "Breadth of the search",
+    "Areas without ideas"
+  ],
+  "hides": [
+    "Which cause is true",
+    "Weight of the causes",
+    "Interplay between bones"
+  ],
+  "misuse": [
+    "Presenting possible causes as proven",
+    "Filling every bone for the sake of symmetry"
+  ],
+  "related": [
+    "trees/mindmap/mindmap",
+    "trees/work-breakdown/work-breakdown",
+    "trees/tree/tidy-tree"
+  ],
+  "caption": "{effect} may come from {cause} or {cause}.",
+  "example": "Why parcels arrive damaged."
+}

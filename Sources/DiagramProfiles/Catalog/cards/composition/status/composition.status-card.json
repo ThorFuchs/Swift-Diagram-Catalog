@@ -1,0 +1,41 @@
+{
+  "type": "composition/status/composition.status-card",
+  "answers": [
+    "What is the state right now?",
+    "Does someone have to act?"
+  ],
+  "notFor": [
+    {
+      "need": "Show many items by state",
+      "instead": "role-structured/kanban/kanban-workflow"
+    },
+    {
+      "need": "Show changes of state over time",
+      "instead": "indexed-series/state-timing/state-timing-traces"
+    },
+    {
+      "need": "Show parts done",
+      "instead": "composition/status/composition.checklist-card"
+    }
+  ],
+  "reading": "One word gives the state, a sign and colour support it. The time says when it applied.",
+  "emphasizes": [
+    "Present state"
+  ],
+  "hides": [
+    "Since when, unless stated",
+    "Reasons"
+  ],
+  "misuse": [
+    "Showing an old state as the current one",
+    "State by colour alone",
+    "Hiding \"unknown\" behind \"all right\""
+  ],
+  "related": [
+    "composition/status/composition.checklist-card",
+    "composition/text/composition.callout-card",
+    "indexed-series/state-timing/state-timing-traces"
+  ],
+  "caption": "{subject} is {state} as of {time}.",
+  "example": "Whether the swimming pool is open."
+}

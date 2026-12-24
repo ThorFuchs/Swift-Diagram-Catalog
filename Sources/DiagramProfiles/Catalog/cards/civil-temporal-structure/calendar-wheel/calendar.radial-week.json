@@ -1,0 +1,37 @@
+{
+  "type": "civil-temporal-structure/calendar-wheel/calendar.radial-week",
+  "answers": [
+    "How is the week divided?",
+    "What returns every week?"
+  ],
+  "notFor": [
+    {
+      "need": "Show times",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.week-timetable"
+    },
+    {
+      "need": "Show dates in a line",
+      "instead": "civil-temporal-structure/calendar-period-strip/calendar.week-strip"
+    }
+  ],
+  "reading": "Every seventh of the circle is a day. After the last comes the first again.",
+  "emphasizes": [
+    "The return of the week",
+    "Marked days"
+  ],
+  "hides": [
+    "Times of day",
+    "Longer texts"
+  ],
+  "misuse": [
+    "Using sectors of different size for days",
+    "Not marking where the week starts"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-strip/calendar.week-strip",
+    "civil-temporal-structure/calendar-wheel/calendar.radial-year",
+    "civil-temporal-structure/clock-cycle/clock.day-cycle"
+  ],
+  "caption": "{activity} returns on {weekday} and {weekday}.",
+  "example": "Training days in a week."
+}

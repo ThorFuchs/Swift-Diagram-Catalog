@@ -1,0 +1,42 @@
+{
+  "type": "role-structured/kanban/kanban-workflow",
+  "answers": [
+    "What is waiting, being worked on and done?",
+    "Where does work pile up?"
+  ],
+  "notFor": [
+    {
+      "need": "Show dates and durations",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    },
+    {
+      "need": "Show a list to tick off",
+      "instead": "composition/status/composition.checklist-card"
+    },
+    {
+      "need": "Show how states may change",
+      "instead": "graphs/state-machine/state-transition"
+    }
+  ],
+  "reading": "Every column is a state, every card a piece of work. Work moves from left to right. A full column is a bottleneck.",
+  "emphasizes": [
+    "State of each item",
+    "Jams"
+  ],
+  "hides": [
+    "Dates",
+    "Size of the work",
+    "How long a card has been there"
+  ],
+  "misuse": [
+    "Letting cards pile up under \"in progress\" without a limit",
+    "Using columns for people instead of states"
+  ],
+  "related": [
+    "indexed-series/timeline/gantt-task-schedule",
+    "composition/status/composition.checklist-card",
+    "graphs/workflow/swimlane-process"
+  ],
+  "caption": "{number} items wait in {column}, more than in any other.",
+  "example": "Work of an editorial team in one week."
+}

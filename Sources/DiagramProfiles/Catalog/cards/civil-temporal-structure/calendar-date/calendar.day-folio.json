@@ -1,0 +1,39 @@
+{
+  "type": "civil-temporal-structure/calendar-date/calendar.day-folio",
+  "answers": [
+    "Which day is it, and what is there to say about it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show only the date",
+      "instead": "civil-temporal-structure/calendar-date/calendar.day-card"
+    },
+    {
+      "need": "Show times of the day",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.day-agenda"
+    },
+    {
+      "need": "Show many days",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-folio"
+    }
+  ],
+  "reading": "The head gives the date, the space below belongs to the text of that day.",
+  "emphasizes": [
+    "One day and its content"
+  ],
+  "hides": [
+    "Times of day",
+    "Neighbouring days"
+  ],
+  "misuse": [
+    "Cutting text without a mark",
+    "Overloading the head"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-date/calendar.day-card",
+    "civil-temporal-structure/calendar-period-grid/calendar.month-folio",
+    "civil-temporal-structure/calendar-schedule/calendar.day-agenda"
+  ],
+  "caption": "{date}: {entry}.",
+  "example": "A page of a diary."
+}

@@ -1,0 +1,36 @@
+{
+  "type": "composition/text/composition.quotation-card",
+  "answers": [
+    "What exactly did someone say?"
+  ],
+  "notFor": [
+    {
+      "need": "Explain a term",
+      "instead": "composition/text/composition.definition-card"
+    },
+    {
+      "need": "Emphasize a message of your own",
+      "instead": "composition/text/composition.callout-card"
+    }
+  ],
+  "reading": "The words are those of the named person, unchanged. Three dots mark something left out, brackets something added.",
+  "emphasizes": [
+    "Exact words",
+    "Who said them"
+  ],
+  "hides": [
+    "Context"
+  ],
+  "misuse": [
+    "Shortening until the sense changes",
+    "Leaving out the source",
+    "Making up a quotation for effect"
+  ],
+  "related": [
+    "composition/text/composition.callout-card",
+    "composition/text/composition.definition-card",
+    "composition/editorial/composition.profile-sheet"
+  ],
+  "caption": "{person} on {topic}, {source}.",
+  "example": "A sentence by Marie Curie from a letter."
+}

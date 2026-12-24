@@ -1,0 +1,41 @@
+{
+  "type": "graphs/version-history/commit-history",
+  "answers": [
+    "Which state came from which?",
+    "When did branches part and merge?"
+  ],
+  "notFor": [
+    {
+      "need": "Show dates and durations",
+      "instead": "indexed-series/timeline/ordered-event-timeline"
+    },
+    {
+      "need": "Show dependencies",
+      "instead": "graphs/network/prepared-directed-network"
+    },
+    {
+      "need": "Show descent by similarity",
+      "instead": "trees/tree/cluster-dendrogram"
+    }
+  ],
+  "reading": "Every dot is a saved state, a line leads to the one before it. A dot with two lines behind it is a merge. Colours are branches.",
+  "emphasizes": [
+    "Origin of a state",
+    "Open and merged branches"
+  ],
+  "hides": [
+    "Size of a change",
+    "True distances in time"
+  ],
+  "misuse": [
+    "Reading distance as time",
+    "Hiding commits without a mark"
+  ],
+  "related": [
+    "indexed-series/timeline/rank-constrained-event-timeline",
+    "graphs/network/prepared-directed-network",
+    "indexed-series/timeline/ordered-event-timeline"
+  ],
+  "caption": "{branch} left {branch} at {commit} and was merged at {commit}.",
+  "example": "A feature branch and a hotfix."
+}

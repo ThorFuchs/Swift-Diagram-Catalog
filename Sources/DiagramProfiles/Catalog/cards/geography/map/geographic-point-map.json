@@ -1,0 +1,42 @@
+{
+  "type": "geography/map/geographic-point-map",
+  "answers": [
+    "Where are the places?",
+    "Do they gather or keep apart?"
+  ],
+  "notFor": [
+    {
+      "need": "Show amounts",
+      "instead": "geography/symbol-map/proportional-symbol-map"
+    },
+    {
+      "need": "Show thousands of points",
+      "instead": "geography/geo-density/geographic-hexbin"
+    },
+    {
+      "need": "Show the way between them",
+      "instead": "geography/map/geographic-route-line"
+    }
+  ],
+  "reading": "Every mark is one place. All marks have the same size, because no amount is shown.",
+  "emphasizes": [
+    "Position",
+    "Clusters and gaps"
+  ],
+  "hides": [
+    "Places on top of each other",
+    "Importance"
+  ],
+  "misuse": [
+    "Marking places so exactly that private homes can be found",
+    "Marking a whole region by a point in its middle without saying so"
+  ],
+  "related": [
+    "geography/symbol-map/proportional-symbol-map",
+    "geography/geo-density/geographic-hexbin",
+    "geography/map/geographic-locator-map",
+    "geography/geo-density/geographic-density-contours"
+  ],
+  "caption": "Most {places} lie along {feature}.",
+  "example": "World Heritage Sites in Italy."
+}

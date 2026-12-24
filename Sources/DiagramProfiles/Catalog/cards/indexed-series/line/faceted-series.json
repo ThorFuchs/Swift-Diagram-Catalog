@@ -1,0 +1,37 @@
+{
+  "type": "indexed-series/line/faceted-series",
+  "answers": [
+    "How does each series develop?",
+    "Do they share a pattern?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare a few series directly",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Show many series in little space",
+      "instead": "indexed-series/horizon/folded-horizon-series"
+    }
+  ],
+  "reading": "Every panel is one series with the same axes. A faint copy of the others can serve as background.",
+  "emphasizes": [
+    "Each series without tangling",
+    "Similar shapes"
+  ],
+  "hides": [
+    "Small differences between panels"
+  ],
+  "misuse": [
+    "Giving panels different scales without saying so",
+    "Arranging panels so that related ones lie far apart"
+  ],
+  "related": [
+    "indexed-series/line/numeric-multiseries-line",
+    "indexed-series/area/faceted-area-series",
+    "indexed-series/horizon/folded-horizon-series",
+    "composition/multi-figure/composition.small-multiples"
+  ],
+  "caption": "In all {groups} except {group}, {measure} falls after {period}.",
+  "example": "Infections per state, one panel each."
+}

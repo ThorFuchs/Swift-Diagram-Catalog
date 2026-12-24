@@ -1,0 +1,41 @@
+{
+  "type": "multivariate-observations/scatter/grouped-scatter",
+  "answers": [
+    "Do the groups occupy different regions?",
+    "Where do they overlap?"
+  ],
+  "notFor": [
+    {
+      "need": "Tell more than about five groups apart",
+      "instead": "multivariate-observations/scatter/faceted-scatter"
+    },
+    {
+      "need": "Show very many points",
+      "instead": "sample-populations/hexbin/grouped-hexbin-overlap"
+    },
+    {
+      "need": "Show no groups",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    }
+  ],
+  "reading": "Every point is one case, its colour and shape the group. Look for separate or mixed clouds.",
+  "emphasizes": [
+    "Separation and overlap of groups"
+  ],
+  "hides": [
+    "Groups drawn beneath others",
+    "The strength of a relation within a group"
+  ],
+  "misuse": [
+    "Distinguishing groups by colour alone",
+    "Drawing the groups one after another, so that the last covers the rest"
+  ],
+  "related": [
+    "multivariate-observations/scatter/xy-scatter",
+    "multivariate-observations/scatter/faceted-scatter",
+    "multivariate-observations/regression/stratified-regression",
+    "sample-populations/hexbin/bivariate-hexbin"
+  ],
+  "caption": "{group} separates clearly from {group} by {measure}.",
+  "example": "Petal length and width of three iris species."
+}

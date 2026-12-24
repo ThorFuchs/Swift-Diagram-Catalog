@@ -1,0 +1,42 @@
+{
+  "type": "sample-populations/estimate-interval/point-interval-estimate",
+  "answers": [
+    "What is the estimate for each group, and how uncertain is it?",
+    "Which groups clearly differ?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare effects against no effect",
+      "instead": "sample-populations/estimate-interval/forest-effect-interval"
+    },
+    {
+      "need": "Show the single values",
+      "instead": "sample-populations/dot/grouped-strip-with-summary"
+    },
+    {
+      "need": "Show a continuous course",
+      "instead": "sample-populations/estimate-interval/mean-error-band"
+    }
+  ],
+  "reading": "The mark is the value estimated from the sample, the line its interval. A longer line means less certainty, not a wider spread of cases.",
+  "emphasizes": [
+    "Uncertainty",
+    "Clear differences"
+  ],
+  "hides": [
+    "The spread of single values",
+    "Sample sizes"
+  ],
+  "misuse": [
+    "Not saying which interval is drawn",
+    "Declaring two groups equal because their lines overlap"
+  ],
+  "related": [
+    "keyed-measures/dot/point-interval-estimate",
+    "sample-populations/estimate-interval/forest-effect-interval",
+    "sample-populations/dot/grouped-strip-with-summary",
+    "sample-populations/estimate-interval/mean-error-band"
+  ],
+  "caption": "{group} is estimated at {value} ({lower} to {upper}).",
+  "example": "Average hours of sleep by age group, from a survey."
+}

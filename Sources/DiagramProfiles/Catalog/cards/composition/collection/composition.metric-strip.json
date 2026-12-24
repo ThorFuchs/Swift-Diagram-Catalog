@@ -1,0 +1,40 @@
+{
+  "type": "composition/collection/composition.metric-strip",
+  "answers": [
+    "What are the most important figures at a glance?"
+  ],
+  "notFor": [
+    {
+      "need": "Show many figures",
+      "instead": "composition/collection/composition.metric-grid"
+    },
+    {
+      "need": "Compare figures by size",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Compare with goals",
+      "instead": "composition/comparison/composition.scorecard"
+    }
+  ],
+  "reading": "Each figure stands alone with its label. The order is that of importance or is stated.",
+  "emphasizes": [
+    "Three to five key figures"
+  ],
+  "hides": [
+    "How they relate",
+    "Course over time"
+  ],
+  "misuse": [
+    "Figures from different periods side by side",
+    "Leaving out units",
+    "Choosing only the good ones"
+  ],
+  "related": [
+    "composition/collection/composition.metric-grid",
+    "composition/scalar/composition.scalar-card",
+    "composition/editorial/composition.executive-summary"
+  ],
+  "caption": "{label} {value}, {label} {value}, {label} {value}.",
+  "example": "Visitors, orders and turnover today."
+}

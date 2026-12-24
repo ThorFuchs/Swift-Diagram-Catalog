@@ -1,0 +1,42 @@
+{
+  "type": "geography/symbol-map/proportional-symbol-map",
+  "answers": [
+    "How much is where?"
+  ],
+  "notFor": [
+    {
+      "need": "Show rates",
+      "instead": "geography/choropleth/region-choropleth"
+    },
+    {
+      "need": "Compare values exactly",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show very dense places",
+      "instead": "geography/symbol-map/geographic-spike-map"
+    }
+  ],
+  "reading": "Every circle stands on its place, and its area is the amount. Four times the amount is only twice as wide.",
+  "emphasizes": [
+    "Large amounts",
+    "Where they gather"
+  ],
+  "hides": [
+    "Moderate differences",
+    "Small circles beneath large ones"
+  ],
+  "misuse": [
+    "Mapping the amount to the diameter",
+    "Leaving out a key for the sizes",
+    "Placing the circle of a region where nothing happens"
+  ],
+  "related": [
+    "geography/symbol-map/geographic-spike-map",
+    "geography/choropleth/region-choropleth",
+    "geography/map/geographic-point-map",
+    "multivariate-observations/scatter/proportional-area-bubble"
+  ],
+  "caption": "{place} has the largest {measure}, {factor} times that of {place}.",
+  "example": "Passengers at European airports."
+}

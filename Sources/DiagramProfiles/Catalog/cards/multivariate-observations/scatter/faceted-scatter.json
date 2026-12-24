@@ -1,0 +1,36 @@
+{
+  "type": "multivariate-observations/scatter/faceted-scatter",
+  "answers": [
+    "Does the relation hold in every group?",
+    "Which group behaves differently?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare positions between groups directly",
+      "instead": "multivariate-observations/scatter/grouped-scatter"
+    },
+    {
+      "need": "Compare fitted trends",
+      "instead": "multivariate-observations/regression/stratified-regression"
+    }
+  ],
+  "reading": "Every panel shows one group with the same axes. A faint copy of all cases may serve as background.",
+  "emphasizes": [
+    "The pattern within each group"
+  ],
+  "hides": [
+    "Small shifts between panels"
+  ],
+  "misuse": [
+    "Giving panels different axes without saying so",
+    "Leaving out how many cases a panel holds"
+  ],
+  "related": [
+    "multivariate-observations/scatter/grouped-scatter",
+    "multivariate-observations/scatter-matrix/scatterplot-matrix",
+    "multivariate-observations/regression/stratified-regression",
+    "composition/multi-figure/composition.small-multiples"
+  ],
+  "caption": "{y} rises with {x} in every {group} except {group}.",
+  "example": "Income and life expectancy, one panel per continent."
+}

@@ -1,0 +1,40 @@
+{
+  "type": "indexed-series/sequence-logo/frequency-sequence-logo",
+  "answers": [
+    "Which positions are the same in most sequences?",
+    "Which symbols occur at each position?"
+  ],
+  "notFor": [
+    {
+      "need": "Read exact shares",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    },
+    {
+      "need": "Show how much a position reveals"
+    },
+    {
+      "need": "Compare whole sequences",
+      "instead": "indexed-series/state-timing/state-timing-traces"
+    }
+  ],
+  "reading": "Every column is one position. The height of a letter is its share there, the most frequent on top.",
+  "emphasizes": [
+    "Fixed positions",
+    "Alternatives"
+  ],
+  "hides": [
+    "How many sequences there are",
+    "Which symbols occur together"
+  ],
+  "misuse": [
+    "Letting it pass for a logo whose height is information content",
+    "Building it from a handful of sequences",
+    "Using sequences that aren't aligned"
+  ],
+  "related": [
+    "keyed-measures/bar/stacked-proportion-column",
+    "indexed-grids/heatmap-records/categorical-heatmap"
+  ],
+  "caption": "Position {position} is almost always {symbol}.",
+  "example": "A binding site in DNA from two hundred sequences."
+}

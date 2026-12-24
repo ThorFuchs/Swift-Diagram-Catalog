@@ -1,0 +1,46 @@
+{
+  "type": "indexed-series/line/numeric-line",
+  "answers": [
+    "How does the value develop?",
+    "When does it rise, fall or turn?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare unordered categories",
+      "instead": "keyed-measures/bar/vertical-category-column"
+    },
+    {
+      "need": "Compare several series",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Show the size of single periods",
+      "instead": "indexed-series/bar/ordinal-period-column"
+    },
+    {
+      "need": "Show unordered pairs",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    }
+  ],
+  "reading": "The line joins neighbouring measurements. Steep is fast change. Between two points the course is assumed.",
+  "emphasizes": [
+    "Trend and turning points"
+  ],
+  "hides": [
+    "How often was measured",
+    "The spread behind averages"
+  ],
+  "misuse": [
+    "Cutting the axis without saying so",
+    "Joining points that have no order",
+    "Placing uneven distances in time evenly"
+  ],
+  "related": [
+    "indexed-series/line/numeric-multiseries-line",
+    "indexed-series/area/zero-baseline-area",
+    "indexed-series/line/gapped-line",
+    "indexed-series/bar/ordinal-period-column"
+  ],
+  "caption": "{measure} rises from {value} in {period} to {value} in {period}.",
+  "example": "Average temperature per year."
+}

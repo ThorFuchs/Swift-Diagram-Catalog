@@ -1,0 +1,38 @@
+{
+  "type": "civil-temporal-structure/calendar-date/calendar.day-card",
+  "answers": [
+    "Which date is it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show what happens that day",
+      "instead": "civil-temporal-structure/calendar-date/calendar.day-folio"
+    },
+    {
+      "need": "Show the date within its month",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"
+    },
+    {
+      "need": "Show a time",
+      "instead": "civil-temporal-structure/clock-face/clock.digital"
+    }
+  ],
+  "reading": "The large number is the day. Month, weekday and year stand beside it.",
+  "emphasizes": [
+    "One date"
+  ],
+  "hides": [
+    "The days around it"
+  ],
+  "misuse": [
+    "Writing a date as 03/04, which readers take differently",
+    "Leaving out the year where it matters"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-date/calendar.day-folio",
+    "civil-temporal-structure/calendar-period-strip/calendar.week-strip",
+    "civil-temporal-structure/clock-face/clock.digital"
+  ],
+  "caption": "{event} is on {weekday}, {date}.",
+  "example": "Date badge on an invitation."
+}

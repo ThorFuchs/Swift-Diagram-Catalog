@@ -1,0 +1,38 @@
+{
+  "type": "sample-populations/quantile/quantile-quantile",
+  "answers": [
+    "Do two distributions agree?",
+    "Do they part in the middle or in the tails?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the distribution itself",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Show pairs of measurements",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    }
+  ],
+  "reading": "Each point pairs the same quantile of both distributions. Points on the diagonal agree. A bend at the ends means different tails.",
+  "emphasizes": [
+    "Tails",
+    "Shift and scale, as a straight line off the diagonal"
+  ],
+  "hides": [
+    "The shape of either distribution",
+    "That neighbouring points depend on each other"
+  ],
+  "misuse": [
+    "Reading a point as one case",
+    "Leaving out the diagonal",
+    "Reading much into a wobble of a small sample"
+  ],
+  "related": [
+    "sample-populations/model-diagnostic/empirical-theoretical-density",
+    "sample-populations/histogram/empirical-cdf",
+    "multivariate-observations/scatter/xy-scatter"
+  ],
+  "caption": "Up to {value} both agree, above it {sample} has larger values.",
+  "example": "Residuals of a model against a normal distribution."
+}

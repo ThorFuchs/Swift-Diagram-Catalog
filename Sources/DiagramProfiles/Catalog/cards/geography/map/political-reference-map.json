@@ -1,0 +1,41 @@
+{
+  "type": "geography/map/political-reference-map",
+  "answers": [
+    "Which states or regions are there, and who borders on whom?"
+  ],
+  "notFor": [
+    {
+      "need": "Show values",
+      "instead": "geography/choropleth/region-choropleth"
+    },
+    {
+      "need": "Show landscape",
+      "instead": "geography/map/physical-reference-map"
+    },
+    {
+      "need": "Show one state",
+      "instead": "geography/map/geographic-locator-map"
+    }
+  ],
+  "reading": "Every colour area is one region. Neighbours have different colours, and equal colours mean nothing.",
+  "emphasizes": [
+    "Borders and names"
+  ],
+  "hides": [
+    "Population and importance",
+    "Changes of a border over time"
+  ],
+  "misuse": [
+    "Showing disputed borders as settled",
+    "Leaving out the date",
+    "Using colours that suggest alliances"
+  ],
+  "related": [
+    "geography/choropleth/region-choropleth",
+    "geography/map/layered-reference-map",
+    "geography/map/physical-reference-map",
+    "geography/map/geographic-locator-map"
+  ],
+  "caption": "{region} borders on {number} others.",
+  "example": "The states of Africa."
+}

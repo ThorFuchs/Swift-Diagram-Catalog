@@ -1,0 +1,48 @@
+{
+  "type": "multivariate-observations/scatter/xy-scatter",
+  "answers": [
+    "Do two measures hang together?",
+    "Are there clusters or outliers?"
+  ],
+  "notFor": [
+    {
+      "need": "Show very many points",
+      "instead": "sample-populations/hexbin/hexbin-count"
+    },
+    {
+      "need": "Show a course over time",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Follow one state over time",
+      "instead": "indexed-series/connected-scatter/connected-scatter"
+    },
+    {
+      "need": "Compare categories",
+      "instead": "keyed-measures/dot/category-dot"
+    }
+  ],
+  "reading": "Every point is one case, placed by its two values. A cloud that rises to the right means both grow together.",
+  "emphasizes": [
+    "Direction, strength and form of a relation",
+    "Clusters and outliers"
+  ],
+  "hides": [
+    "Points on top of each other",
+    "Other causes behind the relation"
+  ],
+  "misuse": [
+    "Reading a relation as a cause",
+    "Cutting an axis to make a cloud look steeper",
+    "Joining points that have no order"
+  ],
+  "related": [
+    "multivariate-observations/scatter/grouped-scatter",
+    "multivariate-observations/regression/regression-interval-scatter",
+    "multivariate-observations/scatter/proportional-area-bubble",
+    "sample-populations/hexbin/hexbin-count",
+    "multivariate-observations/scatter-matrix/scatterplot-matrix"
+  ],
+  "caption": "{y} tends to rise with {x}; {case} is an exception.",
+  "example": "Weight and fuel consumption of cars."
+}

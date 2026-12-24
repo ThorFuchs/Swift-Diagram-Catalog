@@ -1,0 +1,42 @@
+{
+  "type": "trees/tree/indented-tree",
+  "answers": [
+    "What lies under what?",
+    "Where do I find an entry?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the shape of a tree",
+      "instead": "trees/tree/tidy-tree"
+    },
+    {
+      "need": "Show sizes",
+      "instead": "trees/hierarchy-layout/prepared-treemap"
+    },
+    {
+      "need": "Show links across",
+      "instead": "graphs/network/force-network"
+    }
+  ],
+  "reading": "Every entry has its own row. The farther it is indented, the deeper it lies, and its parent is the next row above that is less indented.",
+  "emphasizes": [
+    "Names",
+    "Order",
+    "Deep nesting"
+  ],
+  "hides": [
+    "Overall shape",
+    "Distant parents in long lists"
+  ],
+  "misuse": [
+    "Hiding folded parts without a mark",
+    "Indenting so little that levels blur"
+  ],
+  "related": [
+    "trees/tree/tidy-tree",
+    "trees/structured-data-tree/structured-data-inspection",
+    "trees/mindmap/mindmap"
+  ],
+  "caption": "{entry} lies {number} levels deep, under {parent}.",
+  "example": "Folders and files of a project."
+}

@@ -1,0 +1,42 @@
+{
+  "type": "trees/work-breakdown/work-breakdown",
+  "answers": [
+    "What has to be delivered, and from which parts?",
+    "Is anything missing?"
+  ],
+  "notFor": [
+    {
+      "need": "Show dates",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    },
+    {
+      "need": "Show order",
+      "instead": "graphs/workflow/process-chain"
+    },
+    {
+      "need": "Show who reports to whom",
+      "instead": "trees/tree/tidy-tree"
+    }
+  ],
+  "reading": "Each level divides the one above completely. The boxes at the bottom are packages that someone can take on.",
+  "emphasizes": [
+    "Completeness",
+    "Packages of work"
+  ],
+  "hides": [
+    "Order and dependencies",
+    "Effort"
+  ],
+  "misuse": [
+    "Listing activities where results are meant",
+    "Leaving out part of the work that no box covers"
+  ],
+  "related": [
+    "indexed-series/timeline/gantt-task-schedule",
+    "trees/tree/tidy-tree",
+    "trees/mindmap/mindmap",
+    "trees/tree/indented-tree"
+  ],
+  "caption": "{deliverable} consists of {part}, {part} and {part}.",
+  "example": "Building a house, from foundation to garden."
+}

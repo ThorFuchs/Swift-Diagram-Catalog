@@ -1,0 +1,43 @@
+{
+  "type": "keyed-measures/gauge/bounded-value-gauge",
+  "answers": [
+    "Where does one value lie within its range?",
+    "Is it in the critical part?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare several values",
+      "instead": "keyed-measures/bullet/target-bullet"
+    },
+    {
+      "need": "Show a development",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show progress towards completion",
+      "instead": "composition/scalar/composition.progress-card"
+    }
+  ],
+  "reading": "The arc is the full range, from its lowest to its highest value. The needle or the filled part is the current value.",
+  "emphasizes": [
+    "One value in its range",
+    "Critical zones"
+  ],
+  "hides": [
+    "History",
+    "Exact values",
+    "Anything beyond the end of the scale"
+  ],
+  "misuse": [
+    "Choosing the ends so that the value looks good",
+    "Filling a board with gauges that nobody can compare"
+  ],
+  "related": [
+    "keyed-measures/bullet/target-bullet",
+    "composition/scalar/composition.range-card",
+    "keyed-measures/gauge/concentric-progress-rings",
+    "keyed-measures/gauge/liquid-fill-gauge"
+  ],
+  "caption": "{measure} is at {value}, within the {zone} range.",
+  "example": "Boiler pressure between 0 and 10 bar."
+}

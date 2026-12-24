@@ -1,0 +1,42 @@
+{
+  "type": "geography/map/geographic-place-outline",
+  "answers": [
+    "What shape does the place have?",
+    "Which parts belong to it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show where it lies",
+      "instead": "geography/map/geographic-locator-map"
+    },
+    {
+      "need": "Show what is in it",
+      "instead": "geography/map/layered-reference-map"
+    },
+    {
+      "need": "Compare sizes",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    }
+  ],
+  "reading": "The outline is the place without its neighbours. Separate parts, such as islands, belong to it.",
+  "emphasizes": [
+    "Shape",
+    "Detached parts"
+  ],
+  "hides": [
+    "Position",
+    "Size, if no scale is given"
+  ],
+  "misuse": [
+    "Leaving out islands or exclaves without saying so",
+    "Taking a side in a border dispute without mention",
+    "Showing two outlines at different scales as if they were comparable"
+  ],
+  "related": [
+    "geography/map/geographic-locator-map",
+    "geography/map/geographic-land-outline",
+    "geography/geo-extent/geographic-bounding-boxes"
+  ],
+  "caption": "{place} consists of {number} parts.",
+  "example": "The outline of Japan with its main islands."
+}

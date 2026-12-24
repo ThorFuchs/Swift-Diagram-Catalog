@@ -1,0 +1,40 @@
+{
+  "type": "sample-populations/distribution-association/regression-with-marginals",
+  "answers": [
+    "How are two measures related, and how is each distributed?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the relation alone",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Compare trends between groups",
+      "instead": "multivariate-observations/regression/stratified-regression"
+    },
+    {
+      "need": "Inspect more than two measures",
+      "instead": "multivariate-observations/scatter-matrix/scatterplot-matrix"
+    }
+  ],
+  "reading": "The main field shows the pairs with a fitted line. The strips along the edges show the distribution of each measure by itself.",
+  "emphasizes": [
+    "Relation and skew together",
+    "Outliers in either measure"
+  ],
+  "hides": [
+    "Overlapping points",
+    "How certain the line is"
+  ],
+  "misuse": [
+    "Extending the line beyond the data",
+    "Reading the relation as a cause"
+  ],
+  "related": [
+    "multivariate-observations/scatter/xy-scatter",
+    "multivariate-observations/regression/regression-interval-scatter",
+    "multivariate-observations/scatter-matrix/scatterplot-matrix"
+  ],
+  "caption": "{y} rises with {x}, while most {cases} have a low {x}.",
+  "example": "Income and spending of households."
+}

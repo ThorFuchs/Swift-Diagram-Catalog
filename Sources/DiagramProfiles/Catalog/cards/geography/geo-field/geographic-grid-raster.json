@@ -1,0 +1,40 @@
+{
+  "type": "geography/geo-field/geographic-grid-raster",
+  "answers": [
+    "How does a measured value vary across the earth?"
+  ],
+  "notFor": [
+    {
+      "need": "Show administrative regions",
+      "instead": "geography/choropleth/region-choropleth"
+    },
+    {
+      "need": "Show lines of equal value",
+      "instead": "geography/geo-field/geographic-grid-contours"
+    },
+    {
+      "need": "Show single stations",
+      "instead": "geography/map/geographic-point-map"
+    }
+  ],
+  "reading": "Every cell of the grid is coloured by its value. Cells without data stay empty.",
+  "emphasizes": [
+    "Broad patterns, whatever the borders"
+  ],
+  "hides": [
+    "Variation within a cell",
+    "How the values were computed"
+  ],
+  "misuse": [
+    "Using a rainbow scale",
+    "Reading cells near the poles as large areas",
+    "Showing a computed grid like measurements"
+  ],
+  "related": [
+    "geography/geo-field/geographic-grid-contours",
+    "geography/choropleth/region-choropleth",
+    "fields/field-raster/sampled-field-raster"
+  ],
+  "caption": "{measure} is highest over {area}.",
+  "example": "Surface temperature of the sea."
+}

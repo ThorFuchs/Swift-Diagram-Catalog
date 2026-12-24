@@ -1,0 +1,40 @@
+{
+  "type": "type-design/glyph-repertoire/typography.repertoire.glyph-grid",
+  "answers": [
+    "Which characters does the face have, and what do they look like?"
+  ],
+  "notFor": [
+    {
+      "need": "See what is missing",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.unicode-block"
+    },
+    {
+      "need": "Compare several faces",
+      "instead": "type-design/glyph-repertoire/typography.repertoire.coverage-matrix"
+    },
+    {
+      "need": "Show letters in order",
+      "instead": "type-design/type-identity/typography.identity.alphabet"
+    }
+  ],
+  "reading": "Every cell shows one character by itself. The number beneath is its code point.",
+  "emphasizes": [
+    "Forms side by side",
+    "Special characters"
+  ],
+  "hides": [
+    "How characters join in text",
+    "What is missing"
+  ],
+  "misuse": [
+    "Taking the shown selection as the whole repertoire",
+    "Replacing missing characters by those of another face"
+  ],
+  "related": [
+    "type-design/glyph-repertoire/typography.repertoire.unicode-block",
+    "type-design/type-identity/typography.identity.alphabet",
+    "type-design/glyph-repertoire/typography.repertoire.coverage-matrix"
+  ],
+  "caption": "{face} has its own forms for {characters}.",
+  "example": "Punctuation and currency signs of a typeface."
+}

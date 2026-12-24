@@ -1,0 +1,42 @@
+{
+  "type": "indexed-series/timeline/ordered-event-timeline",
+  "answers": [
+    "In what order did things happen?",
+    "Where do events crowd?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how long things lasted",
+      "instead": "indexed-series/timeline/interval-timeline"
+    },
+    {
+      "need": "Show amounts over time",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Place appointments in a month",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"
+    }
+  ],
+  "reading": "Events stand in the order of time. The caption says whether distances are true to time or merely even.",
+  "emphasizes": [
+    "Order",
+    "Dense and empty phases"
+  ],
+  "hides": [
+    "Causes",
+    "What was left out"
+  ],
+  "misuse": [
+    "Spacing events evenly without saying so",
+    "Suggesting that one event caused the next",
+    "Choosing only events that suit the story"
+  ],
+  "related": [
+    "indexed-series/timeline/interval-timeline",
+    "indexed-series/timeline/rank-constrained-event-timeline",
+    "civil-temporal-structure/calendar-schedule/calendar.agenda-list"
+  ],
+  "caption": "{number} of the {total} events fall between {date} and {date}.",
+  "example": "Milestones of space travel."
+}

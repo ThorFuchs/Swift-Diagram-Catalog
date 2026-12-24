@@ -1,0 +1,35 @@
+{
+  "type": "type-design/font-variation/typography.variation.named-instances",
+  "answers": [
+    "Which styles did the maker name?",
+    "Where do they lie on the axes?"
+  ],
+  "notFor": [
+    {
+      "need": "Show separate font files",
+      "instead": "type-design/type-comparison/typography.comparison.face-grid"
+    },
+    {
+      "need": "Show the steps between",
+      "instead": "type-design/font-variation/typography.variation.axis-strip"
+    }
+  ],
+  "reading": "Every row is a named style with the same text and its values on the axes. Between them, any value is possible.",
+  "emphasizes": [
+    "Intended styles"
+  ],
+  "hides": [
+    "The many values in between"
+  ],
+  "misuse": [
+    "Presenting the names as all that the face can do",
+    "Leaving out the values"
+  ],
+  "related": [
+    "type-design/type-comparison/typography.comparison.face-grid",
+    "type-design/font-variation/typography.variation.axis-strip",
+    "type-design/font-variation/typography.variation.axis-matrix"
+  ],
+  "caption": "{instance} lies at {axis} {value}.",
+  "example": "From Thin to Black in one file."
+}

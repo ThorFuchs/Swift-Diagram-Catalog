@@ -1,0 +1,34 @@
+{
+  "type": "type-design/type-comparison/typography.comparison.superfamily",
+  "answers": [
+    "What do the serif, sans and mono members have in common?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare unrelated families",
+      "instead": "type-design/type-comparison/typography.comparison.family-grid"
+    },
+    {
+      "need": "Show the cuts of one member",
+      "instead": "type-design/type-comparison/typography.comparison.face-grid"
+    }
+  ],
+  "reading": "Every row is a member of the superfamily with the same text. Look for equal height, proportions and forms.",
+  "emphasizes": [
+    "Kinship",
+    "Common heights"
+  ],
+  "hides": [
+    "Weights of the members"
+  ],
+  "misuse": [
+    "Showing members at different sizes",
+    "Presenting faces with similar names as kin"
+  ],
+  "related": [
+    "type-design/type-comparison/typography.comparison.face-grid",
+    "type-design/type-comparison/typography.comparison.family-grid"
+  ],
+  "caption": "The members of {superfamily} share {feature}.",
+  "example": "IBM Plex Sans, Serif and Mono."
+}

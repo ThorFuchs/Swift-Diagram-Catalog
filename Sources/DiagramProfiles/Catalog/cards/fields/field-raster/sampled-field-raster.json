@@ -1,0 +1,46 @@
+{
+  "type": "fields/field-raster/sampled-field-raster",
+  "answers": [
+    "How does a value vary across a surface?"
+  ],
+  "notFor": [
+    {
+      "need": "Show separate cells",
+      "instead": "indexed-grids/raster-grid/continuous-grid-heatmap"
+    },
+    {
+      "need": "Show lines of equal value",
+      "instead": "fields/contour/sampled-contours"
+    },
+    {
+      "need": "Show direction",
+      "instead": "fields/vector-field/vector-field"
+    },
+    {
+      "need": "Show places on earth",
+      "instead": "geography/geo-field/geographic-grid-raster"
+    }
+  ],
+  "reading": "Colour is the value at each place. Between the samples it is interpolated by the stated method.",
+  "emphasizes": [
+    "Broad gradients",
+    "Peaks"
+  ],
+  "hides": [
+    "Exact values",
+    "Which places were really measured"
+  ],
+  "misuse": [
+    "Using a rainbow scale",
+    "Smoothing across real edges",
+    "Leaving out the scale"
+  ],
+  "related": [
+    "fields/contour/sampled-contours",
+    "indexed-grids/raster-grid/continuous-grid-heatmap",
+    "geography/geo-field/geographic-grid-raster",
+    "fields/vector-field/vector-field"
+  ],
+  "caption": "{measure} rises from {place} towards {place}.",
+  "example": "Sound pressure in a concert hall."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "geography/symbol-map/geographic-spike-map",
+  "answers": [
+    "Where are the values large, even where places crowd?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare values",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show few, distant places",
+      "instead": "geography/symbol-map/proportional-symbol-map"
+    },
+    {
+      "need": "Show regional rates",
+      "instead": "geography/choropleth/region-choropleth"
+    }
+  ],
+  "reading": "Every spike stands on its place, and its height is the value. Width means nothing.",
+  "emphasizes": [
+    "Peaks",
+    "Crowded areas, where circles would merge"
+  ],
+  "hides": [
+    "Exact values",
+    "Low spikes behind high ones"
+  ],
+  "misuse": [
+    "Reading spikes as heights of the land",
+    "Leaving out a key",
+    "Letting spikes grow beyond the map"
+  ],
+  "related": [
+    "geography/symbol-map/proportional-symbol-map",
+    "geography/map/geographic-point-map",
+    "geography/geo-density/geographic-hexbin"
+  ],
+  "caption": "{measure} is highest in {place}, followed by {place}.",
+  "example": "Inhabitants of cities in the United States."
+}

@@ -68,6 +68,7 @@ struct CatalogueTests {
 
     @Test func cardsAreCompleteAndPointToOtherTypes() {
         let types = Set(catalogue.types)
+        #expect(types.subtracting(catalogue.cards.keys).isEmpty, "types without a card")
         for card in catalogue.cards.values {
             #expect(!card.answers.isEmpty && !card.notFor.isEmpty && !card.emphasizes.isEmpty && !card.hides.isEmpty
                 && !card.misuse.isEmpty && !card.related.isEmpty, "\(card.type)")
@@ -75,6 +76,7 @@ struct CatalogueTests {
             let others = card.related + card.notFor.compactMap(\.instead)
             #expect(others.allSatisfy { types.contains($0) && $0 != card.type }, "\(card.type)")
             #expect(Set(card.related).count == card.related.count, "\(card.type)")
+            #expect(!card.reading.isEmpty && !card.example.isEmpty && card.caption.contains("{"), "\(card.type)")
         }
     }
 

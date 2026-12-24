@@ -1,0 +1,39 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.multi-year",
+  "answers": [
+    "How does the same time of year compare between years?",
+    "On which weekdays does a date fall?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one year",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year"
+    },
+    {
+      "need": "Show values per day",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid"
+    },
+    {
+      "need": "Show appointments",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.agenda-list"
+    }
+  ],
+  "reading": "Every panel is a year, built like the others, so the same month is always in the same place.",
+  "emphasizes": [
+    "Years side by side"
+  ],
+  "hides": [
+    "Single days, which are tiny"
+  ],
+  "misuse": [
+    "Printing entries nobody can read",
+    "Mixing calendars without saying so"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-grid/calendar.year",
+    "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid",
+    "civil-temporal-structure/calendar-period-grid/calendar.period-grid"
+  ],
+  "caption": "{date} falls on a weekend in {year}, but not in {year}.",
+  "example": "Leap years and Easter from 2025 to 2030."
+}

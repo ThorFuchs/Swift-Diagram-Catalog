@@ -1,0 +1,35 @@
+{
+  "type": "sample-populations/density/weighted-density-contours",
+  "answers": [
+    "Where does an amount concentrate, not just the number of cases?"
+  ],
+  "notFor": [
+    {
+      "need": "Show where cases are frequent",
+      "instead": "sample-populations/density/bivariate-density-contours"
+    },
+    {
+      "need": "Compare single large cases",
+      "instead": "multivariate-observations/scatter/proportional-area-bubble"
+    }
+  ],
+  "reading": "Inner lines enclose places with much of the weight. One heavy case can create a centre of its own.",
+  "emphasizes": [
+    "Centres of the weighted measure"
+  ],
+  "hides": [
+    "Whether a centre rests on many cases or one",
+    "Single cases"
+  ],
+  "misuse": [
+    "Not naming the weight",
+    "Letting it pass for a density of cases"
+  ],
+  "related": [
+    "sample-populations/density/bivariate-density-contours",
+    "multivariate-observations/scatter/proportional-area-bubble",
+    "geography/geo-density/geographic-density-contours"
+  ],
+  "caption": "{weight} concentrates around {x} and {y}.",
+  "example": "Weight and price of diamonds, weighted by sales value."
+}

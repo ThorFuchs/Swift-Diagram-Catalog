@@ -1,0 +1,35 @@
+{
+  "type": "graphs/entity-relationship/entity-relationship-chen",
+  "answers": [
+    "Which entities, relationships and attributes make up the field?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a compact database plan",
+      "instead": "graphs/entity-relationship/entity-relationship"
+    },
+    {
+      "need": "Show classes with methods",
+      "instead": "graphs/uml-class/uml-class"
+    }
+  ],
+  "reading": "Rectangles are entities, diamonds relationships, ellipses attributes. An underlined attribute is a key.",
+  "emphasizes": [
+    "Relationships with attributes of their own",
+    "Concepts before tables"
+  ],
+  "hides": [
+    "Overview with many attributes",
+    "Technical details"
+  ],
+  "misuse": [
+    "Drawing every column of a database",
+    "Mixing it with crow's feet"
+  ],
+  "related": [
+    "graphs/entity-relationship/entity-relationship",
+    "graphs/uml-class/uml-class"
+  ],
+  "caption": "{entity} and {entity} are joined by {relationship}, which has {attribute}.",
+  "example": "Students, courses and grades."
+}

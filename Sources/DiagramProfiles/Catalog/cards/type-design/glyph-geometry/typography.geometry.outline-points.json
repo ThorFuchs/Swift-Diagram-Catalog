@@ -1,0 +1,35 @@
+{
+  "type": "type-design/glyph-geometry/typography.geometry.outline-points",
+  "answers": [
+    "From which points and curves is the outline made?"
+  ],
+  "notFor": [
+    {
+      "need": "Show heights",
+      "instead": "type-design/glyph-geometry/typography.geometry.glyph-anatomy"
+    },
+    {
+      "need": "Show the letter in use",
+      "instead": "type-design/type-identity/typography.identity.alphabet"
+    }
+  ],
+  "reading": "Points on the outline fix it, points beside it pull the curve like handles. A thin line joins a handle to its point.",
+  "emphasizes": [
+    "Quality of the drawing",
+    "Needless points"
+  ],
+  "hides": [
+    "How the letter looks when filled",
+    "How it looks in small sizes"
+  ],
+  "misuse": [
+    "Calling few points good in itself",
+    "Not saying whether curves are cubic or quadratic"
+  ],
+  "related": [
+    "type-design/glyph-geometry/typography.geometry.glyph-anatomy",
+    "type-design/glyph-repertoire/typography.repertoire.glyph-grid"
+  ],
+  "caption": "The outline of {glyph} has {number} points, {number} of them handles.",
+  "example": "The \"S\" of a new typeface."
+}

@@ -1,0 +1,37 @@
+{
+  "type": "multivariate-observations/scatter/bounded-observation-zones",
+  "answers": [
+    "Which cases lie within the permitted range?",
+    "How far out are the others?"
+  ],
+  "notFor": [
+    {
+      "need": "Split at two limits",
+      "instead": "multivariate-observations/scatter/quadrant-reference-scatter"
+    },
+    {
+      "need": "Show the relation alone",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    }
+  ],
+  "reading": "Shaded areas are the stated zones. A point inside meets both conditions of its zone.",
+  "emphasizes": [
+    "Inside or outside",
+    "Cases near a limit"
+  ],
+  "hides": [
+    "Where the limits come from",
+    "Overlapping points"
+  ],
+  "misuse": [
+    "Drawing zones after seeing the points",
+    "Treating a case just outside as very different from one just inside"
+  ],
+  "related": [
+    "multivariate-observations/scatter/quadrant-reference-scatter",
+    "multivariate-observations/scatter/xy-scatter",
+    "multivariate-observations/scatter/grouped-scatter"
+  ],
+  "caption": "{number} of {total} {cases} lie outside the {zone} zone.",
+  "example": "Temperature and humidity of storerooms, with the zone that suits paper."
+}

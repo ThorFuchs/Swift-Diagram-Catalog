@@ -1,0 +1,40 @@
+{
+  "type": "graphs/schematic-route/weighted-schematic-routes",
+  "answers": [
+    "Which stretches carry most?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the network without amounts",
+      "instead": "graphs/schematic-route/positioned-routes"
+    },
+    {
+      "need": "Show amounts on a real map",
+      "instead": "geography/geo-vector/geographic-valued-route"
+    },
+    {
+      "need": "Show flows without a network",
+      "instead": "graphs/flow-network/prepared-sankey"
+    }
+  ],
+  "reading": "The thickness of a line is the amount on that stretch. The course is simplified, as on an underground map.",
+  "emphasizes": [
+    "Busy stretches",
+    "Drops behind junctions"
+  ],
+  "hides": [
+    "Real distance",
+    "Times of day"
+  ],
+  "misuse": [
+    "Leaving out a key for the thickness",
+    "Mixing directions without saying so"
+  ],
+  "related": [
+    "graphs/schematic-route/positioned-routes",
+    "geography/geo-vector/geographic-valued-route",
+    "graphs/flow-network/prepared-sankey"
+  ],
+  "caption": "Most {units} travel between {stop} and {stop}.",
+  "example": "Passengers per section of an underground line."
+}

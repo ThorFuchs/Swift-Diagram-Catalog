@@ -1,0 +1,43 @@
+{
+  "type": "civil-temporal-structure/calendar-schedule/calendar.day-agenda",
+  "answers": [
+    "What is when, and for how long?",
+    "Where are gaps or overlaps?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a list",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.agenda-list"
+    },
+    {
+      "need": "Show several days",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.multi-day-agenda"
+    },
+    {
+      "need": "Show the day as a circle",
+      "instead": "civil-temporal-structure/clock-cycle/clock.day-cycle"
+    }
+  ],
+  "reading": "Time runs downwards to scale. The height of a block is its duration. Blocks side by side overlap in time.",
+  "emphasizes": [
+    "Duration",
+    "Gaps",
+    "Overlaps"
+  ],
+  "hides": [
+    "Importance",
+    "Entries that last all day, unless shown apart"
+  ],
+  "misuse": [
+    "Drawing short entries so tall that they seem longer",
+    "Reading blocks side by side as belonging to different people"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-schedule/calendar.multi-day-agenda",
+    "civil-temporal-structure/calendar-schedule/calendar.week-timetable",
+    "civil-temporal-structure/calendar-schedule/calendar.agenda-list",
+    "civil-temporal-structure/calendar-clock-grid/calendar.day-hour-grid"
+  ],
+  "caption": "Between {time} and {time} there is a gap of {duration}.",
+  "example": "A day with four meetings."
+}

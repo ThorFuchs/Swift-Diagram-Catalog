@@ -1,0 +1,37 @@
+{
+  "type": "graphs/architecture/c4-deployment",
+  "answers": [
+    "On what does each container run?",
+    "How many copies are there in this environment?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the containers themselves",
+      "instead": "graphs/architecture/c4-container"
+    },
+    {
+      "need": "Show wiring of a network",
+      "instead": "graphs/network/network-topology"
+    }
+  ],
+  "reading": "Nested boxes are the environment, such as cloud, server, runtime. Inside are the containers from the container diagram.",
+  "emphasizes": [
+    "Environment",
+    "Copies and fail-over"
+  ],
+  "hides": [
+    "Purpose of the containers",
+    "Other environments"
+  ],
+  "misuse": [
+    "Showing test and production in one diagram",
+    "Leaving out which environment it is"
+  ],
+  "related": [
+    "graphs/architecture/c4-container",
+    "graphs/architecture/deployment-topology",
+    "graphs/architecture/architecture-topology"
+  ],
+  "caption": "In {environment}, {container} runs {number} times on {node}.",
+  "example": "A booking system in production."
+}

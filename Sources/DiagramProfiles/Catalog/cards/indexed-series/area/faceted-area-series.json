@@ -1,0 +1,36 @@
+{
+  "type": "indexed-series/area/faceted-area-series",
+  "answers": [
+    "How does each group develop?",
+    "Do the groups share a pattern?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare groups exactly at one time",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Show the total",
+      "instead": "indexed-series/area/stacked-absolute-area"
+    }
+  ],
+  "reading": "Every panel is one group over the same period and scale. The area starts at zero, so its height is the amount.",
+  "emphasizes": [
+    "The course and size of each group"
+  ],
+  "hides": [
+    "Exact comparison between distant panels"
+  ],
+  "misuse": [
+    "Giving panels their own scale without saying so",
+    "Filling an area that doesn't start at zero"
+  ],
+  "related": [
+    "indexed-series/line/faceted-series",
+    "indexed-series/area/overlapping-area-series",
+    "indexed-series/area/stacked-absolute-area",
+    "composition/multi-figure/composition.small-multiples"
+  ],
+  "caption": "{group} peaks in {period}, earlier than the others.",
+  "example": "Unemployed people by industry, one panel each."
+}

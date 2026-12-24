@@ -1,0 +1,43 @@
+{
+  "type": "keyed-measures/bullet/target-bullet",
+  "answers": [
+    "Was the target met?",
+    "How close is each measure to its target?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare measures over time",
+      "instead": "indexed-series/line/series-with-reference"
+    },
+    {
+      "need": "Compare values without a target",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Present one number at a glance",
+      "instead": "composition/scalar/composition.progress-card"
+    }
+  ],
+  "reading": "The bar is what was reached, the cross line is the target. The shaded background marks ranges such as poor, fair and good.",
+  "emphasizes": [
+    "Hit or miss",
+    "The distance to the target"
+  ],
+  "hides": [
+    "How the value got there",
+    "Who set the ranges and why"
+  ],
+  "misuse": [
+    "Drawing several units on one axis",
+    "Choosing the ranges after the result is known",
+    "Hiding that a lower value would be better"
+  ],
+  "related": [
+    "keyed-measures/gauge/bounded-value-gauge",
+    "composition/comparison/composition.scorecard",
+    "keyed-measures/bar/overlapping-category-bars",
+    "composition/scalar/composition.progress-card"
+  ],
+  "caption": "{measure} reached {value} against a target of {target}.",
+  "example": "Quarterly revenue against plan, by region."
+}

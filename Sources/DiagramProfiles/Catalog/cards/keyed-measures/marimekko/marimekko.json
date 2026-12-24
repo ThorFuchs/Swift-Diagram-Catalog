@@ -1,0 +1,42 @@
+{
+  "type": "keyed-measures/marimekko/marimekko",
+  "answers": [
+    "How large is each category, and how is it divided?",
+    "Which single field is largest?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare one part exactly across categories",
+      "instead": "keyed-measures/bar/grouped-column"
+    },
+    {
+      "need": "Compare only shares",
+      "instead": "keyed-measures/bar/stacked-proportion-column"
+    },
+    {
+      "need": "Show a deeper hierarchy",
+      "instead": "trees/hierarchy-layout/prepared-treemap"
+    }
+  ],
+  "reading": "The width of a column is the size of the category, the height of a part its share in it. So the area of a field is its amount.",
+  "emphasizes": [
+    "Large fields",
+    "Categories that matter by size"
+  ],
+  "hides": [
+    "Small fields",
+    "Differences between fields of different shape"
+  ],
+  "misuse": [
+    "Reading heights as amounts",
+    "Using many categories, which leaves slivers",
+    "Leaving out what the width means"
+  ],
+  "related": [
+    "keyed-measures/bar/stacked-proportion-column",
+    "keyed-measures/tile-composition/proportional-tile-composition",
+    "keyed-measures/bar/stacked-absolute-column"
+  ],
+  "caption": "{part} in {category} is the largest field, with {share} of the whole.",
+  "example": "Car market: segments by size, makers by share within each."
+}

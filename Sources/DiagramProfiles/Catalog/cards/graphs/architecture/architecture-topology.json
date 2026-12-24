@@ -1,0 +1,44 @@
+{
+  "type": "graphs/architecture/architecture-topology",
+  "answers": [
+    "Which systems belong together, and how are they connected?",
+    "Where are the boundaries?"
+  ],
+  "notFor": [
+    {
+      "need": "Show users and neighbouring systems",
+      "instead": "graphs/architecture/c4-system-context"
+    },
+    {
+      "need": "Show which machine runs what",
+      "instead": "graphs/architecture/deployment-topology"
+    },
+    {
+      "need": "Show one course of messages",
+      "instead": "role-structured/sequence/sequence-interaction"
+    }
+  ],
+  "reading": "Boxes are systems, frames are boundaries such as a network or a team. Lines are connections of the kind the legend names.",
+  "emphasizes": [
+    "Overview",
+    "Crossings of a boundary"
+  ],
+  "hides": [
+    "Order in time",
+    "Load"
+  ],
+  "misuse": [
+    "Mixing teams, networks and programs in one kind of frame",
+    "Lines without a meaning",
+    "Showing the plan as if it were built"
+  ],
+  "related": [
+    "graphs/architecture/c4-system-context",
+    "graphs/architecture/c4-container",
+    "graphs/architecture/deployment-topology",
+    "graphs/component-diagram/typed-component-network",
+    "graphs/network/network-topology"
+  ],
+  "caption": "{system} reaches {system} only through {gateway}.",
+  "example": "A web shop with payment and warehouse."
+}

@@ -1,0 +1,36 @@
+{
+  "type": "graphs/network/styled-network",
+  "answers": [
+    "Which kinds of nodes and links are there?",
+    "How are the kinds spread over the network?"
+  ],
+  "notFor": [
+    {
+      "need": "Show plain links",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show parts of software",
+      "instead": "graphs/component-diagram/typed-component-network"
+    }
+  ],
+  "reading": "Colour, shape and kind of line have the meaning given in the legend. Whatever isn't in it is decoration.",
+  "emphasizes": [
+    "Kinds of nodes and links"
+  ],
+  "hides": [
+    "Kinds that look alike"
+  ],
+  "misuse": [
+    "Styles without a legend",
+    "Using colour for one property and also for emphasis",
+    "Mixing too many kinds"
+  ],
+  "related": [
+    "graphs/network/force-network",
+    "graphs/network/clustered-network",
+    "graphs/component-diagram/typed-component-network"
+  ],
+  "caption": "{kind} nodes are linked almost only to {kind} nodes.",
+  "example": "People, companies and foundations and their links."
+}

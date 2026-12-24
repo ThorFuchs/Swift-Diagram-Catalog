@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/circular-network",
+  "answers": [
+    "Who is connected to whom?",
+    "Who has especially many links?"
+  ],
+  "notFor": [
+    {
+      "need": "Show groups",
+      "instead": "graphs/network/clustered-network"
+    },
+    {
+      "need": "Show amounts",
+      "instead": "graphs/flow-network/chord-flow"
+    },
+    {
+      "need": "Show how things follow each other",
+      "instead": "graphs/network/prepared-directed-network"
+    }
+  ],
+  "reading": "All nodes are equal and stand on a circle. Only the lines matter. The order around the circle is chosen by the author.",
+  "emphasizes": [
+    "Dense and sparse connections",
+    "Nodes without links"
+  ],
+  "hides": [
+    "Distance and importance",
+    "Paths over several nodes"
+  ],
+  "misuse": [
+    "Reading neighbours on the circle as related",
+    "Drawing hundreds of lines through the middle"
+  ],
+  "related": [
+    "graphs/network/arc-network",
+    "graphs/flow-network/chord-flow",
+    "graphs/network/force-network"
+  ],
+  "caption": "{node} is connected to all others, {node} to none.",
+  "example": "Direct flights between ten airports."
+}

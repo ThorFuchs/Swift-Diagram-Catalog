@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/difference/line-with-band",
+  "answers": [
+    "How does the typical value develop, and how far do values spread around it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how sure an average is",
+      "instead": "sample-populations/estimate-interval/mean-error-band"
+    },
+    {
+      "need": "Show a forecast",
+      "instead": "indexed-series/difference/forecast-interval-bands"
+    },
+    {
+      "need": "Show the extremes only",
+      "instead": "indexed-series/difference/interval-range-series"
+    }
+  ],
+  "reading": "The line is the central value named in the caption. The band holds the stated part of the values, such as the middle half.",
+  "emphasizes": [
+    "Typical course",
+    "Periods of wide spread"
+  ],
+  "hides": [
+    "Single values",
+    "Values outside the band"
+  ],
+  "misuse": [
+    "Not saying what line and band stand for",
+    "Letting the band pass for a confidence interval"
+  ],
+  "related": [
+    "sample-populations/estimate-interval/mean-error-band",
+    "indexed-series/difference/interval-range-series",
+    "indexed-series/difference/forecast-interval-bands",
+    "indexed-series/difference/difference-area"
+  ],
+  "caption": "Median {measure} rises to {value}, while the spread doubles by {period}.",
+  "example": "Median rent with the range of the middle half."
+}

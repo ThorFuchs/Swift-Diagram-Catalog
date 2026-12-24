@@ -1,0 +1,39 @@
+{
+  "type": "composition/collection/composition.card-collection",
+  "answers": [
+    "Which things are there, and what is each about?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the same properties",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Show equal figures",
+      "instead": "composition/collection/composition.metric-grid"
+    },
+    {
+      "need": "Show pictures or diagrams",
+      "instead": "composition/multi-figure/composition.figure-grid"
+    }
+  ],
+  "reading": "Every card stands by itself and may be built differently. The order is the author's.",
+  "emphasizes": [
+    "Variety",
+    "Single entries"
+  ],
+  "hides": [
+    "Comparison between cards"
+  ],
+  "misuse": [
+    "Cards where a list would do",
+    "Suggesting a ranking by order without saying so"
+  ],
+  "related": [
+    "composition/collection/composition.metric-grid",
+    "composition/multi-figure/composition.dashboard-board",
+    "composition/multi-figure/composition.figure-grid"
+  ],
+  "caption": "{number} {items}, starting with {item}.",
+  "example": "Offers of an adult education centre."
+}

@@ -1,0 +1,38 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.week-grid",
+  "answers": [
+    "What is on each day of the week?"
+  ],
+  "notFor": [
+    {
+      "need": "Show times",
+      "instead": "civil-temporal-structure/calendar-schedule/calendar.week-timetable"
+    },
+    {
+      "need": "Show only the dates",
+      "instead": "civil-temporal-structure/calendar-period-strip/calendar.week-strip"
+    },
+    {
+      "need": "Show a whole month",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-folio"
+    }
+  ],
+  "reading": "Every large cell is one day. Entries stand in order, but their place in the cell is not a time.",
+  "emphasizes": [
+    "Content of each day"
+  ],
+  "hides": [
+    "Time and duration",
+    "Overlaps"
+  ],
+  "misuse": [
+    "Letting the place of an entry suggest a time"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-strip/calendar.week-strip",
+    "civil-temporal-structure/calendar-schedule/calendar.week-timetable",
+    "civil-temporal-structure/calendar-period-grid/calendar.month-folio"
+  ],
+  "caption": "{weekday} has the most entries, {weekday} none.",
+  "example": "Meal plan for a week."
+}

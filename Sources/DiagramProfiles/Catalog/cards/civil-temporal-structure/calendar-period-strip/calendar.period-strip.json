@@ -1,0 +1,39 @@
+{
+  "type": "civil-temporal-structure/calendar-period-strip/calendar.period-strip",
+  "answers": [
+    "In which order do the periods follow, and which are marked?"
+  ],
+  "notFor": [
+    {
+      "need": "Show weeks below each other",
+      "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"
+    },
+    {
+      "need": "Show true durations",
+      "instead": "indexed-series/timeline/interval-timeline"
+    },
+    {
+      "need": "Show a measured value",
+      "instead": "indexed-series/bar/ordinal-period-column"
+    }
+  ],
+  "reading": "Every field is one period, and they stand in one line. Equal width doesn't mean equal length.",
+  "emphasizes": [
+    "Order",
+    "Runs of marked periods"
+  ],
+  "hides": [
+    "Weekday patterns, unless marked"
+  ],
+  "misuse": [
+    "Mixing days and weeks in one strip",
+    "Drawing months to equal width and reading days from them"
+  ],
+  "related": [
+    "civil-temporal-structure/calendar-period-strip/calendar.week-strip",
+    "civil-temporal-structure/calendar-period-strip/calendar.month-list",
+    "civil-temporal-structure/calendar-period-grid/calendar.period-grid"
+  ],
+  "caption": "{state} lasts from {period} to {period}.",
+  "example": "The days of March in one line with days of rain."
+}

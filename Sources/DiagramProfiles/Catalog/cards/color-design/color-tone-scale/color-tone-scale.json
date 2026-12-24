@@ -1,0 +1,41 @@
+{
+  "type": "color-design/color-tone-scale/color-tone-scale",
+  "answers": [
+    "Which tones of a colour are there?",
+    "Are the steps even?"
+  ],
+  "notFor": [
+    {
+      "need": "Show different hues",
+      "instead": "color-design/palette/color-palette"
+    },
+    {
+      "need": "Show a transition",
+      "instead": "color-design/color-gradient/color-gradient-bar"
+    },
+    {
+      "need": "Check text on the tones",
+      "instead": "color-design/color-pair-review/color-contrast-matrix"
+    }
+  ],
+  "reading": "Every field is one tone with its number. The caption says whether higher numbers are darker or lighter.",
+  "emphasizes": [
+    "Lightness",
+    "Uneven steps"
+  ],
+  "hides": [
+    "Use of the tones",
+    "Contrast"
+  ],
+  "misuse": [
+    "Assuming that equal numbers of different hues are equally light",
+    "Numbers without their direction"
+  ],
+  "related": [
+    "color-design/color-gradient/color-gradient-samples",
+    "color-design/palette/color-palette",
+    "color-design/color-role-system/color-role-board"
+  ],
+  "caption": "{tone} is the first tone dark enough for {use}.",
+  "example": "A blue from 50 to 900."
+}
