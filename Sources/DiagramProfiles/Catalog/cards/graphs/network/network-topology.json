@@ -29,7 +29,8 @@
   ],
   "misuse": [
     "Mixing cables and logical connections in one kind of line",
-    "Publishing addresses that should stay internal"
+    "Publishing addresses that should stay internal",
+    "Leaving out backup connections, which makes one way look like the only one"
   ],
   "related": [
     "graphs/architecture/deployment-topology",

@@ -25,7 +25,8 @@
   ],
   "hides": [
     "Durations, since distances aren't to scale",
-    "Everything outside this one course"
+    "Everything outside this one course",
+    "Which messages could just as well run at the same time"
   ],
   "misuse": [
     "Packing all exceptions into one diagram",
