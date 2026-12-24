@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Swift-Diagram-Engine and Swift-Chart-Graphics take their contracts from this package now. The script that imported them is gone, and contracts are edited here only.
+
 ## 0.1.0
 
 First release, with 352 diagram types.
