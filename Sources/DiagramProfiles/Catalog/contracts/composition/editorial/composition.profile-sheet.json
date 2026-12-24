@@ -1,0 +1,285 @@
+{
+  "type": "composition/editorial/composition.profile-sheet",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Several subjects are compared; use a table."
+    ],
+    "purpose": "Introduce a person, a place or a project.",
+    "recommendWhen": [
+      "One subject is introduced."
+    ],
+    "relations": [
+      "One row is one fact; null says that it is not known."
+    ]
+  },
+  "constraints": [
+    "A fact occurs once.",
+    "A portrait has a text.",
+    "A metric in context.cards has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "value",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "columns": "columns",
+    "gap": "gap",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What the fact is about.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The answer: a text, a number, yes or no, or null if it is not known.",
+          "maxLength": 2000,
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 24,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "cards": {
+        "description": "Cards below the facts.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "description": "What the card shows: a number, a trend, a state or a note.",
+              "enum": [
+                "metric",
+                "trend",
+                "status",
+                "note"
+              ],
+              "type": "string"
+            },
+            "points": {
+              "description": "The values of a trend, in order.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "description": "The moment.",
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "The value.",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 512,
+              "minItems": 2,
+              "type": "array"
+            },
+            "status": {
+              "description": "The kind of state, which decides the colour.",
+              "enum": [
+                "neutral",
+                "success",
+                "warning",
+                "error",
+                "info",
+                "pending",
+                "unavailable"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "description": "The state in words, or the text of a note.",
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "title": {
+              "description": "Its heading.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "unit": {
+              "description": "The unit, written behind the number.",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "value": {
+              "description": "The number of a metric.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "card",
+            "title"
+          ],
+          "type": "object"
+        },
+        "maxItems": 12,
+        "minItems": 1,
+        "type": "array"
+      },
+      "name": {
+        "description": "Who or what it is.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "portrait": {
+        "description": "The id under which the app hands the picture to Composition Graphics.",
+        "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+        "type": "string"
+      },
+      "portraitText": {
+        "description": "What the picture shows, for readers who cannot see it.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "subtitle": {
+        "description": "A line below the name.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "default": 2,
+        "description": "How many stand next to each other.",
+        "maximum": 6,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "gap": {
+        "default": 12,
+        "description": "The space between the parts in points.",
+        "maximum": 64,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 480,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "Role",
+        "value": "Head of the reading room"
+      },
+      {
+        "label": "Since",
+        "value": "2019"
+      },
+      {
+        "label": "Languages",
+        "value": "German, Italian"
+      }
+    ],
+    "context": {
+      "cards": [
+        {
+          "card": "metric",
+          "title": "Reading groups",
+          "value": 4
+        },
+        {
+          "card": "note",
+          "text": "Tuesday to Thursday, 10 to 16.",
+          "title": "Office hours"
+        }
+      ],
+      "name": "Mara Conti",
+      "subtitle": "City library"
+    },
+    "parameters": {}
+  }
+}

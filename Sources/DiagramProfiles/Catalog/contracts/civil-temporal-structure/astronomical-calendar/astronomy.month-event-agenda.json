@@ -1,0 +1,274 @@
+{
+  "type": "civil-temporal-structure/astronomical-calendar/astronomy.month-event-agenda",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A whole year is shown; use an annual track matrix."
+    ],
+    "purpose": "List the events of the sky in a month.",
+    "recommendWhen": [
+      "The events of one month are read with their times."
+    ],
+    "relations": [
+      "The rows give every event; nothing is computed or checked against the sky.",
+      "Events of one day keep the order of the tracks.",
+      "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+  },
+  "constraints": [
+    "Every event lies in the period.",
+    "A track is listed once in context.tracks, and every row names a listed one."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "sign",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "time",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "track",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "locale": "locale",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "The day, as the source gives it.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "label": {
+          "description": "What happens.",
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "sign": {
+          "description": "A sign to draw: a phase of the moon or a sign of the zodiac.",
+          "enum": [
+            "new-moon",
+            "first-quarter",
+            "full-moon",
+            "last-quarter",
+            "aries",
+            "taurus",
+            "gemini",
+            "cancer",
+            "leo",
+            "virgo",
+            "libra",
+            "scorpio",
+            "sagittarius",
+            "capricorn",
+            "aquarius",
+            "pisces"
+          ],
+          "type": "string"
+        },
+        "time": {
+          "description": "The time with its scale, as the source gives it, such as 14:53 UT.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "track": {
+          "description": "The id of its track.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "track",
+        "label"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "note": {
+        "description": "The line below the headline: source, time scale, or how dates were chosen.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "period": {
+        "description": "The month, such as 2026-12.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+        "type": "string"
+      },
+      "title": {
+        "description": "The headline; without it, the drawing names its period.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "tracks": {
+        "description": "The kinds of events, in the order of the drawing.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "description": "The name that rows use.",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "label": {
+              "description": "The name that readers see.",
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label"
+          ],
+          "type": "object"
+        },
+        "maxItems": 6,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "period",
+      "tracks"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en_GB",
+        "description": "Language and customs of names and week start.",
+        "enum": [
+          "en_US",
+          "en_GB",
+          "de_DE",
+          "fr_FR"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "date": "2026-12-01",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "time": "06:09 UT",
+        "track": "moon"
+      },
+      {
+        "date": "2026-12-09",
+        "label": "New moon",
+        "sign": "new-moon",
+        "time": "00:52 UT",
+        "track": "moon"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "time": "05:43 UT",
+        "track": "moon"
+      },
+      {
+        "date": "2026-12-21",
+        "label": "December solstice",
+        "time": "20:50 GMT",
+        "track": "orbit"
+      },
+      {
+        "date": "2026-12-24",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "time": "01:28 UT",
+        "track": "moon"
+      },
+      {
+        "date": "2026-12-30",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "time": "19:00 UT",
+        "track": "moon"
+      }
+    ],
+    "context": {
+      "note": "Moon phases and seasons courtesy of Fred Espenak, www.Astropixels.com",
+      "period": "2026-12",
+      "tracks": [
+        {
+          "id": "moon",
+          "label": "Moon phases"
+        },
+        {
+          "id": "orbit",
+          "label": "Earth orbit"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

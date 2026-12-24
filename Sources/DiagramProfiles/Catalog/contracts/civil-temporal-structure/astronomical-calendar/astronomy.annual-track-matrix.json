@@ -1,0 +1,588 @@
+{
+  "type": "civil-temporal-structure/astronomical-calendar/astronomy.annual-track-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "One month is shown; use a month event agenda."
+    ],
+    "purpose": "Show the events of the sky in a year, one column for each kind.",
+    "recommendWhen": [
+      "Phases of the moon and seasons of a year are looked up."
+    ],
+    "relations": [
+      "The rows give every event; nothing is computed or checked against the sky.",
+      "A track with many signs shows signs and days, with a key below.",
+      "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+  },
+  "constraints": [
+    "Every event lies in the period.",
+    "A track is listed once in context.tracks, and every row names a listed one."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "sign",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "time",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "track",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "locale": "locale",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "The day, as the source gives it.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "label": {
+          "description": "What happens.",
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "sign": {
+          "description": "A sign to draw: a phase of the moon or a sign of the zodiac.",
+          "enum": [
+            "new-moon",
+            "first-quarter",
+            "full-moon",
+            "last-quarter",
+            "aries",
+            "taurus",
+            "gemini",
+            "cancer",
+            "leo",
+            "virgo",
+            "libra",
+            "scorpio",
+            "sagittarius",
+            "capricorn",
+            "aquarius",
+            "pisces"
+          ],
+          "type": "string"
+        },
+        "time": {
+          "description": "The time with its scale, as the source gives it, such as 14:53 UT.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "track": {
+          "description": "The id of its track.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "track",
+        "label"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 0,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "note": {
+        "description": "The line below the headline: source, time scale, or how dates were chosen.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "period": {
+        "description": "The year, such as 2026.",
+        "pattern": "^[0-9]{4}$",
+        "type": "string"
+      },
+      "title": {
+        "description": "The headline; without it, the drawing names its period.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "tracks": {
+        "description": "The kinds of events, in the order of the drawing.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "description": "The name that rows use.",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "label": {
+              "description": "The name that readers see.",
+              "maxLength": 120,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label"
+          ],
+          "type": "object"
+        },
+        "maxItems": 6,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "period",
+      "tracks"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en_GB",
+        "description": "Language and customs of names and week start.",
+        "enum": [
+          "en_US",
+          "en_GB",
+          "de_DE",
+          "fr_FR"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "date": "2026-01-03",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-01-03",
+        "label": "Perihelion",
+        "track": "orbit"
+      },
+      {
+        "date": "2026-01-10",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-01-18",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-01-26",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-02-01",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-02-09",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-02-17",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-02-24",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-03-03",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-03-11",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-03-19",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-03-20",
+        "label": "March equinox",
+        "track": "orbit"
+      },
+      {
+        "date": "2026-03-25",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-04-02",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-04-10",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-04-17",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-04-24",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-05-01",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-05-09",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-05-16",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-05-23",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-05-31",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-06-08",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-06-15",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-06-21",
+        "label": "June solstice",
+        "track": "orbit"
+      },
+      {
+        "date": "2026-06-21",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-06-29",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-07-06",
+        "label": "Aphelion",
+        "track": "orbit"
+      },
+      {
+        "date": "2026-07-07",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-07-14",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-07-21",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-07-29",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-08-06",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-08-12",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-08-20",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-08-28",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-09-04",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-09-11",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-09-18",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-09-23",
+        "label": "September equinox",
+        "track": "orbit"
+      },
+      {
+        "date": "2026-09-26",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-10-03",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-10-10",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-10-18",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-10-26",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-11-01",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-11-09",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-11-17",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-11-24",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-12-01",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-12-09",
+        "label": "New moon",
+        "sign": "new-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "First quarter",
+        "sign": "first-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-12-21",
+        "label": "December solstice",
+        "track": "orbit"
+      },
+      {
+        "date": "2026-12-24",
+        "label": "Full moon",
+        "sign": "full-moon",
+        "track": "moon"
+      },
+      {
+        "date": "2026-12-30",
+        "label": "Last quarter",
+        "sign": "last-quarter",
+        "track": "moon"
+      },
+      {
+        "date": "2026-02-17",
+        "label": "Annular, Sun",
+        "track": "eclipse"
+      },
+      {
+        "date": "2026-03-03",
+        "label": "Total, Moon",
+        "track": "eclipse"
+      },
+      {
+        "date": "2026-08-12",
+        "label": "Total, Sun",
+        "track": "eclipse"
+      },
+      {
+        "date": "2026-08-28",
+        "label": "Partial, Moon",
+        "track": "eclipse"
+      }
+    ],
+    "context": {
+      "note": "Moon phases and seasons courtesy of Fred Espenak, www.Astropixels.com",
+      "period": "2026",
+      "title": "Astronomical calendar 2026",
+      "tracks": [
+        {
+          "id": "moon",
+          "label": "Moon phases"
+        },
+        {
+          "id": "orbit",
+          "label": "Earth orbit"
+        },
+        {
+          "id": "eclipse",
+          "label": "Eclipses"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

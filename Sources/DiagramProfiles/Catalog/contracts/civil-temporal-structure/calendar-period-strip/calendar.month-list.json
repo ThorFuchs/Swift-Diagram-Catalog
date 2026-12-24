@@ -1,0 +1,225 @@
+{
+  "type": "civil-temporal-structure/calendar-period-strip/calendar.month-list",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Times matter; use an agenda list."
+    ],
+    "purpose": "Show the days of a month as a list with text.",
+    "recommendWhen": [
+      "Days of a month carry a few words each."
+    ],
+    "relations": [
+      "Days follow each other in the Gregorian calendar.",
+      "A row is a day; a stronger line ends the week.",
+      "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+  },
+  "constraints": [
+    "Every row lies in the period, a range with both ends.",
+    "A range ends on or after its first day.",
+    "All rows are of one kind: highlighted days and ranges, marks, or text.",
+    "A day has at most 3 marks.",
+    "A day has at most 2 lines of text."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "firstWeekday": "firstWeekday",
+    "height": "height",
+    "locale": "locale",
+    "mutedWeekdays": "mutedWeekdays",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "The day, or the first day of a range.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "end": {
+          "description": "The last day of a highlighted range.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "mark": {
+          "description": "A small mark in one of three colours.",
+          "enum": [
+            "accent",
+            "warm",
+            "secondary"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "description": "One line of text.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "period": {
+        "description": "The month, such as 2026-12.",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+        "type": "string"
+      },
+      "title": {
+        "description": "The headline; without it, the drawing names its period.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "period"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "firstWeekday": {
+        "description": "The first day of a displayed week; without it, the locale's.",
+        "enum": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en_GB",
+        "description": "Language and customs of names and week start.",
+        "enum": [
+          "en_US",
+          "en_GB",
+          "de_DE",
+          "fr_FR"
+        ],
+        "type": "string"
+      },
+      "mutedWeekdays": {
+        "default": [
+          "saturday",
+          "sunday"
+        ],
+        "description": "Weekdays drawn quieter.",
+        "items": {
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "date": "2026-12-02",
+        "text": "Print deadline"
+      },
+      {
+        "date": "2026-12-07",
+        "text": "Exhibition build-up begins"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Press preview, 11:00"
+      },
+      {
+        "date": "2026-12-12",
+        "text": "Opening"
+      },
+      {
+        "date": "2026-12-16",
+        "text": "Curator's talk"
+      },
+      {
+        "date": "2026-12-24",
+        "text": "Closed from 14:00"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Closed"
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Last day of the exhibition"
+      }
+    ],
+    "context": {
+      "period": "2026-12"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "type": "civil-temporal-structure/calendar-period-grid/calendar.continuous-week-grid",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "One month is shown; use a month grid."
+    ],
+    "purpose": "Show days in unbroken rows of weeks, across months and years.",
+    "recommendWhen": [
+      "A span of weeks crosses the end of a month."
+    ],
+    "relations": [
+      "Days follow each other in the Gregorian calendar.",
+      "No gap separates the months; a line runs between them.",
+      "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+  },
+  "constraints": [
+    "Every row lies in the period, a range with both ends.",
+    "A range ends on or after its first day.",
+    "All rows are of one kind: highlighted days and ranges, or marks.",
+    "A day has at most 3 marks.",
+    "The period has at most 1100 days, the last not before the first."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "firstWeekday": "firstWeekday",
+    "height": "height",
+    "locale": "locale",
+    "mutedWeekdays": "mutedWeekdays",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "The day, or the first day of a range.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "end": {
+          "description": "The last day of a highlighted range.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "type": "string"
+        },
+        "mark": {
+          "description": "A small mark in one of three colours.",
+          "enum": [
+            "accent",
+            "warm",
+            "secondary"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "period": {
+        "additionalProperties": false,
+        "description": "The first and the last day.",
+        "properties": {
+          "first": {
+            "description": "The first one.",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+            "type": "string"
+          },
+          "last": {
+            "description": "The last one, which counts.",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "first",
+          "last"
+        ],
+        "type": "object"
+      },
+      "title": {
+        "description": "The headline; without it, the drawing names its period.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "period"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "firstWeekday": {
+        "description": "The first day of a displayed week; without it, the locale's.",
+        "enum": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en_GB",
+        "description": "Language and customs of names and week start.",
+        "enum": [
+          "en_US",
+          "en_GB",
+          "de_DE",
+          "fr_FR"
+        ],
+        "type": "string"
+      },
+      "mutedWeekdays": {
+        "default": [
+          "saturday",
+          "sunday"
+        ],
+        "description": "Weekdays drawn quieter.",
+        "items": {
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "date": "2026-12-04"
+      },
+      {
+        "date": "2026-12-28",
+        "end": "2027-01-06"
+      }
+    ],
+    "context": {
+      "period": {
+        "first": "2026-11-23",
+        "last": "2027-01-17"
+      }
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "type": "graphs/network/styled-network",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "There is one kind of link; use a plain network."
+    ],
+    "purpose": "Tell the kinds of links in a network apart by their lines.",
+    "recommendWhen": [
+      "Links mean different things."
+    ],
+    "relations": [
+      "One row is one link.",
+      "A kind has a colour and a line; both are explained below the drawing."
+    ]
+  },
+  "constraints": [
+    "Every kind of a link is declared, and a kind occurs once.",
+    "A listed node occurs once and is an end of a link."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "order": "kinds",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction",
+    "legend": "showLegend"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "The kind of the link.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "source": {
+          "description": "Where the link starts.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "Where it ends.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "directed": {
+        "description": "Whether links have a direction; without it, they have one.",
+        "type": "boolean"
+      },
+      "kinds": {
+        "description": "The kinds of links with their lines.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "description": "The name of the kind.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "line": {
+              "description": "How its links are drawn.",
+              "enum": [
+                "solid",
+                "dashed",
+                "dotted",
+                "bold"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "line"
+          ],
+          "type": "object"
+        },
+        "maxItems": 12,
+        "minItems": 1,
+        "type": "array"
+      },
+      "nodes": {
+        "description": "Nodes with a shape of their own; the others are ellipses.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "description": "The name.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "shape": {
+              "description": "How the node is drawn.",
+              "enum": [
+                "box",
+                "circle",
+                "cylinder",
+                "diamond",
+                "ellipse",
+                "hexagon",
+                "note"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "node",
+            "shape"
+          ],
+          "type": "object"
+        },
+        "maxItems": 500,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "kinds"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Where the drawing runs to.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Explain the lines below the drawing.",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "kind": "Ferry",
+        "source": "Harbour",
+        "target": "Lighthouse"
+      },
+      {
+        "kind": "Ferry",
+        "source": "Harbour",
+        "target": "North Isle"
+      },
+      {
+        "kind": "Rowing boat",
+        "source": "North Isle",
+        "target": "Lighthouse"
+      },
+      {
+        "kind": "Bridge",
+        "source": "Harbour",
+        "target": "Market"
+      },
+      {
+        "kind": "Bridge",
+        "source": "Market",
+        "target": "Old Town"
+      },
+      {
+        "kind": "Rowing boat",
+        "source": "Old Town",
+        "target": "South Isle"
+      },
+      {
+        "kind": "Ferry",
+        "source": "Market",
+        "target": "South Isle"
+      }
+    ],
+    "context": {
+      "directed": false,
+      "kinds": [
+        {
+          "kind": "Ferry",
+          "line": "dashed"
+        },
+        {
+          "kind": "Bridge",
+          "line": "bold"
+        },
+        {
+          "kind": "Rowing boat",
+          "line": "dotted"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "Harbour",
+          "shape": "box"
+        },
+        {
+          "node": "Lighthouse",
+          "shape": "diamond"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

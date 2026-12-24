@@ -1,35 +1,35 @@
 {
   "type": "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid",
   "answers": [
-    "On which days of the year was it high?",
+    "On which days of the year did it happen?",
     "Are there weekly and seasonal rhythms?"
   ],
   "notFor": [
     {
-      "need": "Read exact values",
-      "instead": "indexed-series/line/numeric-line"
+      "need": "Show how much it was on each day",
+      "instead": "indexed-grids/heatmap-records/temporal-heatmap"
     },
     {
-      "need": "Mark single dates",
-      "instead": "civil-temporal-structure/calendar-period-grid/calendar.year"
+      "need": "Read exact values",
+      "instead": "indexed-series/line/numeric-line"
     },
     {
       "need": "Show hours",
       "instead": "civil-temporal-structure/calendar-clock-grid/calendar.week-hour-matrix"
     }
   ],
-  "reading": "Every column is a week, every row a weekday. Stronger colour is more. The first and last week are often incomplete.",
+  "reading": "Every column is a week, every row a weekday. A coloured or marked day is one that counts. The first and last week are often incomplete.",
   "emphasizes": [
     "Weekends",
     "Streaks and gaps",
     "Seasons"
   ],
   "hides": [
-    "Exact values",
-    "Differences between similar shades"
+    "Amounts",
+    "What happened on a day"
   ],
   "misuse": [
-    "Drawing days without data like zero",
+    "Leaving out what a mark means",
     "Leaving out where months begin"
   ],
   "related": [
@@ -38,6 +38,6 @@
     "civil-temporal-structure/calendar-period-grid/calendar.year-day-matrix",
     "civil-temporal-structure/calendar-period-grid/calendar.continuous-week-grid"
   ],
-  "caption": "{measure} is highest in {month}, mostly on {weekday}.",
-  "example": "Steps walked per day in a year."
+  "caption": "Most {events} fall in {month}, mostly on {weekday}.",
+  "example": "Days with a run in a year."
 }

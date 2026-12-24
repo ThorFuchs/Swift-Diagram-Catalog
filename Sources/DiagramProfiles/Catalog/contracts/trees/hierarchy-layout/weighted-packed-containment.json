@@ -1,0 +1,191 @@
+{
+  "type": "trees/hierarchy-layout/weighted-packed-containment",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Values are compared exactly; use bars."
+    ],
+    "purpose": "Show what is in what, with circles as large as their value.",
+    "recommendWhen": [
+      "Groups and the few large things in them matter."
+    ],
+    "relations": [
+      "One row is one circle.",
+      "The area of a circle without circles in it is in proportion to its value; the others are as large as they have to be."
+    ]
+  },
+  "constraints": [
+    "Every part has a name of its own, and its parent is a part.",
+    "A part without parts of its own has a value, and the others have none."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "values": "showValues",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "description": "The name of the part.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "What it is in; the outermost ones are in nothing.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "How much it is.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "node"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "The unit of the values.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showValues": {
+        "default": false,
+        "description": "Write the value below the name.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "node": "Europe"
+      },
+      {
+        "node": "Berlin",
+        "parent": "Europe",
+        "value": 3.9
+      },
+      {
+        "node": "Madrid",
+        "parent": "Europe",
+        "value": 3.4
+      },
+      {
+        "node": "Rome",
+        "parent": "Europe",
+        "value": 2.8
+      },
+      {
+        "node": "Vienna",
+        "parent": "Europe",
+        "value": 2.0
+      },
+      {
+        "node": "Asia"
+      },
+      {
+        "node": "Osaka",
+        "parent": "Asia",
+        "value": 2.7
+      },
+      {
+        "node": "Seoul",
+        "parent": "Asia",
+        "value": 9.4
+      },
+      {
+        "node": "Hanoi",
+        "parent": "Asia",
+        "value": 8.4
+      },
+      {
+        "node": "Africa"
+      },
+      {
+        "node": "Nairobi",
+        "parent": "Africa",
+        "value": 4.4
+      },
+      {
+        "node": "Accra",
+        "parent": "Africa",
+        "value": 2.3
+      },
+      {
+        "node": "Tunis",
+        "parent": "Africa",
+        "value": 0.6
+      }
+    ],
+    "context": {
+      "unit": "million people"
+    },
+    "parameters": {}
+  }
+}

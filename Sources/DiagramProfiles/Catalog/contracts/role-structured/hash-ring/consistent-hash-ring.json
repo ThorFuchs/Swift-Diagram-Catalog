@@ -1,0 +1,193 @@
+{
+  "type": "role-structured/hash-ring/consistent-hash-ring",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only the number of keys per node matters; use bars."
+    ],
+    "purpose": "Show which node of a ring is responsible for which keys.",
+    "recommendWhen": [
+      "It is explained what moves when a node comes or goes."
+    ],
+    "relations": [
+      "One row is one key.",
+      "A key belongs to the next node clockwise, or to the node in its own place; an arc has the colour of the node it belongs to."
+    ]
+  },
+  "constraints": [
+    "Every position is below the size of the ring.",
+    "No two nodes stand in the same place.",
+    "A key occurs once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "key",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "position",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labels": "showLabels",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing finds the node of each key.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "The key.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "position": {
+          "description": "Its hash, a place on the ring.",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "key",
+        "position"
+      ],
+      "type": "object"
+    },
+    "maxItems": 300,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "nodes": {
+        "description": "The nodes on the ring. A node can stand in several places.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "description": "The name.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "position": {
+              "description": "Its place on the ring.",
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "node",
+            "position"
+          ],
+          "type": "object"
+        },
+        "maxItems": 60,
+        "minItems": 1,
+        "type": "array"
+      },
+      "size": {
+        "description": "How many places the ring has; behind the last one comes 0.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [
+      "size",
+      "nodes"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "Write the names of the keys.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "key": "photo-17",
+        "position": 20
+      },
+      {
+        "key": "photo-42",
+        "position": 95
+      },
+      {
+        "key": "user-3",
+        "position": 130
+      },
+      {
+        "key": "user-8",
+        "position": 205
+      },
+      {
+        "key": "order-51",
+        "position": 250
+      },
+      {
+        "key": "order-77",
+        "position": 300
+      },
+      {
+        "key": "session-9",
+        "position": 345
+      }
+    ],
+    "context": {
+      "nodes": [
+        {
+          "node": "Node A",
+          "position": 60
+        },
+        {
+          "node": "Node B",
+          "position": 160
+        },
+        {
+          "node": "Node C",
+          "position": 235
+        },
+        {
+          "node": "Node A",
+          "position": 310
+        }
+      ],
+      "size": 360
+    },
+    "parameters": {}
+  }
+}

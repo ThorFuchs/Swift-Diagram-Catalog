@@ -1,6 +1,6 @@
 {
   "type": "keyed-measures/bar/sensitivity-tornado",
-  "origin": "Swift-Diagram-Catalog",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
     "avoidWhen": [
@@ -161,37 +161,37 @@
     "data": [
       {
         "factor": "Price",
-        "lowInput": "45 EUR",
         "highInput": "55 EUR",
-        "outcomeAtLow": 50000,
-        "outcomeAtHigh": 150000
+        "lowInput": "45 EUR",
+        "outcomeAtHigh": 150000,
+        "outcomeAtLow": 50000
       },
       {
         "factor": "Unit cost",
-        "lowInput": "27 EUR",
         "highInput": "33 EUR",
-        "outcomeAtLow": 130000,
-        "outcomeAtHigh": 70000
+        "lowInput": "27 EUR",
+        "outcomeAtHigh": 70000,
+        "outcomeAtLow": 130000
       },
       {
         "factor": "Units sold",
-        "lowInput": "9000",
         "highInput": "11000",
-        "outcomeAtLow": 80000,
-        "outcomeAtHigh": 120000
+        "lowInput": "9000",
+        "outcomeAtHigh": 120000,
+        "outcomeAtLow": 80000
       },
       {
         "factor": "Fixed cost",
-        "lowInput": "90000 EUR",
         "highInput": "110000 EUR",
-        "outcomeAtLow": 110000,
-        "outcomeAtHigh": 90000
+        "lowInput": "90000 EUR",
+        "outcomeAtHigh": 90000,
+        "outcomeAtLow": 110000
       }
     ],
     "context": {
-      "unit": "EUR",
       "baseline": 100000,
-      "outcome": "Annual profit"
+      "outcome": "Annual profit",
+      "unit": "EUR"
     },
     "parameters": {}
   }

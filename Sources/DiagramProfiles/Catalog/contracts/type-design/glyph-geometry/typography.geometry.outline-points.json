@@ -1,0 +1,114 @@
+{
+  "type": "type-design/glyph-geometry/typography.geometry.outline-points",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The measures of a letter matter; use the glyph anatomy."
+    ],
+    "purpose": "Show the points and curves of one letter.",
+    "recommendWhen": [
+      "The construction of a letter is explained."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+  },
+  "constraints": [
+    "A code point is written with four to six digits, without needless zeros, and names a character."
+  ],
+  "roles": [
+    {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "glyph",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "emSize": "emSize",
+    "showHandles": "showHandles"
+  },
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "font": {
+        "additionalProperties": false,
+        "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+        "properties": {
+          "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+        ],
+        "type": "object"
+      },
+      "glyph": {
+        "description": "The character as a Unicode code point, such as U+0067.",
+        "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "font",
+      "glyph"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "emSize": {
+        "description": "The size of the letters in points.",
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      },
+      "showHandles": {
+        "description": "Draw the handles of the curves.",
+        "type": "boolean"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "font": {
+        "faceIndex": 0,
+        "ref": "sans.source",
+        "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      "glyph": "U+0061"
+    },
+    "parameters": {
+      "emSize": 300,
+      "showHandles": true
+    }
+  }
+}

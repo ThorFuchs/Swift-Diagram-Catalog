@@ -1,0 +1,293 @@
+{
+  "type": "composition/editorial/composition.executive-summary",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Readers have to check the numbers; use charts."
+    ],
+    "purpose": "Sum up a topic: a few numbers, evidence and one conclusion.",
+    "recommendWhen": [
+      "Readers have one minute."
+    ],
+    "relations": [
+      "One row is one number. The conclusion is written by the author, not derived."
+    ]
+  },
+  "constraints": [
+    "A name occurs once.",
+    "A metric in context.cards has a value, a trend has points, a status has a status and a text, and a note has a text; none has more, except for the unit of a number."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "columns": "columns",
+    "gap": "gap",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "What the number says.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The number.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 12,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "cards": {
+        "description": "Cards that support the numbers.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "description": "What the card shows: a number, a trend, a state or a note.",
+              "enum": [
+                "metric",
+                "trend",
+                "status",
+                "note"
+              ],
+              "type": "string"
+            },
+            "points": {
+              "description": "The values of a trend, in order.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "description": "The moment.",
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "The value.",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 512,
+              "minItems": 2,
+              "type": "array"
+            },
+            "status": {
+              "description": "The kind of state, which decides the colour.",
+              "enum": [
+                "neutral",
+                "success",
+                "warning",
+                "error",
+                "info",
+                "pending",
+                "unavailable"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "description": "The state in words, or the text of a note.",
+              "maxLength": 2000,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "title": {
+              "description": "Its heading.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "unit": {
+              "description": "The unit, written behind the number.",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "value": {
+              "description": "The number of a metric.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "card",
+            "title"
+          ],
+          "type": "object"
+        },
+        "maxItems": 8,
+        "minItems": 1,
+        "type": "array"
+      },
+      "conclusion": {
+        "description": "What follows from it.",
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": {
+        "description": "The topic.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "default": 3,
+        "description": "How many numbers stand next to each other.",
+        "maximum": 6,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "gap": {
+        "default": 12,
+        "description": "The space between the parts in points.",
+        "maximum": 64,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 560,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "title": "Visitors",
+        "value": 12840
+      },
+      {
+        "title": "Loans",
+        "value": 30415
+      },
+      {
+        "title": "Waiting time",
+        "unit": "min",
+        "value": 9
+      }
+    ],
+    "context": {
+      "cards": [
+        {
+          "card": "trend",
+          "points": [
+            {
+              "label": "Mon",
+              "value": 410
+            },
+            {
+              "label": "Tue",
+              "value": 455
+            },
+            {
+              "label": "Wed",
+              "value": 502
+            },
+            {
+              "label": "Thu",
+              "value": 480
+            },
+            {
+              "label": "Fri",
+              "value": 560
+            },
+            {
+              "label": "Sat",
+              "value": 731
+            }
+          ],
+          "title": "Loans"
+        },
+        {
+          "card": "status",
+          "status": "warning",
+          "text": "Runs on the spare pump",
+          "title": "Heating"
+        }
+      ],
+      "conclusion": "The second counter paid off: more visitors, and shorter queues.",
+      "title": "The library in April"
+    },
+    "parameters": {}
+  }
+}

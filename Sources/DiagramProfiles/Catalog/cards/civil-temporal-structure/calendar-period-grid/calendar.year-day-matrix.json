@@ -30,6 +30,6 @@
     "civil-temporal-structure/calendar-period-grid/calendar.year-week-grid",
     "indexed-grids/heatmap-records/temporal-heatmap"
   ],
-  "caption": "{measure} rises around the {day} of each month.",
-  "example": "Card payments per day over a year."
+  "caption": "{events} fall around the {day} of each month.",
+  "example": "Days with a card payment over a year."
 }

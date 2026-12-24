@@ -1,0 +1,302 @@
+{
+  "type": "indexed-grids/indexed-table/hierarchical-index-table",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A pattern is to be seen; use a heatmap."
+    ],
+    "purpose": "Compare values across nested rows and columns.",
+    "recommendWhen": [
+      "Values are looked up by two nested keys."
+    ],
+    "relations": [
+      "One row of data is one cell; cells without one stay empty.",
+      "Groups, rows and columns stand in order of appearance."
+    ]
+  },
+  "constraints": [
+    "A cell has one row of data."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "columnGroup",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "rowGroup",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "decimals": "decimals",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "description": "The column in its group.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "columnGroup": {
+          "description": "The group of the column.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "row": {
+          "description": "The row in its group.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "rowGroup": {
+          "description": "The group of the row.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The value.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rowGroup",
+        "row",
+        "columnGroup",
+        "column",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1200,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "corner": {
+        "description": "What the groups of the rows are, written in the corner.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "unit": {
+        "description": "The unit of the values.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "decimals": {
+        "description": "Digits after the point; without it, a number is written as it is.",
+        "maximum": 6,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "column": "Spring",
+        "columnGroup": "2024",
+        "row": "Bicycles",
+        "rowGroup": "North",
+        "value": 12
+      },
+      {
+        "column": "Summer",
+        "columnGroup": "2024",
+        "row": "Bicycles",
+        "rowGroup": "North",
+        "value": 18
+      },
+      {
+        "column": "Spring",
+        "columnGroup": "2025",
+        "row": "Bicycles",
+        "rowGroup": "North",
+        "value": 14
+      },
+      {
+        "column": "Summer",
+        "columnGroup": "2025",
+        "row": "Bicycles",
+        "rowGroup": "North",
+        "value": 21
+      },
+      {
+        "column": "Spring",
+        "columnGroup": "2024",
+        "row": "Helmets",
+        "rowGroup": "North",
+        "value": 30
+      },
+      {
+        "column": "Summer",
+        "columnGroup": "2024",
+        "row": "Helmets",
+        "rowGroup": "North",
+        "value": 41
+      },
+      {
+        "column": "Spring",
+        "columnGroup": "2025",
+        "row": "Helmets",
+        "rowGroup": "North",
+        "value": 35
+      },
+      {
+        "column": "Summer",
+        "columnGroup": "2025",
+        "row": "Helmets",
+        "rowGroup": "North",
+        "value": 44
+      },
+      {
+        "column": "Spring",
+        "columnGroup": "2024",
+        "row": "Bicycles",
+        "rowGroup": "South",
+        "value": 9
+      },
+      {
+        "column": "Summer",
+        "columnGroup": "2024",
+        "row": "Bicycles",
+        "rowGroup": "South",
+        "value": 15
+      },
+      {
+        "column": "Spring",
+        "columnGroup": "2025",
+        "row": "Bicycles",
+        "rowGroup": "South",
+        "value": 11
+      },
+      {
+        "column": "Spring",
+        "columnGroup": "2024",
+        "row": "Helmets",
+        "rowGroup": "South",
+        "value": 22
+      },
+      {
+        "column": "Summer",
+        "columnGroup": "2024",
+        "row": "Helmets",
+        "rowGroup": "South",
+        "value": 28
+      },
+      {
+        "column": "Spring",
+        "columnGroup": "2025",
+        "row": "Helmets",
+        "rowGroup": "South",
+        "value": 25
+      },
+      {
+        "column": "Summer",
+        "columnGroup": "2025",
+        "row": "Helmets",
+        "rowGroup": "South",
+        "value": 37
+      },
+      {
+        "column": "Spring",
+        "columnGroup": "2024",
+        "row": "Locks",
+        "rowGroup": "South",
+        "value": 8
+      },
+      {
+        "column": "Summer",
+        "columnGroup": "2024",
+        "row": "Locks",
+        "rowGroup": "South",
+        "value": 7
+      },
+      {
+        "column": "Spring",
+        "columnGroup": "2025",
+        "row": "Locks",
+        "rowGroup": "South",
+        "value": 12
+      },
+      {
+        "column": "Summer",
+        "columnGroup": "2025",
+        "row": "Locks",
+        "rowGroup": "South",
+        "value": 10
+      }
+    ],
+    "context": {
+      "corner": "Region",
+      "unit": "pieces sold"
+    },
+    "parameters": {}
+  }
+}

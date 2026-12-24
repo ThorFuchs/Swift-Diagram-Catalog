@@ -1,0 +1,196 @@
+{
+  "type": "type-design/text-shaping/typography.shaping.ligatures",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Any other feature matters; use a feature proof."
+    ],
+    "purpose": "Show words with and without ligatures.",
+    "recommendWhen": [
+      "The ligatures of a face are judged."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+      "The drawing sets each sample without, with standard and with discretionary ligatures."
+    ]
+  },
+  "constraints": [
+    "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+    "A sample occurs once in a language and script."
+  ],
+  "roles": [
+    {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "samples",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "emSize": "emSize"
+  },
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "font": {
+        "additionalProperties": false,
+        "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+        "properties": {
+          "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+        ],
+        "type": "object"
+      },
+      "samples": {
+        "description": "The words that are set, one group for each.",
+        "items": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "text",
+                  "description": "Whether the words are given, or named by a preset."
+                },
+                "language": {
+                  "description": "The language as a BCP 47 tag.",
+                  "pattern": "^[A-Za-z0-9-]{1,32}$",
+                  "type": "string"
+                },
+                "script": {
+                  "description": "The script.",
+                  "enum": [
+                    "Latn",
+                    "Grek"
+                  ]
+                },
+                "value": {
+                  "description": "The value.",
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "value"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "preset",
+                  "description": "Whether the words are given, or named by a preset."
+                },
+                "language": {
+                  "description": "The language as a BCP 47 tag.",
+                  "pattern": "^[A-Za-z0-9-]{1,32}$",
+                  "type": "string"
+                },
+                "script": {
+                  "description": "The script.",
+                  "enum": [
+                    "Latn",
+                    "Grek"
+                  ]
+                },
+                "value": {
+                  "description": "The value.",
+                  "enum": [
+                    "sample.pangram.en",
+                    "sample.pangram.de",
+                    "sample.mixed-case",
+                    "sample.confusables",
+                    "sample.financial",
+                    "sample.greek",
+                    "sample.math-inline",
+                    "sample.kerning"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "value"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "maxItems": 6,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "font",
+      "samples"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "emSize": {
+        "description": "The size of the letters in points.",
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "font": {
+        "faceIndex": 0,
+        "ref": "sans.source",
+        "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      "samples": [
+        {
+          "kind": "text",
+          "value": "office"
+        },
+        {
+          "kind": "text",
+          "value": "fifty rafts"
+        }
+      ]
+    },
+    "parameters": {
+      "emSize": 78
+    }
+  }
+}

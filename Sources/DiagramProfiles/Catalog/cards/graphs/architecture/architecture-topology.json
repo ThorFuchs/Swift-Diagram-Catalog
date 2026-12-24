@@ -18,7 +18,7 @@
       "instead": "role-structured/sequence/sequence-interaction"
     }
   ],
-  "reading": "Boxes are systems, frames are boundaries such as a network or a team. Lines are connections of the kind the legend names.",
+  "reading": "Boxes are systems, frames are boundaries such as a network or a team. A line is a connection, and its arrow says which way it goes.",
   "emphasizes": [
     "Overview",
     "Crossings of a boundary"

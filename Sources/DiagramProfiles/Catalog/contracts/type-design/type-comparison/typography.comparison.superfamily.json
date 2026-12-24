@@ -1,0 +1,210 @@
+{
+  "type": "type-design/type-comparison/typography.comparison.superfamily",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The families are unrelated; use a family grid."
+    ],
+    "purpose": "Show families that were drawn to go together.",
+    "recommendWhen": [
+      "Text needs a serif and a monospace that match."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+      "The caller says that the faces belong together; the drawing does not check it."
+    ]
+  },
+  "constraints": [
+    "The words have Latin or Greek characters, numbers and signs, at most 512 bytes."
+  ],
+  "roles": [
+    {
+      "kind": "asset",
+      "name": "fonts",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "superfamily",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "emSize": "emSize"
+  },
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "fonts": {
+        "description": "The exact faces, in the order of the drawing.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "faceIndex": {
+              "description": "The place of the face in the file, counted from 0.",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ref": {
+              "description": "The name of the face in the font library.",
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sha256": {
+              "description": "The SHA-256 of the font file.",
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref",
+            "sha256",
+            "faceIndex"
+          ],
+          "type": "object"
+        },
+        "maxItems": 8,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "sample": {
+        "description": "The words that are set.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "text",
+                "description": "Whether the words are given, or named by a preset."
+              },
+              "language": {
+                "description": "The language as a BCP 47 tag.",
+                "pattern": "^[A-Za-z0-9-]{1,32}$",
+                "type": "string"
+              },
+              "script": {
+                "description": "The script.",
+                "enum": [
+                  "Latn",
+                  "Grek"
+                ]
+              },
+              "value": {
+                "description": "The value.",
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "preset",
+                "description": "Whether the words are given, or named by a preset."
+              },
+              "language": {
+                "description": "The language as a BCP 47 tag.",
+                "pattern": "^[A-Za-z0-9-]{1,32}$",
+                "type": "string"
+              },
+              "script": {
+                "description": "The script.",
+                "enum": [
+                  "Latn",
+                  "Grek"
+                ]
+              },
+              "value": {
+                "description": "The value.",
+                "enum": [
+                  "sample.pangram.en",
+                  "sample.pangram.de",
+                  "sample.mixed-case",
+                  "sample.confusables",
+                  "sample.financial",
+                  "sample.greek",
+                  "sample.math-inline",
+                  "sample.kerning"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "superfamily": {
+        "description": "The name that the faces share.",
+        "maxLength": 120,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "fonts",
+      "sample",
+      "superfamily"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "emSize": {
+        "description": "The size of the letters in points.",
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "fonts": [
+        {
+          "faceIndex": 0,
+          "ref": "serif.plex",
+          "sha256": "e882efa9c41949a528ac2369079ec5ef050c1c996bbd0bacce3c3326d44cf80d"
+        },
+        {
+          "faceIndex": 0,
+          "ref": "mono.plex",
+          "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+        }
+      ],
+      "sample": {
+        "kind": "text",
+        "value": "Read, write, run"
+      },
+      "superfamily": "IBM Plex"
+    },
+    "parameters": {
+      "emSize": 56
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "type": "composition/scalar/composition.range-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Several intervals are compared; use an interval chart."
+    ],
+    "purpose": "Show an interval on a scale.",
+    "recommendWhen": [
+      "A usual or allowed range is explained."
+    ],
+    "relations": [
+      "The one row is one interval."
+    ]
+  },
+  "constraints": [
+    "The scale and the interval end above their start.",
+    "The interval and the reference are on the scale."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "lower",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "reference",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "upper",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "locale": "locale",
+    "numberFormat": "numberFormat",
+    "reference": "showReference",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "lower": {
+          "description": "Where the interval starts.",
+          "type": "number"
+        },
+        "reference": {
+          "description": "A value to compare with, such as today.",
+          "type": "number"
+        },
+        "title": {
+          "description": "What the interval is.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "upper": {
+          "description": "Where it ends.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title",
+        "lower",
+        "upper"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "maximum": {
+        "description": "Where the scale ends.",
+        "type": "number"
+      },
+      "minimum": {
+        "description": "Where the scale starts.",
+        "type": "number"
+      },
+      "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "minimum",
+      "maximum"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "locale": {
+        "default": "en",
+        "description": "The language whose separators and words the numbers use.",
+        "enum": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt"
+        ],
+        "type": "string"
+      },
+      "numberFormat": {
+        "default": "decimal",
+        "description": "How numbers are written.",
+        "enum": [
+          "decimal",
+          "integer",
+          "scientific"
+        ],
+        "type": "string"
+      },
+      "showReference": {
+        "default": true,
+        "description": "Mark the reference.",
+        "type": "boolean"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lower": 19,
+        "reference": 21.5,
+        "title": "Comfortable room temperature",
+        "upper": 23
+      }
+    ],
+    "context": {
+      "maximum": 35,
+      "minimum": 10,
+      "unit": "°C"
+    },
+    "parameters": {}
+  }
+}

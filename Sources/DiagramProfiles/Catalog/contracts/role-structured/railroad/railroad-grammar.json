@@ -1,0 +1,220 @@
+{
+  "type": "role-structured/railroad/railroad-grammar",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only examples matter; show them."
+    ],
+    "purpose": "Show what a language allows as tracks that can be followed.",
+    "recommendWhen": [
+      "A notation or a file format is explained."
+    ],
+    "relations": [
+      "One row is one part of a rule.",
+      "The parts of a rule, a sequence, an option or a repetition follow each other in the order of the rows; those of a choice are alternatives."
+    ]
+  },
+  "constraints": [
+    "Every part has a name of its own, and its parent is a part.",
+    "A rule has no parent, and everything else has one.",
+    "A rule has a name of its own that starts with a letter and has only letters, digits, `-` and `_`.",
+    "A terminal and a reference have a text and no parts; the others have at least one part and, except for rules, no text."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "What the part is.",
+          "enum": [
+            "rule",
+            "sequence",
+            "choice",
+            "optional",
+            "zeroOrMore",
+            "oneOrMore",
+            "terminal",
+            "reference"
+          ],
+          "type": "string"
+        },
+        "node": {
+          "description": "A name for the part, only used by `parent`.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The part it belongs to; a rule has none.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "The name of a rule or of a reference, or the characters of a terminal.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "kind": "rule",
+        "node": "quantity",
+        "text": "quantity"
+      },
+      {
+        "kind": "reference",
+        "node": "q1",
+        "parent": "quantity",
+        "text": "number"
+      },
+      {
+        "kind": "optional",
+        "node": "q2",
+        "parent": "quantity"
+      },
+      {
+        "kind": "reference",
+        "node": "q3",
+        "parent": "q2",
+        "text": "unit"
+      },
+      {
+        "kind": "reference",
+        "node": "q4",
+        "parent": "quantity",
+        "text": "ingredient"
+      },
+      {
+        "kind": "rule",
+        "node": "number",
+        "text": "number"
+      },
+      {
+        "kind": "choice",
+        "node": "n1",
+        "parent": "number"
+      },
+      {
+        "kind": "oneOrMore",
+        "node": "n2",
+        "parent": "n1"
+      },
+      {
+        "kind": "reference",
+        "node": "n3",
+        "parent": "n2",
+        "text": "digit"
+      },
+      {
+        "kind": "sequence",
+        "node": "n4",
+        "parent": "n1"
+      },
+      {
+        "kind": "reference",
+        "node": "n5",
+        "parent": "n4",
+        "text": "digit"
+      },
+      {
+        "kind": "terminal",
+        "node": "n6",
+        "parent": "n4",
+        "text": "/"
+      },
+      {
+        "kind": "reference",
+        "node": "n7",
+        "parent": "n4",
+        "text": "digit"
+      },
+      {
+        "kind": "rule",
+        "node": "unit",
+        "text": "unit"
+      },
+      {
+        "kind": "choice",
+        "node": "u1",
+        "parent": "unit"
+      },
+      {
+        "kind": "terminal",
+        "node": "u2",
+        "parent": "u1",
+        "text": "g"
+      },
+      {
+        "kind": "terminal",
+        "node": "u3",
+        "parent": "u1",
+        "text": "ml"
+      },
+      {
+        "kind": "terminal",
+        "node": "u4",
+        "parent": "u1",
+        "text": "cup"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

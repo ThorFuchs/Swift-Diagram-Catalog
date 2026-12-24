@@ -1,0 +1,158 @@
+{
+  "type": "type-design/glyph-repertoire/typography.repertoire.coverage-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Single characters matter; use a Unicode block."
+    ],
+    "purpose": "Compare how many characters of each block several faces have.",
+    "recommendWhen": [
+      "A face is chosen by the languages it can write."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+      "The drawing counts the characters that a face has."
+    ]
+  },
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "blocks",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "asset",
+      "name": "fonts",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "unicodeVersion",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "blocks": {
+        "description": "The blocks of Unicode, one column for each.",
+        "items": {
+          "enum": [
+            "basic-latin",
+            "latin-1-supplement",
+            "latin-extended-a",
+            "latin-extended-b",
+            "combining-diacritical-marks",
+            "greek-and-coptic",
+            "latin-extended-additional",
+            "greek-extended",
+            "general-punctuation",
+            "superscripts-and-subscripts",
+            "currency-symbols",
+            "letterlike-symbols",
+            "number-forms",
+            "arrows",
+            "mathematical-operators",
+            "miscellaneous-technical",
+            "box-drawing",
+            "block-elements",
+            "geometric-shapes",
+            "miscellaneous-symbols",
+            "dingbats",
+            "supplemental-arrows-a",
+            "supplemental-mathematical-operators",
+            "geometric-shapes-extended"
+          ]
+        },
+        "maxItems": 24,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "fonts": {
+        "description": "The exact faces, in the order of the drawing.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "faceIndex": {
+              "description": "The place of the face in the file, counted from 0.",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ref": {
+              "description": "The name of the face in the font library.",
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sha256": {
+              "description": "The SHA-256 of the font file.",
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref",
+            "sha256",
+            "faceIndex"
+          ],
+          "type": "object"
+        },
+        "maxItems": 8,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "unicodeVersion": {
+        "const": "15.0.0",
+        "description": "The version of Unicode that lists the characters."
+      }
+    },
+    "required": [
+      "fonts",
+      "blocks",
+      "unicodeVersion"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "blocks": [
+        "basic-latin",
+        "latin-1-supplement",
+        "latin-extended-a",
+        "greek-and-coptic",
+        "currency-symbols",
+        "box-drawing"
+      ],
+      "fonts": [
+        {
+          "faceIndex": 0,
+          "ref": "sans.source",
+          "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+        },
+        {
+          "faceIndex": 0,
+          "ref": "mono.default",
+          "sha256": "7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1"
+        }
+      ],
+      "unicodeVersion": "15.0.0"
+    },
+    "parameters": {}
+  }
+}

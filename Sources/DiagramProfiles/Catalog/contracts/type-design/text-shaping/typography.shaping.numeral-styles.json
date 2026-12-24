@@ -1,0 +1,183 @@
+{
+  "type": "type-design/text-shaping/typography.shaping.numeral-styles",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A face has one style only; use the numerals."
+    ],
+    "purpose": "Show the figures as lining, old-style, tabular and proportional.",
+    "recommendWhen": [
+      "Figures of a table or a text are chosen."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character.",
+      "Without words, the drawing sets 0 to 9."
+    ]
+  },
+  "constraints": [
+    "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+    "The words have a figure from 0 to 9."
+  ],
+  "roles": [
+    {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "sample",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "emSize": "emSize"
+  },
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "font": {
+        "additionalProperties": false,
+        "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+        "properties": {
+          "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+        ],
+        "type": "object"
+      },
+      "sample": {
+        "description": "The words that are set.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "text",
+                "description": "Whether the words are given, or named by a preset."
+              },
+              "language": {
+                "description": "The language as a BCP 47 tag.",
+                "pattern": "^[A-Za-z0-9-]{1,32}$",
+                "type": "string"
+              },
+              "script": {
+                "description": "The script.",
+                "enum": [
+                  "Latn",
+                  "Grek"
+                ]
+              },
+              "value": {
+                "description": "The value.",
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "preset",
+                "description": "Whether the words are given, or named by a preset."
+              },
+              "language": {
+                "description": "The language as a BCP 47 tag.",
+                "pattern": "^[A-Za-z0-9-]{1,32}$",
+                "type": "string"
+              },
+              "script": {
+                "description": "The script.",
+                "enum": [
+                  "Latn",
+                  "Grek"
+                ]
+              },
+              "value": {
+                "description": "The value.",
+                "enum": [
+                  "sample.pangram.en",
+                  "sample.pangram.de",
+                  "sample.mixed-case",
+                  "sample.confusables",
+                  "sample.financial",
+                  "sample.greek",
+                  "sample.math-inline",
+                  "sample.kerning"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "required": [
+      "font"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "emSize": {
+        "description": "The size of the letters in points.",
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "font": {
+        "faceIndex": 0,
+        "ref": "sans.source",
+        "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      "sample": {
+        "kind": "text",
+        "value": "1908 · 2476"
+      }
+    },
+    "parameters": {
+      "emSize": 64
+    }
+  }
+}

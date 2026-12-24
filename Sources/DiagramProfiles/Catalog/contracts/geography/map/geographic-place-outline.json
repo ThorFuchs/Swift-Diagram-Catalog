@@ -1,0 +1,128 @@
+{
+  "type": "geography/map/geographic-place-outline",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Its place on the earth matters; use a locator map."
+    ],
+    "purpose": "Show the outline of one or more countries alone.",
+    "recommendWhen": [
+      "A country is recognised by its shape."
+    ],
+    "relations": [
+      "One row is one country with all its parts, islands and overseas ones too.",
+      "A country far from its parts is drawn small; a window leaves the far parts out."
+    ]
+  },
+  "constraints": [
+    "Every code is a country of Natural Earth, and it occurs once.",
+    "The southern edge is below the northern one, and the western and the eastern edge differ."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "country",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the countries.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "description": "The country as its two-letter code of ISO 3166-1, such as DE; Kosovo is XK.",
+          "pattern": "^[A-Z]{2}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "country"
+      ],
+      "type": "object"
+    },
+    "maxItems": 60,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "window": {
+        "additionalProperties": false,
+        "description": "The part of the earth that is shown. Without it, the map picks one that fits.",
+        "properties": {
+          "east": {
+            "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number"
+          },
+          "north": {
+            "description": "Its northern edge.",
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number"
+          },
+          "south": {
+            "description": "Its southern edge.",
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number"
+          },
+          "west": {
+            "description": "Its western edge, in degrees.",
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number"
+          }
+        },
+        "required": [
+          "west",
+          "south",
+          "east",
+          "north"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 440,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "country": "IT"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

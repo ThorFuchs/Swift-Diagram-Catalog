@@ -1,0 +1,152 @@
+{
+  "type": "composition/status/composition.status-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Many things have a state; use a checklist or a table."
+    ],
+    "purpose": "Show the state of one thing.",
+    "recommendWhen": [
+      "The state of one thing is the message."
+    ],
+    "relations": [
+      "The one row is one thing. Its state is stated, not computed."
+    ]
+  },
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "detail",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "status",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "indicator": "indicator",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "description": "What there is to know about it.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "label": {
+          "description": "The state in words.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "status": {
+          "description": "The kind of state, which decides the colour.",
+          "enum": [
+            "neutral",
+            "success",
+            "warning",
+            "error",
+            "info",
+            "pending",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "description": "The thing.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "status",
+        "label"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "indicator": {
+        "default": "badge",
+        "description": "How the state is marked.",
+        "enum": [
+          "badge",
+          "dot",
+          "text"
+        ],
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "detail": "All 14 folders were saved last night at 02:10.",
+        "label": "Complete",
+        "status": "success",
+        "title": "Backup"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

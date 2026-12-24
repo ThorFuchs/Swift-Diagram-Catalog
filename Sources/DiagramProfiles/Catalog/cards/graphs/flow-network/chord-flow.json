@@ -18,7 +18,7 @@
       "instead": "graphs/network/circular-network"
     }
   ],
-  "reading": "The arc of each entity is its total. A band joins two of them, and its width at each end is what flows from there.",
+  "reading": "The arc of each entity is its total. A band is as wide as the flow and has the colour of where it comes from. The way back is a band of its own.",
   "emphasizes": [
     "Strong pairs",
     "Uneven exchange"

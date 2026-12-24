@@ -1,0 +1,184 @@
+{
+  "type": "composition/series/composition.trend-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Values have to be read; use a line chart with axes."
+    ],
+    "purpose": "Show the course of one number in a small line.",
+    "recommendWhen": [
+      "The direction matters more than single values."
+    ],
+    "relations": [
+      "One row is one moment, in the order of the rows."
+    ]
+  },
+  "constraints": [
+    "A moment occurs once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "lineMode": "lineMode",
+    "locale": "locale",
+    "showLast": "showLast",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "The moment.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The value at that moment.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 512,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "description": "What the values say.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "unit": {
+        "description": "The unit, written behind the number.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "lineMode": {
+        "default": "linear",
+        "description": "Straight lines between the values, or steps.",
+        "enum": [
+          "linear",
+          "step-after"
+        ],
+        "type": "string"
+      },
+      "locale": {
+        "default": "en",
+        "description": "The language whose separators and words the numbers use.",
+        "enum": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt"
+        ],
+        "type": "string"
+      },
+      "showLast": {
+        "default": true,
+        "description": "Write the last value.",
+        "type": "boolean"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "Jan",
+        "value": 310
+      },
+      {
+        "label": "Feb",
+        "value": 342
+      },
+      {
+        "label": "Mar",
+        "value": 335
+      },
+      {
+        "label": "Apr",
+        "value": 391
+      },
+      {
+        "label": "May",
+        "value": 420
+      },
+      {
+        "label": "Jun",
+        "value": 405
+      },
+      {
+        "label": "Jul",
+        "value": 462
+      },
+      {
+        "label": "Aug",
+        "value": 488
+      }
+    ],
+    "context": {
+      "title": "Members"
+    },
+    "parameters": {}
+  }
+}

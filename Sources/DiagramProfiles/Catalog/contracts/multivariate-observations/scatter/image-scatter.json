@@ -4,21 +4,21 @@
   "status": "draft",
   "semantics": {
     "avoidWhen": [
-      "Images obscure precision or asset rights are unclear."
+      "Pictures hide exact positions, or you may not use them."
     ],
-    "purpose": "Locate individually recognizable entities in a quantitative coordinate plane.",
+    "purpose": "Place things that readers recognise between two quantities.",
     "recommendWhen": [
-      "Locate individually recognizable entities in a quantitative coordinate plane."
+      "Readers know the things by their looks."
     ],
     "relations": [
-      "position",
-      "identity",
-      "association"
+      "One row is one thing, drawn as its picture with the middle at its position.",
+      "Every picture has a box of the same size and keeps its proportions; its size says nothing."
     ]
   },
   "constraints": [
-    "Each asset identifier resolves to a trusted local asset; no arbitrary URLs.",
-    "Image dimensions are constant unless an additional size role is declared."
+    "Every picture that a row names is listed in context.pictures.",
+    "A picture is listed once.",
+    "All pictures of the drawing together, each counted as often as it is drawn, take at most 3000000 characters."
   ],
   "roles": [
     {
@@ -43,26 +43,29 @@
   ],
   "options": [],
   "presentation": {
+    "grid": "grid",
     "height": "height",
     "imageSize": "imageSize",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies the observations and the pictures; the drawing derives only what its type names.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "asset": {
-          "description": "Host-approved image asset key",
+          "description": "The name of the picture in context.pictures.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "x": {
-          "description": "Independent quantitative value",
+          "description": "The horizontal position.",
           "type": "number"
         },
         "y": {
-          "description": "Dependent quantitative value",
+          "description": "The vertical position.",
           "type": "number"
         }
       },
@@ -73,24 +76,50 @@
       ],
       "type": "object"
     },
+    "maxItems": 500,
     "minItems": 1,
     "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "assetPolicy": {
-        "description": "Explicit assetPolicy identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+      "pictures": {
+        "description": "The pictures that the rows name. The app puts the bytes of its own files here; an address of a file or a page is not taken.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "image": {
+              "description": "The picture itself, as a PNG, JPEG or WebP file in base64.",
+              "maxLength": 400000,
+              "minLength": 40,
+              "pattern": "^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$",
+              "type": "string"
+            },
+            "picture": {
+              "description": "The name of the picture.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "picture",
+            "image"
+          ],
+          "type": "object"
+        },
+        "maxItems": 64,
+        "minItems": 1,
+        "type": "array"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
         "minLength": 1,
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
         "minLength": 1,
         "type": "string"
       }
@@ -98,29 +127,35 @@
     "required": [
       "xUnit",
       "yUnit",
-      "assetPolicy"
+      "pictures"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
+      "grid": {
+        "default": true,
+        "description": "Draw grid lines.",
+        "type": "boolean"
+      },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "imageSize": {
-        "default": 24,
-        "description": "imageSize; numeric drawing or estimator setting.",
-        "exclusiveMinimum": 0,
+        "default": 32,
+        "description": "The width and height of the box of each picture, in points.",
+        "maximum": 256,
+        "minimum": 4,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -131,23 +166,78 @@
   "example": {
     "data": [
       {
-        "asset": "tile-a",
-        "x": 1,
-        "y": 2
+        "asset": "boat",
+        "x": 4,
+        "y": 12
       },
       {
-        "asset": "tile-b",
-        "x": 3,
-        "y": 5
+        "asset": "lighthouse",
+        "x": 9,
+        "y": 31
+      },
+      {
+        "asset": "anchor",
+        "x": 15,
+        "y": 22
+      },
+      {
+        "asset": "fish",
+        "x": 21,
+        "y": 44
+      },
+      {
+        "asset": "boat",
+        "x": 27,
+        "y": 35
+      },
+      {
+        "asset": "lighthouse",
+        "x": 33,
+        "y": 52
+      },
+      {
+        "asset": "anchor",
+        "x": 12,
+        "y": 47
+      },
+      {
+        "asset": "fish",
+        "x": 38,
+        "y": 28
+      },
+      {
+        "asset": "boat",
+        "x": 44,
+        "y": 60
+      },
+      {
+        "asset": "lighthouse",
+        "x": 24,
+        "y": 14
       }
     ],
     "context": {
-      "assetPolicy": "host-local-only",
-      "xUnit": "seconds",
-      "yUnit": "score"
+      "pictures": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQMAAABtzGvEAAAABlBMVEX///8lY6j9mUTLAAAAAnRSTlMA/1uRIrUAAAB4SURBVHjajc07CoBADIThiIKN4AUELyJ4MWE9mkfZI1hahB13Eh+slVPk6/6IfLcWbE4s2J2jQO02yeicARdWm5wFFlXEl0rBaK1grX1gtHdGBaOzAi8hk6PIbFI55QLyksxEZSSH9GS/aUmUmrACb8I+XAQgyY+dy+tu7Cfzce4AAAAASUVORK5CYII=",
+          "picture": "boat"
+        },
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQMAAABtzGvEAAAABlBMVEX////AOStmVTHEAAAAAnRSTlMA/1uRIrUAAAA/SURBVHjaY2CAAcYGMMV8AEzxfwBT8j/AlP0fZB7xFFaATwPUIqwU8aD+HzL1/z9pFOP//w3EUcz//x9AsxoAYqo4JnHhhwYAAAAASUVORK5CYII=",
+          "picture": "lighthouse"
+        },
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQMAAABtzGvEAAAABlBMVEX///99h5SKS3GsAAAAAnRSTlMA/1uRIrUAAAB/SURBVHjahc+9CcMwEAXgE69QqQUCWiOFwaNZoz3wINEIVwpics4JJygGk2u+5v6eyKdi7STt5NaZps79ds3RMm/j3LEFHIAZr/jt/E922onk6JkCBpXoVIkE8QUVjJSgYCoSGpiLyAbO7xML+PJc6+rJ8vPhyZKZDl+bjaG9dsIJSFiLw2/JAAAAAElFTkSuQmCC",
+          "picture": "anchor"
+        },
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQMAAABtzGvEAAAABlBMVEX///8Pi2216sgmAAAAAnRSTlMA/1uRIrUAAABeSURBVHjaY2CgFWCCUGxAbMfAwMfAwP//B4McA0P9//9AAcb///831DEwA6kH/xjY7/////EfA387kPuPQR6VOg+h/mOh+CEU+3+wdqhhUKOhFsGshToC5iSEA6kLAEXITPHc+ArcAAAAAElFTkSuQmCC",
+          "picture": "fish"
+        }
+      ],
+      "xUnit": "distance to the harbour in km",
+      "yUnit": "visitors per hour"
     },
-    "parameters": {
-      "imageSize": 24
-    }
+    "parameters": {}
   }
 }

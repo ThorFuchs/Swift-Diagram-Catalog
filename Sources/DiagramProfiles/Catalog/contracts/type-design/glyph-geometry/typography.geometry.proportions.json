@@ -1,0 +1,133 @@
+{
+  "type": "type-design/glyph-geometry/typography.geometry.proportions",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Words are compared; use a family grid."
+    ],
+    "purpose": "Lay one letter of several faces over each other.",
+    "recommendWhen": [
+      "Faces are compared by height and width."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+  },
+  "constraints": [
+    "A code point is written with four to six digits, without needless zeros, and names a character."
+  ],
+  "roles": [
+    {
+      "kind": "asset",
+      "name": "fonts",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "glyph",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [
+    "normalization"
+  ],
+  "presentation": {
+    "emSize": "emSize"
+  },
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "fonts": {
+        "description": "The exact faces, in the order of the drawing.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "faceIndex": {
+              "description": "The place of the face in the file, counted from 0.",
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ref": {
+              "description": "The name of the face in the font library.",
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sha256": {
+              "description": "The SHA-256 of the font file.",
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref",
+            "sha256",
+            "faceIndex"
+          ],
+          "type": "object"
+        },
+        "maxItems": 8,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "glyph": {
+        "description": "The character as a Unicode code point, such as U+0067.",
+        "pattern": "^U\\+(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[E-F][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-F]{4})$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "fonts",
+      "glyph"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "emSize": {
+        "description": "The size of the letters in points.",
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      },
+      "normalization": {
+        "description": "What the faces have in common: the em, or the height of the ink, the capitals or the small letters.",
+        "enum": [
+          "equal-em",
+          "ink-height",
+          "cap-height",
+          "x-height"
+        ]
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "fonts": [
+        {
+          "faceIndex": 0,
+          "ref": "sans.source",
+          "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+        },
+        {
+          "faceIndex": 0,
+          "ref": "mono.default",
+          "sha256": "7498d9174e5d41203ed3025415ee5a19069f4bb87b06828596991e4c8ced67d1"
+        }
+      ],
+      "glyph": "U+006E"
+    },
+    "parameters": {
+      "emSize": 260,
+      "normalization": "x-height"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "type": "trees/structured-data-tree/structured-data-inspection",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Many records of one shape are compared; use a table."
+    ],
+    "purpose": "Show the fields, lists and values of a data record.",
+    "recommendWhen": [
+      "The structure of a message or a file is explained."
+    ],
+    "relations": [
+      "One row is one part of the record.",
+      "Parts stand in the order of the rows."
+    ]
+  },
+  "constraints": [
+    "Every part has a name of its own, and its parent is a part.",
+    "One part has no parent: the whole, which is an object or a list.",
+    "A value has a value and no parts; objects and lists have no value.",
+    "The parts of an object have keys that differ; those of a list have none."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "key",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "The field of the object it stands for.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "kind": {
+          "description": "What the part is.",
+          "enum": [
+            "object",
+            "list",
+            "value"
+          ],
+          "type": "string"
+        },
+        "node": {
+          "description": "A name for the part, only used by `parent`.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The object or list it belongs to; the whole has none.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The value.",
+          "maxLength": 200,
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "node",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "kind": "object",
+        "node": "book"
+      },
+      {
+        "key": "title",
+        "kind": "value",
+        "node": "title",
+        "parent": "book",
+        "value": "The Long Way Home"
+      },
+      {
+        "key": "year",
+        "kind": "value",
+        "node": "year",
+        "parent": "book",
+        "value": 2021
+      },
+      {
+        "key": "available",
+        "kind": "value",
+        "node": "available",
+        "parent": "book",
+        "value": true
+      },
+      {
+        "key": "author",
+        "kind": "object",
+        "node": "author",
+        "parent": "book"
+      },
+      {
+        "key": "name",
+        "kind": "value",
+        "node": "name",
+        "parent": "author",
+        "value": "Mira Sand"
+      },
+      {
+        "key": "born",
+        "kind": "value",
+        "node": "born",
+        "parent": "author",
+        "value": 1984
+      },
+      {
+        "key": "tags",
+        "kind": "list",
+        "node": "tags",
+        "parent": "book"
+      },
+      {
+        "kind": "value",
+        "node": "t1",
+        "parent": "tags",
+        "value": "travel"
+      },
+      {
+        "kind": "value",
+        "node": "t2",
+        "parent": "tags",
+        "value": "family"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

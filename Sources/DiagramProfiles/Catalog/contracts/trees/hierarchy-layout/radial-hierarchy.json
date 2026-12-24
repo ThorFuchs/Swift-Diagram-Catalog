@@ -1,137 +1,179 @@
 {
   "type": "trees/hierarchy-layout/radial-hierarchy",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Expose nested hierarchy and relative weights with radial sectors.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Small differences matter; use a tree of bars."
+    ],
+    "purpose": "Show how a whole divides into parts and those into smaller ones, as rings.",
+    "recommendWhen": [
+      "Shares on several levels matter."
+    ],
+    "relations": [
+      "One row is one part.",
+      "An angle is in proportion to the value; a part that has parts is as large as they are together."
+    ]
   },
   "constraints": [
-    "One root, unique nodes, acyclic ancestry; depth is one more than the depth of the parent.",
-    "The weight of an inner node is the sum of its children.",
-    "Angles are shares of the parent's angle, children in input order, clockwise from the top. At most 8 levels."
+    "Every part has a name of its own, and its parent is a part.",
+    "A part without parts of its own has a value, and the others have none."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
-  "presentation": {},
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing adds up the parts.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "depth": {
-          "description": "Level, 0 for the root",
-          "minimum": 0,
-          "type": "integer"
-        },
         "node": {
-          "description": "Node ID",
+          "description": "The name of the part.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "parent": {
-          "description": "Parent ID or root sentinel",
+          "description": "The part it belongs to; the parts of the inner ring have none.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
-        "weight": {
-          "description": "Aggregate weight",
+        "value": {
+          "description": "How much it is.",
           "exclusiveMinimum": 0,
           "type": "number"
         }
       },
       "required": [
-        "node",
-        "parent",
-        "depth",
-        "weight"
+        "node"
       ],
       "type": "object"
     },
+    "maxItems": 300,
     "minItems": 1,
     "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "rootSentinel": {
-        "description": "Parent of the root",
+      "unit": {
+        "description": "The unit of the values.",
+        "maxLength": 200,
         "minLength": 1,
-        "type": "string"
-      },
-      "weightUnit": {
-        "description": "Unit of the weights",
-        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "rootSentinel",
-      "weightUnit"
+      "unit"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
-    "properties": {},
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
     "type": "object"
   },
   "example": {
-    "context": {
-      "rootSentinel": "-",
-      "weightUnit": "visits"
-    },
     "data": [
       {
-        "depth": 0,
-        "node": "All",
-        "parent": "-",
-        "weight": 20
+        "node": "Fiction"
       },
       {
-        "depth": 1,
-        "node": "Search",
-        "parent": "All",
-        "weight": 9
+        "node": "Crime",
+        "parent": "Fiction",
+        "value": 34
       },
       {
-        "depth": 1,
-        "node": "Library",
-        "parent": "All",
-        "weight": 7
+        "node": "Fantasy",
+        "parent": "Fiction",
+        "value": 28
       },
       {
-        "depth": 1,
-        "node": "Share",
-        "parent": "All",
-        "weight": 4
+        "node": "Poetry",
+        "parent": "Fiction",
+        "value": 9
       },
       {
-        "depth": 2,
-        "node": "Text",
-        "parent": "Search",
-        "weight": 5
+        "node": "Knowledge"
       },
       {
-        "depth": 2,
-        "node": "Image",
-        "parent": "Search",
-        "weight": 4
+        "node": "History",
+        "parent": "Knowledge",
+        "value": 22
       },
       {
-        "depth": 2,
-        "node": "Books",
-        "parent": "Library",
-        "weight": 4
+        "node": "Nature",
+        "parent": "Knowledge"
       },
       {
-        "depth": 2,
-        "node": "Maps",
-        "parent": "Library",
-        "weight": 3
+        "node": "Birds",
+        "parent": "Nature",
+        "value": 8
+      },
+      {
+        "node": "Trees",
+        "parent": "Nature",
+        "value": 11
+      },
+      {
+        "node": "Children"
+      },
+      {
+        "node": "Picture books",
+        "parent": "Children",
+        "value": 26
+      },
+      {
+        "node": "Comics",
+        "parent": "Children",
+        "value": 17
       }
     ],
+    "context": {
+      "unit": "books lent"
+    },
     "parameters": {}
   }
 }

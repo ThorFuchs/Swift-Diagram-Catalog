@@ -1,6 +1,6 @@
 {
   "type": "graphs/workflow/process-cycle",
-  "origin": "Swift-Diagram-Catalog",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
     "avoidWhen": [
@@ -64,9 +64,9 @@
       ],
       "type": "object"
     },
+    "maxItems": 12,
     "minItems": 2,
-    "type": "array",
-    "maxItems": 12
+    "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,

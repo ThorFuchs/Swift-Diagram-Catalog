@@ -1,0 +1,144 @@
+{
+  "type": "geography/map/geographic-land-outline",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Places have to be found; use a political or physical map."
+    ],
+    "purpose": "Show land and sea with the coasts and nothing else.",
+    "recommendWhen": [
+      "The shape of the land is the message, or something is drawn on it later."
+    ],
+    "relations": [
+      "The one row is the window, in degrees of longitude and latitude on WGS 84.",
+      "It has no names, borders or values."
+    ]
+  },
+  "constraints": [
+    "The southern edge is below the northern one, and the western and the eastern edge differ."
+  ],
+  "roles": [
+    {
+      "kind": "geometry",
+      "name": "east",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "north",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "south",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "geometry",
+      "name": "west",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "projection"
+  ],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "Shapes and names come from Natural Earth, which the map engine contains; the caller names the part of the earth.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "east": {
+          "description": "Its eastern edge. It is smaller than the western one if the window crosses the 180th meridian.",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        },
+        "north": {
+          "description": "Its northern edge.",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "south": {
+          "description": "Its southern edge.",
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        "west": {
+          "description": "Its western edge, in degrees.",
+          "maximum": 180,
+          "minimum": -180,
+          "type": "number"
+        }
+      },
+      "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 440,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "projection": {
+        "default": "equal-area",
+        "description": "How the globe becomes flat: equal areas (Equal Earth for the world, an azimuthal one around a window), a plain grid of degrees, or a view of the globe.",
+        "enum": [
+          "equal-area",
+          "equirectangular",
+          "orthographic"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "east": 180,
+        "north": 90,
+        "south": -90,
+        "west": -180
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

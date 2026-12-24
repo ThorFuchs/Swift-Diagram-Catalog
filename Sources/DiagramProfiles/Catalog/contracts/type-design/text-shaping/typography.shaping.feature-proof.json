@@ -1,0 +1,266 @@
+{
+  "type": "type-design/text-shaping/typography.shaping.feature-proof",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only ligatures or figures matter; use their own types."
+    ],
+    "purpose": "Compare settings of OpenType features with the same words.",
+    "recommendWhen": [
+      "The features of a face are tried out."
+    ],
+    "relations": [
+      "The face is given by name, SHA-256 and index. The drawing takes exactly this face, and no other for a missing character."
+    ]
+  },
+  "constraints": [
+    "The words have Latin or Greek characters, numbers and signs, at most 96 bytes.",
+    "Every setting has its own name and its own features.",
+    "A setting names a feature once."
+  ],
+  "roles": [
+    {
+      "kind": "asset",
+      "name": "font",
+      "required": true
+    },
+    {
+      "kind": "dimension",
+      "name": "sample",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "trials",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "emSize": "emSize"
+  },
+  "derivationBoundary": "The drawing takes outlines, widths and heights from the face.",
+  "dataSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "font": {
+        "additionalProperties": false,
+        "description": "The exact face: its name in the font library, the SHA-256 of its file, and its place in the file.",
+        "properties": {
+          "faceIndex": {
+            "description": "The place of the face in the file, counted from 0.",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "description": "The name of the face in the font library.",
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "description": "The SHA-256 of the font file.",
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "sha256",
+          "faceIndex"
+        ],
+        "type": "object"
+      },
+      "sample": {
+        "description": "The words that are set.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "text",
+                "description": "Whether the words are given, or named by a preset."
+              },
+              "language": {
+                "description": "The language as a BCP 47 tag.",
+                "pattern": "^[A-Za-z0-9-]{1,32}$",
+                "type": "string"
+              },
+              "script": {
+                "description": "The script.",
+                "enum": [
+                  "Latn",
+                  "Grek"
+                ]
+              },
+              "value": {
+                "description": "The value.",
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "preset",
+                "description": "Whether the words are given, or named by a preset."
+              },
+              "language": {
+                "description": "The language as a BCP 47 tag.",
+                "pattern": "^[A-Za-z0-9-]{1,32}$",
+                "type": "string"
+              },
+              "script": {
+                "description": "The script.",
+                "enum": [
+                  "Latn",
+                  "Grek"
+                ]
+              },
+              "value": {
+                "description": "The value.",
+                "enum": [
+                  "sample.pangram.en",
+                  "sample.pangram.de",
+                  "sample.mixed-case",
+                  "sample.confusables",
+                  "sample.financial",
+                  "sample.greek",
+                  "sample.math-inline",
+                  "sample.kerning"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "trials": {
+        "description": "The settings to compare; each has a name and features.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "features": {
+              "description": "The OpenType features that are set.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "tag": {
+                    "description": "The tag of four characters.",
+                    "pattern": "^[A-Za-z0-9]{4}$",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "The value.",
+                    "maximum": 65535,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "tag",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 12,
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "label": {
+              "description": "The name of the setting.",
+              "maxLength": 60,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "features"
+          ],
+          "type": "object"
+        },
+        "maxItems": 6,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": false
+      }
+    },
+    "required": [
+      "font",
+      "sample",
+      "trials"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "emSize": {
+        "description": "The size of the letters in points.",
+        "maximum": 512,
+        "minimum": 16,
+        "type": "number"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "example": {
+    "data": {
+      "font": {
+        "faceIndex": 0,
+        "ref": "sans.source",
+        "sha256": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6"
+      },
+      "sample": {
+        "kind": "text",
+        "value": "Small Caps 1/2"
+      },
+      "trials": [
+        {
+          "features": [],
+          "label": "Plain"
+        },
+        {
+          "features": [
+            {
+              "tag": "smcp",
+              "value": 1
+            }
+          ],
+          "label": "Small capitals"
+        },
+        {
+          "features": [
+            {
+              "tag": "frac",
+              "value": 1
+            }
+          ],
+          "label": "Fractions"
+        }
+      ]
+    },
+    "parameters": {
+      "emSize": 64
+    }
+  }
+}

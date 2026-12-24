@@ -1,0 +1,211 @@
+{
+  "type": "indexed-grids/indexed-table/typed-data-table",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A pattern is to be seen; use a heatmap or lines."
+    ],
+    "purpose": "Show records as a table in which every column is written as what it is.",
+    "recommendWhen": [
+      "Exact values are looked up."
+    ],
+    "relations": [
+      "One row is one line of the table.",
+      "Numbers stand to the right, so that their digits can be compared."
+    ]
+  },
+  "constraints": [
+    "A column occurs once.",
+    "A row has a cell for each column.",
+    "A cell is what its column holds: text, a number, or true or false; a percentage is a share, so 0.25 is 25 %."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "cells",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing rounds numbers to the declared digits.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "description": "The cells of the row, one for each column; null is an empty cell.",
+          "items": {
+            "maxLength": 200,
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cells"
+      ],
+      "type": "object"
+    },
+    "maxItems": 60,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "description": "The columns from left to right.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "decimals": {
+              "description": "Digits after the point; without it, a number is written as it is.",
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "name": {
+              "description": "The heading.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "type": {
+              "description": "What the column holds.",
+              "enum": [
+                "text",
+                "number",
+                "percent",
+                "flag"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "type"
+          ],
+          "type": "object"
+        },
+        "maxItems": 12,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "columns"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "cells": [
+          "Apples",
+          1.8,
+          3.49,
+          0.12,
+          true
+        ]
+      },
+      {
+        "cells": [
+          "Bread",
+          0.75,
+          4.2,
+          -0.03,
+          true
+        ]
+      },
+      {
+        "cells": [
+          "Coffee",
+          0.5,
+          12.99,
+          0.271,
+          false
+        ]
+      },
+      {
+        "cells": [
+          "Olive oil",
+          1,
+          9.5,
+          null,
+          true
+        ]
+      },
+      {
+        "cells": [
+          "Rice",
+          2.25,
+          3.1,
+          0,
+          false
+        ]
+      }
+    ],
+    "context": {
+      "columns": [
+        {
+          "name": "Item",
+          "type": "text"
+        },
+        {
+          "decimals": 2,
+          "name": "Kilograms",
+          "type": "number"
+        },
+        {
+          "decimals": 2,
+          "name": "Euro",
+          "type": "number"
+        },
+        {
+          "decimals": 1,
+          "name": "Change",
+          "type": "percent"
+        },
+        {
+          "name": "In stock",
+          "type": "flag"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

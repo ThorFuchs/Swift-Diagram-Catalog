@@ -31,7 +31,8 @@ struct CatalogueTests {
         #expect(try files("cards") == Set(catalogue.cards.keys.map(\.description)))
         #expect(catalogue.contracts.allSatisfy { $0 == $1.type })
         #expect(catalogue.cards.allSatisfy { $0 == $1.type })
-        #expect(catalogue.preparations.keys.allSatisfy { catalogue.contracts[$0] != nil })
+        #expect(Set(catalogue.types).subtracting(catalogue.contracts.keys).isEmpty, "types without a contract")
+        #expect(Set(catalogue.preparations.keys) == Set(catalogue.contracts.keys))
     }
 
     /// One case per contract, so that they run in parallel.

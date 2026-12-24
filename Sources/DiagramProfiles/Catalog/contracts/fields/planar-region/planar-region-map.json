@@ -1,0 +1,347 @@
+{
+  "type": "fields/planar-region/planar-region-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Regions lie on the earth; use a map."
+    ],
+    "purpose": "Show named regions of a plan, coloured by their value.",
+    "recommendWhen": [
+      "Places on a plan matter, such as rooms or seats."
+    ],
+    "relations": [
+      "One row is the value of one region.",
+      "Regions without a value are grey."
+    ]
+  },
+  "constraints": [
+    "A region of the plan occurs once, and so does a row for it.",
+    "Every row names a region of the plan.",
+    "The corners of a part enclose an area."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "region",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "labels": "showLabels",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "description": "The region.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "Its value.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "region",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "regions": {
+        "description": "The regions of the plan. A later one covers the earlier ones.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "parts": {
+              "description": "The parts of the region.",
+              "items": {
+                "description": "The outline of a part: its corners in order, without repeating the first.",
+                "items": {
+                  "description": "A corner: x to the right, y upwards.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "maxItems": 2000,
+                "minItems": 3,
+                "type": "array"
+              },
+              "maxItems": 50,
+              "minItems": 1,
+              "type": "array"
+            },
+            "region": {
+              "description": "The name.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "region",
+            "parts"
+          ],
+          "type": "object"
+        },
+        "maxItems": 500,
+        "minItems": 1,
+        "type": "array"
+      },
+      "unit": {
+        "description": "The unit of the values.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "regions",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "Write the names of the regions.",
+        "type": "boolean"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Explain the colours above the drawing.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "region": "Hall",
+        "value": 38
+      },
+      {
+        "region": "Kitchen",
+        "value": 21
+      },
+      {
+        "region": "Studio",
+        "value": 54
+      },
+      {
+        "region": "Library",
+        "value": 47
+      },
+      {
+        "region": "Office",
+        "value": 29
+      }
+    ],
+    "context": {
+      "regions": [
+        {
+          "parts": [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                6.0,
+                0.0
+              ],
+              [
+                6.0,
+                2.0
+              ],
+              [
+                8.0,
+                2.0
+              ],
+              [
+                8.0,
+                3.0
+              ],
+              [
+                0.0,
+                3.0
+              ]
+            ]
+          ],
+          "region": "Hall"
+        },
+        {
+          "parts": [
+            [
+              [
+                6.0,
+                0.0
+              ],
+              [
+                10.0,
+                0.0
+              ],
+              [
+                10.0,
+                3.0
+              ],
+              [
+                8.0,
+                3.0
+              ],
+              [
+                8.0,
+                2.0
+              ],
+              [
+                6.0,
+                2.0
+              ]
+            ]
+          ],
+          "region": "Kitchen"
+        },
+        {
+          "parts": [
+            [
+              [
+                0.0,
+                3.0
+              ],
+              [
+                5.0,
+                3.0
+              ],
+              [
+                5.0,
+                7.0
+              ],
+              [
+                0.0,
+                7.0
+              ]
+            ]
+          ],
+          "region": "Studio"
+        },
+        {
+          "parts": [
+            [
+              [
+                5.0,
+                3.0
+              ],
+              [
+                10.0,
+                3.0
+              ],
+              [
+                10.0,
+                5.0
+              ],
+              [
+                5.0,
+                5.0
+              ]
+            ]
+          ],
+          "region": "Library"
+        },
+        {
+          "parts": [
+            [
+              [
+                5.0,
+                5.0
+              ],
+              [
+                10.0,
+                5.0
+              ],
+              [
+                10.0,
+                7.0
+              ],
+              [
+                5.0,
+                7.0
+              ]
+            ]
+          ],
+          "region": "Office"
+        },
+        {
+          "parts": [
+            [
+              [
+                10.0,
+                1.0
+              ],
+              [
+                13.0,
+                1.0
+              ],
+              [
+                13.0,
+                6.0
+              ],
+              [
+                10.0,
+                6.0
+              ]
+            ]
+          ],
+          "region": "Garden"
+        }
+      ],
+      "unit": "visits a week"
+    },
+    "parameters": {}
+  }
+}

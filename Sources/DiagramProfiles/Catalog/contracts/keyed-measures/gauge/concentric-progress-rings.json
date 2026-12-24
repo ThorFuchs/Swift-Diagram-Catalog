@@ -1,115 +1,128 @@
 {
   "type": "keyed-measures/gauge/concentric-progress-rings",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Compare independently bounded progress values using concentric rings.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Amounts are compared; use bars."
+    ],
+    "purpose": "Show how far several goals are reached, each on a ring of its own.",
+    "recommendWhen": [
+      "A few goals are followed together."
+    ],
+    "relations": [
+      "One row is one ring, the first one outside.",
+      "The length of a ring is the value as a share of its own maximum, so units can differ."
+    ]
   },
   "constraints": [
-    "Unique names, at most 6 rings, lower below upper in every ring.",
-    "Every ring has its own range, so only the reached shares can be compared."
+    "A category has one row.",
+    "No value is above its maximum."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "maximum",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
   "options": [],
-  "presentation": {},
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing divides each value by its maximum.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "lower": {
-          "description": "Value of an empty ring",
-          "type": "number"
-        },
-        "name": {
-          "description": "Ring identity",
+        "category": {
+          "description": "The goal.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
-        "unit": {
-          "description": "Unit of this ring",
-          "minLength": 1,
-          "type": "string"
-        },
-        "upper": {
-          "description": "Value of a full ring",
+        "maximum": {
+          "description": "The goal in the same unit.",
+          "exclusiveMinimum": 0,
           "type": "number"
         },
         "value": {
-          "description": "Reached value",
+          "description": "What is reached.",
+          "minimum": 0,
           "type": "number"
         }
       },
       "required": [
-        "name",
+        "category",
         "value",
-        "lower",
-        "upper",
-        "unit"
+        "maximum"
       ],
       "type": "object"
     },
+    "maxItems": 8,
     "minItems": 1,
     "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,
-    "properties": {
-      "overflowPolicy": {
-        "description": "A value beyond a bound is an error, or its arc ends at the bound and the plan reports it.",
-        "enum": [
-          "reject",
-          "mark"
-        ],
-        "type": "string"
-      }
-    },
-    "required": [
-      "overflowPolicy"
-    ],
+    "properties": {},
+    "required": [],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
-    "properties": {},
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
     "type": "object"
   },
   "example": {
-    "context": {
-      "overflowPolicy": "reject"
-    },
     "data": [
       {
-        "lower": 0,
-        "name": "Distance",
-        "unit": "km",
-        "upper": 8,
-        "value": 6
+        "category": "Steps",
+        "maximum": 10000,
+        "value": 7400
       },
       {
-        "lower": 0,
-        "name": "Reading",
-        "unit": "pages",
-        "upper": 30,
-        "value": 18
+        "category": "Water",
+        "maximum": 2,
+        "value": 1.5
       },
       {
-        "lower": 0,
-        "name": "Water",
-        "unit": "l",
-        "upper": 1.6,
-        "value": 1.2
-      },
-      {
-        "lower": 0,
-        "name": "Sleep",
-        "unit": "h",
-        "upper": 8,
-        "value": 4
+        "category": "Reading",
+        "maximum": 45,
+        "value": 20
       }
     ],
+    "context": {},
     "parameters": {}
   }
 }

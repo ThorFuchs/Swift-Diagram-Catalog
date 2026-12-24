@@ -1,0 +1,200 @@
+{
+  "type": "civil-temporal-structure/calendar-period-strip/calendar.period-strip",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Events have a length to compare; use a timeline."
+    ],
+    "purpose": "Show days, weeks, months, quarters or years in a row.",
+    "recommendWhen": [
+      "A short sequence of days or months gives the context."
+    ],
+    "relations": [
+      "Units follow each other without a gap; the way they are written says which they are.",
+      "What does not fit the size is an error; nothing is shortened or left out."
+    ]
+  },
+  "constraints": [
+    "Every row lies in the period, a range with both ends.",
+    "A range ends on or after its first unit.",
+    "All rows are of one kind: highlighted units and ranges, or marks.",
+    "A unit has at most 3 marks.",
+    "The period and all rows have one unit.",
+    "At most 1100 days or 120 larger units, the last not before the first."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": false,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "mark",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "unit",
+      "required": true,
+      "scale": "temporal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "locale": "locale",
+    "mutedWeekdays": "mutedWeekdays",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every date and time; the drawing converts and computes none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "description": "The last one of a highlighted range.",
+          "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+          "type": "string"
+        },
+        "mark": {
+          "description": "A small mark in one of three colours.",
+          "enum": [
+            "accent",
+            "warm",
+            "secondary"
+          ],
+          "type": "string"
+        },
+        "unit": {
+          "description": "The day, week, month, quarter or year, or the first one of a range, written like the period.",
+          "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "type": "object"
+    },
+    "maxItems": 4096,
+    "minItems": 0,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "period": {
+        "description": "The day, week, month, quarter or year to show, or the first and the last one, both in one unit.",
+        "oneOf": [
+          {
+            "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+            "type": "string"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "first": {
+                "description": "The first one.",
+                "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+                "type": "string"
+              },
+              "last": {
+                "description": "The last one, which counts.",
+                "pattern": "^[0-9]{4}(-(W(0[1-9]|[1-4][0-9]|5[0-3])|Q[1-4]|(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?))?$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "first",
+              "last"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "title": {
+        "description": "The headline; without it, the drawing names its period.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "period"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en_GB",
+        "description": "Language and customs of names and week start.",
+        "enum": [
+          "en_US",
+          "en_GB",
+          "de_DE",
+          "fr_FR"
+        ],
+        "type": "string"
+      },
+      "mutedWeekdays": {
+        "default": [
+          "saturday",
+          "sunday"
+        ],
+        "description": "Weekdays drawn quieter.",
+        "items": {
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "width": {
+        "description": "Outer width in points. Without width and height the calendar takes the size that suits it.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "unit": "2026-12-16"
+      },
+      {
+        "end": "2026-12-23",
+        "unit": "2026-12-21"
+      }
+    ],
+    "context": {
+      "period": {
+        "first": "2026-12-14",
+        "last": "2026-12-27"
+      }
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "type": "composition/collection/composition.metric-strip",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The numbers have to be compared; use bars."
+    ],
+    "purpose": "Show a few numbers in one line.",
+    "recommendWhen": [
+      "A handful of numbers sums up a period."
+    ],
+    "relations": [
+      "One row is one number; the numbers need not have the same unit."
+    ]
+  },
+  "constraints": [
+    "A name occurs once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "gap": "gap",
+    "locale": "locale",
+    "numberFormat": "numberFormat",
+    "orientation": "orientation",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "What the number says.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The number.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "title",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 12,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "gap": {
+        "default": 12,
+        "description": "The space between the parts in points.",
+        "maximum": 64,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "locale": {
+        "default": "en",
+        "description": "The language whose separators and words the numbers use.",
+        "enum": [
+          "en",
+          "de",
+          "fr",
+          "es",
+          "it",
+          "nl",
+          "pt"
+        ],
+        "type": "string"
+      },
+      "numberFormat": {
+        "default": "decimal",
+        "description": "How numbers are written; percent takes the value as a share of one.",
+        "enum": [
+          "decimal",
+          "integer",
+          "percent",
+          "compact",
+          "scientific"
+        ],
+        "type": "string"
+      },
+      "orientation": {
+        "default": "horizontal",
+        "description": "Whether the parts stand next to each other or above each other.",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ],
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "title": "Visitors",
+        "value": 12840
+      },
+      {
+        "title": "Loans",
+        "value": 30415
+      },
+      {
+        "title": "New members",
+        "value": 212
+      },
+      {
+        "title": "Open days",
+        "value": 26
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

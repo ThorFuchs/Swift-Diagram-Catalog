@@ -1,0 +1,257 @@
+{
+  "type": "graphs/component-diagram/typed-component-network",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The interfaces matter; use a component diagram with interfaces."
+    ],
+    "purpose": "Show what kinds of parts a system has and how they depend on each other.",
+    "recommendWhen": [
+      "Kinds of parts matter, such as queues and databases."
+    ],
+    "relations": [
+      "One row is one connector.",
+      "A call is a full line, a dependency a dashed one and data a thick one, each with an arrow; a link has none."
+    ]
+  },
+  "constraints": [
+    "A component occurs once.",
+    "Both ends of a connector are listed components.",
+    "A connector joins two different components."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "type",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "direction": "direction"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What is written on it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "source": {
+          "description": "The component where the connector starts.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The component where it ends.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "type": {
+          "description": "What the connector means: a call, a dependency, data, or a plain link.",
+          "enum": [
+            "call",
+            "dependency",
+            "data",
+            "link"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "type"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "components": {
+        "description": "The components in the order in which they are declared.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "component": {
+              "description": "The name.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "package": {
+              "description": "The package around it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "type": {
+              "description": "What it is.",
+              "enum": [
+                "actor",
+                "cloud",
+                "component",
+                "database",
+                "file",
+                "folder",
+                "interface",
+                "node",
+                "queue",
+                "storage"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "component",
+            "type"
+          ],
+          "type": "object"
+        },
+        "maxItems": 300,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "components"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "down",
+        "description": "Where the drawing runs to.",
+        "enum": [
+          "down",
+          "right"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Visitor",
+        "target": "Shop",
+        "type": "call"
+      },
+      {
+        "label": "order",
+        "source": "Shop",
+        "target": "Orders",
+        "type": "data"
+      },
+      {
+        "label": "reserve",
+        "source": "Orders",
+        "target": "Stock",
+        "type": "call"
+      },
+      {
+        "label": "receipt",
+        "source": "Orders",
+        "target": "Mail queue",
+        "type": "data"
+      },
+      {
+        "source": "Mail queue",
+        "target": "Mailer",
+        "type": "data"
+      },
+      {
+        "source": "Mailer",
+        "target": "Templates",
+        "type": "dependency"
+      },
+      {
+        "source": "Stock",
+        "target": "Goods",
+        "type": "link"
+      }
+    ],
+    "context": {
+      "components": [
+        {
+          "component": "Visitor",
+          "type": "actor"
+        },
+        {
+          "component": "Shop",
+          "package": "Web",
+          "type": "component"
+        },
+        {
+          "component": "Orders",
+          "package": "Core",
+          "type": "component"
+        },
+        {
+          "component": "Stock",
+          "package": "Core",
+          "type": "component"
+        },
+        {
+          "component": "Goods",
+          "package": "Core",
+          "type": "database"
+        },
+        {
+          "component": "Mail queue",
+          "package": "Mail",
+          "type": "queue"
+        },
+        {
+          "component": "Mailer",
+          "package": "Mail",
+          "type": "component"
+        },
+        {
+          "component": "Templates",
+          "package": "Mail",
+          "type": "folder"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

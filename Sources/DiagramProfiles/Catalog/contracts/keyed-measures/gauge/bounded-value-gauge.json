@@ -1,94 +1,159 @@
 {
   "type": "keyed-measures/gauge/bounded-value-gauge",
-  "origin": "Swift-Chart-Graphics",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
-    "purpose": "Show one value relative to its declared reference range.",
-    "relations": [],
-    "recommendWhen": [],
-    "avoidWhen": []
+    "avoidWhen": [
+      "Values are compared; use bars."
+    ],
+    "purpose": "Show one value within the range it can have.",
+    "recommendWhen": [
+      "One current value matters, such as a pressure."
+    ],
+    "relations": [
+      "The one row is the value.",
+      "Without zones, the scale is filled up to the value."
+    ]
   },
   "constraints": [
-    "Exactly one row; lower is below upper.",
-    "The arc grows linearly from the lower bound."
+    "The scale ends above its start, and the value is on it.",
+    "Zones end one after another on the scale, the last one at its end."
   ],
-  "roles": [],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
   "options": [],
-  "presentation": {},
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "lower": {
-          "description": "Lower bound of the reference range",
-          "type": "number"
-        },
-        "name": {
-          "description": "What is measured",
+        "label": {
+          "description": "What is measured.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
-        "upper": {
-          "description": "Upper bound of the reference range",
-          "type": "number"
-        },
         "value": {
-          "description": "Measured value",
+          "description": "The value.",
           "type": "number"
         }
       },
       "required": [
-        "name",
-        "value",
-        "lower",
-        "upper"
+        "label",
+        "value"
       ],
       "type": "object"
     },
+    "maxItems": 1,
     "minItems": 1,
     "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "overflowPolicy": {
-        "description": "A value beyond a bound is an error, or its arc ends at the bound and the plan reports it.",
-        "enum": [
-          "reject",
-          "mark"
-        ],
-        "type": "string"
+      "maximum": {
+        "description": "Where the scale ends.",
+        "type": "number"
+      },
+      "minimum": {
+        "description": "Where the scale starts.",
+        "type": "number"
       },
       "unit": {
-        "description": "Unit of the value and of both bounds",
+        "description": "The unit of the value and the scale.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
+      },
+      "zones": {
+        "description": "Zones of the scale, one after another from the start.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "upTo": {
+              "description": "Where the zone ends; the next one starts there.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "upTo"
+          ],
+          "type": "object"
+        },
+        "maxItems": 6,
+        "minItems": 1,
+        "type": "array"
       }
     },
     "required": [
-      "unit",
-      "overflowPolicy"
+      "minimum",
+      "maximum",
+      "unit"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
-    "properties": {},
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
     "type": "object"
   },
   "example": {
-    "context": {
-      "overflowPolicy": "reject",
-      "unit": "litres"
-    },
     "data": [
       {
-        "lower": 50,
-        "name": "Tank level",
-        "upper": 450,
-        "value": 310
+        "label": "Boiler pressure",
+        "value": 1.8
       }
     ],
+    "context": {
+      "maximum": 4,
+      "minimum": 0,
+      "unit": "bar",
+      "zones": [
+        {
+          "upTo": 1
+        },
+        {
+          "upTo": 2.5
+        },
+        {
+          "upTo": 4
+        }
+      ]
+    },
     "parameters": {}
   }
 }

@@ -1,6 +1,6 @@
 {
   "type": "role-structured/responsibility/responsibility-assignment-matrix",
-  "origin": "Swift-Diagram-Catalog",
+  "origin": "Swift-Diagram-Engine",
   "status": "draft",
   "semantics": {
     "avoidWhen": [
@@ -142,67 +142,67 @@
   "example": {
     "data": [
       {
-        "task": "Choose the venue",
+        "assignment": "responsible",
         "role": "Organizer",
-        "assignment": "responsible"
+        "task": "Choose the venue"
       },
       {
-        "task": "Choose the venue",
+        "assignment": "accountable",
         "role": "Board",
-        "assignment": "accountable"
+        "task": "Choose the venue"
       },
       {
-        "task": "Choose the venue",
+        "assignment": "informed",
         "role": "Speakers",
-        "assignment": "informed"
+        "task": "Choose the venue"
       },
       {
-        "task": "Invite speakers",
+        "assignment": "responsible",
         "role": "Organizer",
-        "assignment": "responsible"
+        "task": "Invite speakers"
       },
       {
-        "task": "Invite speakers",
+        "assignment": "accountable",
         "role": "Organizer",
-        "assignment": "accountable"
+        "task": "Invite speakers"
       },
       {
-        "task": "Invite speakers",
+        "assignment": "consulted",
         "role": "Board",
-        "assignment": "consulted"
+        "task": "Invite speakers"
       },
       {
-        "task": "Publish the programme",
+        "assignment": "responsible",
         "role": "Press office",
-        "assignment": "responsible"
+        "task": "Publish the programme"
       },
       {
-        "task": "Publish the programme",
+        "assignment": "accountable",
         "role": "Organizer",
-        "assignment": "accountable"
+        "task": "Publish the programme"
       },
       {
-        "task": "Publish the programme",
+        "assignment": "consulted",
         "role": "Speakers",
-        "assignment": "consulted"
+        "task": "Publish the programme"
       },
       {
-        "task": "Publish the programme",
+        "assignment": "informed",
         "role": "Board",
-        "assignment": "informed"
+        "task": "Publish the programme"
       }
     ],
     "context": {
-      "taskOrder": [
-        "Choose the venue",
-        "Invite speakers",
-        "Publish the programme"
-      ],
       "roleOrder": [
         "Organizer",
         "Board",
         "Press office",
         "Speakers"
+      ],
+      "taskOrder": [
+        "Choose the venue",
+        "Invite speakers",
+        "Publish the programme"
       ]
     },
     "parameters": {}

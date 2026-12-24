@@ -1,0 +1,166 @@
+{
+  "type": "composition/record/composition.key-value-card",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Several things have the same facts; use a table."
+    ],
+    "purpose": "List facts about one thing.",
+    "recommendWhen": [
+      "A few facts are looked up."
+    ],
+    "relations": [
+      "One row is one fact; null says that it is not known."
+    ]
+  },
+  "constraints": [
+    "A fact occurs once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "unit",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "value",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "labelPosition": "labelPosition",
+    "nullLabel": "nullLabel",
+    "variant": "variant",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What the fact is about.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "unit": {
+          "description": "The unit, written behind the number.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The answer: a text, a number, yes or no, or null if it is not known.",
+          "maxLength": 2000,
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 24,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "description": "The thing.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "labelPosition": {
+        "default": "leading",
+        "description": "Whether a label stands before or above its value.",
+        "enum": [
+          "leading",
+          "above"
+        ],
+        "type": "string"
+      },
+      "nullLabel": {
+        "default": "Unavailable",
+        "description": "What stands for a fact that is not known.",
+        "maxLength": 40,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "variant": {
+        "default": "outlined",
+        "description": "How the card stands out from the page.",
+        "enum": [
+          "plain",
+          "outlined",
+          "filled"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "default": 320,
+        "description": "Outer width in points. The height follows from the content.",
+        "maximum": 4096,
+        "minimum": 200,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "label": "Route",
+        "value": "Zurich to Milan"
+      },
+      {
+        "label": "Distance",
+        "unit": "km",
+        "value": 277
+      },
+      {
+        "label": "Border crossing",
+        "value": true
+      },
+      {
+        "label": "Operator",
+        "value": null
+      }
+    ],
+    "context": {
+      "title": "Gotthard line"
+    },
+    "parameters": {}
+  }
+}

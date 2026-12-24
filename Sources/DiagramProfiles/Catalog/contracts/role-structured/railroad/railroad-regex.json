@@ -1,0 +1,102 @@
+{
+  "type": "role-structured/railroad/railroad-regex",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The pattern is short enough to be read."
+    ],
+    "purpose": "Show what a regular expression matches as tracks that can be followed.",
+    "recommendWhen": [
+      "A pattern is explained to someone who does not read it."
+    ],
+    "relations": [
+      "One row is one piece; the pieces follow each other in the order of the rows."
+    ]
+  },
+  "constraints": [
+    "The brackets and parentheses of a piece are closed in it.",
+    "A piece uses characters, classes, groups, alternatives and repetitions, but neither back references nor look-around.",
+    "A name occurs once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "pattern",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "What the piece stands for; it becomes a named group.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        },
+        "pattern": {
+          "description": "A piece of the expression, such as `[A-Z]{2}`.",
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "name": "airline",
+        "pattern": "[A-Z]{2}"
+      },
+      {
+        "name": "flight",
+        "pattern": "\\d{3,4}"
+      },
+      {
+        "pattern": "-"
+      },
+      {
+        "name": "date",
+        "pattern": "\\d{2}[A-Z]{3}"
+      },
+      {
+        "pattern": "(/[FJWY])?"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

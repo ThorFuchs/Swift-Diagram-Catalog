@@ -1,7 +1,8 @@
 {
   "type": "fields/planar-region/planar-region-map",
   "answers": [
-    "What lies where, and next to what?"
+    "What lies where, and next to what?",
+    "Which region has the higher value?"
   ],
   "notFor": [
     {
@@ -17,7 +18,7 @@
       "instead": "fields/tile-map/tile-grid-map"
     }
   ],
-  "reading": "Shapes and positions are true to the stated plan. Colour or label says what a region is.",
+  "reading": "Shapes and positions are true to the stated plan. Colour gives the value of a region, and grey means that it has none.",
   "emphasizes": [
     "Position and neighbours",
     "Relative size"
@@ -37,5 +38,5 @@
     "fields/planar-path/planar-route-paths"
   ],
   "caption": "{region} lies between {region} and {region}.",
-  "example": "Stands in an exhibition hall."
+  "example": "Visitors per room of a museum."
 }
