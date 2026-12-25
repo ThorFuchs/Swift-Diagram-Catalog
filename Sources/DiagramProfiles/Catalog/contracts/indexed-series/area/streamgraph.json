@@ -321,69 +321,13 @@
         "series": "Jazz",
         "value": 23,
         "x": 2020
-      },
-      {
-        "series": "Folk",
-        "value": 19,
-        "x": 1970
-      },
-      {
-        "series": "Folk",
-        "value": 20,
-        "x": 1975
-      },
-      {
-        "series": "Folk",
-        "value": 18,
-        "x": 1980
-      },
-      {
-        "series": "Folk",
-        "value": 16,
-        "x": 1985
-      },
-      {
-        "series": "Folk",
-        "value": 13,
-        "x": 1990
-      },
-      {
-        "series": "Folk",
-        "value": 9,
-        "x": 1995
-      },
-      {
-        "series": "Folk",
-        "value": 10,
-        "x": 2000
-      },
-      {
-        "series": "Folk",
-        "value": 11,
-        "x": 2005
-      },
-      {
-        "series": "Folk",
-        "value": 12,
-        "x": 2010
-      },
-      {
-        "series": "Folk",
-        "value": 14,
-        "x": 2015
-      },
-      {
-        "series": "Folk",
-        "value": 17,
-        "x": 2020
       }
     ],
     "context": {
       "seriesOrder": [
         "Rock",
         "Pop",
-        "Jazz",
-        "Folk"
+        "Jazz"
       ],
       "unit": "albums in the shop window",
       "xUnit": "year"
