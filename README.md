@@ -3,7 +3,7 @@
 What every diagram type says, which data it takes, and what has to be computed first. The common ground below the packages that draw diagrams.
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.2.0")
+.package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.3.0")
 ```
 
 **Status:** 1.1, see the [changelog](CHANGELOG.md). A new major version is the only one that takes a key or a field away. [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) and [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics) read their contracts from here.

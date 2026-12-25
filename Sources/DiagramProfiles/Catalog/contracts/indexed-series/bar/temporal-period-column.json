@@ -17,7 +17,8 @@
   },
   "constraints": [
     "Every period ends after it starts.",
-    "No two periods overlap."
+    "No two periods overlap.",
+    "When mirrored, no value is below zero."
   ],
   "roles": [
     {
@@ -43,6 +44,7 @@
   "options": [],
   "presentation": {
     "height": "height",
+    "mirrored": "mirrored",
     "width": "width",
     "zeroRule": "showZeroRule"
   },
@@ -117,6 +119,11 @@
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
+      },
+      "mirrored": {
+        "default": false,
+        "description": "Draw every column as far below zero as above it, for a series of many short periods. Then no value is below zero.",
+        "type": "boolean"
       },
       "showZeroRule": {
         "default": true,

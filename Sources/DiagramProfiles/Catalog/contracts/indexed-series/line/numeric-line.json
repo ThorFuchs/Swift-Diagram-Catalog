@@ -41,6 +41,7 @@
   "presentation": {
     "grid": "grid",
     "height": "height",
+    "orientation": "orientation",
     "width": "width"
   },
   "derivationBoundary": "The caller supplies every value; the drawing derives none.",
@@ -116,6 +117,15 @@
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
+      },
+      "orientation": {
+        "default": "horizontal",
+        "description": "Which way x runs: to the right, or down with the smallest x on top.",
+        "enum": [
+          "horizontal",
+          "vertical"
+        ],
+        "type": "string"
       },
       "width": {
         "default": 640,

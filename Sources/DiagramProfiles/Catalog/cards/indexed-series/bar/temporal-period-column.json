@@ -17,7 +17,7 @@
       "instead": "sample-populations/histogram/variable-width-density-histogram"
     }
   ],
-  "reading": "A column reaches from the start to the end of its period and is as high as its value. Wide columns lasted longer.",
+  "reading": "A column reaches from the start to the end of its period and is as high as its value. Wide columns lasted longer. A mirrored column shows the same value twice, above and below the middle, so its whole height is twice the value.",
   "emphasizes": [
     "True duration",
     "Gaps between periods"
@@ -27,7 +27,8 @@
   ],
   "misuse": [
     "Comparing totals of long and short periods as if they were equal",
-    "Letting the area suggest a total that the height already is"
+    "Letting the area suggest a total that the height already is",
+    "Reading the lower half of a mirrored column as a negative value or a second series"
   ],
   "related": [
     "indexed-series/bar/ordinal-period-column",

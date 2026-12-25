@@ -18,7 +18,7 @@
       "instead": "sample-populations/histogram/stacked-frequency-histogram"
     }
   ],
-  "reading": "All groups share the same bins and start at zero. Where translucent bars overlap, both groups have values.",
+  "reading": "All groups share the same bins and start at zero. Where translucent bars overlap, both groups have values. Drawn as lines, every group has one line through the middles of its bins, which stays readable where the groups cross.",
   "emphasizes": [
     "Overlap and shift between groups"
   ],
@@ -28,7 +28,8 @@
   ],
   "misuse": [
     "Reading the overlapping bars as a stack",
-    "Using different bins per group"
+    "Using different bins per group",
+    "Reading a value off a line between two bins"
   ],
   "related": [
     "sample-populations/histogram/relative-frequency-histogram",
