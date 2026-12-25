@@ -34,7 +34,7 @@
   "related": [
     "indexed-series/area/stacked-absolute-area",
     "keyed-measures/bar/stacked-proportion-column",
-    "indexed-series/area/wiggle-streamgraph"
+    "indexed-series/area/streamgraph"
   ],
   "caption": "The share of {part} falls from {share} in {period} to {share} in {period}.",
   "example": "Employment in farming, industry and services since 1850."

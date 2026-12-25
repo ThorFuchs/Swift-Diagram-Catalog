@@ -1,0 +1,40 @@
+{
+  "type": "indexed-grids/heatmap-records/diverging-value-stripes",
+  "answers": [
+    "Is there a broad trend above or below the average?"
+  ],
+  "notFor": [
+    {
+      "need": "Read values",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Compare several series",
+      "instead": "indexed-grids/heatmap-records/temporal-heatmap"
+    },
+    {
+      "need": "Show departures exactly",
+      "instead": "keyed-measures/bar/diverging-bar"
+    }
+  ],
+  "reading": "Every stripe is one period in order. The hue says above or below the reference, the strength how far.",
+  "emphasizes": [
+    "The great trend at a glance"
+  ],
+  "hides": [
+    "Exact values",
+    "The scale, if it is left out"
+  ],
+  "misuse": [
+    "Not naming the reference period",
+    "Choosing colours that make a small change look dramatic"
+  ],
+  "related": [
+    "keyed-measures/bar/diverging-bar",
+    "indexed-grids/heatmap-records/temporal-heatmap",
+    "indexed-series/line/numeric-line",
+    "indexed-series/horizon/folded-horizon-series"
+  ],
+  "caption": "Since {period}, almost every year has been above the average of {reference period}.",
+  "example": "Yearly temperatures as warming stripes."
+}

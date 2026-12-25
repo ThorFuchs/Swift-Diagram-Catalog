@@ -11,14 +11,12 @@
       "Show where one aligned series is above or below a reference series."
     ],
     "relations": [
-      "signed deviation",
-      "crossing",
-      "interval between curves"
+      "One row is one position with both values.",
+      "The area between the lines is where one is above the other."
     ]
   },
   "constraints": [
-    "Aligned, increasing x; values share unit.",
-    "Reference semantics must be declared; interpolation policy fixed."
+    "x rises from row to row."
   ],
   "roles": [
     {
@@ -48,7 +46,7 @@
     "reference": "showReference",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,8 +78,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -95,19 +95,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showReference": {
         "default": true,
-        "description": "showReference; presentation option.",
+        "description": "Draw the reference.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -120,21 +120,46 @@
       {
         "actual": 3,
         "reference": 4,
-        "x": 0
-      },
-      {
-        "actual": 5,
-        "reference": 4,
         "x": 1
       },
       {
-        "actual": 2,
-        "reference": 4,
+        "actual": 4,
+        "reference": 5,
         "x": 2
+      },
+      {
+        "actual": 8,
+        "reference": 7,
+        "x": 3
+      },
+      {
+        "actual": 11,
+        "reference": 10,
+        "x": 4
+      },
+      {
+        "actual": 16,
+        "reference": 14,
+        "x": 5
+      },
+      {
+        "actual": 18,
+        "reference": 17,
+        "x": 6
+      },
+      {
+        "actual": 21,
+        "reference": 20,
+        "x": 7
+      },
+      {
+        "actual": 19,
+        "reference": 20,
+        "x": 8
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "mean temperature in °C"
     },
     "parameters": {
       "showReference": true

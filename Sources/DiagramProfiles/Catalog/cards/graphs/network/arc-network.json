@@ -15,7 +15,7 @@
     },
     {
       "need": "Show direction",
-      "instead": "graphs/network/prepared-directed-network"
+      "instead": "graphs/network/directed-network"
     }
   ],
   "reading": "All entries stand on one line in a stated order. An arc joins two of them, and a high arc spans a long distance.",

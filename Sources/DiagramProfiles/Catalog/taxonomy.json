@@ -9,8 +9,8 @@
       "families": [
         {
           "id": "bar",
-          "name": "Bar / Column",
-          "purpose": "Compare quantitative magnitudes across discrete categories.",
+          "name": "Bars and columns",
+          "purpose": "Compare amounts of categories by length.",
           "profiles": [
             {
               "id": "diverging-bar",
@@ -53,11 +53,6 @@
               "purpose": "Compare two independent non-additive group magnitudes per category through overlapping common-baseline bars."
             },
             {
-              "id": "pictorial-magnitude-bar",
-              "name": "Pictorial magnitude bar",
-              "purpose": "Show small counts as rows of symbols, one for each thing."
-            },
-            {
               "id": "population-pyramid",
               "name": "Population pyramid",
               "purpose": "Compare two cohorts across the same ordered strata using mirrored bars."
@@ -86,8 +81,8 @@
         },
         {
           "id": "bullet",
-          "name": "Bullet Graph",
-          "purpose": "Compare an actual measure against a target and contextual range.",
+          "name": "Bullet graph",
+          "purpose": "Compare a value with its target.",
           "profiles": [
             {
               "id": "target-bullet",
@@ -98,8 +93,8 @@
         },
         {
           "id": "composition",
-          "name": "Pie / Donut",
-          "purpose": "Show mutually exclusive parts of a single whole.",
+          "name": "Pie and rings",
+          "purpose": "Show the parts of one whole as sectors.",
           "profiles": [
             {
               "id": "concentric-ring-composition",
@@ -115,8 +110,8 @@
         },
         {
           "id": "dot",
-          "name": "Dot Plot / Lollipop",
-          "purpose": "Compare category values using aligned locations with optional stems.",
+          "name": "Dots and lollipops",
+          "purpose": "Compare amounts of categories by position.",
           "profiles": [
             {
               "id": "category-change-arrow",
@@ -137,18 +132,13 @@
               "id": "lollipop-comparison",
               "name": "Lollipop comparison",
               "purpose": "Compare independent category values by endpoint position anchored to zero."
-            },
-            {
-              "id": "point-interval-estimate",
-              "name": "Point interval estimate",
-              "purpose": "Compare point estimates and their asymmetric uncertainty/range intervals across named categories."
             }
           ]
         },
         {
           "id": "gauge",
-          "name": "Gauge / progress",
-          "purpose": "Show a magnitude or progress against a bounded reference domain.",
+          "name": "Gauges and progress",
+          "purpose": "Show a value within its bounds.",
           "profiles": [
             {
               "id": "bounded-value-gauge",
@@ -170,25 +160,20 @@
         {
           "id": "marimekko",
           "name": "Marimekko",
-          "purpose": "Show composition across unequal-sized groups.",
+          "purpose": "Compare the sizes of groups and what each consists of.",
           "profiles": [
             {
               "id": "marimekko",
               "name": "Marimekko",
-              "purpose": "Compare relative sizes of category populations and composition within them."
+              "purpose": "Compare the sizes of groups and what each consists of."
             }
           ]
         },
         {
           "id": "polar-area",
-          "name": "Polar Area / Rose",
-          "purpose": "Compare measures in ordered, equally angled radial sectors whose area scales with magnitude.",
+          "name": "Polar area",
+          "purpose": "Compare amounts in equal sectors around a circle.",
           "profiles": [
-            {
-              "id": "directional-frequency-rose",
-              "name": "Directional frequency rose",
-              "purpose": "Compare how much falls into each range of directions."
-            },
             {
               "id": "radial-rose-area",
               "name": "Radial rose area",
@@ -198,20 +183,20 @@
         },
         {
           "id": "seat-layout",
-          "name": "Unit Seat Composition",
-          "purpose": "Show membership and equal units in a declared spatial seating arrangement.",
+          "name": "Seat map",
+          "purpose": "Show how seats divide among groups.",
           "profiles": [
             {
-              "id": "prepared-semicircular-seat-map",
-              "name": "Prepared semicircular seat map",
-              "purpose": "Compare unit seat allocation in a semicircular arrangement while retaining one visible glyph per seat."
+              "id": "semicircular-seat-map",
+              "name": "Semicircular seat map",
+              "purpose": "Show how the seats of an assembly divide among groups, one dot for each seat."
             }
           ]
         },
         {
           "id": "tile-composition",
           "name": "Proportional tiles",
-          "purpose": "Compare parts of a whole by proportional rectangular or polygonal areas without a required hierarchy.",
+          "purpose": "Show the parts of a whole as tiles.",
           "profiles": [
             {
               "id": "proportional-tile-composition",
@@ -222,25 +207,25 @@
         },
         {
           "id": "unit",
-          "name": "Waffle / Isotype / Unit",
-          "purpose": "Represent a quantity through repeated equal-denomination symbols or cells.",
+          "name": "Waffle / isotype",
+          "purpose": "Show an amount as equal symbols or cells that can be counted.",
           "profiles": [
             {
               "id": "isotype-unit",
               "name": "ISOTYPE unit",
-              "purpose": "Show a finite quantity as repeated identical symbols for intuitive counting."
+              "purpose": "Show amounts as rows of equal symbols that can be counted."
             },
             {
               "id": "waffle-composition",
               "name": "Waffle composition",
-              "purpose": "Show part-to-whole in an equal-area finite grid of unit cells."
+              "purpose": "Show the parts of a whole as equal cells of a grid."
             }
           ]
         },
         {
           "id": "unit-subset",
-          "name": "Count and Subset Unit Composition",
-          "purpose": "Compare group size with individually represented qualifying subset.",
+          "name": "Counted subsets",
+          "purpose": "Show how large groups are and how many of each qualify.",
           "profiles": [
             {
               "id": "count-proportion-unit-strip",
@@ -260,8 +245,8 @@
       "families": [
         {
           "id": "box",
-          "name": "Box / Whisker",
-          "purpose": "Compare compact summaries of observed distributions.",
+          "name": "Box plots",
+          "purpose": "Compare short summaries of several distributions.",
           "profiles": [
             {
               "id": "grouped-sample-boxplot",
@@ -277,8 +262,8 @@
         },
         {
           "id": "density",
-          "name": "Distribution Shape / Density / Sample Arrangement",
-          "purpose": "Sample concentration and distribution shape via raw-point arrangements, estimated density or composite summary.",
+          "name": "Densities and swarms",
+          "purpose": "Show the shape of a distribution as a density or as arranged points.",
           "profiles": [
             {
               "id": "beeswarm",
@@ -324,20 +309,20 @@
         },
         {
           "id": "directional",
-          "name": "Directional Distributions",
-          "purpose": "Represent magnitudes at physical cyclic bearings.",
+          "name": "Directional distributions",
+          "purpose": "Show how often each physical direction occurs.",
           "profiles": [
             {
               "id": "directional-frequency-rose",
               "name": "Directional frequency rose",
-              "purpose": "Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical direction."
+              "purpose": "Compare how much falls into each range of directions."
             }
           ]
         },
         {
           "id": "distribution-association",
-          "name": "Distribution and association",
-          "purpose": "Relate paired observations to marginal distribution estimates.",
+          "name": "Relation with margins",
+          "purpose": "Show how two measures go together, and how each is distributed.",
           "profiles": [
             {
               "id": "regression-with-marginals",
@@ -348,8 +333,8 @@
         },
         {
           "id": "dot",
-          "name": "Strip Plot",
-          "purpose": "Show the single observations of each group along one scale.",
+          "name": "Strips and stacked dots",
+          "purpose": "Show every observation as one mark along a scale.",
           "profiles": [
             {
               "id": "grouped-strip-with-summary",
@@ -360,13 +345,18 @@
               "id": "ordinal-strip-plot",
               "name": "Ordinal strip plot",
               "purpose": "Expose individual quantitative values within ordered categories."
+            },
+            {
+              "id": "stacked-observation-dots",
+              "name": "Stacked observation dots",
+              "purpose": "Show every observation as one dot, with equal ones stacked."
             }
           ]
         },
         {
           "id": "estimate-interval",
-          "name": "Statistical estimates and intervals",
-          "purpose": "Compare population estimates and explicitly defined uncertainty ranges against each other or a reference.",
+          "name": "Estimates and intervals",
+          "purpose": "Compare estimates and their uncertainty with each other or with a reference.",
           "profiles": [
             {
               "id": "forest-effect-interval",
@@ -381,24 +371,19 @@
             {
               "id": "point-interval-estimate",
               "name": "Point interval estimate",
-              "purpose": "Compare the estimates of several groups with their intervals."
+              "purpose": "Compare the estimates of several groups or categories with their intervals."
             }
           ]
         },
         {
           "id": "hexbin",
-          "name": "Hexbin",
-          "purpose": "Reveal concentration in dense two-dimensional observations.",
+          "name": "Binned plane",
+          "purpose": "Show how dense the observations are in the cells of a plane.",
           "profiles": [
             {
-              "id": "bivariate-hexbin",
-              "name": "Bivariate hexbin",
-              "purpose": "Show local sample concentration together with a categorical majority within each spatial bin."
-            },
-            {
-              "id": "grouped-hexbin-overlap",
-              "name": "Grouped hexbin overlap",
-              "purpose": "Compare spatial concentration of distinct populations within a common projected grid."
+              "id": "grouped-hexbin",
+              "name": "Grouped hexbin",
+              "purpose": "Show where the observations of several groups are dense in a plane."
             },
             {
               "id": "hexbin-count",
@@ -409,13 +394,18 @@
               "id": "hexbin-size",
               "name": "Hexbin size",
               "purpose": "Aggregate nearby points and show the magnitude of the resulting local counts."
+            },
+            {
+              "id": "rectangular-binned-bubble",
+              "name": "Rectangular binned bubble",
+              "purpose": "Show how many observations fall into each cell of a rectangular grid, as circles."
             }
           ]
         },
         {
           "id": "histogram",
-          "name": "Univariate Distribution / Histogram / CDF",
-          "purpose": "Univariate distribution representations: disjoint bins, cumulative threshold functions and unbinned sample ticks.",
+          "name": "Histograms and cumulative curves",
+          "purpose": "Show how one measure is distributed, in bins, as ticks or added up.",
           "profiles": [
             {
               "id": "barcode-distribution",
@@ -483,8 +473,8 @@
         },
         {
           "id": "quantile",
-          "name": "Quantile / QQ",
-          "purpose": "Compare quantiles across distributions or against a reference.",
+          "name": "Quantiles",
+          "purpose": "Compare two distributions quantile by quantile.",
           "profiles": [
             {
               "id": "quantile-quantile",
@@ -494,50 +484,26 @@
           ]
         },
         {
-          "id": "scatter",
-          "name": "Binned Scatter",
-          "purpose": "Show how many observations fall into each cell of a plane.",
-          "profiles": [
-            {
-              "id": "rectangular-binned-bubble",
-              "name": "Rectangular binned bubble",
-              "purpose": "Compare joint numeric-bin frequencies by circle area rather than point-level count or hexagonal bins."
-            }
-          ]
-        },
-        {
           "id": "stem-and-leaf",
-          "name": "Stem and Leaf",
-          "purpose": "Expose exact digital decomposition of numeric samples and distribution.",
+          "name": "Stem and leaf",
+          "purpose": "Show every value by its digits.",
           "profiles": [
             {
               "id": "stem-and-leaf",
               "name": "Stem and leaf",
-              "purpose": "Preserve exact observed values while revealing a numeric distribution."
+              "purpose": "Show every value by its digits, and with them the shape of the distribution."
             }
           ]
         },
         {
           "id": "uncertainty-frame",
-          "name": "Uncertainty Frames",
-          "purpose": "Communicate distribution of plausible outcomes with independently sampled frames.",
+          "name": "Uncertainty frames",
+          "purpose": "Show possible outcomes one after another.",
           "profiles": [
             {
               "id": "hypothetical-outcome-swarm",
               "name": "Hypothetical outcome swarm",
               "purpose": "Show plausible repeated outcome samples rather than a single deterministic uncertainty band."
-            }
-          ]
-        },
-        {
-          "id": "unit",
-          "name": "Stacked Dots",
-          "purpose": "Show every observation as one dot in a stack.",
-          "profiles": [
-            {
-              "id": "stacked-observation-dots",
-              "name": "Stacked observation dots",
-              "purpose": "Show the multiplicity of individual observations by stacking their glyphs."
             }
           ]
         }
@@ -552,8 +518,8 @@
       "families": [
         {
           "id": "parallel-coordinates",
-          "name": "Parallel Coordinates",
-          "purpose": "Compare multivariate observation profiles across parallel variables.",
+          "name": "Parallel coordinates",
+          "purpose": "Compare many measures of several things on parallel axes.",
           "profiles": [
             {
               "id": "parallel-coordinate-profile",
@@ -564,8 +530,8 @@
         },
         {
           "id": "radar",
-          "name": "Radar / Radial Profile",
-          "purpose": "Compare profiles across a circular sequence of dimensions.",
+          "name": "Radar",
+          "purpose": "Compare profiles on axes around a centre.",
           "profiles": [
             {
               "id": "radar-profile",
@@ -577,7 +543,7 @@
         {
           "id": "regression",
           "name": "Regression",
-          "purpose": "Compare observations with estimated or supplied model trend.",
+          "purpose": "Show observations with the trend fitted to them.",
           "profiles": [
             {
               "id": "regression-interval-scatter",
@@ -593,8 +559,8 @@
         },
         {
           "id": "scatter",
-          "name": "Scatter / Bubble",
-          "purpose": "Reveal association, clustering, outliers or the distribution of multivariate observations.",
+          "name": "Scatter and bubbles",
+          "purpose": "Show how two measures go together.",
           "profiles": [
             {
               "id": "bounded-observation-zones",
@@ -650,8 +616,8 @@
         },
         {
           "id": "scatter-matrix",
-          "name": "Pairwise Scatterplot Matrix",
-          "purpose": "Reveal pairwise association across selected measurement dimensions of the same observations.",
+          "name": "Scatterplot matrix",
+          "purpose": "Show every pair of several measures.",
           "profiles": [
             {
               "id": "scatterplot-matrix",
@@ -662,8 +628,8 @@
         },
         {
           "id": "ternary",
-          "name": "Ternary Composition",
-          "purpose": "Compare three constrained shares in a common simplex.",
+          "name": "Ternary composition",
+          "purpose": "Compare mixtures of three parts.",
           "profiles": [
             {
               "id": "ternary-composition",
@@ -674,8 +640,8 @@
         },
         {
           "id": "vector-arrows",
-          "name": "Paired Change / Directed Links",
-          "purpose": "Show movement or comparison between paired entities or endpoints.",
+          "name": "Change in two measures",
+          "purpose": "Show how things moved between two states.",
           "profiles": [
             {
               "id": "paired-displacement-arrows",
@@ -695,23 +661,13 @@
       "families": [
         {
           "id": "area",
-          "name": "Area",
-          "purpose": "Show quantitative extent, accumulation or composition along a meaningful domain.",
+          "name": "Areas",
+          "purpose": "Show amounts along a scale as filled areas.",
           "profiles": [
-            {
-              "id": "centered-streamgraph",
-              "name": "Centered streamgraph",
-              "purpose": "Show additive components over time around a symmetric silhouette rather than a fixed baseline."
-            },
             {
               "id": "faceted-area-series",
               "name": "Faceted area series",
               "purpose": "Compare the courses of several series as areas in panels."
-            },
-            {
-              "id": "gapped-area",
-              "name": "Gapped area",
-              "purpose": "Show magnitude over an ordered domain while preserving explicit missing intervals."
             },
             {
               "id": "overlapping-area-series",
@@ -721,7 +677,7 @@
             {
               "id": "rank-ribbon",
               "name": "Rank ribbon",
-              "purpose": "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position."
+              "purpose": "Show how amounts and their ranks change, as ribbons that cross."
             },
             {
               "id": "stacked-absolute-area",
@@ -734,9 +690,9 @@
               "purpose": "Track changing composition when total magnitude is intentionally factored out."
             },
             {
-              "id": "wiggle-streamgraph",
-              "name": "Wiggle streamgraph",
-              "purpose": "Reveal evolving relative layer thicknesses and broad compositional trends without a fixed common baseline."
+              "id": "streamgraph",
+              "name": "Streamgraph",
+              "purpose": "Show how many layers swell and shrink, stacked without a fixed baseline."
             },
             {
               "id": "zero-baseline-area",
@@ -764,13 +720,18 @@
               "id": "radial-seasonal-bars",
               "name": "Radial seasonal bars",
               "purpose": "Compare the phases of a cycle around a circle."
+            },
+            {
+              "id": "temporal-period-column",
+              "name": "Temporal period column",
+              "purpose": "Compare the amounts of periods of different length along a true time axis."
             }
           ]
         },
         {
           "id": "connected-scatter",
-          "name": "Connected Scatter",
-          "purpose": "Show path through two quantitative coordinates with established observation order.",
+          "name": "Connected scatter",
+          "purpose": "Show the path of two measures through time.",
           "profiles": [
             {
               "id": "connected-scatter",
@@ -781,8 +742,8 @@
         },
         {
           "id": "difference",
-          "name": "Difference / Band",
-          "purpose": "Emphasize signed deviation or intervals around reference or estimate.",
+          "name": "Differences and bands",
+          "purpose": "Show a distance from a reference, or a range around a line.",
           "profiles": [
             {
               "id": "difference-area",
@@ -820,8 +781,8 @@
         },
         {
           "id": "financial",
-          "name": "Financial Price Movement / OHLC / Renko",
-          "purpose": "Ordered price movement: clock/session OHLC and event-driven threshold bricks.",
+          "name": "Price movement",
+          "purpose": "Show how a price moves, by period or by fixed steps.",
           "profiles": [
             {
               "id": "ohlc-candlestick",
@@ -837,8 +798,8 @@
         },
         {
           "id": "funnel",
-          "name": "Ordered funnel",
-          "purpose": "Compare progression or attrition across explicitly ordered stages.",
+          "name": "Funnels",
+          "purpose": "Show how many remain from stage to stage.",
           "profiles": [
             {
               "id": "ordered-stage-funnel",
@@ -854,8 +815,8 @@
         },
         {
           "id": "horizon",
-          "name": "Horizon / Ridgeline Series",
-          "purpose": "Compare compact repeated time series where space is constrained.",
+          "name": "Horizon series",
+          "purpose": "Compare many series in little height.",
           "profiles": [
             {
               "id": "folded-horizon-series",
@@ -866,8 +827,8 @@
         },
         {
           "id": "index",
-          "name": "Index / Change",
-          "purpose": "Compare relative trajectories against a declared base.",
+          "name": "Index series",
+          "purpose": "Compare changes from a common start.",
           "profiles": [
             {
               "id": "relative-index-line",
@@ -878,8 +839,8 @@
         },
         {
           "id": "line",
-          "name": "Line",
-          "purpose": "Show trend and variation along a meaningful independent domain.",
+          "name": "Lines",
+          "purpose": "Show how a value develops along a scale.",
           "profiles": [
             {
               "id": "cumulative-sum-line",
@@ -890,11 +851,6 @@
               "id": "faceted-series",
               "name": "Faceted series",
               "purpose": "Compare the courses of several series as lines in panels."
-            },
-            {
-              "id": "gapped-line",
-              "name": "Gapped line",
-              "purpose": "Show an ordered series without implying continuity through missing observations."
             },
             {
               "id": "numeric-line",
@@ -942,8 +898,8 @@
         },
         {
           "id": "rank-change",
-          "name": "Rank / Slope / Bump",
-          "purpose": "Show changes in ranking or magnitude across comparable endpoints or stages.",
+          "name": "Ranks and slopes",
+          "purpose": "Show how ranks or values change between stages.",
           "profiles": [
             {
               "id": "rank-bump-series",
@@ -959,8 +915,8 @@
         },
         {
           "id": "rank-frames",
-          "name": "Ranked Magnitude Frames",
-          "purpose": "Compare changing magnitudes and rank order across explicit frames.",
+          "name": "Ranking frames",
+          "purpose": "Show a ranking at one moment after another.",
           "profiles": [
             {
               "id": "ranked-bar-sequence",
@@ -971,8 +927,8 @@
         },
         {
           "id": "sequence-logo",
-          "name": "Sequence Logos",
-          "purpose": "Reveal distributions of symbols at aligned ordered positions; conserved and variable positions.",
+          "name": "Sequence logos",
+          "purpose": "Show which symbols occur at each position of aligned sequences.",
           "profiles": [
             {
               "id": "frequency-sequence-logo",
@@ -983,8 +939,8 @@
         },
         {
           "id": "signal-ridge",
-          "name": "Ordered Signal Ridgelines",
-          "purpose": "Compare ordered measured profiles with offset baselines to reveal repeated shapes.",
+          "name": "Signal ridgelines",
+          "purpose": "Compare the shape of measured signals in lanes.",
           "profiles": [
             {
               "id": "ordered-signal-ridgeline",
@@ -996,7 +952,7 @@
         {
           "id": "state-timing",
           "name": "State timing",
-          "purpose": "Expose state values over an ordered time domain and their alignment.",
+          "purpose": "Show which state holds when.",
           "profiles": [
             {
               "id": "state-timing-traces",
@@ -1006,21 +962,9 @@
           ]
         },
         {
-          "id": "tensor-heatmap",
-          "name": "Stripes",
-          "purpose": "Show deviations along one scale as stripes of colour.",
-          "profiles": [
-            {
-              "id": "diverging-value-stripes",
-              "name": "Diverging value stripes",
-              "purpose": "Make broad signed trends in an ordered scalar array visible using color rather than length."
-            }
-          ]
-        },
-        {
           "id": "timeline",
-          "name": "Timeline / Interval / Timetable",
-          "purpose": "Show temporal extent, event timing or ordered stages.",
+          "name": "Timelines",
+          "purpose": "Show when events and tasks happen.",
           "profiles": [
             {
               "id": "gantt-task-schedule",
@@ -1046,23 +990,18 @@
               "id": "route-time-diagram",
               "name": "Route time diagram",
               "purpose": "Compare travel trajectories versus time along a declared ordered spatial path."
-            },
-            {
-              "id": "temporal-period-column",
-              "name": "Temporal period column",
-              "purpose": "Compare interval-specific magnitudes while retaining their actual time extent."
             }
           ]
         },
         {
           "id": "waterfall",
-          "name": "Waterfall / Bridge",
-          "purpose": "Explain change through signed contributions.",
+          "name": "Waterfall",
+          "purpose": "Show how gains and losses lead from one total to another.",
           "profiles": [
             {
               "id": "waterfall-contributions",
               "name": "Waterfall contributions",
-              "purpose": "Explain how signed intermediate contributions reconcile an initial total to a final total."
+              "purpose": "Show how gains and losses lead from one total to another."
             }
           ]
         }
@@ -1077,8 +1016,8 @@
       "families": [
         {
           "id": "heatmap-records",
-          "name": "Categorical / Binned Heatmap",
-          "purpose": "Show a response at intersections of two record dimensions.",
+          "name": "Heatmap / bubble matrix",
+          "purpose": "Show a value at every crossing of two sets, by colour or by size.",
           "profiles": [
             {
               "id": "categorical-heatmap",
@@ -1089,13 +1028,28 @@
               "id": "temporal-heatmap",
               "name": "Temporal heatmap",
               "purpose": "Expose periodic variation across time slots and grouped periods."
+            },
+            {
+              "id": "correlation-matrix",
+              "name": "Correlation matrix",
+              "purpose": "Show how strongly every two of several measures go together."
+            },
+            {
+              "id": "ordinal-bubble-matrix",
+              "name": "Ordinal bubble matrix",
+              "purpose": "Compare amounts at the crossings of two sets of categories, as circles."
+            },
+            {
+              "id": "diverging-value-stripes",
+              "name": "Diverging value stripes",
+              "purpose": "Show the deviations of an ordered series as stripes of colour."
             }
           ]
         },
         {
           "id": "indexed-table",
-          "name": "Indexed tables",
-          "purpose": "Expose values at meaningful row/column intersections, including nested axis headings.",
+          "name": "Tables",
+          "purpose": "Show values in rows and columns to be looked up.",
           "profiles": [
             {
               "id": "hierarchical-index-table",
@@ -1112,7 +1066,7 @@
         {
           "id": "matrix-of-views",
           "name": "Matrix of views",
-          "purpose": "Compare child views at semantically meaningful row/column intersections.",
+          "purpose": "Show a small drawing at every crossing of rows and columns.",
           "profiles": [
             {
               "id": "matrix-of-views",
@@ -1123,8 +1077,8 @@
         },
         {
           "id": "raster-grid",
-          "name": "Raster Grid",
-          "purpose": "Show spatially ordered sampled discrete measurements at cell resolution.",
+          "name": "Raster grid",
+          "purpose": "Show measurements at the points of a regular grid.",
           "profiles": [
             {
               "id": "continuous-grid-heatmap",
@@ -1134,21 +1088,9 @@
           ]
         },
         {
-          "id": "scatter",
-          "name": "Bubble Matrix",
-          "purpose": "Compare amounts at the crossings of two ordered scales.",
-          "profiles": [
-            {
-              "id": "ordinal-bubble-matrix",
-              "name": "Ordinal bubble matrix",
-              "purpose": "Encode quantities at intersections of two discrete dimensions by glyph area."
-            }
-          ]
-        },
-        {
           "id": "seat-grid",
           "name": "Seat grid",
-          "purpose": "Expose occupancy or status at meaningful physical seating coordinates.",
+          "purpose": "Show which seats of a room are taken.",
           "profiles": [
             {
               "id": "seat-grid",
@@ -1158,21 +1100,9 @@
           ]
         },
         {
-          "id": "tensor-heatmap",
-          "name": "Correlation Matrix",
-          "purpose": "Show how strongly every two of several measures go together.",
-          "profiles": [
-            {
-              "id": "correlation-matrix",
-              "name": "Correlation matrix",
-              "purpose": "Expose pairwise signed associations between dimensions of one multivariate dataset."
-            }
-          ]
-        },
-        {
           "id": "assessment-matrix",
           "name": "Assessment matrix",
-          "purpose": "Show judgements on an ordered scale at the intersections of assessed items and criteria.",
+          "purpose": "Show how things are judged by several criteria.",
           "profiles": [
             {
               "id": "criteria-rating-matrix",
@@ -1391,23 +1321,18 @@
         },
         {
           "id": "hierarchy-layout",
-          "name": "Weighted Hierarchy Layout",
-          "purpose": "Show nested membership and relative weights across hierarchical nodes.",
+          "name": "Weighted hierarchy",
+          "purpose": "Show how a whole divides into parts and those into smaller ones.",
           "profiles": [
             {
-              "id": "prepared-circle-packing",
-              "name": "Prepared circle packing",
-              "purpose": "Show nested membership and relative leaf weights as packed circles."
+              "id": "icicle",
+              "name": "Icicle",
+              "purpose": "Show how a whole divides into parts and those into smaller ones, as bands."
             },
             {
-              "id": "prepared-icicle",
-              "name": "Prepared icicle",
-              "purpose": "Compare nested weighted hierarchy as consecutive depth bands."
-            },
-            {
-              "id": "prepared-treemap",
-              "name": "Prepared treemap",
-              "purpose": "Reveal nested hierarchy and relative leaf weights using rectangular areas."
+              "id": "treemap",
+              "name": "Treemap",
+              "purpose": "Show how a whole divides into parts and those into smaller ones, as rectangles."
             },
             {
               "id": "radial-hierarchy",
@@ -1465,12 +1390,12 @@
             {
               "id": "cluster-dendrogram",
               "name": "Cluster dendrogram",
-              "purpose": "Show rooted clustering with aligned leaves and branching topology."
+              "purpose": "Show which groups join to larger ones, with all leaves in one line."
             },
             {
               "id": "indented-tree",
               "name": "Indented tree",
-              "purpose": "Reveal ancestry and depth in a readable ordered outline."
+              "purpose": "Show a hierarchy as an outline that is read from top to bottom."
             },
             {
               "id": "radial-node-tree",
@@ -1480,7 +1405,7 @@
             {
               "id": "tidy-tree",
               "name": "Tidy tree",
-              "purpose": "Show rooted hierarchy as parent–child links with branching depth."
+              "purpose": "Show a hierarchy as branches that grow from its root."
             }
           ]
         },
@@ -1623,7 +1548,7 @@
             {
               "id": "arc-network",
               "name": "Arc network",
-              "purpose": "Expose relationships between entities along a fixed linear ordering."
+              "purpose": "Show links between things in a row, as arcs."
             },
             {
               "id": "circular-network",
@@ -1651,9 +1576,9 @@
               "purpose": "Show links between things whose places are given."
             },
             {
-              "id": "prepared-directed-network",
-              "name": "Prepared directed network",
-              "purpose": "Show the explicitly directed transition relationships between entities."
+              "id": "directed-network",
+              "name": "Directed network",
+              "purpose": "Show what leads to what, with the arrows running mostly one way."
             },
             {
               "id": "radial-network",
@@ -1694,11 +1619,6 @@
           "name": "Schematic routes",
           "purpose": "Expose named or weighted connections and transfer topology without claiming geographic fidelity.",
           "profiles": [
-            {
-              "id": "positioned-routes",
-              "name": "Positioned routes",
-              "purpose": "Show lines and where one can change between them."
-            },
             {
               "id": "weighted-schematic-routes",
               "name": "Weighted schematic routes",
@@ -1816,11 +1736,6 @@
               "id": "bivariate-region-choropleth",
               "name": "Bivariate region choropleth",
               "purpose": "Reveal combinations of two separately classified region measures in a two-dimensional color legend."
-            },
-            {
-              "id": "grid-choropleth",
-              "name": "Grid choropleth",
-              "purpose": "Compare region attributes with equal-size geographic proxy tiles."
             },
             {
               "id": "region-choropleth",
@@ -1999,8 +1914,8 @@
       "families": [
         {
           "id": "contour",
-          "name": "Contour",
-          "purpose": "Reveal equal-value loci and shape of a scalar field.",
+          "name": "Contours",
+          "purpose": "Show lines of equal value in a plane.",
           "profiles": [
             {
               "id": "sampled-contours",
@@ -2011,8 +1926,8 @@
         },
         {
           "id": "field-raster",
-          "name": "Continuous Field Raster",
-          "purpose": "Show field variation by sampled image.",
+          "name": "Field raster",
+          "purpose": "Show a field by its samples.",
           "profiles": [
             {
               "id": "categorical-field-raster",
@@ -2028,8 +1943,8 @@
         },
         {
           "id": "function-curve",
-          "name": "Function Curve",
-          "purpose": "Show the behavior of an established mathematical function.",
+          "name": "Function curves",
+          "purpose": "Show the course of a function.",
           "profiles": [
             {
               "id": "sampled-function-curve",
@@ -2040,20 +1955,20 @@
         },
         {
           "id": "planar-path",
-          "name": "Planar paths",
-          "purpose": "Show route or path extents through supplied geometry in a planar reference frame.",
+          "name": "Planar routes",
+          "purpose": "Show routes through a plane, with or without stops.",
           "profiles": [
             {
               "id": "planar-route-paths",
               "name": "Planar route paths",
-              "purpose": "Compare paths through a plane."
+              "purpose": "Show ways through a plane and, where wanted, where one can change between them."
             }
           ]
         },
         {
           "id": "planar-region",
           "name": "Planar regions",
-          "purpose": "Show extents, adjacency and categorical or quantitative properties of supplied planar polygons.",
+          "purpose": "Show the regions of a plane and what they are.",
           "profiles": [
             {
               "id": "planar-region-map",
@@ -2064,8 +1979,8 @@
         },
         {
           "id": "tessellation",
-          "name": "Delaunay / Voronoi",
-          "purpose": "Expose geometric adjacency or nearest-site partitioning.",
+          "name": "Neighbours and hulls",
+          "purpose": "Show which sites are neighbours, or what a group encloses.",
           "profiles": [
             {
               "id": "delaunay-neighborhood",
@@ -2087,7 +2002,7 @@
         {
           "id": "tile-map",
           "name": "Tile maps",
-          "purpose": "Preserve selected spatial neighborhood approximately while giving regions uniform prominence.",
+          "purpose": "Show regions as equal tiles that lie roughly as on a map.",
           "profiles": [
             {
               "id": "tile-grid-map",
@@ -2098,8 +2013,8 @@
         },
         {
           "id": "vector-field",
-          "name": "Vector Field",
-          "purpose": "Show local directions and magnitudes over a domain.",
+          "name": "Vector field",
+          "purpose": "Show directions and strengths at the points of a plane.",
           "profiles": [
             {
               "id": "vector-field",

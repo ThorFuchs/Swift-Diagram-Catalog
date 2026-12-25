@@ -11,7 +11,7 @@
     },
     {
       "need": "Count observations per direction",
-      "instead": "keyed-measures/polar-area/directional-frequency-rose"
+      "instead": "sample-populations/directional/directional-frequency-rose"
     },
     {
       "need": "Show a value over a straight axis",
@@ -33,7 +33,7 @@
   ],
   "related": [
     "multivariate-observations/radar/radar-profile",
-    "keyed-measures/polar-area/directional-frequency-rose",
+    "sample-populations/directional/directional-frequency-rose",
     "multivariate-observations/scatter/polar-position-scatter"
   ],
   "caption": "{measure} is strongest towards {direction}, at {value}.",

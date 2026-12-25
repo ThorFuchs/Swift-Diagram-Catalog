@@ -11,15 +11,11 @@
       "Read and compare exact sample fractions at or below thresholds, with no arbitrary bin edges."
     ],
     "relations": [
-      "sample order",
-      "cumulative fraction",
-      "group comparison"
+      "One row is one observation.",
+      "At every value the curve rises by the share of the observations that have it."
     ]
   },
-  "constraints": [
-    "Each row is one observation; repeated values retained.",
-    "Normalize separately by group, merge tied values, right-continuous step convention; show finite support."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -40,7 +36,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Raw samples; illustrative derivation only; efficient tied-rank implementation and endpoint support pending.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives the shares.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -68,19 +64,15 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
-        "type": "string"
-      },
-      "weightPolicy": {
-        "description": "Declared weightPolicy",
-        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "unit",
-      "weightPolicy"
+      "unit"
     ],
     "type": "object"
   },
@@ -89,12 +81,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -105,37 +99,72 @@
   "example": {
     "data": [
       {
-        "group": "A",
-        "value": 1
+        "group": "Route 1",
+        "value": 14
       },
       {
-        "group": "A",
-        "value": 1
+        "group": "Route 1",
+        "value": 16
       },
       {
-        "group": "A",
-        "value": 3
+        "group": "Route 1",
+        "value": 17
       },
       {
-        "group": "A",
-        "value": 5
+        "group": "Route 1",
+        "value": 17
       },
       {
-        "group": "B",
-        "value": 2
+        "group": "Route 1",
+        "value": 18
       },
       {
-        "group": "B",
-        "value": 4
+        "group": "Route 1",
+        "value": 20
       },
       {
-        "group": "B",
-        "value": 6
+        "group": "Route 1",
+        "value": 21
+      },
+      {
+        "group": "Route 1",
+        "value": 24
+      },
+      {
+        "group": "Route 2",
+        "value": 18
+      },
+      {
+        "group": "Route 2",
+        "value": 20
+      },
+      {
+        "group": "Route 2",
+        "value": 21
+      },
+      {
+        "group": "Route 2",
+        "value": 23
+      },
+      {
+        "group": "Route 2",
+        "value": 23
+      },
+      {
+        "group": "Route 2",
+        "value": 25
+      },
+      {
+        "group": "Route 2",
+        "value": 28
+      },
+      {
+        "group": "Route 2",
+        "value": 33
       }
     ],
     "context": {
-      "unit": "declared sample unit",
-      "weightPolicy": "one row one observation"
+      "unit": "journey in minutes"
     },
     "parameters": {}
   }

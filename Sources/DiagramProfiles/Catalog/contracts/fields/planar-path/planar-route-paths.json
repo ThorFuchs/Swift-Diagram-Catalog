@@ -6,13 +6,15 @@
     "avoidWhen": [
       "The places are on the earth; use a map."
     ],
-    "purpose": "Compare paths through a plane.",
+    "purpose": "Show ways through a plane and, where wanted, where one can change between them.",
     "recommendWhen": [
-      "Paths were measured in a room or on a field."
+      "Paths were measured in a room or on a field.",
+      "Lines and their stops are shown without true distances."
     ],
     "relations": [
-      "One row is one place of one path.",
-      "Both axes have the same scale."
+      "One row is one place of one route.",
+      "Both axes have the same scale.",
+      "With stops, two routes that have one at the same place can be changed there."
     ]
   },
   "constraints": [
@@ -45,7 +47,11 @@
     }
   ],
   "options": [],
-  "presentation": {},
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "stops": "showStops"
+  },
   "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
@@ -85,25 +91,29 @@
     "minItems": 1,
     "type": "array"
   },
-  "contextSchema": {
-    "additionalProperties": false,
-    "properties": {
-      "frame": {
-        "description": "How the places are given: by x and y.",
-        "enum": [
-          "cartesian"
-        ],
-        "type": "string"
-      }
-    },
-    "required": [
-      "frame"
-    ],
-    "type": "object"
-  },
   "parameterSchema": {
     "additionalProperties": false,
-    "properties": {},
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showStops": {
+        "default": false,
+        "description": "Mark every place of a route as a stop.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
     "type": "object"
   },
   "example": {
@@ -169,9 +179,6 @@
         "y": 7
       }
     ],
-    "context": {
-      "frame": "cartesian"
-    },
     "parameters": {}
   }
 }

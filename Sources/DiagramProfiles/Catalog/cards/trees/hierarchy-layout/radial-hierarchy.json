@@ -7,7 +7,7 @@
   "notFor": [
     {
       "need": "Compare sizes exactly",
-      "instead": "trees/hierarchy-layout/prepared-icicle"
+      "instead": "trees/hierarchy-layout/icicle"
     },
     {
       "need": "Show one level",
@@ -31,9 +31,9 @@
     "Using many levels, which leaves slivers"
   ],
   "related": [
-    "trees/hierarchy-layout/prepared-icicle",
+    "trees/hierarchy-layout/icicle",
     "keyed-measures/composition/radial-part-to-whole",
-    "trees/hierarchy-layout/prepared-treemap",
+    "trees/hierarchy-layout/treemap",
     "trees/tree/radial-node-tree"
   ],
   "caption": "{branch} accounts for {share}, more than half of it {child}.",

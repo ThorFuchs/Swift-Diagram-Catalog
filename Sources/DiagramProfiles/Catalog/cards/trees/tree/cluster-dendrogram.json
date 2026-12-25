@@ -34,7 +34,7 @@
   ],
   "related": [
     "trees/tree/tidy-tree",
-    "indexed-grids/tensor-heatmap/correlation-matrix",
+    "indexed-grids/heatmap-records/correlation-matrix",
     "trees/tree/radial-node-tree"
   ],
   "caption": "{case} and {case} are most alike, {case} joins last.",

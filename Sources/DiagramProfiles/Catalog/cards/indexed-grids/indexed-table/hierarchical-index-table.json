@@ -14,7 +14,7 @@
     },
     {
       "need": "Show sizes in a hierarchy",
-      "instead": "trees/hierarchy-layout/prepared-treemap"
+      "instead": "trees/hierarchy-layout/treemap"
     }
   ],
   "reading": "Headings are nested: a group spans its subgroups. A cell belongs to all headings above it and beside it.",
@@ -34,7 +34,7 @@
   "related": [
     "indexed-grids/indexed-table/typed-data-table",
     "indexed-grids/heatmap-records/categorical-heatmap",
-    "trees/hierarchy-layout/prepared-treemap"
+    "trees/hierarchy-layout/treemap"
   ],
   "caption": "{group} reaches {value} in {column}, of which {value} comes from {subgroup}.",
   "example": "Revenue by region and city, for each quarter."

@@ -11,13 +11,12 @@
       "Compare two distributions at matched quantile probabilities."
     ],
     "relations": [
-      "quantile correspondence",
-      "departure from equality"
+      "One row is one probability with the quantile of each distribution.",
+      "On the diagonal both are equal."
     ]
   },
   "constraints": [
-    "Distinct probabilities strictly increasing.",
-    "Both quantiles use comparable units for equality reference."
+    "The probabilities rise from row to row."
   ],
   "roles": [
     {
@@ -47,7 +46,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller computes matched quantiles including the estimator and probabilities.",
+  "derivationBoundary": "The caller computes the quantiles.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +80,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,19 +97,19 @@
     "properties": {
       "equalityReference": {
         "default": true,
-        "description": "equalityReference; presentation option.",
+        "description": "Draw the line on which both are equal.",
         "type": "boolean"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -119,23 +120,63 @@
   "example": {
     "data": [
       {
+        "probability": 0.05,
+        "x": 12,
+        "y": 13
+      },
+      {
         "probability": 0.1,
-        "x": 1,
-        "y": 1.3
+        "x": 14,
+        "y": 15
+      },
+      {
+        "probability": 0.2,
+        "x": 17,
+        "y": 17.5
+      },
+      {
+        "probability": 0.3,
+        "x": 19,
+        "y": 19.5
+      },
+      {
+        "probability": 0.4,
+        "x": 21,
+        "y": 22
       },
       {
         "probability": 0.5,
-        "x": 4,
-        "y": 3.8
+        "x": 23,
+        "y": 24.5
+      },
+      {
+        "probability": 0.6,
+        "x": 25,
+        "y": 27.5
+      },
+      {
+        "probability": 0.7,
+        "x": 28,
+        "y": 31
+      },
+      {
+        "probability": 0.8,
+        "x": 31,
+        "y": 36
       },
       {
         "probability": 0.9,
-        "x": 7,
-        "y": 9
+        "x": 37,
+        "y": 45
+      },
+      {
+        "probability": 0.95,
+        "x": 43,
+        "y": 55
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "journey in minutes"
     },
     "parameters": {
       "equalityReference": true

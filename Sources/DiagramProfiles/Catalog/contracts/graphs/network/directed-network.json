@@ -1,0 +1,134 @@
+{
+  "type": "graphs/network/directed-network",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Links have no direction, or the places are given."
+    ],
+    "purpose": "Show what leads to what, with the arrows running mostly one way.",
+    "recommendWhen": [
+      "Links have a direction, such as steps or dependencies."
+    ],
+    "relations": [
+      "One row is one arrow from its source to its target.",
+      "A thing stands behind those that lead to it; only arrows of a circle run back.",
+      "A distance has no meaning."
+    ]
+  },
+  "constraints": [
+    "An arrow occurs once.",
+    "An arrow joins two different things."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "nodeRadius": "nodeRadius",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies the links; the drawing places the things.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Where the arrow starts.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "Where it ends.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "nodeRadius": {
+        "default": 7,
+        "description": "The radius of a node, in points.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Idea",
+        "target": "Draft"
+      },
+      {
+        "source": "Draft",
+        "target": "Review"
+      },
+      {
+        "source": "Review",
+        "target": "Draft"
+      },
+      {
+        "source": "Review",
+        "target": "Layout"
+      },
+      {
+        "source": "Draft",
+        "target": "Pictures"
+      },
+      {
+        "source": "Pictures",
+        "target": "Layout"
+      },
+      {
+        "source": "Layout",
+        "target": "Print"
+      }
+    ],
+    "parameters": {
+      "nodeRadius": 7
+    }
+  }
+}

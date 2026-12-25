@@ -34,7 +34,7 @@
     "indexed-series/difference/line-with-band",
     "indexed-series/difference/forecast-interval-bands",
     "indexed-series/line/numeric-line",
-    "keyed-measures/dot/point-interval-estimate"
+    "sample-populations/estimate-interval/point-interval-estimate"
   ],
   "caption": "Average {measure} rises to {value} by {period}; the uncertainty is greatest at {period}.",
   "example": "Average reaction time by age, with a 95 percent band."

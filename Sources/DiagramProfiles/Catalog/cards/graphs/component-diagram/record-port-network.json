@@ -10,7 +10,7 @@
     },
     {
       "need": "Show connections of whole nodes",
-      "instead": "graphs/network/prepared-directed-network"
+      "instead": "graphs/network/directed-network"
     },
     {
       "need": "Show memory",

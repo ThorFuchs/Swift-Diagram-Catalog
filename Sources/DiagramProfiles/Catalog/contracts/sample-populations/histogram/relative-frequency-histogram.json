@@ -11,14 +11,13 @@
       "Compare shapes of groups of different sample sizes using within-group probability mass per bin."
     ],
     "relations": [
-      "aligned intervals",
-      "normalized probability mass",
-      "distribution shape"
+      "One row is one bin of one group.",
+      "The height is the share of the group that falls into the bin."
     ]
   },
   "constraints": [
-    "Equal width disjoint common bins; each group's fractions sum to one.",
-    "All groups use same interval closure and denominator convention."
+    "All groups have the same bins, which are equally wide and do not overlap.",
+    "The shares of a group add up to 1."
   ],
   "roles": [
     {
@@ -54,7 +53,7 @@
     "opacity": "opacity",
     "width": "width"
   },
-  "derivationBoundary": "Caller produces normalized masses using common bin definitions.",
+  "derivationBoundary": "The caller derives the share of each bin.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -94,8 +93,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -109,21 +110,21 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "opacity": {
         "default": 0.42,
-        "description": "opacity; numeric drawing or estimator setting.",
+        "description": "How opaque the areas are, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -134,32 +135,68 @@
   "example": {
     "data": [
       {
-        "fraction": 0.4,
-        "group": "A",
-        "hi": 1,
-        "lo": 0
-      },
-      {
-        "fraction": 0.6,
-        "group": "A",
-        "hi": 2,
-        "lo": 1
-      },
-      {
-        "fraction": 0.7,
-        "group": "B",
-        "hi": 1,
+        "fraction": 0.1,
+        "group": "Bicycle",
+        "hi": 10,
         "lo": 0
       },
       {
         "fraction": 0.3,
-        "group": "B",
-        "hi": 2,
-        "lo": 1
+        "group": "Bicycle",
+        "hi": 20,
+        "lo": 10
+      },
+      {
+        "fraction": 0.4,
+        "group": "Bicycle",
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "fraction": 0.15,
+        "group": "Bicycle",
+        "hi": 40,
+        "lo": 30
+      },
+      {
+        "fraction": 0.05,
+        "group": "Bicycle",
+        "hi": 50,
+        "lo": 40
+      },
+      {
+        "fraction": 0.02,
+        "group": "Bus",
+        "hi": 10,
+        "lo": 0
+      },
+      {
+        "fraction": 0.1,
+        "group": "Bus",
+        "hi": 20,
+        "lo": 10
+      },
+      {
+        "fraction": 0.3,
+        "group": "Bus",
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "fraction": 0.4,
+        "group": "Bus",
+        "hi": 40,
+        "lo": 30
+      },
+      {
+        "fraction": 0.18,
+        "group": "Bus",
+        "hi": 50,
+        "lo": 40
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "journey in minutes"
     },
     "parameters": {
       "opacity": 0.42

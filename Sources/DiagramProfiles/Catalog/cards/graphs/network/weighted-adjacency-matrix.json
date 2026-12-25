@@ -15,7 +15,7 @@
     },
     {
       "need": "Show how measures relate",
-      "instead": "indexed-grids/tensor-heatmap/correlation-matrix"
+      "instead": "indexed-grids/heatmap-records/correlation-matrix"
     }
   ],
   "reading": "A cell is the link from the row to the column, stronger colour is more. Equal cells on both sides of the diagonal mean mutual links.",
@@ -35,7 +35,7 @@
   "related": [
     "graphs/network/force-network",
     "graphs/flow-network/chord-flow",
-    "indexed-grids/tensor-heatmap/correlation-matrix",
+    "indexed-grids/heatmap-records/correlation-matrix",
     "indexed-grids/heatmap-records/categorical-heatmap"
   ],
   "caption": "{node} sends most to {node}, but receives little.",

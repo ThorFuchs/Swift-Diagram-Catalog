@@ -1,13 +1,13 @@
 {
   "type": "sample-populations/directional/directional-frequency-rose",
   "answers": [
-    "In which directions do the observations point?",
+    "Which directions occur most?",
     "Is there one main direction or two opposite ones?"
   ],
   "notFor": [
     {
-      "need": "Show amounts other than counts, such as hours",
-      "instead": "keyed-measures/polar-area/directional-frequency-rose"
+      "need": "Compare categories without a direction",
+      "instead": "keyed-measures/polar-area/radial-rose-area"
     },
     {
       "need": "Show counts along a line",
@@ -18,23 +18,24 @@
       "instead": "indexed-series/directional/directional-line-profile"
     }
   ],
-  "reading": "The circle is cut into equal sectors. The area of a sector is the number of observations in it, north is at the top.",
+  "reading": "A sector points in its direction, north at the top. Its area shows how much falls into it, or its radius where the caption says so.",
   "emphasizes": [
-    "Main directions"
+    "Main directions",
+    "Gaps in the circle"
   ],
   "hides": [
     "Single bearings",
-    "How much the picture depends on the sector width"
+    "How much the picture depends on the width of the sectors"
   ],
   "misuse": [
-    "Mapping counts to the radius, which exaggerates",
-    "Averaging bearings as if 359 and 1 degree were far apart"
+    "Not saying whether wind blows from or towards the direction",
+    "Showing amounts by the radius without saying so, which exaggerates"
   ],
   "related": [
-    "keyed-measures/polar-area/directional-frequency-rose",
+    "keyed-measures/polar-area/radial-rose-area",
     "indexed-series/directional/directional-line-profile",
     "sample-populations/histogram/sample-frequency-histogram"
   ],
-  "caption": "Most {observations} point towards {direction}.",
-  "example": "Flight directions of migrating birds."
+  "caption": "Most {events} come from {direction}, {share} of the total.",
+  "example": "Hours of wind from each direction at an airport."
 }

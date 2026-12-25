@@ -6,30 +6,27 @@
     "avoidWhen": [
       "Large sample size or a continuous density approximation is primary."
     ],
-    "purpose": "Preserve exact observed values while revealing a numeric distribution.",
+    "purpose": "Show every value by its digits, and with them the shape of the distribution.",
     "recommendWhen": [
       "Preserve exact observed values while revealing a numeric distribution."
     ],
     "relations": [
-      "One row is one observation: ten times the stem plus the leaf, times the worth of a leaf.",
+      "One row is one observation.",
+      "The last digit is the leaf, the digits before it the stem.",
       "A stem without leaves stays visible, because the gap belongs to the distribution."
     ]
   },
   "constraints": [
+    "Every value is a whole number of leaf units.",
     "At most 100 stems lie between the first and the last."
   ],
   "roles": [
     {
       "kind": "measure",
-      "name": "leaf",
+      "name": "value",
       "required": true,
-      "scale": "quantitative"
-    },
-    {
-      "kind": "dimension",
-      "name": "stem",
-      "required": true,
-      "scale": "ordinal"
+      "scale": "quantitative",
+      "unit": "unit"
     }
   ],
   "options": [],
@@ -37,30 +34,23 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+  "derivationBoundary": "The caller supplies the observations; the drawing splits their digits.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "leaf": {
-          "description": "The last digit.",
-          "maximum": 9,
+        "value": {
+          "description": "The observed value.",
           "minimum": 0,
-          "type": "integer"
-        },
-        "stem": {
-          "description": "All digits but the last.",
-          "maximum": 1000000,
-          "minimum": 0,
-          "type": "integer"
+          "type": "number"
         }
       },
       "required": [
-        "stem",
-        "leaf"
+        "value"
       ],
       "type": "object"
     },
+    "maxItems": 2000,
     "minItems": 1,
     "type": "array"
   },
@@ -74,7 +64,9 @@
       },
       "unit": {
         "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -107,100 +99,76 @@
   "example": {
     "data": [
       {
-        "leaf": 2,
-        "stem": 11
+        "value": 112
       },
       {
-        "leaf": 8,
-        "stem": 11
+        "value": 118
       },
       {
-        "leaf": 1,
-        "stem": 12
+        "value": 121
       },
       {
-        "leaf": 4,
-        "stem": 12
+        "value": 124
       },
       {
-        "leaf": 4,
-        "stem": 12
+        "value": 124
       },
       {
-        "leaf": 7,
-        "stem": 12
+        "value": 127
       },
       {
-        "leaf": 9,
-        "stem": 12
+        "value": 129
       },
       {
-        "leaf": 0,
-        "stem": 13
+        "value": 130
       },
       {
-        "leaf": 1,
-        "stem": 13
+        "value": 131
       },
       {
-        "leaf": 3,
-        "stem": 13
+        "value": 133
       },
       {
-        "leaf": 3,
-        "stem": 13
+        "value": 133
       },
       {
-        "leaf": 5,
-        "stem": 13
+        "value": 135
       },
       {
-        "leaf": 6,
-        "stem": 13
+        "value": 136
       },
       {
-        "leaf": 8,
-        "stem": 13
+        "value": 138
       },
       {
-        "leaf": 0,
-        "stem": 14
+        "value": 140
       },
       {
-        "leaf": 1,
-        "stem": 14
+        "value": 141
       },
       {
-        "leaf": 2,
-        "stem": 14
+        "value": 142
       },
       {
-        "leaf": 2,
-        "stem": 14
+        "value": 142
       },
       {
-        "leaf": 5,
-        "stem": 14
+        "value": 145
       },
       {
-        "leaf": 9,
-        "stem": 14
+        "value": 149
       },
       {
-        "leaf": 1,
-        "stem": 15
+        "value": 151
       },
       {
-        "leaf": 3,
-        "stem": 15
+        "value": 153
       },
       {
-        "leaf": 6,
-        "stem": 15
+        "value": 156
       },
       {
-        "leaf": 7,
-        "stem": 16
+        "value": 167
       }
     ],
     "context": {

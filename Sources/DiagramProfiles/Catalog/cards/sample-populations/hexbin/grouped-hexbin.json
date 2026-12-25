@@ -1,0 +1,37 @@
+{
+  "type": "sample-populations/hexbin/grouped-hexbin",
+  "answers": [
+    "Where does each group concentrate?",
+    "Where do the groups mix, and which one prevails there?"
+  ],
+  "notFor": [
+    {
+      "need": "Show density of all cases",
+      "instead": "sample-populations/hexbin/hexbin-count"
+    },
+    {
+      "need": "Compare more than three groups",
+      "instead": "multivariate-observations/scatter/faceted-scatter"
+    }
+  ],
+  "reading": "All groups use the same grid, and the size of a hexagon is its number of cases. Either each group has hexagons of its own colour, or each hexagon has the colour of the group with the most cases.",
+  "emphasizes": [
+    "Separate centres",
+    "Regions in which one group prevails"
+  ],
+  "hides": [
+    "Exact counts",
+    "With one colour for the majority, the minorities"
+  ],
+  "misuse": [
+    "Mixing colours that nobody can take apart",
+    "Using a different grid for each group",
+    "Hiding how close a majority is"
+  ],
+  "related": [
+    "sample-populations/hexbin/hexbin-count",
+    "multivariate-observations/scatter/grouped-scatter"
+  ],
+  "caption": "{group} and {group} mix mainly around {x} and {y}.",
+  "example": "Weight and height of two species in a large survey."
+}

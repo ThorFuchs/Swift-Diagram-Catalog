@@ -11,14 +11,13 @@
       "Compare relative change across series with different starting magnitudes."
     ],
     "relations": [
-      "normalized baseline",
-      "relative movement",
-      "time order"
+      "One row is one position of one series.",
+      "A value is how many times that of the base position it is."
     ]
   },
   "constraints": [
-    "Every series has documented nonzero base value and common comparison start.",
-    "Index equals 1 at the common base; ratio interpretation appropriate."
+    "x rises within a series.",
+    "Every series is 1 at the base position."
   ],
   "roles": [
     {
@@ -47,7 +46,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller computes ratios with explicit baseline; percent change is index minus one.",
+  "derivationBoundary": "The caller divides by the value at the base position.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,13 +79,14 @@
     "additionalProperties": false,
     "properties": {
       "baseCoordinate": {
-        "description": "Explicit baseCoordinate identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The x at which every series is 1.",
+        "type": "number"
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -101,19 +101,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showBaseline": {
         "default": true,
-        "description": "showBaseline; presentation option.",
+        "description": "Draw the line of the base.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -125,28 +125,68 @@
     "data": [
       {
         "index": 1,
-        "series": "A",
-        "x": 0
+        "series": "Rents",
+        "x": 2020
       },
       {
-        "index": 1.3,
-        "series": "A",
-        "x": 1
+        "index": 1.03,
+        "series": "Rents",
+        "x": 2021
+      },
+      {
+        "index": 1.08,
+        "series": "Rents",
+        "x": 2022
+      },
+      {
+        "index": 1.15,
+        "series": "Rents",
+        "x": 2023
+      },
+      {
+        "index": 1.21,
+        "series": "Rents",
+        "x": 2024
+      },
+      {
+        "index": 1.26,
+        "series": "Rents",
+        "x": 2025
       },
       {
         "index": 1,
-        "series": "B",
-        "x": 0
+        "series": "Wages",
+        "x": 2020
       },
       {
-        "index": 0.8,
-        "series": "B",
-        "x": 1
+        "index": 1.02,
+        "series": "Wages",
+        "x": 2021
+      },
+      {
+        "index": 1.04,
+        "series": "Wages",
+        "x": 2022
+      },
+      {
+        "index": 1.09,
+        "series": "Wages",
+        "x": 2023
+      },
+      {
+        "index": 1.14,
+        "series": "Wages",
+        "x": 2024
+      },
+      {
+        "index": 1.19,
+        "series": "Wages",
+        "x": 2025
       }
     ],
     "context": {
-      "baseCoordinate": "0",
-      "unit": "dimensionless ratio"
+      "baseCoordinate": 2020,
+      "unit": "2020 = 1"
     },
     "parameters": {
       "showBaseline": true

@@ -14,8 +14,8 @@
       "instead": "keyed-measures/bar/horizontal-ranked-bar"
     },
     {
-      "need": "Compare the shape on a geographic grid",
-      "instead": "geography/choropleth/grid-choropleth"
+      "need": "Show amounts at places",
+      "instead": "geography/symbol-map/proportional-symbol-map"
     }
   ],
   "reading": "Every region is one equal tile, roughly where it lies on the map. Colour or number is the value.",
@@ -28,12 +28,13 @@
   ],
   "misuse": [
     "Inventing an arrangement in which nobody finds their region",
-    "Leaving tiles without a short name"
+    "Leaving tiles without a short name",
+    "Using totals instead of rates"
   ],
   "related": [
-    "geography/choropleth/grid-choropleth",
     "geography/choropleth/region-choropleth",
-    "indexed-grids/heatmap-records/categorical-heatmap"
+    "indexed-grids/heatmap-records/categorical-heatmap",
+    "geography/symbol-map/proportional-symbol-map"
   ],
   "caption": "{measure} is highest in {region} and its neighbours.",
   "example": "Vaccination rate of the US states."

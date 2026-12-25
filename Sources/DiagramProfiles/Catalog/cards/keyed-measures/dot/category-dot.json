@@ -15,7 +15,7 @@
     },
     {
       "need": "Show an uncertainty range",
-      "instead": "keyed-measures/dot/point-interval-estimate"
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
     }
   ],
   "reading": "Only the position along the axis counts. The axis need not start at zero, because a dot has no length.",
@@ -34,7 +34,7 @@
     "keyed-measures/bar/horizontal-ranked-bar",
     "keyed-measures/dot/lollipop-comparison",
     "keyed-measures/dot/category-range-comparison",
-    "keyed-measures/dot/point-interval-estimate"
+    "sample-populations/estimate-interval/point-interval-estimate"
   ],
   "caption": "{category} leads with {value}, just ahead of {category}.",
   "example": "Life expectancy in twenty countries."

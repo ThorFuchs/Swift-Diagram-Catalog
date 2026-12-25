@@ -35,8 +35,7 @@
   "related": [
     "geography/symbol-map/proportional-symbol-map",
     "fields/tile-map/tile-grid-map",
-    "geography/choropleth/bivariate-region-choropleth",
-    "geography/choropleth/grid-choropleth"
+    "geography/choropleth/bivariate-region-choropleth"
   ],
   "caption": "{measure} is highest in {region} and falls towards {direction}.",
   "example": "Unemployment rate by district."

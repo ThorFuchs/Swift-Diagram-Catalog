@@ -1,8 +1,8 @@
 {
   "type": "sample-populations/estimate-interval/point-interval-estimate",
   "answers": [
-    "What is the estimate for each group, and how uncertain is it?",
-    "Which groups clearly differ?"
+    "What is the estimate for each group or category, and how uncertain is it?",
+    "Which of them clearly differ?"
   ],
   "notFor": [
     {
@@ -12,6 +12,10 @@
     {
       "need": "Show the single values",
       "instead": "sample-populations/dot/grouped-strip-with-summary"
+    },
+    {
+      "need": "Compare known totals",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
     },
     {
       "need": "Show a continuous course",
@@ -32,10 +36,10 @@
     "Declaring two groups equal because their lines overlap"
   ],
   "related": [
-    "keyed-measures/dot/point-interval-estimate",
     "sample-populations/estimate-interval/forest-effect-interval",
     "sample-populations/dot/grouped-strip-with-summary",
-    "sample-populations/estimate-interval/mean-error-band"
+    "sample-populations/estimate-interval/mean-error-band",
+    "keyed-measures/dot/category-dot"
   ],
   "caption": "{group} is estimated at {value} ({lower} to {upper}).",
   "example": "Average hours of sleep by age group, from a survey."

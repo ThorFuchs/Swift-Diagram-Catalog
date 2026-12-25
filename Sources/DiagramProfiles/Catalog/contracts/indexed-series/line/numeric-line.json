@@ -11,15 +11,13 @@
       "An ordered independent numeric domain and meaningful interpolation."
     ],
     "relations": [
-      "ordered position",
-      "level",
-      "rate of change"
+      "One row is one position with its value.",
+      "A row whose y is null is a gap: the line breaks there and nothing is filled in."
     ]
   },
   "constraints": [
-    "Strictly increasing x in input order; no duplicated x; same y unit.",
-    "Draft rejects null and missing observations; gap-enabled specimen separately qualified.",
-    "No hidden resampling; interpolation must be declared."
+    "x rises from row to row.",
+    "At least one value is not null."
   ],
   "roles": [
     {
@@ -45,18 +43,21 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "x": {
-          "description": "Independent numeric domain value; not row index.",
+          "description": "The position, such as a day or a year; not the number of the row.",
           "type": "number"
         },
         "y": {
-          "description": "Established quantitative y coordinate.",
-          "type": "number"
+          "description": "The value; null where none was measured.",
+          "type": [
+            "number",
+            "null"
+          ]
         }
       },
       "required": [
@@ -72,13 +73,17 @@
     "additionalProperties": false,
     "properties": {
       "xUnit": {
-        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yUnit": {
-        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -93,7 +98,7 @@
     "properties": {
       "curve": {
         "default": "linear",
-        "description": "Interpolation between established adjacent points.",
+        "description": "How neighbouring points are joined.",
         "enum": [
           "linear",
           "step"
@@ -102,19 +107,19 @@
       },
       "grid": {
         "default": true,
-        "description": "Display value-axis grid lines.",
+        "description": "Draw grid lines.",
         "type": "boolean"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"

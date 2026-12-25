@@ -11,14 +11,12 @@
       "Compare magnitudes as separate areas without adding their totals."
     ],
     "relations": [
-      "shared baseline",
-      "independent series",
-      "overlap"
+      "One row is one position of one series.",
+      "All areas start at zero and lie on each other; they do not add up."
     ]
   },
   "constraints": [
-    "One observation per x and series; ordered coordinates.",
-    "All magnitudes use common units and a meaningful zero; overlapping areas are not additive."
+    "Each series has a position once, and x rises from row to row."
   ],
   "roles": [
     {
@@ -47,7 +45,7 @@
     "opacity": "opacity",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +79,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,21 +96,21 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "opacity": {
         "default": 0.38,
-        "description": "opacity; numeric drawing or estimator setting.",
+        "description": "How opaque the areas are, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -121,38 +121,78 @@
   "example": {
     "data": [
       {
-        "series": "A",
-        "value": 3,
-        "x": 0
-      },
-      {
-        "series": "A",
-        "value": 7,
-        "x": 1
-      },
-      {
-        "series": "A",
+        "series": "Weekday",
         "value": 5,
-        "x": 2
+        "x": 6
       },
       {
-        "series": "B",
-        "value": 5,
-        "x": 0
+        "series": "Weekday",
+        "value": 14,
+        "x": 7
       },
       {
-        "series": "B",
-        "value": 3,
-        "x": 1
+        "series": "Weekday",
+        "value": 32,
+        "x": 8
       },
       {
-        "series": "B",
-        "value": 6,
-        "x": 2
+        "series": "Weekday",
+        "value": 24,
+        "x": 9
+      },
+      {
+        "series": "Weekday",
+        "value": 18,
+        "x": 10
+      },
+      {
+        "series": "Weekday",
+        "value": 16,
+        "x": 11
+      },
+      {
+        "series": "Weekday",
+        "value": 20,
+        "x": 12
+      },
+      {
+        "series": "Weekend",
+        "value": 2,
+        "x": 6
+      },
+      {
+        "series": "Weekend",
+        "value": 4,
+        "x": 7
+      },
+      {
+        "series": "Weekend",
+        "value": 9,
+        "x": 8
+      },
+      {
+        "series": "Weekend",
+        "value": 18,
+        "x": 9
+      },
+      {
+        "series": "Weekend",
+        "value": 27,
+        "x": 10
+      },
+      {
+        "series": "Weekend",
+        "value": 33,
+        "x": 11
+      },
+      {
+        "series": "Weekend",
+        "value": 30,
+        "x": 12
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "cyclists per hour in hundreds"
     },
     "parameters": {
       "opacity": 0.38

@@ -11,15 +11,11 @@
       "Compare quantitative relationships across nominal subgroups."
     ],
     "relations": [
-      "position",
-      "categorical membership",
-      "association"
+      "One row is one observation.",
+      "Colour and symbol are the group."
     ]
   },
-  "constraints": [
-    "All x and y values use consistent axis units.",
-    "Groups are nominal, not ordinal."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -48,7 +44,7 @@
     "symbolEncoding": "symbolEncoding",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,13 +77,17 @@
     "additionalProperties": false,
     "properties": {
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -102,19 +102,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "symbolEncoding": {
         "default": true,
-        "description": "symbolEncoding; presentation option.",
+        "description": "Give every group its own symbol.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -125,29 +125,84 @@
   "example": {
     "data": [
       {
-        "group": "A",
-        "x": 1,
-        "y": 3
+        "group": "Oak",
+        "x": 22,
+        "y": 14
       },
       {
-        "group": "A",
-        "x": 2,
-        "y": 5
+        "group": "Oak",
+        "x": 31,
+        "y": 18
       },
       {
-        "group": "B",
-        "x": 1,
-        "y": 6
+        "group": "Oak",
+        "x": 38,
+        "y": 19
       },
       {
-        "group": "B",
-        "x": 3,
-        "y": 8
+        "group": "Oak",
+        "x": 45,
+        "y": 23
+      },
+      {
+        "group": "Oak",
+        "x": 52,
+        "y": 24
+      },
+      {
+        "group": "Birch",
+        "x": 12,
+        "y": 13
+      },
+      {
+        "group": "Birch",
+        "x": 17,
+        "y": 16
+      },
+      {
+        "group": "Birch",
+        "x": 21,
+        "y": 18
+      },
+      {
+        "group": "Birch",
+        "x": 26,
+        "y": 19
+      },
+      {
+        "group": "Birch",
+        "x": 30,
+        "y": 21
+      },
+      {
+        "group": "Pine",
+        "x": 18,
+        "y": 11
+      },
+      {
+        "group": "Pine",
+        "x": 25,
+        "y": 15
+      },
+      {
+        "group": "Pine",
+        "x": 33,
+        "y": 20
+      },
+      {
+        "group": "Pine",
+        "x": 41,
+        "y": 25
+      },
+      {
+        "group": "Pine",
+        "x": 47,
+        "y": 27
       }
     ],
     "context": {
-      "xUnit": "seconds",
-      "yUnit": "count"
+      "xUnit": "trunk diameter in cm",
+      "yUnit": "height in m"
     },
     "parameters": {
       "symbolEncoding": true

@@ -11,7 +11,7 @@
     },
     {
       "need": "Show loops of cause and effect",
-      "instead": "graphs/network/prepared-directed-network"
+      "instead": "graphs/network/directed-network"
     },
     {
       "need": "Collect ideas without a problem",

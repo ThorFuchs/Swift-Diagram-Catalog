@@ -11,14 +11,13 @@
       "Represent probability mass by rectangle area even when interval widths vary."
     ],
     "relations": [
-      "interval width",
-      "probability mass",
-      "density height"
+      "One row is one bin with its share of all observations.",
+      "The area of a bar is the share; its height is the share divided by the width."
     ]
   },
   "constraints": [
-    "Non-overlapping ordered bins; width strictly positive.",
-    "Masses sum to one for exhaustive bins; height equals mass divided by width."
+    "The bins rise from row to row and do not overlap.",
+    "The shares add up to 1."
   ],
   "roles": [
     {
@@ -48,7 +47,7 @@
     "width": "width",
     "zeroRule": "showZeroRule"
   },
-  "derivationBoundary": "Caller specifies bins and mass; density conversion explicit.",
+  "derivationBoundary": "The caller derives the shares; the drawing divides by the width.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -82,8 +81,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -97,19 +98,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showZeroRule": {
         "default": true,
-        "description": "showZeroRule; presentation option.",
+        "description": "Draw a line at zero.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -120,23 +121,38 @@
   "example": {
     "data": [
       {
-        "hi": 1,
+        "hi": 5,
         "lo": 0,
+        "mass": 0.05
+      },
+      {
+        "hi": 10,
+        "lo": 5,
+        "mass": 0.15
+      },
+      {
+        "hi": 15,
+        "lo": 10,
         "mass": 0.25
       },
       {
-        "hi": 3,
-        "lo": 1,
-        "mass": 0.5
+        "hi": 20,
+        "lo": 15,
+        "mass": 0.2
       },
       {
-        "hi": 4,
-        "lo": 3,
-        "mass": 0.25
+        "hi": 30,
+        "lo": 20,
+        "mass": 0.2
+      },
+      {
+        "hi": 60,
+        "lo": 30,
+        "mass": 0.15
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "waiting time in minutes"
     },
     "parameters": {
       "showZeroRule": true

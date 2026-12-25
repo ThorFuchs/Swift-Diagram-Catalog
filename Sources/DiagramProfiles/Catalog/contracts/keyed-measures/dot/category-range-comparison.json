@@ -11,14 +11,12 @@
       "Compare multiple named measures per category and show their span without implying statistical uncertainty."
     ],
     "relations": [
-      "position",
-      "within-category separation",
-      "range"
+      "One row is one measure of one category.",
+      "The line joins the lowest and the highest measure; it is no uncertainty."
     ]
   },
   "constraints": [
-    "At least two unique named measures per category, common unit.",
-    "Range is min/max of displayed measures, not uncertainty or confidence."
+    "A measure occurs once in a category, and a category has at least two."
   ],
   "roles": [
     {
@@ -47,7 +45,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +79,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,20 +96,20 @@
     "properties": {
       "dotRadius": {
         "default": 5,
-        "description": "dotRadius; numeric drawing or estimator setting.",
+        "description": "The radius of a dot, in points.",
         "exclusiveMinimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -120,28 +120,48 @@
   "example": {
     "data": [
       {
-        "category": "A",
-        "measure": "X",
-        "value": 4
+        "category": "Theatre",
+        "measure": "Lowest",
+        "value": 12
       },
       {
-        "category": "A",
-        "measure": "Y",
-        "value": 7
+        "category": "Theatre",
+        "measure": "Highest",
+        "value": 48
       },
       {
-        "category": "B",
-        "measure": "X",
+        "category": "Concert",
+        "measure": "Lowest",
+        "value": 18
+      },
+      {
+        "category": "Concert",
+        "measure": "Highest",
+        "value": 75
+      },
+      {
+        "category": "Cinema",
+        "measure": "Lowest",
         "value": 8
       },
       {
-        "category": "B",
-        "measure": "Y",
+        "category": "Cinema",
+        "measure": "Highest",
+        "value": 14
+      },
+      {
+        "category": "Museum",
+        "measure": "Lowest",
         "value": 5
+      },
+      {
+        "category": "Museum",
+        "measure": "Highest",
+        "value": 11
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "price of a ticket in EUR"
     },
     "parameters": {
       "dotRadius": 5

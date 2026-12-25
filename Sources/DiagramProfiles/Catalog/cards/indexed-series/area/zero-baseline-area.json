@@ -17,7 +17,7 @@
       "instead": "indexed-series/difference/difference-area"
     }
   ],
-  "reading": "The filled height above zero is the value at each point. The area itself is only a total if the axis is time and the value a rate.",
+  "reading": "The filled height above zero is the value at each point. The area itself is only a total if the axis is time and the value a rate. A gap means that nothing was measured there.",
   "emphasizes": [
     "The size of the quantity and its rises and falls"
   ],
@@ -32,7 +32,7 @@
   "related": [
     "indexed-series/line/numeric-line",
     "indexed-series/area/stacked-absolute-area",
-    "indexed-series/timeline/temporal-period-column"
+    "indexed-series/bar/temporal-period-column"
   ],
   "caption": "{measure} rises from {value} to {value} between {start} and {end}.",
   "example": "Electricity use of a building over a day."

@@ -33,7 +33,7 @@
   "related": [
     "indexed-series/area/faceted-area-series",
     "indexed-series/signal-ridge/ordered-signal-ridgeline",
-    "indexed-series/tensor-heatmap/diverging-value-stripes",
+    "indexed-grids/heatmap-records/diverging-value-stripes",
     "indexed-grids/heatmap-records/temporal-heatmap"
   ],
   "caption": "Around {period} {measure} falls farthest below {reference}.",

@@ -7,7 +7,7 @@
   "notFor": [
     {
       "need": "Show the strength of groups",
-      "instead": "keyed-measures/seat-layout/prepared-semicircular-seat-map"
+      "instead": "keyed-measures/seat-layout/semicircular-seat-map"
     },
     {
       "need": "Show counts only",
@@ -28,7 +28,7 @@
     "Leaving out where the stage or front is"
   ],
   "related": [
-    "keyed-measures/seat-layout/prepared-semicircular-seat-map",
+    "keyed-measures/seat-layout/semicircular-seat-map",
     "fields/planar-region/planar-region-map",
     "keyed-measures/unit/waffle-composition"
   ],

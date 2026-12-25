@@ -11,15 +11,13 @@
       "Expose directed relational incidence and edge weights through matrix cells."
     ],
     "relations": [
-      "incidence",
-      "direction",
-      "edge weight",
-      "matrix identity"
+      "One row is one ordered pair: the source is the row of the matrix, the target its column.",
+      "A weight of zero means that there is no link."
     ]
   },
   "constraints": [
-    "Complete declared node axes, one row per ordered pair; absent edge versus unknown distinct.",
-    "Directed matrix need not be symmetric; diagonal self-edge policy declared."
+    "Every pair occurs once, also that of a thing with itself.",
+    "Every source and target is in the declared order."
   ],
   "roles": [
     {
@@ -48,7 +46,7 @@
     "labels": "showLabels",
     "width": "width"
   },
-  "derivationBoundary": "Caller maps validated graph edges to complete node-pair matrix; explicit zero is no edge.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -83,25 +81,29 @@
     "additionalProperties": false,
     "properties": {
       "nodeOrder": {
-        "description": "Explicit nodeOrder identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
-      "selfEdgePolicy": {
-        "description": "Explicit selfEdgePolicy identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The things in the order of the rows and columns.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
       "unit",
-      "nodeOrder",
-      "selfEdgePolicy"
+      "nodeOrder"
     ],
     "type": "object"
   },
@@ -110,19 +112,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLabels": {
         "default": true,
-        "description": "showLabels; presentation option.",
+        "description": "Write the names.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -133,30 +135,94 @@
   "example": {
     "data": [
       {
-        "source": "A",
-        "target": "A",
+        "source": "North",
+        "target": "North",
         "weight": 0
       },
       {
-        "source": "A",
-        "target": "B",
-        "weight": 5
+        "source": "North",
+        "target": "Centre",
+        "weight": 42
       },
       {
-        "source": "B",
-        "target": "A",
-        "weight": 2
+        "source": "North",
+        "target": "South",
+        "weight": 18
       },
       {
-        "source": "B",
-        "target": "B",
+        "source": "North",
+        "target": "Harbour",
+        "weight": 6
+      },
+      {
+        "source": "Centre",
+        "target": "North",
+        "weight": 38
+      },
+      {
+        "source": "Centre",
+        "target": "Centre",
+        "weight": 0
+      },
+      {
+        "source": "Centre",
+        "target": "South",
+        "weight": 55
+      },
+      {
+        "source": "Centre",
+        "target": "Harbour",
+        "weight": 24
+      },
+      {
+        "source": "South",
+        "target": "North",
+        "weight": 15
+      },
+      {
+        "source": "South",
+        "target": "Centre",
+        "weight": 61
+      },
+      {
+        "source": "South",
+        "target": "South",
+        "weight": 0
+      },
+      {
+        "source": "South",
+        "target": "Harbour",
+        "weight": 9
+      },
+      {
+        "source": "Harbour",
+        "target": "North",
+        "weight": 8
+      },
+      {
+        "source": "Harbour",
+        "target": "Centre",
+        "weight": 27
+      },
+      {
+        "source": "Harbour",
+        "target": "South",
+        "weight": 12
+      },
+      {
+        "source": "Harbour",
+        "target": "Harbour",
         "weight": 0
       }
     ],
     "context": {
-      "nodeOrder": "A,B",
-      "selfEdgePolicy": "allowed",
-      "unit": "edge weight"
+      "nodeOrder": [
+        "North",
+        "Centre",
+        "South",
+        "Harbour"
+      ],
+      "unit": "bus trips per day"
     },
     "parameters": {
       "showLabels": true

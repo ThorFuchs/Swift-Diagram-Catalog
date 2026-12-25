@@ -15,7 +15,7 @@
     },
     {
       "need": "Show a deeper hierarchy",
-      "instead": "trees/hierarchy-layout/prepared-treemap"
+      "instead": "trees/hierarchy-layout/treemap"
     }
   ],
   "reading": "The width of a column is the size of the category, the height of a part its share in it. So the area of a field is its amount.",

@@ -87,7 +87,7 @@
     "additionalProperties": false,
     "properties": {
       "categoryOrder": {
-        "description": "Declared category order, used as tie order if ranking.",
+        "description": "The categories in the order in which they stand.",
         "items": {
           "minLength": 1,
           "type": "string"
@@ -97,7 +97,7 @@
         "uniqueItems": true
       },
       "segmentOrder": {
-        "description": "Declared component or subgroup display order.",
+        "description": "The parts in their order.",
         "items": {
           "minLength": 1,
           "type": "string"
@@ -107,8 +107,10 @@
         "uniqueItems": true
       },
       "unit": {
-        "description": "Declared unit identity; use an explicit dimensionless identifier when appropriate. No conversion implied.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -124,12 +126,12 @@
     "properties": {
       "grid": {
         "default": true,
-        "description": "Display value-axis grid lines.",
+        "description": "Draw grid lines.",
         "type": "boolean"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -141,7 +143,7 @@
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
