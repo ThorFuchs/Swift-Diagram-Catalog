@@ -44,6 +44,21 @@ struct CatalogueTests {
         #expect(found.isEmpty, "\(found)")
     }
 
+    /// An example says something about the world: no words that only name a test value.
+    @Test func examplesAreMeaningful() {
+        func texts(_ value: JSON) -> [String] {
+            if let text = value.stringValue { return [text] }
+            return (value.arrayValue ?? value.objectValue.map { $0.map(\.value) } ?? []).flatMap(texts)
+        }
+        for contract in catalogue.contracts.values {
+            let example = contract.example
+            for text in [example.data, example.context, example.parameters].compactMap(\.self).flatMap(texts) {
+                let filler = ["synthetic", "fixture", "declared-common", "placeholder", "lorem"].filter { text.lowercased().contains($0) }
+                #expect(filler.isEmpty, "\(contract.type): \(text)")
+            }
+        }
+    }
+
     @Test func rolesAndOptionsExist() {
         for contract in catalogue.contracts.values {
             // A schema can offer its parameters in several variants.

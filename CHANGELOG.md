@@ -25,6 +25,7 @@
 ### Texts
 
 - 70 examples have plausible data with a subject, and at most three categories by colour.
+- 32 more examples, which were small test data until now, show their type with named things, a real unit and enough rows. The numbers are invented; the dates of the philosophers are real.
 - Relations, constraints and boundaries of the older contracts are plain sentences.
 - Families say which question they answer.
 
