@@ -1,0 +1,48 @@
+{
+  "type": "geography/geo-vector/geographic-flow-map",
+  "answers": [
+    "How much goes from which place to which?",
+    "Which places send or receive most?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the way taken",
+      "instead": "geography/map/geographic-route-line"
+    },
+    {
+      "need": "Compare many flows without the map",
+      "instead": "graphs/flow-network/prepared-sankey"
+    },
+    {
+      "need": "Show amounts at places",
+      "instead": "geography/symbol-map/proportional-symbol-map"
+    },
+    {
+      "need": "Show exchange in both directions between many",
+      "instead": "graphs/flow-network/chord-flow"
+    }
+  ],
+  "reading": "Every arrow leads from its origin to its destination. The wider it is, the more moves. It joins the places and doesn't trace the real way.",
+  "emphasizes": [
+    "The largest flows",
+    "Places where many flows meet"
+  ],
+  "hides": [
+    "Small flows under large ones",
+    "The way actually taken",
+    "Movement within a place"
+  ],
+  "misuse": [
+    "Drawing so many flows that none can be followed",
+    "Leaving out the direction",
+    "Letting long arrows seem more important than short ones"
+  ],
+  "related": [
+    "geography/map/geographic-route-line",
+    "graphs/flow-network/prepared-sankey",
+    "graphs/flow-network/chord-flow",
+    "geography/symbol-map/proportional-symbol-map"
+  ],
+  "caption": "Most {things} move from {origin} to {destination}.",
+  "example": "Migration between countries."
+}

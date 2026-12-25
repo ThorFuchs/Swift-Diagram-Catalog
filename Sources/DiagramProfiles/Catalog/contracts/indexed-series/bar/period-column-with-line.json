@@ -1,0 +1,226 @@
+{
+  "type": "indexed-series/bar/period-column-with-line",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Both measures have the same unit; put them on one scale.",
+      "The point is whether the two measures are related; a scatter plot shows that."
+    ],
+    "purpose": "Show an amount per period together with a rate that has a unit of its own.",
+    "recommendWhen": [
+      "An amount and a rate belong to the same periods, and both are needed to follow the story."
+    ],
+    "relations": [
+      "One row is one period with both measures.",
+      "Columns are read on the left scale, the line on the right one. Where the two meet means nothing."
+    ]
+  },
+  "constraints": [
+    "A period occurs once, and the declared order lists exactly the periods of the rows.",
+    "At least two rates are not null."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "amount",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "amountUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal",
+      "order": "periodOrder"
+    },
+    {
+      "kind": "measure",
+      "name": "rate",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "rateUnit"
+    }
+  ],
+  "options": [
+    "rateAxis"
+  ],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "description": "The amount of the period, drawn as a column.",
+          "type": "number"
+        },
+        "period": {
+          "description": "The period.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "rate": {
+          "description": "The rate of the period, drawn as a point of the line; null where none is known.",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "period",
+        "amount",
+        "rate"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "amountUnit": {
+        "description": "What the columns measure, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "periodMeaning": {
+        "description": "What one period is.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "periodOrder": {
+        "description": "The periods in their order.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "rateUnit": {
+        "description": "What the line measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "amountUnit",
+      "rateUnit",
+      "periodOrder",
+      "periodMeaning"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "rateAxis": {
+        "default": "zero",
+        "description": "Start the scale of the line at zero, or fit it to the rates. The columns always start at zero.",
+        "enum": [
+          "zero",
+          "data"
+        ],
+        "type": "string"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Say which measure is the column and which the line.",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "period": "2017",
+        "amount": 412,
+        "rate": 71
+      },
+      {
+        "period": "2018",
+        "amount": 438,
+        "rate": 73
+      },
+      {
+        "period": "2019",
+        "amount": 455,
+        "rate": 74
+      },
+      {
+        "period": "2020",
+        "amount": 176,
+        "rate": 38
+      },
+      {
+        "period": "2021",
+        "amount": 231,
+        "rate": 46
+      },
+      {
+        "period": "2022",
+        "amount": 389,
+        "rate": 64
+      },
+      {
+        "period": "2023",
+        "amount": 447,
+        "rate": 70
+      },
+      {
+        "period": "2024",
+        "amount": 471,
+        "rate": 72
+      }
+    ],
+    "context": {
+      "amountUnit": "thousand overnight stays",
+      "periodMeaning": "years",
+      "periodOrder": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "rateUnit": "occupied beds in percent"
+    },
+    "parameters": {}
+  }
+}

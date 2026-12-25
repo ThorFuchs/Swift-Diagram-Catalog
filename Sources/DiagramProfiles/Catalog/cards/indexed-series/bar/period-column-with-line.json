@@ -1,0 +1,43 @@
+{
+  "type": "indexed-series/bar/period-column-with-line",
+  "answers": [
+    "How did an amount and the rate that goes with it develop?",
+    "In which periods did the two part?"
+  ],
+  "notFor": [
+    {
+      "need": "Show whether two measures are related",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Compare series that share a unit",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Show one amount per period",
+      "instead": "indexed-series/bar/ordinal-period-column"
+    }
+  ],
+  "reading": "The columns belong to the left scale, the line to the right one. Compare each with itself over time. Where the line crosses the columns means nothing.",
+  "emphasizes": [
+    "The course of both measures",
+    "Periods in which they part"
+  ],
+  "hides": [
+    "That the two scales were chosen separately",
+    "How strongly the measures are related"
+  ],
+  "misuse": [
+    "Choosing the scales so that the two curves seem to match",
+    "Suggesting that one measure causes the other",
+    "Leaving open which scale belongs to which measure"
+  ],
+  "related": [
+    "indexed-series/bar/ordinal-period-column",
+    "indexed-series/connected-scatter/connected-scatter",
+    "multivariate-observations/scatter/xy-scatter",
+    "indexed-series/line/faceted-series"
+  ],
+  "caption": "{amount} rose to {value}, while {rate} stayed at {value}.",
+  "example": "Overnight stays per year and the share of occupied beds."
+}

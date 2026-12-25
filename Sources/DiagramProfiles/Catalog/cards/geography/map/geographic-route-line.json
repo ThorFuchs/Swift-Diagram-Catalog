@@ -15,6 +15,10 @@
     {
       "need": "Show times",
       "instead": "indexed-series/timeline/route-time-diagram"
+    },
+    {
+      "need": "Show how much moves between places",
+      "instead": "geography/geo-vector/geographic-flow-map"
     }
   ],
   "reading": "The line joins the given points in order. Between them it takes the shortest way over the globe, which looks curved on many maps.",
@@ -33,7 +37,8 @@
   "related": [
     "geography/geo-vector/geographic-valued-route",
     "fields/planar-path/planar-route-paths",
-    "geography/map/geographic-point-map"
+    "geography/map/geographic-point-map",
+    "geography/geo-vector/geographic-flow-map"
   ],
   "caption": "The route leads from {place} by way of {place} to {place}.",
   "example": "Magellan's voyage around the world."

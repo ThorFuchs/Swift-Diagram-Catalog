@@ -338,6 +338,9 @@
       "by": "drawing",
       "note": "projection"
     },
+    "geography/geo-vector/geographic-flow-map": {
+      "kind": "none"
+    },
     "geography/geo-vector/geographic-valued-route": {
       "kind": "domain",
       "by": "drawing",
@@ -673,6 +676,9 @@
     "indexed-series/bar/ordinal-period-column": {
       "kind": "none"
     },
+    "indexed-series/bar/period-column-with-line": {
+      "kind": "none"
+    },
     "indexed-series/bar/radial-seasonal-bars": {
       "kind": "none"
     },
@@ -823,6 +829,9 @@
       "kind": "none"
     },
     "indexed-series/state-timing/state-timing-traces": {
+      "kind": "none"
+    },
+    "indexed-series/timeline/dated-event-timeline": {
       "kind": "none"
     },
     "indexed-series/timeline/gantt-task-schedule": {

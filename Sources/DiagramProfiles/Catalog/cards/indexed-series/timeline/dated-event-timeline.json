@@ -1,0 +1,43 @@
+{
+  "type": "indexed-series/timeline/dated-event-timeline",
+  "answers": [
+    "When did it happen, and how much time lay between?",
+    "When did events crowd, and which were large?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how long things lasted",
+      "instead": "indexed-series/timeline/interval-timeline"
+    },
+    {
+      "need": "Tell a story in which only the order counts",
+      "instead": "indexed-series/timeline/ordered-event-timeline"
+    },
+    {
+      "need": "Compare totals per period",
+      "instead": "indexed-series/bar/ordinal-period-column"
+    }
+  ],
+  "reading": "Every mark stands at its date, so a wide gap is a long time. A larger mark is a larger event. Each row is one group.",
+  "emphasizes": [
+    "Clusters and quiet times",
+    "Large events"
+  ],
+  "hides": [
+    "How long an event lasted",
+    "Exact sizes",
+    "Events that lie on each other"
+  ],
+  "misuse": [
+    "Moving events apart to make room for labels without saying so",
+    "Taking the size as width instead of area",
+    "Suggesting that one event caused the next"
+  ],
+  "related": [
+    "indexed-series/timeline/ordered-event-timeline",
+    "indexed-series/timeline/interval-timeline",
+    "sample-populations/histogram/barcode-distribution"
+  ],
+  "caption": "{number} of the {total} events fall between {date} and {date}.",
+  "example": "Grants of a foundation over a year, by field."
+}

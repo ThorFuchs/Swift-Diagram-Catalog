@@ -20,6 +20,10 @@
     {
       "need": "Show combinations of characteristics",
       "instead": "role-structured/categorical-flow/prepared-parallel-sets"
+    },
+    {
+      "need": "Show where on earth it flows",
+      "instead": "geography/geo-vector/geographic-flow-map"
     }
   ],
   "reading": "The width of a band is the amount. What flows into a node flows out again, unless a loss is shown.",

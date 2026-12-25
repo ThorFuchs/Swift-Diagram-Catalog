@@ -1,0 +1,239 @@
+{
+  "type": "indexed-series/timeline/dated-event-timeline",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only the order is known, not the dates.",
+      "The events last long enough that their duration matters."
+    ],
+    "purpose": "Show events at their true place in time, with a size where it matters.",
+    "recommendWhen": [
+      "The time between events matters.",
+      "Events have dates and perhaps a size, in one or a few lanes."
+    ],
+    "relations": [
+      "One row is one event.",
+      "The distance between two events is the time between them.",
+      "Where events have a size, the area of a mark is the size."
+    ]
+  },
+  "constraints": [
+    "Either every event has a size or none has; with sizes, the context names their unit.",
+    "Either every event has a lane or none has.",
+    "Where lanes are ordered, the order lists exactly the lanes of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "date",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "lane",
+      "required": false,
+      "scale": "nominal",
+      "order": "laneOrder"
+    },
+    {
+      "kind": "measure",
+      "name": "size",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "showGrid",
+    "height": "height",
+    "labels": "showLabels",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "The day of the event.",
+          "format": "date",
+          "type": "string"
+        },
+        "label": {
+          "description": "What happened.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "lane": {
+          "description": "The group the event belongs to, drawn as a row of its own.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "size": {
+          "description": "How large the event was.",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "date",
+        "label"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "calendar": {
+        "description": "The calendar of the dates, such as gregorian.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "laneOrder": {
+        "description": "The lanes from top to bottom.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "timeZone": {
+        "description": "The time zone of the dates, such as UTC.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "unit": {
+        "description": "What the size measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "calendar",
+      "timeZone"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showGrid": {
+        "default": true,
+        "description": "Draw grid lines.",
+        "type": "boolean"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "Write what happened beside the events.",
+        "type": "boolean"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Say what the largest mark stands for.",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "date": "2024-02-12",
+        "label": "School library",
+        "lane": "Education",
+        "size": 40
+      },
+      {
+        "date": "2024-03-05",
+        "label": "Theatre roof",
+        "lane": "Culture",
+        "size": 310
+      },
+      {
+        "date": "2024-05-21",
+        "label": "Science lab",
+        "lane": "Education",
+        "size": 180
+      },
+      {
+        "date": "2024-06-03",
+        "label": "Children's ward",
+        "lane": "Health",
+        "size": 420
+      },
+      {
+        "date": "2024-06-18",
+        "label": "Music festival",
+        "lane": "Culture",
+        "size": 60
+      },
+      {
+        "date": "2024-09-30",
+        "label": "Night school",
+        "lane": "Education",
+        "size": 75
+      },
+      {
+        "date": "2024-10-08",
+        "label": "Ambulance",
+        "lane": "Health",
+        "size": 150
+      },
+      {
+        "date": "2024-11-26",
+        "label": "City archive",
+        "lane": "Culture",
+        "size": 120
+      }
+    ],
+    "context": {
+      "calendar": "gregorian",
+      "laneOrder": [
+        "Education",
+        "Culture",
+        "Health"
+      ],
+      "timeZone": "UTC",
+      "unit": "thousand euros"
+    },
+    "parameters": {}
+  }
+}
