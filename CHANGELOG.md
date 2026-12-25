@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
 **This version changes keys and input formats.** It has 342 types. Requests for 0.1.0 with one of the inputs named below need a change.
 
