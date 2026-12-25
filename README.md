@@ -12,7 +12,7 @@ What every diagram type says, which data it takes, and what has to be computed f
 |---|---:|
 | Taxonomy: `model/family/profile` | 352 |
 | Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 352 |
-| Preparation: what has to be computed from raw rows | 352 |
+| Preparation: what has to be computed from raw rows, and whether the caller or the drawing does it | 352 |
 | Card: what the diagram says and what it is not for | 352 |
 
 ## Same bars, different diagrams
@@ -25,7 +25,7 @@ A histogram and a column chart both draw bars. They keep their own type, contrac
 | Answers | How are the values distributed? | Which category is larger, and by how much? |
 | Reading | The axis is a number line, and neighbouring bars belong together | Every column is a named category, and their order is a choice |
 | Hides | How much the picture depends on the bin width | The spread behind each total or mean |
-| Preparation | `bin`, `count` | none |
+| Preparation | `bin`, `count`, done by the drawing | none |
 
 ## Use
 
@@ -36,7 +36,7 @@ let catalogue = try DiagramCatalogue.bundled()
 let type = DiagramType("sample-populations/histogram/sample-frequency-histogram")!
 
 catalogue.cards[type]?.notFor           // [Compare named categories → vertical-category-column, …]
-catalogue.preparations[type]            // tabular: bin, count
+catalogue.preparations[type]            // tabular, by the drawing: bin, count
 let validator = try catalogue.contracts[type]!.validator()
 try validator.violations(data: data, context: context, parameters: parameters)
 ```
@@ -61,7 +61,7 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 - `taxonomy.json`: models with their families and profiles
 - `contracts/<model>/<family>/<profile>.json`
 - `cards/<model>/<family>/<profile>.json`
-- `preparations.json`
+- `preparations.json`: with `by`, which is `caller` where the rows hold the result already and `drawing` where the contract asks for raw rows
 
 ### Writing a card
 

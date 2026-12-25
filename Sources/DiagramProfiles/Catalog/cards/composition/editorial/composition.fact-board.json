@@ -17,7 +17,7 @@
       "instead": "composition/editorial/composition.explanatory-figure"
     }
   ],
-  "reading": "Facts stand in groups, the picture or diagram beside them is a piece of evidence of its own. A connection is only what is written.",
+  "reading": "Facts stand in groups. The numbers, courses or notes beside them are evidence of their own. A connection is only what is written.",
   "emphasizes": [
     "Facts with evidence"
   ],
@@ -25,7 +25,7 @@
     "Importance of the facts"
   ],
   "misuse": [
-    "A diagram that has nothing to do with the facts",
+    "Numbers that have nothing to do with the facts",
     "Evidence without a source"
   ],
   "related": [
@@ -34,5 +34,5 @@
     "composition/editorial/composition.profile-sheet"
   ],
   "caption": "{subject}: {fact}, shown by {evidence}.",
-  "example": "A river with its data and a chart of its water level."
+  "example": "A library with its data and the course of its visits."
 }

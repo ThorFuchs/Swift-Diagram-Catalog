@@ -2,15 +2,15 @@
   "type": "indexed-series/timeline/gantt-task-schedule",
   "answers": [
     "What happens when?",
-    "What has to be finished before something else can start?"
+    "Which tasks overlap?"
   ],
   "notFor": [
     {
-      "need": "Show who works when without dependencies",
+      "need": "Show who works when",
       "instead": "indexed-series/timeline/interval-timeline"
     },
     {
-      "need": "Show the dependencies only",
+      "need": "Show which task waits for which",
       "instead": "graphs/workflow/process-chain"
     },
     {
@@ -18,14 +18,15 @@
       "instead": "role-structured/kanban/kanban-workflow"
     }
   ],
-  "reading": "Every bar is a task from start to end. An arrow means that the second task waits for the first. A diamond is a date without duration.",
+  "reading": "Every bar is a task from its first to its last day. A diamond is a date without duration. Marked tasks would delay the whole plan.",
   "emphasizes": [
-    "Overlaps and waiting",
+    "Overlaps",
     "The end date"
   ],
   "hides": [
     "How much work a task is",
-    "How uncertain the dates are"
+    "How uncertain the dates are",
+    "What has to wait for what"
   ],
   "misuse": [
     "Showing a plan that nobody updates",
@@ -38,6 +39,6 @@
     "trees/work-breakdown/work-breakdown",
     "civil-temporal-structure/calendar-schedule/calendar.multi-day-agenda"
   ],
-  "caption": "{task} starts only after {task}, which puts the end at {date}.",
+  "caption": "{task} and {task} overlap, and the plan ends on {date}.",
   "example": "Renovation of a flat over eight weeks."
 }

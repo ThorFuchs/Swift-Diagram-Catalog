@@ -16,11 +16,12 @@
   "reading": "Each point is one threshold: the share of true cases found against the share of false alarms. The diagonal is guessing, the upper left corner a perfect test.",
   "emphasizes": [
     "The trade between hits and false alarms",
-    "Which test is better at which strictness"
+    "How far the test is from guessing"
   ],
   "hides": [
     "The thresholds themselves",
-    "How many alarms are false when true cases are rare"
+    "How many alarms are false when true cases are rare",
+    "How other tests do"
   ],
   "misuse": [
     "Judging by the area under the curve alone",
@@ -32,5 +33,5 @@
     "indexed-series/line/numeric-multiseries-line"
   ],
   "caption": "At {share} false alarms, {test} finds {share} of the cases.",
-  "example": "Two blood tests for the same disease."
+  "example": "A blood test for a disease, from its loosest to its strictest threshold."
 }

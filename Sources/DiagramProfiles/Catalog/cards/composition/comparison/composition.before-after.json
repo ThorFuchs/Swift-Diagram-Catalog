@@ -19,16 +19,16 @@
   ],
   "reading": "Left is the earlier state, right the later one of the same thing, each with its date.",
   "emphasizes": [
-    "Visible change"
+    "The change"
   ],
   "hides": [
     "What caused it",
     "Steps in between"
   ],
   "misuse": [
-    "Different angle, light or crop",
+    "Showing different measures before and after",
     "Leaving out the dates",
-    "Claiming a cause the pictures don't show"
+    "Claiming a cause that the numbers don't show"
   ],
   "related": [
     "composition/comparison/composition.side-by-side",
@@ -36,5 +36,5 @@
     "indexed-series/rank-change/slope-comparison"
   ],
   "caption": "Between {date} and {date}, {change}.",
-  "example": "A glacier in 1950 and today."
+  "example": "A queue before and after a second counter opened."
 }

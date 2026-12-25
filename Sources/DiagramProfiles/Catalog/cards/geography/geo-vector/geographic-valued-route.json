@@ -17,7 +17,7 @@
       "instead": "indexed-series/timeline/route-time-diagram"
     }
   ],
-  "reading": "The line follows the points in order. Its colour or thickness is the value on that stretch.",
+  "reading": "The line follows the points in order. Its colour is the value on that stretch.",
   "emphasizes": [
     "Stretches with high or low values"
   ],

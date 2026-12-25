@@ -17,17 +17,18 @@
       "instead": "type-design/glyph-geometry/typography.geometry.glyph-anatomy"
     }
   ],
-  "reading": "Large letters show the character, the lines beside them name, maker and key facts.",
+  "reading": "Large letters show the character, the line above them names the face.",
   "emphasizes": [
     "Name and first impression"
   ],
   "hides": [
     "Suitability for long texts",
-    "Coverage of languages"
+    "Coverage of languages",
+    "Maker, year and licence"
   ],
   "misuse": [
     "Showing only the prettiest letters",
-    "Leaving out the licence"
+    "Taking one word for the whole face"
   ],
   "related": [
     "type-design/type-identity/typography.identity.alphabet",

@@ -2,7 +2,7 @@
   "type": "geography/map/hydrographic-reference-map",
   "answers": [
     "Where do rivers run?",
-    "Which lakes and waters are there?"
+    "Where are lakes and seas?"
   ],
   "notFor": [
     {
@@ -25,7 +25,8 @@
   ],
   "hides": [
     "Direction of flow",
-    "Changes over the year"
+    "Changes over the year",
+    "Names"
   ],
   "misuse": [
     "Reading thickness as amount",
@@ -37,5 +38,5 @@
     "geography/map/geographic-land-outline"
   ],
   "caption": "{river} flows into {water} near {place}.",
-  "example": "The Rhine and its tributaries."
+  "example": "The Mississippi and its tributaries."
 }

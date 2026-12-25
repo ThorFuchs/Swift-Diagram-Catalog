@@ -1,8 +1,8 @@
 {
   "type": "geography/map/physical-reference-map",
   "answers": [
-    "What is the landscape like?",
-    "What are mountains, plains and deserts called?"
+    "Where are land, lakes and rivers?",
+    "Which peaks are there, and how high are they?"
   ],
   "notFor": [
     {
@@ -18,18 +18,18 @@
       "instead": "geography/map/hydrographic-reference-map"
     }
   ],
-  "reading": "Areas are kinds of landscape with their names. Colours tell kinds apart and are not heights.",
+  "reading": "Colour tells land from water. Every mark is a peak with its name and height.",
   "emphasizes": [
-    "Large landscapes",
-    "Names"
+    "High peaks",
+    "Coasts, lakes and rivers"
   ],
   "hides": [
-    "Exact heights",
-    "Borders between landscapes, which are gradual"
+    "The ground between the peaks",
+    "Names of ranges, plains and deserts"
   ],
   "misuse": [
-    "Reading green as fertile",
-    "Drawing gradual transitions as sharp lines"
+    "Taking the named peaks for all there are",
+    "Reading the colour of the land as height or vegetation"
   ],
   "related": [
     "geography/map/hydrographic-reference-map",
@@ -37,6 +37,6 @@
     "geography/map/geographic-land-outline",
     "geography/map/layered-reference-map"
   ],
-  "caption": "{range} separates {area} from {area}.",
-  "example": "Mountains and plains of South America."
+  "caption": "{peak} is {height} high and lies {direction} of {place}.",
+  "example": "The Himalayas with their highest peaks."
 }

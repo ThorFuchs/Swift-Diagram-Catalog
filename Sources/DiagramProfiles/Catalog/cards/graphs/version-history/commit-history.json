@@ -7,7 +7,7 @@
   "notFor": [
     {
       "need": "Show dates and durations",
-      "instead": "indexed-series/timeline/ordered-event-timeline"
+      "instead": "indexed-series/timeline/interval-timeline"
     },
     {
       "need": "Show dependencies",

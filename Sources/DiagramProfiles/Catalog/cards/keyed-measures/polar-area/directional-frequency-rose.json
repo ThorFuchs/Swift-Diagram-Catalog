@@ -2,7 +2,7 @@
   "type": "keyed-measures/polar-area/directional-frequency-rose",
   "answers": [
     "Which directions occur most?",
-    "What makes up the values from each direction?"
+    "How much falls into each direction?"
   ],
   "notFor": [
     {
@@ -10,7 +10,7 @@
       "instead": "keyed-measures/bar/horizontal-ranked-bar"
     },
     {
-      "need": "Count raw bearings",
+      "need": "Show how many observations point each way",
       "instead": "sample-populations/directional/directional-frequency-rose"
     },
     {
@@ -18,13 +18,13 @@
       "instead": "indexed-series/directional/directional-line-profile"
     }
   ],
-  "reading": "A sector points in its direction, north at the top. How far it reaches is how frequent the direction is. Colours split it into parts.",
+  "reading": "A sector points in its direction, north at the top. Its area or its radius shows how much falls into it, and the caption says which of the two.",
   "emphasizes": [
     "Prevailing directions",
     "Gaps in the circle"
   ],
   "hides": [
-    "Outer parts, which look larger than they are",
+    "How much the picture depends on the width of the sectors",
     "Differences between directions of similar frequency"
   ],
   "misuse": [
@@ -37,5 +37,5 @@
     "sample-populations/directional/directional-frequency-rose"
   ],
   "caption": "Most {events} come from {direction}, {share} of the total.",
-  "example": "Wind at an airport by direction and speed class."
+  "example": "Hours of wind from each direction at an airport."
 }

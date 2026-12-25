@@ -18,18 +18,19 @@
       "instead": "indexed-series/line/series-with-reference"
     }
   ],
-  "reading": "Up to the mark the line is measured, after it expected. The bands say how likely the value is to stay within them. They widen with distance.",
+  "reading": "The line is what is expected, the band around it the interval that the caption names. It widens with distance. The level line is a value to compare with.",
   "emphasizes": [
     "Expected course",
     "Growing uncertainty"
   ],
   "hides": [
-    "What could happen beyond the bands",
+    "What could happen beyond the band",
+    "The course so far",
     "The assumptions of the model"
   ],
   "misuse": [
-    "Drawing the forecast like measured data",
-    "Not stating the probability of a band",
+    "Leaving out that the line is a forecast",
+    "Not stating the probability of the band",
     "Leaving out earlier forecasts that failed"
   ],
   "related": [

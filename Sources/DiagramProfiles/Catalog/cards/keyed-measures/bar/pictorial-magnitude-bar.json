@@ -10,23 +10,22 @@
       "instead": "keyed-measures/bar/horizontal-ranked-bar"
     },
     {
-      "need": "Count single units",
+      "need": "Let one symbol stand for more than one thing",
       "instead": "keyed-measures/unit/isotype-unit"
     }
   ],
-  "reading": "A picture takes the place of the bar. Only its length or the number of repetitions counts, not its area.",
+  "reading": "Every symbol is one thing. Count the symbols, or compare the length of the rows.",
   "emphasizes": [
-    "The subject",
+    "That the numbers are people or things",
     "Large differences"
   ],
   "hides": [
-    "Small differences",
-    "Exact values"
+    "Amounts too large to draw one by one"
   ],
   "misuse": [
-    "Scaling a picture in both directions, which squares the difference",
-    "Using pictures of different width per category",
-    "Cutting pictures so that nobody can tell how much is left"
+    "Changing the size or the distance of the symbols from row to row",
+    "Leaving out what a symbol stands for",
+    "Drawing so many symbols that nobody can count them"
   ],
   "related": [
     "keyed-measures/bar/horizontal-ranked-bar",
@@ -34,5 +33,5 @@
     "keyed-measures/bar/vertical-category-column"
   ],
   "caption": "{category} reaches {factor} times the {measure} of {category}.",
-  "example": "Heights of famous towers, each drawn as a tower."
+  "example": "Visitors to an exhibition on each day of the week."
 }

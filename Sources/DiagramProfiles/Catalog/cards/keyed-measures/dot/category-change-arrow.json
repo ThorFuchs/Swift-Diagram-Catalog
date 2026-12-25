@@ -7,7 +7,7 @@
   "notFor": [
     {
       "need": "Show more than two points in time",
-      "instead": "indexed-series/rank-change/rank-bump-series"
+      "instead": "indexed-series/line/numeric-multiseries-line"
     },
     {
       "need": "Compare gaps without a direction",
