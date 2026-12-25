@@ -147,6 +147,51 @@ struct CatalogueTests {
         #expect(DiagramType("no/such/type").flatMap(catalogue.current) == nil)
     }
 
+    @Test func questionsBelongToTypes() {
+        let ids = catalogue.questions.map(\.id)
+        #expect(Set(ids).count == ids.count)
+        #expect(catalogue.questions.allSatisfy { !$0.name.isEmpty && $0.asks.hasSuffix("?") })
+        #expect(Set(catalogue.questionsByType.keys).isSubset(of: catalogue.types))
+        for (type, asked) in catalogue.questionsByType {
+            #expect((1...3).contains(asked.count) && Set(asked).count == asked.count && Set(asked).isSubset(of: ids), "\(type)")
+        }
+        for id in ids {
+            #expect(catalogue.questionsByType.values.contains { $0.first == id }, "no type has \(id) as its main question")
+        }
+    }
+
+    /// Only these models hold types that show something for its own sake. Tables are for looking up.
+    @Test func everyOtherTypeAnswersAQuestion() {
+        let exempt: Set = ["civil-temporal-structure", "color-design", "type-design", "composition"]
+        let open = catalogue.types.filter {
+            catalogue.questionsByType[$0] == nil && !exempt.contains($0.model) && $0.family != "indexed-table"
+        }
+        #expect(open.isEmpty, "\(open.map(\.description))")
+    }
+
+    @Test func aQuestionFindsTypesOfSeveralModels() {
+        let shares = catalogue.types(answering: "share")
+        let main = shares.prefix { catalogue.questionsByType[$0]?.first == "share" }
+        #expect(shares.dropFirst(main.count).allSatisfy { catalogue.questionsByType[$0]?.first != "share" })
+        #expect(Set(shares.map(\.model)).isSuperset(of: ["keyed-measures", "indexed-series", "trees"]))
+        #expect(catalogue.types(answering: "nothing").isEmpty)
+    }
+
+    @Test func commonNamesAddToTheName() {
+        #expect(Set(catalogue.commonNames.keys).isSubset(of: catalogue.types))
+        for (type, names) in catalogue.commonNames {
+            let known = names.map { $0.lowercased() } + [catalogue.profile(type)?.name.lowercased()].compactMap(\.self)
+            #expect(!names.isEmpty && Set(known).count == known.count, "\(type)")
+            #expect(names.allSatisfy { !$0.isEmpty && $0 == $0.trimmingCharacters(in: .whitespaces) }, "\(type)")
+        }
+    }
+
+    @Test(arguments: [("pie chart", "radial-part-to-whole"), ("donut chart", "radial-part-to-whole"), ("bar chart", "horizontal-ranked-bar"),
+                      ("line chart", "numeric-line"), ("fan chart", "forecast-interval-bands"), ("org chart", "tidy-tree")])
+    func commonNameLeadsToItsType(name: String, profile: String) {
+        #expect(catalogue.commonNames.contains { $0.key.profile == profile && $0.value.contains(name) })
+    }
+
     @Test func typeKeys() {
         #expect(DiagramType("a/b/c")?.description == "a/b/c")
         for text in ["a/b", "a/b/c/d", "a//c", ""] { #expect(DiagramType(text) == nil) }

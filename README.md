@@ -3,10 +3,10 @@
 What every diagram type says, which data it takes, and what has to be computed first. The common ground below the packages that draw diagrams.
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.0.0")
+.package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.1.0")
 ```
 
-**Status:** 1.0, see the [changelog](CHANGELOG.md). A new major version is the only one that takes a key or a field away. [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) and [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics) read their contracts from here.
+**Status:** 1.1, see the [changelog](CHANGELOG.md). A new major version is the only one that takes a key or a field away. [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) and [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics) read their contracts from here.
 
 | | Types |
 |---|---:|
@@ -14,6 +14,8 @@ What every diagram type says, which data it takes, and what has to be computed f
 | Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 342 |
 | Preparation: what has to be computed from raw rows, and whether the caller or the drawing does it | 342 |
 | Card: what the diagram says and what it is not for | 342 |
+| Question: what someone wants to show with it | 251 |
+| Common names, such as "pie chart" | 273 |
 
 ## Same bars, different diagrams
 
@@ -27,6 +29,26 @@ A histogram and a column chart both draw bars. They keep their own type, contrac
 | Hides | How much the picture depends on the bin width | The spread behind each total or mean |
 | Preparation | `bin`, `count`, done by the drawing | none |
 
+## Data and question
+
+The model says which shape the data has. The question says what someone wants to show. They cross, so a question brings together types from several models:
+
+| Question | Asks |
+|---|---|
+| Deviation | How far is it above or below a reference? |
+| Relationship | How do two or more measures or characteristics go together? |
+| Ranking | Who stands where in the order? |
+| Distribution | Which values occur, and how often? |
+| Change | How does it change over time or from step to step? |
+| Amount | How much is it, compared with the others? |
+| Share | What is the whole made of? |
+| Place | Where is it, and what is around it? |
+| Flow | How much goes from where to where? |
+| Structure | What does it consist of, and what is connected with what? |
+| Process | What follows what, and who does it? |
+
+A type has up to three questions, the main one first. Most calendar sheets, color tables, type specimens and cards have none, and neither do tables: they are found through their model.
+
 ## Use
 
 ```swift
@@ -39,6 +61,14 @@ catalogue.cards[type]?.notFor           // [Compare named categories → vertica
 catalogue.preparations[type]            // tabular, by the drawing: bin, count
 let validator = try catalogue.contracts[type]!.validator()
 try validator.violations(data: data, context: context, parameters: parameters)
+```
+
+Questions and common names help people find a type:
+
+```swift
+catalogue.types(answering: "share")     // stacked columns, pie, treemap, …
+catalogue.questionsByType[type]         // ["distribution"]
+catalogue.commonNames[type]             // ["frequency chart"]
 ```
 
 A key saved with an earlier version still finds its type:
@@ -70,11 +100,19 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 - `contracts/<model>/<family>/<profile>.json`
 - `cards/<model>/<family>/<profile>.json`
 - `preparations.json`: with `by`, which is `caller` where the rows hold the result already and `drawing` where the contract asks for raw rows
+- `questions.json`: the questions, and which of them each type answers
+- `names.json`: what people call a type besides its own name
 - `forwards.json`: the keys of earlier versions and where they lead
 
 ### Writing a card
 
 `answers` holds questions a reader could ask. `notFor` names a need and the type that serves it better. `reading` explains the diagram to someone who has never seen it. `emphasizes` and `hides` belong together: a card without a drawback isn't finished. Every type has a card, and the tests fail for a new type without one. `misuse` lists ways to mislead with it, `caption` a sentence with the parts to fill in braces, `example` one typical use. No scores: a number for "supports comparison" can't be checked.
+
+### Questions and common names
+
+Choose the questions from the card's `answers`, not from the shape of the marks. The first is the one the diagram answers best. A further one belongs there only if the card names it too.
+
+A common name is one that people really use for this diagram. Several types can share one: a "bar chart" can stand or lie.
 
 ### Changing a contract
 
@@ -88,13 +126,17 @@ Add the earlier key to `forwards.json` with the type it leads to, and a sentence
 
 ### Adding a type
 
-Name it in `taxonomy.json` and add its contract, preparation and card. Swift-Diagram-Engine takes names and purposes from here. In its own `catalog/portfolio` it lists the type with what only the engine knows: status, evidence and candidate engines.
+Name it in `taxonomy.json` and add its contract, preparation, card, questions and common names. Swift-Diagram-Engine takes names and purposes from here. In its own `catalog/portfolio` it lists the type with what only the engine knows: status, evidence and candidate engines.
 
 ## Known gaps
 
 - The contracts still carry the engine's `recommendWhen` and `avoidWhen`. For people who choose a diagram, the card counts.
 - Preparations were assigned by reading the contracts. Swift-Pivot 0.2 has every tabular and statistical operation they name. It has ready-made definitions for only some of the types, in [`Examples/recipes.json`](https://github.com/ThorFuchs/Swift-Pivot/blob/main/Examples/recipes.json), and nothing checks yet that names and data schemas on both sides stay in step.
 - Constraints are prose here. The engine checks them with rules for every type and lists, in `judgements`, what only a person can decide.
+
+## Inspiration
+
+Asking for the question first follows the [Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary) of the Financial Times. Its nine categories were the starting point for the first nine questions. Structure and process were added here. No text or picture is taken from it.
 
 ## Development
 

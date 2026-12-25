@@ -11,15 +11,27 @@ public struct DiagramCatalogue: Sendable {
     public var preparations: [DiagramType: Preparation]
     /// The keys of earlier versions, with the type each of them leads to.
     public var forwards: [DiagramType: Forward]
+    /// What people want to show, in the order to offer it.
+    public var questions: [DiagramQuestion]
+    /// The questions each type answers, by id, the main one first. A calendar
+    /// sheet, a color table or a type specimen has none: its model says it all.
+    public var questionsByType: [DiagramType: [DiagramQuestion.ID]]
+    /// What people call a type besides its own name, such as "pie chart". One
+    /// name can stand for several types.
+    public var commonNames: [DiagramType: [String]]
 
     public init(models: [DiagramModel], contracts: [DiagramType: DiagramContract] = [:],
                 cards: [DiagramType: DiagramCard] = [:], preparations: [DiagramType: Preparation] = [:],
-                forwards: [DiagramType: Forward] = [:]) {
+                forwards: [DiagramType: Forward] = [:], questions: [DiagramQuestion] = [],
+                questionsByType: [DiagramType: [DiagramQuestion.ID]] = [:], commonNames: [DiagramType: [String]] = [:]) {
         self.models = models
         self.contracts = contracts
         self.cards = cards
         self.preparations = preparations
         self.forwards = forwards
+        self.questions = questions
+        self.questionsByType = questionsByType
+        self.commonNames = commonNames
     }
 
     /// Every type in the catalogue's order.
@@ -33,6 +45,13 @@ public struct DiagramCatalogue: Sendable {
 
     public func profile(_ type: DiagramType) -> DiagramProfile? {
         models.first { $0.id == type.model }?.families.first { $0.id == type.family }?.profiles.first { $0.id == type.profile }
+    }
+
+    /// The types that answer a question: first those whose main question it
+    /// is, then the others, each in the catalogue's order.
+    public func types(answering question: DiagramQuestion.ID) -> [DiagramType] {
+        let found = types.filter { questionsByType[$0]?.contains(question) == true }
+        return found.filter { questionsByType[$0]?.first == question } + found.filter { questionsByType[$0]?.first != question }
     }
 
     /// The type a key stands for today: itself, or the one an earlier key
@@ -83,12 +102,31 @@ extension DiagramCatalogue {
             }
             catalogue.forwards[type] = forward
         }
+        let questions = try decode(QuestionFile.self, folder.appending(path: "questions.json"))
+        catalogue.questions = questions.questions
+        for (key, ids) in questions.types {
+            guard let type = DiagramType(key) else {
+                throw LoadingError(file: "questions.json", message: "\(key) isn't a diagram type.")
+            }
+            catalogue.questionsByType[type] = ids
+        }
+        for (key, names) in try decode(NameFile.self, folder.appending(path: "names.json")).names {
+            guard let type = DiagramType(key) else {
+                throw LoadingError(file: "names.json", message: "\(key) isn't a diagram type.")
+            }
+            catalogue.commonNames[type] = names
+        }
         return catalogue
     }
 
     private struct TaxonomyFile: Decodable { var models: [DiagramModel] }
     private struct PreparationFile: Decodable { var preparations: [String: Preparation] }
     private struct ForwardFile: Decodable { var forwards: [String: Forward] }
+    private struct QuestionFile: Decodable {
+        var questions: [DiagramQuestion]
+        var types: [String: [DiagramQuestion.ID]]
+    }
+    private struct NameFile: Decodable { var names: [String: [String]] }
 
     /// Swift-JSON keeps the numbers in schemas and examples exact.
     private static func decode<Value: Decodable>(_ type: Value.Type, _ file: URL) throws -> Value {
