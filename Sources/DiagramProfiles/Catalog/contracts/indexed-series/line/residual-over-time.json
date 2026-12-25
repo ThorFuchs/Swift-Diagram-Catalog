@@ -11,14 +11,12 @@
       "Diagnose signed deviations from an explicit fitted or reference value over ordered observations."
     ],
     "relations": [
-      "time order",
-      "signed residual",
-      "zero reference"
+      "One row is one observation with what the model expects.",
+      "The residual is the observed less the expected value."
     ]
   },
   "constraints": [
-    "Each observed/fitted pair shares unit and coordinate.",
-    "Residual definition observed minus fitted; declare model and training/evaluation relationship."
+    "x rises from row to row."
   ],
   "roles": [
     {
@@ -47,7 +45,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller provides normalized role data.",
+  "derivationBoundary": "The caller supplies both values; the drawing subtracts them.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -79,13 +77,17 @@
     "additionalProperties": false,
     "properties": {
       "model": {
-        "description": "Declared model",
+        "description": "What the fitted values come from.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -100,12 +102,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -116,114 +120,59 @@
   "example": {
     "data": [
       {
-        "fitted": 410,
-        "observed": 382,
+        "fitted": 20.5,
+        "observed": 21,
         "x": 1
       },
       {
-        "fitted": 415,
-        "observed": 406,
+        "fitted": 22.2,
+        "observed": 24,
         "x": 2
       },
       {
-        "fitted": 419,
-        "observed": 421,
+        "fitted": 23.9,
+        "observed": 22,
         "x": 3
       },
       {
-        "fitted": 422,
-        "observed": 407,
+        "fitted": 25.6,
+        "observed": 27,
         "x": 4
       },
       {
-        "fitted": 424,
-        "observed": 428,
+        "fitted": 27.3,
+        "observed": 29,
         "x": 5
       },
       {
-        "fitted": 369,
-        "observed": 373,
+        "fitted": 29,
+        "observed": 28,
         "x": 6
       },
       {
-        "fitted": 368,
-        "observed": 355,
+        "fitted": 30.7,
+        "observed": 33,
         "x": 7
       },
       {
-        "fitted": 420,
-        "observed": 419,
+        "fitted": 32.4,
+        "observed": 31,
         "x": 8
       },
       {
-        "fitted": 416,
-        "observed": 415,
+        "fitted": 34.1,
+        "observed": 36,
         "x": 9
       },
       {
-        "fitted": 412,
-        "observed": 419,
+        "fitted": 35.8,
+        "observed": 35,
         "x": 10
-      },
-      {
-        "fitted": 407,
-        "observed": 416,
-        "x": 11
-      },
-      {
-        "fitted": 403,
-        "observed": 405,
-        "x": 12
-      },
-      {
-        "fitted": 344,
-        "observed": 337,
-        "x": 13
-      },
-      {
-        "fitted": 342,
-        "observed": 342,
-        "x": 14
-      },
-      {
-        "fitted": 396,
-        "observed": 397,
-        "x": 15
-      },
-      {
-        "fitted": 397,
-        "observed": 407,
-        "x": 16
-      },
-      {
-        "fitted": 399,
-        "observed": 404,
-        "x": 17
-      },
-      {
-        "fitted": 402,
-        "observed": 396,
-        "x": 18
-      },
-      {
-        "fitted": 406,
-        "observed": 393,
-        "x": 19
-      },
-      {
-        "fitted": 356,
-        "observed": 354,
-        "x": 20
-      },
-      {
-        "fitted": 360,
-        "observed": 354,
-        "x": 21
       }
     ],
     "context": {
-      "model": "forecast from the day before",
-      "unit": "GWh"
+      "model": "straight line through ten weeks",
+      "unit": "visitors in hundreds"
     },
     "parameters": {}
   }

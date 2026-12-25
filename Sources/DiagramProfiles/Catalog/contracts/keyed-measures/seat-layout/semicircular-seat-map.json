@@ -1,0 +1,128 @@
+{
+  "type": "keyed-measures/seat-layout/semicircular-seat-map",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Every seat has a real place; use a seat grid."
+    ],
+    "purpose": "Show how the seats of an assembly divide among groups, one dot for each seat.",
+    "recommendWhen": [
+      "Majorities of an assembly are shown."
+    ],
+    "relations": [
+      "One row is one group with its seats.",
+      "Every dot is one seat; the groups lie side by side from left to right in the order of the rows.",
+      "The place of a seat is not the one in the room."
+    ]
+  },
+  "constraints": [
+    "A group occurs once.",
+    "All groups together have 1 to 2000 seats."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "seats",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies the seats of each group; the drawing places them.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "The group.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "seats": {
+          "description": "How many seats it has.",
+          "maximum": 2000,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "group",
+        "seats"
+      ],
+      "type": "object"
+    },
+    "maxItems": 100,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "What a dot is, in the plural.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "Green list",
+        "seats": 19
+      },
+      {
+        "group": "Citizens",
+        "seats": 27
+      },
+      {
+        "group": "Harbour party",
+        "seats": 14
+      }
+    ],
+    "context": {
+      "unit": "seats"
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "type": "indexed-grids/heatmap-records/correlation-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Two measures matter; use a scatterplot."
+    ],
+    "purpose": "Show how strongly every two of several measures go together.",
+    "recommendWhen": [
+      "Several measures of the same things are checked for relations."
+    ],
+    "relations": [
+      "One row is one pair of measures; both orders of a pair have the same value.",
+      "1 is a perfect rising relation, -1 a perfect falling one, 0 none."
+    ]
+  },
+  "constraints": [
+    "Each pair occurs once in each order, with the same value.",
+    "A measure goes with itself at 1."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "correlation",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "cellLabels": "showCellLabels",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "description": "The other measure.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "correlation": {
+          "description": "How strongly they go together.",
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "row": {
+          "description": "One measure.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "row",
+        "column",
+        "correlation"
+      ],
+      "type": "object"
+    },
+    "maxItems": 10000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "estimator": {
+        "description": "How the coefficients were computed, such as Pearson.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "missingData": {
+        "description": "What was done with missing values.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "estimator",
+      "missingData"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showCellLabels": {
+        "default": true,
+        "description": "Write the value into its cell.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "column": "Height",
+        "correlation": 1,
+        "row": "Height"
+      },
+      {
+        "column": "Age",
+        "correlation": 0.72,
+        "row": "Height"
+      },
+      {
+        "column": "Girth",
+        "correlation": 0.81,
+        "row": "Height"
+      },
+      {
+        "column": "Crown",
+        "correlation": 0.55,
+        "row": "Height"
+      },
+      {
+        "column": "Height",
+        "correlation": 0.72,
+        "row": "Age"
+      },
+      {
+        "column": "Age",
+        "correlation": 1,
+        "row": "Age"
+      },
+      {
+        "column": "Girth",
+        "correlation": 0.77,
+        "row": "Age"
+      },
+      {
+        "column": "Crown",
+        "correlation": 0.41,
+        "row": "Age"
+      },
+      {
+        "column": "Height",
+        "correlation": 0.81,
+        "row": "Girth"
+      },
+      {
+        "column": "Age",
+        "correlation": 0.77,
+        "row": "Girth"
+      },
+      {
+        "column": "Girth",
+        "correlation": 1,
+        "row": "Girth"
+      },
+      {
+        "column": "Crown",
+        "correlation": 0.63,
+        "row": "Girth"
+      },
+      {
+        "column": "Height",
+        "correlation": 0.55,
+        "row": "Crown"
+      },
+      {
+        "column": "Age",
+        "correlation": 0.41,
+        "row": "Crown"
+      },
+      {
+        "column": "Girth",
+        "correlation": 0.63,
+        "row": "Crown"
+      },
+      {
+        "column": "Crown",
+        "correlation": 1,
+        "row": "Crown"
+      }
+    ],
+    "context": {
+      "estimator": "Pearson",
+      "missingData": "trees with all four measures"
+    },
+    "parameters": {
+      "showCellLabels": true
+    }
+  }
+}

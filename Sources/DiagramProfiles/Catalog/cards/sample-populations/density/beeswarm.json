@@ -35,7 +35,7 @@
     "sample-populations/dot/ordinal-strip-plot",
     "sample-populations/density/violin-density",
     "sample-populations/density/raincloud-distribution",
-    "sample-populations/unit/stacked-observation-dots",
+    "sample-populations/dot/stacked-observation-dots",
     "sample-populations/density/image-beeswarm"
   ],
   "caption": "Most {cases} lie around {value}, {case} stands apart at {value}.",

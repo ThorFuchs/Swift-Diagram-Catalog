@@ -11,14 +11,13 @@
       "Compare mixtures of three nonnegative parts constrained to a common total."
     ],
     "relations": [
-      "barycentric position",
-      "three shares",
-      "simplex"
+      "One row is one mixture of three parts.",
+      "The closer a point is to a corner, the larger is the share of that part."
     ]
   },
   "constraints": [
-    "Nonnegative shares sum to one within declared tolerance; vertex identities and denominator fixed.",
-    "Distance in projected simplex not automatically compositional statistical distance."
+    "A name occurs once.",
+    "The three shares of a row add up to 1."
   ],
   "roles": [
     {
@@ -51,7 +50,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller validates simplex membership; independent Cartesian barycentric geometry. Vertex labels and ternary grid need runtime qualification.",
+  "derivationBoundary": "The caller supplies the shares; the drawing places the points.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -95,23 +94,31 @@
     "additionalProperties": false,
     "properties": {
       "denominator": {
-        "description": "Declared denominator",
+        "description": "Of what the parts are shares.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "partA": {
-        "description": "Declared partA",
+        "description": "The name of part a.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "partB": {
-        "description": "Declared partB",
+        "description": "The name of part b.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "partC": {
-        "description": "Declared partC",
+        "description": "The name of part c.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -128,12 +135,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -144,80 +153,38 @@
   "example": {
     "data": [
       {
-        "a": 0.82,
-        "b": 0.12,
-        "c": 0.06,
-        "id": "S1"
+        "a": 0.62,
+        "b": 0.25,
+        "c": 0.13,
+        "id": "Riverbank"
       },
       {
-        "a": 0.7,
-        "b": 0.18,
-        "c": 0.12,
-        "id": "S2"
-      },
-      {
-        "a": 0.61,
-        "b": 0.27,
-        "c": 0.12,
-        "id": "S3"
-      },
-      {
-        "a": 0.48,
-        "b": 0.36,
-        "c": 0.16,
-        "id": "S4"
-      },
-      {
-        "a": 0.41,
-        "b": 0.39,
+        "a": 0.4,
+        "b": 0.4,
         "c": 0.2,
-        "id": "S5"
-      },
-      {
-        "a": 0.33,
-        "b": 0.45,
-        "c": 0.22,
-        "id": "S6"
+        "id": "Meadow"
       },
       {
         "a": 0.22,
-        "b": 0.58,
-        "c": 0.2,
-        "id": "S7"
+        "b": 0.48,
+        "c": 0.3,
+        "id": "Field"
       },
       {
-        "a": 0.14,
-        "b": 0.68,
-        "c": 0.18,
-        "id": "S8"
+        "a": 0.15,
+        "b": 0.3,
+        "c": 0.55,
+        "id": "Slope"
       },
       {
-        "a": 0.28,
-        "b": 0.34,
-        "c": 0.38,
-        "id": "S9"
-      },
-      {
-        "a": 0.2,
-        "b": 0.28,
-        "c": 0.52,
-        "id": "S10"
-      },
-      {
-        "a": 0.1,
-        "b": 0.4,
-        "c": 0.5,
-        "id": "S11"
-      },
-      {
-        "a": 0.52,
-        "b": 0.14,
-        "c": 0.34,
-        "id": "S12"
+        "a": 0.33,
+        "b": 0.37,
+        "c": 0.3,
+        "id": "Orchard"
       }
     ],
     "context": {
-      "denominator": "weight of the dry sample",
+      "denominator": "weight of the dry soil",
       "partA": "Sand",
       "partB": "Silt",
       "partC": "Clay"

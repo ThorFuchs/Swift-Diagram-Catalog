@@ -11,15 +11,13 @@
       "Compare true-positive and false-positive rates over classifier thresholds."
     ],
     "relations": [
-      "false-positive rate",
-      "true-positive rate",
-      "threshold order",
-      "chance reference"
+      "One row is one threshold with both rates.",
+      "The diagonal is what guessing achieves."
     ]
   },
   "constraints": [
-    "Rates use the same evaluation population and binary labels; both nondecreasing by threshold order.",
-    "Handle ties, class definition and missing rates explicitly; AUC not inferred by rendering."
+    "Neither rate falls from row to row.",
+    "The curve starts at 0 and 0 and ends at 1 and 1."
   ],
   "roles": [
     {
@@ -46,7 +44,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller derives ROC points; adjacent source exposes rate computation, not a native Plot chart.",
+  "derivationBoundary": "The caller derives the rates from the predictions.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -83,25 +81,23 @@
     "additionalProperties": false,
     "properties": {
       "population": {
-        "description": "Declared population",
+        "description": "On which cases the classifier was tested.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "positiveLabel": {
-        "description": "Declared positiveLabel",
+        "description": "What counts as a hit.",
+        "maxLength": 200,
         "minLength": 1,
-        "type": "string"
-      },
-      "thresholdOrder": {
-        "description": "Declared thresholdOrder",
-        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
       "population",
-      "positiveLabel",
-      "thresholdOrder"
+      "positiveLabel"
     ],
     "type": "object"
   },
@@ -110,12 +106,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -131,65 +129,29 @@
         "tpr": 0
       },
       {
-        "fpr": 0.01,
-        "order": 1,
-        "tpr": 0.28
-      },
-      {
-        "fpr": 0.03,
-        "order": 2,
-        "tpr": 0.47
-      },
-      {
-        "fpr": 0.06,
-        "order": 3,
-        "tpr": 0.62
-      },
-      {
         "fpr": 0.1,
-        "order": 4,
-        "tpr": 0.73
+        "order": 1,
+        "tpr": 0.55
       },
       {
-        "fpr": 0.16,
-        "order": 5,
-        "tpr": 0.82
+        "fpr": 0.3,
+        "order": 2,
+        "tpr": 0.8
       },
       {
-        "fpr": 0.24,
-        "order": 6,
-        "tpr": 0.89
-      },
-      {
-        "fpr": 0.35,
-        "order": 7,
-        "tpr": 0.94
-      },
-      {
-        "fpr": 0.49,
-        "order": 8,
-        "tpr": 0.97
-      },
-      {
-        "fpr": 0.66,
-        "order": 9,
-        "tpr": 0.99
-      },
-      {
-        "fpr": 0.84,
-        "order": 10,
-        "tpr": 1
+        "fpr": 0.6,
+        "order": 3,
+        "tpr": 0.92
       },
       {
         "fpr": 1,
-        "order": 11,
+        "order": 4,
         "tpr": 1
       }
     ],
     "context": {
-      "population": "400 patients who were not used for fitting",
-      "positiveLabel": "has the disease",
-      "thresholdOrder": "descending"
+      "population": "2,000 mails that were kept back for the test",
+      "positiveLabel": "spam"
     },
     "parameters": {}
   }

@@ -81,18 +81,24 @@
     "additionalProperties": false,
     "properties": {
       "orderMeaning": {
-        "description": "Explicit orderMeaning identity; not inferred from labels or values.",
+        "description": "What the order of the points is.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -108,19 +114,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showMarkers": {
         "default": true,
-        "description": "showMarkers; presentation option.",
+        "description": "Mark every point.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"

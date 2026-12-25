@@ -20,7 +20,7 @@ struct CatalogueTests {
 
     @Test func typesAreUnique() {
         let types = catalogue.types
-        #expect(types.count >= 348)
+        #expect(types.count >= 342)
         #expect(Set(types).count == types.count)
         #expect(types.allSatisfy { catalogue.profile($0)?.purpose.isEmpty == false })
     }
@@ -100,7 +100,7 @@ struct CatalogueTests {
     @Test func histogramAndColumnsAreDifferentDiagrams() throws {
         let histogram = try #require(DiagramType("sample-populations/histogram/sample-frequency-histogram"))
         let columns = try #require(DiagramType("keyed-measures/bar/vertical-category-column"))
-        #expect(catalogue.preparations[histogram] == Preparation(kind: .tabular, operations: ["bin", "count"]))
+        #expect(catalogue.preparations[histogram] == Preparation(kind: .tabular, by: .drawing, operations: ["bin", "count"]))
         #expect(catalogue.preparations[columns] == Preparation(kind: .none))
         #expect(catalogue.cards[histogram]?.notFor.contains { $0.instead == columns } == true)
         #expect(catalogue.cards[columns]?.notFor.contains { $0.instead == histogram } == true)
@@ -109,7 +109,31 @@ struct CatalogueTests {
     @Test func operationsBelongToComputedKinds() {
         for (type, preparation) in catalogue.preparations {
             #expect(preparation.operations.isEmpty != [.tabular, .statistical].contains(preparation.kind), "\(type)")
+            #expect((preparation.by == nil) == (preparation.kind == .none), "\(type)")
         }
+    }
+
+    @Test func purposesAreTheSameInTaxonomyAndContract() {
+        for model in catalogue.models {
+            for family in model.families {
+                for profile in family.profiles {
+                    let type = "\(model.id)/\(family.id)/\(profile.id)"
+                    #expect(DiagramType(type).flatMap { catalogue.contracts[$0] }?.semantics.purpose == profile.purpose, "\(type)")
+                }
+            }
+        }
+    }
+
+    /// A request saved with an earlier version still finds its diagram.
+    @Test func earlierKeysLeadToTypes() throws {
+        let types = Set(catalogue.types)
+        #expect(types.isDisjoint(with: catalogue.forwards.keys), "a type that leads elsewhere")
+        #expect(catalogue.forwards.values.allSatisfy { types.contains($0.to) && $0.change?.isEmpty != true })
+        let bubbles = try #require(DiagramType("indexed-grids/scatter/ordinal-bubble-matrix"))
+        let moved = try #require(DiagramType("indexed-grids/heatmap-records/ordinal-bubble-matrix"))
+        #expect(catalogue.current(bubbles) == moved)
+        #expect(catalogue.current(moved) == moved)
+        #expect(DiagramType("no/such/type").flatMap(catalogue.current) == nil)
     }
 
     @Test func typeKeys() {

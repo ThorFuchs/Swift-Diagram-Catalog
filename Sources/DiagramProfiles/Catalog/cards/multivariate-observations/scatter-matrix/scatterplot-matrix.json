@@ -11,7 +11,7 @@
     },
     {
       "need": "Show only how strong the relations are",
-      "instead": "indexed-grids/tensor-heatmap/correlation-matrix"
+      "instead": "indexed-grids/heatmap-records/correlation-matrix"
     },
     {
       "need": "Compare whole profiles",
@@ -32,7 +32,7 @@
     "Including so many measures that no panel can be read"
   ],
   "related": [
-    "indexed-grids/tensor-heatmap/correlation-matrix",
+    "indexed-grids/heatmap-records/correlation-matrix",
     "multivariate-observations/scatter/xy-scatter",
     "multivariate-observations/scatter/faceted-scatter",
     "multivariate-observations/parallel-coordinates/parallel-coordinate-profile"

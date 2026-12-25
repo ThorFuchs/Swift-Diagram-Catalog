@@ -11,13 +11,12 @@
       "Compare two distributions at matched quantile probabilities."
     ],
     "relations": [
-      "quantile correspondence",
-      "departure from equality"
+      "One row is one probability with the quantile of each distribution.",
+      "On the diagonal both are equal."
     ]
   },
   "constraints": [
-    "Distinct probabilities strictly increasing.",
-    "Both quantiles use comparable units for equality reference."
+    "The probabilities rise from row to row."
   ],
   "roles": [
     {
@@ -47,7 +46,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller computes matched quantiles including the estimator and probabilities.",
+  "derivationBoundary": "The caller computes the quantiles.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +80,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,19 +97,19 @@
     "properties": {
       "equalityReference": {
         "default": true,
-        "description": "equalityReference; presentation option.",
+        "description": "Draw the line on which both are equal.",
         "type": "boolean"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -120,102 +121,62 @@
     "data": [
       {
         "probability": 0.05,
-        "x": -2.47,
-        "y": -3.12
+        "x": 12,
+        "y": 13
       },
       {
         "probability": 0.1,
-        "x": -1.92,
-        "y": -2.27
-      },
-      {
-        "probability": 0.15,
-        "x": -1.55,
-        "y": -1.79
+        "x": 14,
+        "y": 15
       },
       {
         "probability": 0.2,
-        "x": -1.26,
-        "y": -1.33
-      },
-      {
-        "probability": 0.25,
-        "x": -1.01,
-        "y": -1.01
+        "x": 17,
+        "y": 17.5
       },
       {
         "probability": 0.3,
-        "x": -0.79,
-        "y": -0.85
-      },
-      {
-        "probability": 0.35,
-        "x": -0.58,
-        "y": -0.62
+        "x": 19,
+        "y": 19.5
       },
       {
         "probability": 0.4,
-        "x": -0.38,
-        "y": -0.33
-      },
-      {
-        "probability": 0.45,
-        "x": -0.19,
-        "y": -0.17
+        "x": 21,
+        "y": 22
       },
       {
         "probability": 0.5,
-        "x": 0,
-        "y": -0.06
-      },
-      {
-        "probability": 0.55,
-        "x": 0.19,
-        "y": 0.18
+        "x": 23,
+        "y": 24.5
       },
       {
         "probability": 0.6,
-        "x": 0.38,
-        "y": 0.44
-      },
-      {
-        "probability": 0.65,
-        "x": 0.58,
-        "y": 0.58
+        "x": 25,
+        "y": 27.5
       },
       {
         "probability": 0.7,
-        "x": 0.79,
-        "y": 0.75
-      },
-      {
-        "probability": 0.75,
-        "x": 1.01,
-        "y": 1.08
+        "x": 28,
+        "y": 31
       },
       {
         "probability": 0.8,
-        "x": 1.26,
-        "y": 1.41
-      },
-      {
-        "probability": 0.85,
-        "x": 1.55,
-        "y": 1.7
+        "x": 31,
+        "y": 36
       },
       {
         "probability": 0.9,
-        "x": 1.92,
-        "y": 2.22
+        "x": 37,
+        "y": 45
       },
       {
         "probability": 0.95,
-        "x": 2.47,
-        "y": 3.23
+        "x": 43,
+        "y": 55
       }
     ],
     "context": {
-      "unit": "error in °C"
+      "unit": "journey in minutes"
     },
     "parameters": {
       "equalityReference": true

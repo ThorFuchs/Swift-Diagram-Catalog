@@ -11,15 +11,11 @@
       "Expose individual quantitative values within ordered categories."
     ],
     "relations": [
-      "position",
-      "ordinal membership",
-      "dispersion"
+      "One row is one observation.",
+      "The categories stand in the order in which they first occur."
     ]
   },
-  "constraints": [
-    "One row per observation; retain repeated values.",
-    "Category order must be declared by the consumer."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -41,7 +37,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -69,8 +65,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -84,20 +82,20 @@
     "properties": {
       "dotRadius": {
         "default": 3,
-        "description": "dotRadius; numeric drawing or estimator setting.",
+        "description": "The radius of a dot, in points.",
         "exclusiveMinimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -108,232 +106,96 @@
   "example": {
     "data": [
       {
-        "category": "Old Town",
-        "value": 360
+        "category": "Child",
+        "value": 9.1
       },
       {
-        "category": "Old Town",
-        "value": 400
+        "category": "Child",
+        "value": 9.8
       },
       {
-        "category": "Old Town",
-        "value": 460
+        "category": "Child",
+        "value": 10.2
       },
       {
-        "category": "Old Town",
-        "value": 460
+        "category": "Child",
+        "value": 10.4
       },
       {
-        "category": "Old Town",
-        "value": 500
+        "category": "Child",
+        "value": 11.0
       },
       {
-        "category": "Old Town",
-        "value": 510
+        "category": "Teen",
+        "value": 8.0
       },
       {
-        "category": "Old Town",
-        "value": 530
+        "category": "Teen",
+        "value": 8.6
       },
       {
-        "category": "Old Town",
-        "value": 550
+        "category": "Teen",
+        "value": 8.9
       },
       {
-        "category": "Old Town",
-        "value": 570
+        "category": "Teen",
+        "value": 9.2
       },
       {
-        "category": "Old Town",
-        "value": 580
+        "category": "Teen",
+        "value": 9.3
       },
       {
-        "category": "Old Town",
-        "value": 600
+        "category": "Teen",
+        "value": 9.9
       },
       {
-        "category": "Old Town",
-        "value": 610
+        "category": "Adult",
+        "value": 5.9
       },
       {
-        "category": "Old Town",
-        "value": 620
+        "category": "Adult",
+        "value": 6.8
       },
       {
-        "category": "Old Town",
-        "value": 660
+        "category": "Adult",
+        "value": 7.1
       },
       {
-        "category": "Harbour",
-        "value": 360
+        "category": "Adult",
+        "value": 7.2
       },
       {
-        "category": "Harbour",
-        "value": 390
+        "category": "Adult",
+        "value": 7.6
       },
       {
-        "category": "Harbour",
-        "value": 400
+        "category": "Adult",
+        "value": 8.1
       },
       {
-        "category": "Harbour",
-        "value": 430
+        "category": "Senior",
+        "value": 5.2
       },
       {
-        "category": "Harbour",
-        "value": 430
+        "category": "Senior",
+        "value": 5.8
       },
       {
-        "category": "Harbour",
-        "value": 440
+        "category": "Senior",
+        "value": 6.4
       },
       {
-        "category": "Harbour",
-        "value": 450
+        "category": "Senior",
+        "value": 6.6
       },
       {
-        "category": "Harbour",
-        "value": 450
-      },
-      {
-        "category": "Harbour",
-        "value": 470
-      },
-      {
-        "category": "Harbour",
-        "value": 540
-      },
-      {
-        "category": "Harbour",
-        "value": 540
-      },
-      {
-        "category": "Harbour",
-        "value": 560
-      },
-      {
-        "category": "Harbour",
-        "value": 570
-      },
-      {
-        "category": "Harbour",
-        "value": 570
-      },
-      {
-        "category": "Riverside",
-        "value": 330
-      },
-      {
-        "category": "Riverside",
-        "value": 360
-      },
-      {
-        "category": "Riverside",
-        "value": 400
-      },
-      {
-        "category": "Riverside",
-        "value": 410
-      },
-      {
-        "category": "Riverside",
-        "value": 420
-      },
-      {
-        "category": "Riverside",
-        "value": 420
-      },
-      {
-        "category": "Riverside",
-        "value": 430
-      },
-      {
-        "category": "Riverside",
-        "value": 430
-      },
-      {
-        "category": "Riverside",
-        "value": 440
-      },
-      {
-        "category": "Riverside",
-        "value": 440
-      },
-      {
-        "category": "Riverside",
-        "value": 450
-      },
-      {
-        "category": "Riverside",
-        "value": 460
-      },
-      {
-        "category": "Riverside",
-        "value": 460
-      },
-      {
-        "category": "Riverside",
-        "value": 480
-      },
-      {
-        "category": "Eastfield",
-        "value": 200
-      },
-      {
-        "category": "Eastfield",
-        "value": 260
-      },
-      {
-        "category": "Eastfield",
-        "value": 300
-      },
-      {
-        "category": "Eastfield",
-        "value": 300
-      },
-      {
-        "category": "Eastfield",
-        "value": 300
-      },
-      {
-        "category": "Eastfield",
-        "value": 310
-      },
-      {
-        "category": "Eastfield",
-        "value": 330
-      },
-      {
-        "category": "Eastfield",
-        "value": 330
-      },
-      {
-        "category": "Eastfield",
-        "value": 330
-      },
-      {
-        "category": "Eastfield",
-        "value": 330
-      },
-      {
-        "category": "Eastfield",
-        "value": 340
-      },
-      {
-        "category": "Eastfield",
-        "value": 360
-      },
-      {
-        "category": "Eastfield",
-        "value": 400
-      },
-      {
-        "category": "Eastfield",
-        "value": 410
+        "category": "Senior",
+        "value": 7.3
       }
     ],
     "context": {
-      "unit": "thousand euros for a flat"
+      "unit": "hours of sleep"
     },
     "parameters": {
       "dotRadius": 3

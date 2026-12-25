@@ -10,7 +10,7 @@
     },
     {
       "need": "Compare weights",
-      "instead": "trees/hierarchy-layout/prepared-treemap"
+      "instead": "trees/hierarchy-layout/treemap"
     }
   ],
   "reading": "The size of a shape grows with its weight, and what lies inside belongs to it. The caption says what the weight is.",
@@ -27,8 +27,8 @@
   ],
   "related": [
     "trees/containment-layout/packed-containment",
-    "trees/hierarchy-layout/prepared-circle-packing",
-    "trees/hierarchy-layout/prepared-treemap"
+    "trees/hierarchy-layout/treemap",
+    "trees/hierarchy-layout/radial-hierarchy"
   ],
   "caption": "Within {group}, {item} weighs most.",
   "example": "Modules of a program by lines of code."

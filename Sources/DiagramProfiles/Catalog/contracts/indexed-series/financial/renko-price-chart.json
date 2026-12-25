@@ -11,14 +11,14 @@
       "Expose price changes sampled by fixed price movement instead of clock intervals."
     ],
     "relations": [
-      "event sequence",
-      "price interval",
-      "direction"
+      "One row is one brick, a price change of the declared size.",
+      "The order says nothing about how long a brick took."
     ]
   },
   "constraints": [
-    "Unique consecutive index; each brick has absolute size equal to declared threshold.",
-    "Reversal rule and price basis explicit; sequence does not encode elapsed time."
+    "The bricks are numbered one after another.",
+    "Every brick is as tall as declared.",
+    "A brick starts where the one before it starts or ends."
   ],
   "roles": [
     {
@@ -47,7 +47,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller computes brick sequence under explicit threshold and reversal model; no trading recommendation or real market data.",
+  "derivationBoundary": "The caller derives the bricks from the prices.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,23 +80,29 @@
     "additionalProperties": false,
     "properties": {
       "brickSize": {
-        "description": "Declared brickSize",
-        "minLength": 1,
-        "type": "string"
+        "description": "By how much the price has to move for a brick.",
+        "exclusiveMinimum": 0,
+        "type": "number"
       },
       "priceBasis": {
-        "description": "Declared priceBasis",
+        "description": "Which price the bricks follow.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "reversalRule": {
-        "description": "Declared reversalRule",
+        "description": "How far the price has to turn for a brick the other way.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -113,12 +119,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -130,100 +138,50 @@
     "data": [
       {
         "brick": 0,
-        "close": 109,
-        "open": 108
+        "close": 12,
+        "open": 10
       },
       {
         "brick": 1,
-        "close": 110,
-        "open": 109
+        "close": 14,
+        "open": 12
       },
       {
         "brick": 2,
-        "close": 111,
-        "open": 110
+        "close": 16,
+        "open": 14
       },
       {
         "brick": 3,
-        "close": 110,
-        "open": 111
+        "close": 14,
+        "open": 16
       },
       {
         "brick": 4,
-        "close": 111,
-        "open": 110
+        "close": 12,
+        "open": 14
       },
       {
         "brick": 5,
-        "close": 112,
-        "open": 111
+        "close": 14,
+        "open": 12
       },
       {
         "brick": 6,
-        "close": 111,
-        "open": 112
+        "close": 16,
+        "open": 14
       },
       {
         "brick": 7,
-        "close": 110,
-        "open": 111
-      },
-      {
-        "brick": 8,
-        "close": 109,
-        "open": 110
-      },
-      {
-        "brick": 9,
-        "close": 108,
-        "open": 109
-      },
-      {
-        "brick": 10,
-        "close": 109,
-        "open": 108
-      },
-      {
-        "brick": 11,
-        "close": 108,
-        "open": 109
-      },
-      {
-        "brick": 12,
-        "close": 109,
-        "open": 108
-      },
-      {
-        "brick": 13,
-        "close": 110,
-        "open": 109
-      },
-      {
-        "brick": 14,
-        "close": 111,
-        "open": 110
-      },
-      {
-        "brick": 15,
-        "close": 112,
-        "open": 111
-      },
-      {
-        "brick": 16,
-        "close": 113,
-        "open": 112
-      },
-      {
-        "brick": 17,
-        "close": 112,
-        "open": 113
+        "close": 18,
+        "open": 16
       }
     ],
     "context": {
-      "brickSize": "1",
-      "priceBasis": "closing rates",
+      "brickSize": 2,
+      "priceBasis": "closing price",
       "reversalRule": "one brick",
-      "unit": "US cents per euro"
+      "unit": "price in EUR"
     },
     "parameters": {}
   }

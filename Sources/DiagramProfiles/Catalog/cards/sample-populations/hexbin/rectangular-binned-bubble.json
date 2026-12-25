@@ -1,0 +1,41 @@
+{
+  "type": "sample-populations/hexbin/rectangular-binned-bubble",
+  "answers": [
+    "Which combinations of two ranges are frequent?"
+  ],
+  "notFor": [
+    {
+      "need": "Show density without grid artefacts",
+      "instead": "sample-populations/hexbin/hexbin-count"
+    },
+    {
+      "need": "Compare named categories",
+      "instead": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
+    },
+    {
+      "need": "Show single cases",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    }
+  ],
+  "reading": "Both axes are cut into ranges. The area of each circle is the number of cases in that combination.",
+  "emphasizes": [
+    "Frequent combinations",
+    "Ranges with round limits"
+  ],
+  "hides": [
+    "Moderate differences",
+    "Where in its cell a case lies"
+  ],
+  "misuse": [
+    "Mapping the count to the diameter",
+    "Using ranges of different width without saying so"
+  ],
+  "related": [
+    "sample-populations/hexbin/hexbin-count",
+    "sample-populations/hexbin/hexbin-size",
+    "indexed-grids/heatmap-records/ordinal-bubble-matrix",
+    "indexed-grids/raster-grid/continuous-grid-heatmap"
+  ],
+  "caption": "{range} of {x} with {range} of {y} is the most frequent combination.",
+  "example": "Films by rating from critics and from the audience."
+}

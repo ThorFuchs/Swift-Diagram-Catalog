@@ -88,10 +88,26 @@
         "minItems": 1,
         "type": "array",
         "uniqueItems": true
+      },
+      "xUnit": {
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
       }
     },
     "required": [
-      "panels"
+      "panels",
+      "xUnit",
+      "yUnit"
     ],
     "type": "object"
   },
@@ -318,7 +334,9 @@
         "Beech",
         "Oak",
         "Pine"
-      ]
+      ],
+      "xUnit": "trunk diameter in cm",
+      "yUnit": "height in m"
     },
     "parameters": {}
   }

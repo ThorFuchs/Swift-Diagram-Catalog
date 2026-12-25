@@ -81,13 +81,17 @@
     "additionalProperties": false,
     "properties": {
       "summary": {
-        "description": "Declared summary",
+        "description": "Which summary the line is.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -102,16 +106,19 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showRange": {
         "default": false,
+        "description": "Draw the range of each group.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"

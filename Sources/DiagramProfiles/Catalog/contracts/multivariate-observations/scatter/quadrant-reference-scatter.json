@@ -11,15 +11,11 @@
       "Classify observations by relation to independent x and y reference thresholds."
     ],
     "relations": [
-      "bivariate position",
-      "threshold membership",
-      "four quadrants"
+      "One row is one observation.",
+      "Two lines divide the plane into four fields; a point on a line belongs to neither side."
     ]
   },
-  "constraints": [
-    "Reference thresholds fixed and documented, with explicit axis units and equality policies.",
-    "Quadrants communicate sign relative to threshold, not causal classification."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -48,7 +44,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,23 +77,25 @@
     "additionalProperties": false,
     "properties": {
       "xReference": {
-        "description": "Explicit xReference identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "Where the vertical line stands.",
+        "type": "number"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yReference": {
-        "description": "Explicit yReference identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "Where the horizontal line stands.",
+        "type": "number"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -114,20 +112,20 @@
     "properties": {
       "dotRadius": {
         "default": 4,
-        "description": "dotRadius; numeric drawing or estimator setting.",
+        "description": "The radius of a dot, in points.",
         "exclusiveMinimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -138,71 +136,51 @@
   "example": {
     "data": [
       {
-        "group": "Established",
-        "x": 18,
-        "y": 1.2
+        "group": "Running",
+        "x": 3,
+        "y": 8
       },
       {
-        "group": "Established",
-        "x": 14.5,
-        "y": -2.1
+        "group": "Running",
+        "x": 7,
+        "y": 9
       },
       {
-        "group": "Established",
-        "x": 21,
-        "y": 3.4
+        "group": "Running",
+        "x": 8,
+        "y": 4
       },
       {
-        "group": "Established",
-        "x": 12,
-        "y": 0.6
+        "group": "Running",
+        "x": 5.5,
+        "y": 6.5
       },
       {
-        "group": "Established",
-        "x": 16.2,
-        "y": 6.3
+        "group": "Planned",
+        "x": 2,
+        "y": 3
       },
       {
-        "group": "Established",
-        "x": 7.5,
-        "y": -3.8
+        "group": "Planned",
+        "x": 4,
+        "y": 7
       },
       {
-        "group": "New",
-        "x": 2.1,
-        "y": 14.2
+        "group": "Planned",
+        "x": 9,
+        "y": 7.5
       },
       {
-        "group": "New",
-        "x": 4.6,
-        "y": 9.7
-      },
-      {
-        "group": "New",
-        "x": 3.2,
-        "y": 2.4
-      },
-      {
-        "group": "New",
-        "x": 6.8,
-        "y": 11.8
-      },
-      {
-        "group": "New",
-        "x": 11.4,
-        "y": 8.9
-      },
-      {
-        "group": "New",
-        "x": 1.4,
-        "y": -1.5
+        "group": "Planned",
+        "x": 6,
+        "y": 2
       }
     ],
     "context": {
-      "xReference": "10",
-      "xUnit": "market share in %",
-      "yReference": "5",
-      "yUnit": "growth in %"
+      "xReference": 5,
+      "xUnit": "effort from 0 to 10",
+      "yReference": 5,
+      "yUnit": "benefit from 0 to 10"
     },
     "parameters": {
       "dotRadius": 4

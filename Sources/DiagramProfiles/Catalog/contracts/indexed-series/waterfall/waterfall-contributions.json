@@ -4,30 +4,24 @@
   "status": "draft",
   "semantics": {
     "avoidWhen": [
-      "Components are non-additive or there is no reconciliation sequence."
+      "The steps do not add up to the difference."
     ],
-    "purpose": "Explain how signed intermediate contributions reconcile an initial total to a final total.",
+    "purpose": "Show how gains and losses lead from one total to another.",
     "recommendWhen": [
-      "Explain how signed intermediate contributions reconcile an initial total to a final total."
+      "Two totals differ, and the reasons are known."
     ],
     "relations": [
-      "floating segment length",
-      "signed change",
-      "reconciliation"
+      "One row is one step, in the order of the rows.",
+      "A change starts where the step before it ended.",
+      "A total stands on zero."
     ]
   },
   "constraints": [
-    "Explicit step order; for consecutive change rows next start equals prior end.",
-    "Totals are anchored to zero; closing total equals accumulated end. Use same additive unit."
+    "A step occurs once.",
+    "Every change has a value.",
+    "A total has a value only in the first row; every other one is the sum so far."
   ],
   "roles": [
-    {
-      "kind": "measure",
-      "name": "end",
-      "required": true,
-      "scale": "quantitative",
-      "unit": "unit"
-    },
     {
       "kind": "dimension",
       "name": "kind",
@@ -35,17 +29,17 @@
       "scale": "nominal"
     },
     {
-      "kind": "measure",
-      "name": "start",
-      "required": true,
-      "scale": "quantitative",
-      "unit": "unit"
-    },
-    {
       "kind": "dimension",
       "name": "step",
       "required": true,
-      "scale": "nominal"
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
     }
   ],
   "options": [],
@@ -54,38 +48,38 @@
     "width": "width",
     "zeroRule": "showZeroRule"
   },
-  "derivationBoundary": "Caller prepares verified running totals and step roles. Source waterfall is adjacent D3; independent Plot interval-bar composition, not native waterfall API.",
+  "derivationBoundary": "The caller supplies the changes; the drawing adds them up.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "end": {
-          "description": "Running total after contribution",
-          "type": "number"
-        },
         "kind": {
-          "description": "Change or total",
-          "minLength": 1,
+          "description": "Whether it changes the sum or shows it.",
+          "enum": [
+            "change",
+            "total"
+          ],
           "type": "string"
-        },
-        "start": {
-          "description": "Running total before contribution",
-          "type": "number"
         },
         "step": {
-          "description": "Unique ordered contribution label",
+          "description": "The step.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
+        },
+        "value": {
+          "description": "The change, above or below zero, or the total at the start.",
+          "type": "number"
         }
       },
       "required": [
         "step",
-        "start",
-        "end",
         "kind"
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -93,8 +87,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -108,19 +104,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showZeroRule": {
         "default": true,
-        "description": "showZeroRule; presentation option.",
+        "description": "Draw a line at zero.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -131,56 +127,37 @@
   "example": {
     "data": [
       {
-        "end": 480,
         "kind": "total",
-        "start": 0,
-        "step": "Revenue"
+        "step": "Budget 2025",
+        "value": 420
       },
       {
-        "end": 310,
         "kind": "change",
-        "start": 480,
-        "step": "Material"
+        "step": "Grants",
+        "value": 85
       },
       {
-        "end": 170,
         "kind": "change",
-        "start": 310,
-        "step": "Staff"
+        "step": "Ticket sales",
+        "value": 40
       },
       {
-        "end": 135,
         "kind": "change",
-        "start": 170,
-        "step": "Rent"
+        "step": "Repairs",
+        "value": -110
       },
       {
-        "end": 110,
         "kind": "change",
-        "start": 135,
-        "step": "Energy"
+        "step": "Staff",
+        "value": -35
       },
       {
-        "end": 130,
-        "kind": "change",
-        "start": 110,
-        "step": "Other income"
-      },
-      {
-        "end": 90,
-        "kind": "change",
-        "start": 130,
-        "step": "Taxes"
-      },
-      {
-        "end": 90,
         "kind": "total",
-        "start": 0,
-        "step": "Profit"
+        "step": "Budget 2026"
       }
     ],
     "context": {
-      "unit": "thousand euros"
+      "unit": "EUR in thousands"
     },
     "parameters": {
       "showZeroRule": true

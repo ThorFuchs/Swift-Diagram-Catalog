@@ -11,13 +11,12 @@
       "Compare an aggregate over pairs of categorical identities."
     ],
     "relations": [
-      "two-dimensional category",
-      "color magnitude"
+      "One row is one crossing with its value.",
+      "Colour is the value; a crossing without a row stays empty and is not zero."
     ]
   },
   "constraints": [
-    "One record per row/column pair; duplicates rejected or explicitly reduced.",
-    "Missing cells are absent, never silently zero."
+    "A crossing occurs once."
   ],
   "roles": [
     {
@@ -46,7 +45,7 @@
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,8 +79,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -95,19 +96,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -118,148 +119,88 @@
   "example": {
     "data": [
       {
-        "column": "Mon",
-        "row": "North",
-        "value": 42
-      },
-      {
-        "column": "Tue",
-        "row": "North",
-        "value": 45
-      },
-      {
-        "column": "Wed",
-        "row": "North",
-        "value": 39
-      },
-      {
-        "column": "Thu",
-        "row": "North",
-        "value": 51
-      },
-      {
-        "column": "Fri",
-        "row": "North",
-        "value": 66
-      },
-      {
-        "column": "Sat",
-        "row": "North",
-        "value": 88
-      },
-      {
-        "column": "Sun",
-        "row": "North",
-        "value": 31
-      },
-      {
-        "column": "Mon",
-        "row": "South",
-        "value": 58
-      },
-      {
-        "column": "Tue",
-        "row": "South",
-        "value": 55
-      },
-      {
-        "column": "Wed",
-        "row": "South",
-        "value": 61
-      },
-      {
-        "column": "Thu",
-        "row": "South",
-        "value": 64
-      },
-      {
-        "column": "Fri",
-        "row": "South",
-        "value": 92
-      },
-      {
-        "column": "Sat",
-        "row": "South",
-        "value": 121
-      },
-      {
-        "column": "Sun",
-        "row": "South",
-        "value": 47
-      },
-      {
-        "column": "Mon",
-        "row": "East",
-        "value": 23
-      },
-      {
-        "column": "Tue",
-        "row": "East",
-        "value": 21
-      },
-      {
-        "column": "Wed",
-        "row": "East",
-        "value": 28
-      },
-      {
-        "column": "Thu",
-        "row": "East",
-        "value": 26
-      },
-      {
-        "column": "Fri",
-        "row": "East",
-        "value": 37
-      },
-      {
-        "column": "Sat",
-        "row": "East",
-        "value": 44
-      },
-      {
-        "column": "Sun",
-        "row": "East",
+        "column": "Morning",
+        "row": "Mon",
         "value": 12
       },
       {
-        "column": "Mon",
-        "row": "West",
-        "value": 49
+        "column": "Noon",
+        "row": "Mon",
+        "value": 25
       },
       {
-        "column": "Tue",
-        "row": "West",
-        "value": 52
+        "column": "Afternoon",
+        "row": "Mon",
+        "value": 31
       },
       {
-        "column": "Wed",
-        "row": "West",
+        "column": "Evening",
+        "row": "Mon",
+        "value": 18
+      },
+      {
+        "column": "Morning",
+        "row": "Wed",
+        "value": 10
+      },
+      {
+        "column": "Noon",
+        "row": "Wed",
+        "value": 28
+      },
+      {
+        "column": "Afternoon",
+        "row": "Wed",
+        "value": 36
+      },
+      {
+        "column": "Evening",
+        "row": "Wed",
+        "value": 22
+      },
+      {
+        "column": "Morning",
+        "row": "Fri",
+        "value": 14
+      },
+      {
+        "column": "Noon",
+        "row": "Fri",
+        "value": 33
+      },
+      {
+        "column": "Afternoon",
+        "row": "Fri",
         "value": 47
       },
       {
-        "column": "Thu",
-        "row": "West",
-        "value": 58
+        "column": "Evening",
+        "row": "Fri",
+        "value": 29
       },
       {
-        "column": "Fri",
-        "row": "West",
-        "value": 71
+        "column": "Morning",
+        "row": "Sun",
+        "value": 3
       },
       {
-        "column": "Sat",
-        "row": "West",
-        "value": 97
+        "column": "Noon",
+        "row": "Sun",
+        "value": 21
       },
       {
-        "column": "Sun",
-        "row": "West",
-        "value": 36
+        "column": "Afternoon",
+        "row": "Sun",
+        "value": 52
+      },
+      {
+        "column": "Evening",
+        "row": "Sun",
+        "value": 16
       }
     ],
     "context": {
-      "unit": "orders"
+      "unit": "visitors"
     },
     "parameters": {
       "showLegend": true

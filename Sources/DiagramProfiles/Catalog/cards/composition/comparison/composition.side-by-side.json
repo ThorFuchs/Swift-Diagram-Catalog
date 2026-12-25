@@ -17,7 +17,7 @@
       "instead": "composition/multi-figure/composition.small-multiples"
     }
   ],
-  "reading": "Two fields of equal size stand next to each other. Unless stated, their scales needn't be equal.",
+  "reading": "Two fields stand next to each other, each with its numbers, courses and notes. Unless stated, their scales needn't be equal.",
   "emphasizes": [
     "Differences that catch the eye"
   ],
@@ -34,5 +34,5 @@
     "composition/multi-figure/composition.figure-grid"
   ],
   "caption": "{left} shows {feature}, {right} doesn't.",
-  "example": "Two plans for the same square."
+  "example": "Paper forms and online forms."
 }

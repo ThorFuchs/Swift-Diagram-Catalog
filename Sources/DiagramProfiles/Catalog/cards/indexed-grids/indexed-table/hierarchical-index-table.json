@@ -14,17 +14,18 @@
     },
     {
       "need": "Show sizes in a hierarchy",
-      "instead": "trees/hierarchy-layout/prepared-treemap"
+      "instead": "trees/hierarchy-layout/treemap"
     }
   ],
   "reading": "Headings are nested: a group spans its subgroups. A cell belongs to all headings above it and beside it.",
   "emphasizes": [
     "Exact values",
-    "Groups and subtotals"
+    "Groups"
   ],
   "hides": [
     "Patterns",
-    "Differences between distant cells"
+    "Differences between distant cells",
+    "Sums of the groups, unless they are rows of their own"
   ],
   "misuse": [
     "Mixing subtotals with single values without a mark",
@@ -33,7 +34,7 @@
   "related": [
     "indexed-grids/indexed-table/typed-data-table",
     "indexed-grids/heatmap-records/categorical-heatmap",
-    "trees/hierarchy-layout/prepared-treemap"
+    "trees/hierarchy-layout/treemap"
   ],
   "caption": "{group} reaches {value} in {column}, of which {value} comes from {subgroup}.",
   "example": "Revenue by region and city, for each quarter."

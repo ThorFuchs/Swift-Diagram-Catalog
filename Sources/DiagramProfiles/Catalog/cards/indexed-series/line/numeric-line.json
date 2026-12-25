@@ -22,7 +22,7 @@
       "instead": "multivariate-observations/scatter/xy-scatter"
     }
   ],
-  "reading": "The line joins neighbouring measurements. Steep is fast change. Between two points the course is assumed.",
+  "reading": "The line joins neighbouring measurements. Steep is fast change. Between two points the course is assumed, and where nothing was measured the line has a gap.",
   "emphasizes": [
     "Trend and turning points"
   ],
@@ -34,12 +34,12 @@
     "Cutting the axis without saying so",
     "Joining points that have no order",
     "Placing uneven distances in time evenly",
-    "Choosing a start that makes a short rise look like a trend"
+    "Choosing a start that makes a short rise look like a trend",
+    "Closing a gap as if something had been measured"
   ],
   "related": [
     "indexed-series/line/numeric-multiseries-line",
     "indexed-series/area/zero-baseline-area",
-    "indexed-series/line/gapped-line",
     "indexed-series/bar/ordinal-period-column"
   ],
   "caption": "{measure} rises from {value} in {period} to {value} in {period}.",

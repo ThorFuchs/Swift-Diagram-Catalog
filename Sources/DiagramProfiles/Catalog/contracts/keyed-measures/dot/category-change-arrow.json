@@ -11,14 +11,12 @@
       "Compare paired before and after measures across named categories, emphasizing direction of change."
     ],
     "relations": [
-      "matched category",
-      "endpoints",
-      "signed displacement"
+      "One row is one category before and after.",
+      "The arrow points to the later value."
     ]
   },
   "constraints": [
-    "Exactly one pair per category; both measures share unit and scale.",
-    "Direction follows earlier to later; zero change explicitly marked."
+    "A category occurs once."
   ],
   "roles": [
     {
@@ -47,7 +45,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller provides normalized role data.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,18 +78,24 @@
     "additionalProperties": false,
     "properties": {
       "earlier": {
-        "description": "Declared earlier",
+        "description": "What the start of an arrow is.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "later": {
-        "description": "Declared later",
+        "description": "What its tip is.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -107,12 +111,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -123,40 +129,30 @@
   "example": {
     "data": [
       {
-        "after": 6.1,
-        "before": 9.4,
-        "category": "Northmark"
+        "after": 5,
+        "before": 8,
+        "category": "Bakery"
       },
       {
-        "after": 5.8,
-        "before": 7.2,
-        "category": "Lakeland"
+        "after": 7,
+        "before": 4,
+        "category": "Library"
       },
       {
-        "after": 6.5,
-        "before": 6.5,
-        "category": "Highmoor"
+        "after": 6,
+        "before": 6,
+        "category": "Museum"
       },
       {
-        "after": 5.9,
-        "before": 5.1,
-        "category": "Westshore"
-      },
-      {
-        "after": 4.7,
-        "before": 8.3,
-        "category": "Midvale"
-      },
-      {
-        "after": 3.6,
-        "before": 4.4,
-        "category": "Eastmark"
+        "after": 12,
+        "before": 9,
+        "category": "Pool"
       }
     ],
     "context": {
-      "earlier": "2015",
+      "earlier": "2020",
       "later": "2025",
-      "unit": "% unemployed"
+      "unit": "staff"
     },
     "parameters": {}
   }

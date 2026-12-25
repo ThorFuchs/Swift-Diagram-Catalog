@@ -11,7 +11,7 @@
     },
     {
       "need": "Show sizes",
-      "instead": "trees/hierarchy-layout/prepared-treemap"
+      "instead": "trees/hierarchy-layout/treemap"
     },
     {
       "need": "Show links across",

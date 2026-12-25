@@ -7,11 +7,11 @@
   "notFor": [
     {
       "need": "Show dates and durations",
-      "instead": "indexed-series/timeline/ordered-event-timeline"
+      "instead": "indexed-series/timeline/interval-timeline"
     },
     {
       "need": "Show dependencies",
-      "instead": "graphs/network/prepared-directed-network"
+      "instead": "graphs/network/directed-network"
     },
     {
       "need": "Show descent by similarity",
@@ -33,7 +33,7 @@
   ],
   "related": [
     "indexed-series/timeline/rank-constrained-event-timeline",
-    "graphs/network/prepared-directed-network",
+    "graphs/network/directed-network",
     "indexed-series/timeline/ordered-event-timeline"
   ],
   "caption": "{branch} left {branch} at {commit} and was merged at {commit}.",

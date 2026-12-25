@@ -104,18 +104,24 @@
     "additionalProperties": false,
     "properties": {
       "valueUnit": {
-        "description": "Explicit valueUnit identity; not inferred from labels or values.",
+        "description": "What the values measure, with their unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -131,19 +137,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"

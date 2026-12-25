@@ -1,0 +1,217 @@
+{
+  "type": "indexed-grids/heatmap-records/ordinal-bubble-matrix",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Values are compared exactly; use a table."
+    ],
+    "purpose": "Compare amounts at the crossings of two sets of categories, as circles.",
+    "recommendWhen": [
+      "The amounts differ by a lot."
+    ],
+    "relations": [
+      "One row is one crossing with its amount.",
+      "The area of a circle, not its radius, is the amount.",
+      "A crossing without a row has no value; it is not zero."
+    ]
+  },
+  "constraints": [
+    "A crossing occurs once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "ordinal"
+    },
+    {
+      "kind": "measure",
+      "name": "magnitude",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "row",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "maxRadius": "maxRadius",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "description": "The column.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "magnitude": {
+          "description": "The amount there.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "row": {
+          "description": "The row.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column",
+        "row",
+        "magnitude"
+      ],
+      "type": "object"
+    },
+    "maxItems": 10000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maxRadius": {
+        "default": 15,
+        "description": "The radius of the largest circle, in points.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "column": "Morning",
+        "magnitude": 4,
+        "row": "Mon"
+      },
+      {
+        "column": "Noon",
+        "magnitude": 9,
+        "row": "Mon"
+      },
+      {
+        "column": "Afternoon",
+        "magnitude": 16,
+        "row": "Mon"
+      },
+      {
+        "column": "Evening",
+        "magnitude": 6,
+        "row": "Mon"
+      },
+      {
+        "column": "Morning",
+        "magnitude": 3,
+        "row": "Wed"
+      },
+      {
+        "column": "Noon",
+        "magnitude": 8,
+        "row": "Wed"
+      },
+      {
+        "column": "Afternoon",
+        "magnitude": 21,
+        "row": "Wed"
+      },
+      {
+        "column": "Evening",
+        "magnitude": 11,
+        "row": "Wed"
+      },
+      {
+        "column": "Morning",
+        "magnitude": 5,
+        "row": "Fri"
+      },
+      {
+        "column": "Noon",
+        "magnitude": 12,
+        "row": "Fri"
+      },
+      {
+        "column": "Afternoon",
+        "magnitude": 30,
+        "row": "Fri"
+      },
+      {
+        "column": "Evening",
+        "magnitude": 18,
+        "row": "Fri"
+      },
+      {
+        "column": "Morning",
+        "magnitude": 1,
+        "row": "Sun"
+      },
+      {
+        "column": "Noon",
+        "magnitude": 14,
+        "row": "Sun"
+      },
+      {
+        "column": "Afternoon",
+        "magnitude": 24,
+        "row": "Sun"
+      },
+      {
+        "column": "Evening",
+        "magnitude": 7,
+        "row": "Sun"
+      }
+    ],
+    "context": {
+      "unit": "visitors"
+    },
+    "parameters": {
+      "maxRadius": 15
+    }
+  }
+}

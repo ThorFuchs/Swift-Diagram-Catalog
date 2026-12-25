@@ -92,13 +92,17 @@
     "additionalProperties": false,
     "properties": {
       "bandMeaning": {
-        "description": "Explicit bandMeaning identity; not inferred from labels or values.",
+        "description": "What the band is.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -113,21 +117,21 @@
     "properties": {
       "bandOpacity": {
         "default": 0.45,
-        "description": "bandOpacity; numeric drawing or estimator setting.",
+        "description": "How opaque the band is, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"

@@ -7,7 +7,7 @@
   "notFor": [
     {
       "need": "Show periods of different length",
-      "instead": "indexed-series/timeline/temporal-period-column"
+      "instead": "indexed-series/bar/temporal-period-column"
     },
     {
       "need": "Show many periods",
@@ -32,7 +32,7 @@
     "Showing an unfinished period like a finished one"
   ],
   "related": [
-    "indexed-series/timeline/temporal-period-column",
+    "indexed-series/bar/temporal-period-column",
     "indexed-series/line/numeric-line",
     "keyed-measures/bar/vertical-category-column",
     "indexed-series/bar/consecutive-period-change"

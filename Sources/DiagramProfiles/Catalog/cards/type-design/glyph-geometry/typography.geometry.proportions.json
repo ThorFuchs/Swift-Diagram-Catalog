@@ -13,7 +13,7 @@
       "instead": "type-design/type-comparison/typography.comparison.family-grid"
     }
   ],
-  "reading": "All faces are drawn at the same nominal size. So differences in height are those of the faces.",
+  "reading": "The faces stand on one baseline. The caption says what they have in common: the nominal size, or the height of the capitals or small letters. Everything else is a difference of the faces.",
   "emphasizes": [
     "x-height and width"
   ],
@@ -22,7 +22,7 @@
     "Legibility"
   ],
   "misuse": [
-    "Scaling faces to equal height without saying so",
+    "Not saying what was made equal",
     "Judging by a single letter"
   ],
   "related": [

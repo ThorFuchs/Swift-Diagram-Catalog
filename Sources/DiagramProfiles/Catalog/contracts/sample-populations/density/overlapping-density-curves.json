@@ -11,14 +11,12 @@
       "Compare distribution shapes over a common domain."
     ],
     "relations": [
-      "continuous density",
-      "overlap",
-      "mode"
+      "One row is one position of one curve.",
+      "The area below a curve is 1, so its height is no count."
     ]
   },
   "constraints": [
-    "Every series uses a comparable probability density estimator, x unit and support.",
-    "Density is not count; area interpretation requires adequate sampling."
+    "Each series has a position once, and x rises from row to row."
   ],
   "roles": [
     {
@@ -48,7 +46,7 @@
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Caller supplies estimated density curves with method, bandwidth and normalization.",
+  "derivationBoundary": "The caller estimates the densities.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -82,18 +80,24 @@
     "additionalProperties": false,
     "properties": {
       "densityUnit": {
-        "description": "Explicit densityUnit identity; not inferred from labels or values.",
+        "description": "The unit of the density.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "method": {
-        "description": "Explicit method identity; not inferred from labels or values.",
+        "description": "How the densities were estimated.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -109,19 +113,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -132,320 +136,290 @@
   "example": {
     "data": [
       {
-        "density": 0.00017,
-        "series": "Women",
-        "x": 144
+        "density": 0.0001,
+        "series": "Morning",
+        "x": 5
       },
       {
-        "density": 0.00047,
-        "series": "Women",
-        "x": 146
+        "density": 0.0002,
+        "series": "Morning",
+        "x": 7
       },
       {
-        "density": 0.00119,
-        "series": "Women",
-        "x": 148
+        "density": 0.0009,
+        "series": "Morning",
+        "x": 9
       },
       {
-        "density": 0.00274,
-        "series": "Women",
-        "x": 150
+        "density": 0.0027,
+        "series": "Morning",
+        "x": 11
       },
       {
-        "density": 0.0057,
-        "series": "Women",
-        "x": 152
+        "density": 0.0071,
+        "series": "Morning",
+        "x": 13
       },
       {
-        "density": 0.01075,
-        "series": "Women",
-        "x": 154
+        "density": 0.0158,
+        "series": "Morning",
+        "x": 15
       },
       {
-        "density": 0.01839,
-        "series": "Women",
-        "x": 156
+        "density": 0.0299,
+        "series": "Morning",
+        "x": 17
       },
       {
-        "density": 0.02854,
-        "series": "Women",
-        "x": 158
+        "density": 0.0484,
+        "series": "Morning",
+        "x": 19
       },
       {
-        "density": 0.04017,
-        "series": "Women",
-        "x": 160
+        "density": 0.0666,
+        "series": "Morning",
+        "x": 21
       },
       {
-        "density": 0.05128,
-        "series": "Women",
-        "x": 162
+        "density": 0.0782,
+        "series": "Morning",
+        "x": 23
       },
       {
-        "density": 0.05936,
-        "series": "Women",
-        "x": 164
+        "density": 0.0782,
+        "series": "Morning",
+        "x": 25
       },
       {
-        "density": 0.06233,
-        "series": "Women",
-        "x": 166
+        "density": 0.0666,
+        "series": "Morning",
+        "x": 27
       },
       {
-        "density": 0.05936,
-        "series": "Women",
-        "x": 168
+        "density": 0.0484,
+        "series": "Morning",
+        "x": 29
       },
       {
-        "density": 0.05128,
-        "series": "Women",
-        "x": 170
+        "density": 0.0299,
+        "series": "Morning",
+        "x": 31
       },
       {
-        "density": 0.04017,
-        "series": "Women",
-        "x": 172
+        "density": 0.0158,
+        "series": "Morning",
+        "x": 33
       },
       {
-        "density": 0.02854,
-        "series": "Women",
-        "x": 174
+        "density": 0.0071,
+        "series": "Morning",
+        "x": 35
       },
       {
-        "density": 0.01839,
-        "series": "Women",
-        "x": 176
+        "density": 0.0027,
+        "series": "Morning",
+        "x": 37
       },
       {
-        "density": 0.01075,
-        "series": "Women",
-        "x": 178
+        "density": 0.0009,
+        "series": "Morning",
+        "x": 39
       },
       {
-        "density": 0.0057,
-        "series": "Women",
-        "x": 180
+        "density": 0.0002,
+        "series": "Morning",
+        "x": 41
       },
       {
-        "density": 0.00274,
-        "series": "Women",
-        "x": 182
+        "density": 0.0001,
+        "series": "Morning",
+        "x": 43
       },
       {
-        "density": 0.00119,
-        "series": "Women",
-        "x": 184
+        "density": 0.0,
+        "series": "Morning",
+        "x": 45
       },
       {
-        "density": 0.00047,
-        "series": "Women",
-        "x": 186
+        "density": 0.0,
+        "series": "Morning",
+        "x": 47
       },
       {
-        "density": 0.00017,
-        "series": "Women",
-        "x": 188
+        "density": 0.0,
+        "series": "Morning",
+        "x": 49
       },
       {
-        "density": 6e-05,
-        "series": "Women",
-        "x": 190
+        "density": 0.0,
+        "series": "Morning",
+        "x": 51
       },
       {
-        "density": 2e-05,
-        "series": "Women",
-        "x": 192
+        "density": 0.0,
+        "series": "Morning",
+        "x": 53
       },
       {
-        "density": 0,
-        "series": "Women",
-        "x": 194
+        "density": 0.0,
+        "series": "Morning",
+        "x": 55
       },
       {
-        "density": 0,
-        "series": "Women",
-        "x": 196
+        "density": 0.0,
+        "series": "Morning",
+        "x": 57
       },
       {
-        "density": 0,
-        "series": "Women",
-        "x": 198
+        "density": 0.0,
+        "series": "Morning",
+        "x": 59
       },
       {
-        "density": 0,
-        "series": "Women",
-        "x": 200
+        "density": 0.0,
+        "series": "Evening",
+        "x": 5
       },
       {
-        "density": 0,
-        "series": "Women",
-        "x": 202
+        "density": 0.0,
+        "series": "Evening",
+        "x": 7
       },
       {
-        "density": 0,
-        "series": "Women",
-        "x": 204
+        "density": 0.0001,
+        "series": "Evening",
+        "x": 9
       },
       {
-        "density": 0,
-        "series": "Men",
-        "x": 144
+        "density": 0.0002,
+        "series": "Evening",
+        "x": 11
       },
       {
-        "density": 0,
-        "series": "Men",
-        "x": 146
+        "density": 0.0004,
+        "series": "Evening",
+        "x": 13
       },
       {
-        "density": 0,
-        "series": "Men",
-        "x": 148
+        "density": 0.001,
+        "series": "Evening",
+        "x": 15
       },
       {
-        "density": 1e-05,
-        "series": "Men",
-        "x": 150
+        "density": 0.0021,
+        "series": "Evening",
+        "x": 17
       },
       {
-        "density": 4e-05,
-        "series": "Men",
-        "x": 152
+        "density": 0.0042,
+        "series": "Evening",
+        "x": 19
       },
       {
-        "density": 0.00011,
-        "series": "Men",
-        "x": 154
+        "density": 0.0077,
+        "series": "Evening",
+        "x": 21
       },
       {
-        "density": 0.0003,
-        "series": "Men",
-        "x": 156
+        "density": 0.0131,
+        "series": "Evening",
+        "x": 23
       },
       {
-        "density": 0.00071,
-        "series": "Men",
-        "x": 158
+        "density": 0.0205,
+        "series": "Evening",
+        "x": 25
       },
       {
-        "density": 0.00157,
-        "series": "Men",
-        "x": 160
+        "density": 0.0297,
+        "series": "Evening",
+        "x": 27
       },
       {
-        "density": 0.0032,
-        "series": "Men",
-        "x": 162
+        "density": 0.0395,
+        "series": "Evening",
+        "x": 29
       },
       {
-        "density": 0.00603,
-        "series": "Men",
-        "x": 164
+        "density": 0.0484,
+        "series": "Evening",
+        "x": 31
       },
       {
-        "density": 0.01051,
-        "series": "Men",
-        "x": 166
+        "density": 0.0547,
+        "series": "Evening",
+        "x": 33
       },
       {
-        "density": 0.01692,
-        "series": "Men",
-        "x": 168
+        "density": 0.057,
+        "series": "Evening",
+        "x": 35
       },
       {
-        "density": 0.02516,
-        "series": "Men",
-        "x": 170
+        "density": 0.0547,
+        "series": "Evening",
+        "x": 37
       },
       {
-        "density": 0.03456,
-        "series": "Men",
-        "x": 172
+        "density": 0.0484,
+        "series": "Evening",
+        "x": 39
       },
       {
-        "density": 0.04385,
-        "series": "Men",
-        "x": 174
+        "density": 0.0395,
+        "series": "Evening",
+        "x": 41
       },
       {
-        "density": 0.05139,
-        "series": "Men",
-        "x": 176
+        "density": 0.0297,
+        "series": "Evening",
+        "x": 43
       },
       {
-        "density": 0.05563,
-        "series": "Men",
-        "x": 178
+        "density": 0.0205,
+        "series": "Evening",
+        "x": 45
       },
       {
-        "density": 0.05563,
-        "series": "Men",
-        "x": 180
+        "density": 0.0131,
+        "series": "Evening",
+        "x": 47
       },
       {
-        "density": 0.05139,
-        "series": "Men",
-        "x": 182
+        "density": 0.0077,
+        "series": "Evening",
+        "x": 49
       },
       {
-        "density": 0.04385,
-        "series": "Men",
-        "x": 184
+        "density": 0.0042,
+        "series": "Evening",
+        "x": 51
       },
       {
-        "density": 0.03456,
-        "series": "Men",
-        "x": 186
+        "density": 0.0021,
+        "series": "Evening",
+        "x": 53
       },
       {
-        "density": 0.02516,
-        "series": "Men",
-        "x": 188
+        "density": 0.001,
+        "series": "Evening",
+        "x": 55
       },
       {
-        "density": 0.01692,
-        "series": "Men",
-        "x": 190
+        "density": 0.0004,
+        "series": "Evening",
+        "x": 57
       },
       {
-        "density": 0.01051,
-        "series": "Men",
-        "x": 192
-      },
-      {
-        "density": 0.00603,
-        "series": "Men",
-        "x": 194
-      },
-      {
-        "density": 0.0032,
-        "series": "Men",
-        "x": 196
-      },
-      {
-        "density": 0.00157,
-        "series": "Men",
-        "x": 198
-      },
-      {
-        "density": 0.00071,
-        "series": "Men",
-        "x": 200
-      },
-      {
-        "density": 0.0003,
-        "series": "Men",
-        "x": 202
-      },
-      {
-        "density": 0.00011,
-        "series": "Men",
-        "x": 204
+        "density": 0.0002,
+        "series": "Evening",
+        "x": 59
       }
     ],
     "context": {
-      "densityUnit": "share per cm",
-      "method": "kernel density with a bandwidth of 2 cm",
-      "xUnit": "height in cm"
+      "densityUnit": "density per minute",
+      "method": "kernel estimate, bandwidth 2 minutes",
+      "xUnit": "journey in minutes"
     },
     "parameters": {
       "showLegend": true

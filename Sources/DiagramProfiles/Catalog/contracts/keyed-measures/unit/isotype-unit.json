@@ -4,20 +4,22 @@
   "status": "draft",
   "semantics": {
     "avoidWhen": [
-      "Magnitude requires continuous values or many thousands of symbols."
+      "Values are large and uneven, negative or have to be compared exactly; use bars."
     ],
-    "purpose": "Show a finite quantity as repeated identical symbols for intuitive counting.",
+    "purpose": "Show amounts as rows of equal symbols that can be counted.",
     "recommendWhen": [
-      "Show a finite quantity as repeated identical symbols for intuitive counting."
+      "Counts are small, or can be given in round lots, and shall be read by eye."
     ],
     "relations": [
-      "unit count",
-      "group magnitude"
+      "One row is one category with its amount.",
+      "Every symbol stands for the same number.",
+      "A category with the value 0 has no symbol."
     ]
   },
   "constraints": [
-    "A fixed unit weight across groups; glyph positions contiguous.",
-    "Fractional glyphs excluded in this draft."
+    "A category occurs once.",
+    "Every value is a whole number of symbols.",
+    "All rows together have at most 2000 symbols."
   ],
   "roles": [
     {
@@ -27,10 +29,11 @@
       "scale": "nominal"
     },
     {
-      "kind": "layout",
-      "name": "position",
+      "kind": "measure",
+      "name": "value",
       "required": true,
-      "scale": "ordinal"
+      "scale": "quantitative",
+      "unit": "unit"
     }
   ],
   "options": [],
@@ -39,42 +42,62 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller expands counts to unit slots under an explicit rounding policy.",
+  "derivationBoundary": "The caller supplies the amounts; the drawing divides them into symbols.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "category": {
-          "description": "Group",
+          "description": "What is counted.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
-        "position": {
-          "description": "Zero-based glyph slot",
+        "value": {
+          "description": "How many there are.",
           "minimum": 0,
-          "type": "integer"
+          "type": "number"
         }
       },
       "required": [
         "category",
-        "position"
+        "value"
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "unitPerGlyph": {
-        "description": "Explicit unitPerGlyph identity; not inferred from labels or values.",
+      "perSymbol": {
+        "description": "How many one symbol stands for; without it, one.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "symbol": {
+        "description": "The shape of one symbol; without it, a circle.",
+        "enum": [
+          "circle",
+          "diamond",
+          "square",
+          "triangle"
+        ],
+        "type": "string"
+      },
+      "unit": {
+        "description": "What is counted, in the plural.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "unitPerGlyph"
+      "unit"
     ],
     "type": "object"
   },
@@ -83,20 +106,20 @@
     "properties": {
       "glyphSize": {
         "default": 18,
-        "description": "glyphSize; numeric drawing or estimator setting.",
+        "description": "The size of a symbol, in points.",
         "exclusiveMinimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -107,115 +130,31 @@
   "example": {
     "data": [
       {
-        "category": "Northmark",
-        "position": 0
+        "category": "Monday",
+        "value": 40
       },
       {
-        "category": "Northmark",
-        "position": 1
+        "category": "Tuesday",
+        "value": 70
       },
       {
-        "category": "Northmark",
-        "position": 2
+        "category": "Wednesday",
+        "value": 50
       },
       {
-        "category": "Northmark",
-        "position": 3
+        "category": "Thursday",
+        "value": 90
       },
       {
-        "category": "Northmark",
-        "position": 4
-      },
-      {
-        "category": "Northmark",
-        "position": 5
-      },
-      {
-        "category": "Northmark",
-        "position": 6
-      },
-      {
-        "category": "Northmark",
-        "position": 7
-      },
-      {
-        "category": "Lakeland",
-        "position": 0
-      },
-      {
-        "category": "Lakeland",
-        "position": 1
-      },
-      {
-        "category": "Lakeland",
-        "position": 2
-      },
-      {
-        "category": "Lakeland",
-        "position": 3
-      },
-      {
-        "category": "Lakeland",
-        "position": 4
-      },
-      {
-        "category": "Lakeland",
-        "position": 5
-      },
-      {
-        "category": "Highmoor",
-        "position": 0
-      },
-      {
-        "category": "Highmoor",
-        "position": 1
-      },
-      {
-        "category": "Highmoor",
-        "position": 2
-      },
-      {
-        "category": "Highmoor",
-        "position": 3
-      },
-      {
-        "category": "Highmoor",
-        "position": 4
-      },
-      {
-        "category": "Westshore",
-        "position": 0
-      },
-      {
-        "category": "Westshore",
-        "position": 1
-      },
-      {
-        "category": "Westshore",
-        "position": 2
-      },
-      {
-        "category": "Westshore",
-        "position": 3
-      },
-      {
-        "category": "Midvale",
-        "position": 0
-      },
-      {
-        "category": "Midvale",
-        "position": 1
-      },
-      {
-        "category": "Midvale",
-        "position": 2
+        "category": "Friday",
+        "value": 120
       }
     ],
     "context": {
-      "unitPerGlyph": "1 hospital bed per 1,000 people"
+      "perSymbol": 10,
+      "symbol": "circle",
+      "unit": "visitors"
     },
-    "parameters": {
-      "glyphSize": 18
-    }
+    "parameters": {}
   }
 }

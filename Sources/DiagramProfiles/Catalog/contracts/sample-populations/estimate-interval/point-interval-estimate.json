@@ -6,7 +6,7 @@
     "avoidWhen": [
       "All observations are few enough to be shown."
     ],
-    "purpose": "Compare the estimates of several groups with their intervals.",
+    "purpose": "Compare the estimates of several groups or categories with their intervals.",
     "recommendWhen": [
       "The uncertainty of each group matters."
     ],
@@ -29,7 +29,7 @@
     },
     {
       "kind": "dimension",
-      "name": "groupID",
+      "name": "group",
       "required": true,
       "scale": "nominal"
     },
@@ -49,7 +49,10 @@
     }
   ],
   "options": [],
-  "presentation": {},
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
   "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
@@ -59,11 +62,12 @@
           "description": "The estimated value.",
           "type": "number"
         },
-        "groupID": {
-          "description": "The number of the group; it is labelled with it.",
-          "maximum": 1000000000,
-          "minimum": 0,
-          "type": "integer"
+        "group": {
+          "description": "The group; its name is written beside it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
         },
         "lower": {
           "description": "The lower end of its interval.",
@@ -75,7 +79,7 @@
         }
       },
       "required": [
-        "groupID",
+        "group",
         "estimate",
         "lower",
         "upper"
@@ -97,7 +101,7 @@
         "type": "string"
       },
       "level": {
-        "description": "The level of the interval as a share, such as 0.95.",
+        "description": "The level of the interval as a share, such as 0.95; leave it out where there is none.",
         "exclusiveMaximum": 1,
         "exclusiveMinimum": 0,
         "type": "number"
@@ -116,40 +120,53 @@
     },
     "required": [
       "interval",
-      "level",
-      "reference",
       "unit"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
-    "properties": {},
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
     "type": "object"
   },
   "example": {
     "data": [
       {
         "estimate": 12.4,
-        "groupID": 1,
+        "group": "Sand",
         "lower": 11.1,
         "upper": 13.7
       },
       {
         "estimate": 14.9,
-        "groupID": 2,
+        "group": "Compost",
         "lower": 13.2,
         "upper": 16.6
       },
       {
         "estimate": 13.1,
-        "groupID": 3,
+        "group": "Peat",
         "lower": 12.5,
         "upper": 13.7
       },
       {
         "estimate": 17.2,
-        "groupID": 4,
+        "group": "Leaf mould",
         "lower": 14.8,
         "upper": 19.6
       }

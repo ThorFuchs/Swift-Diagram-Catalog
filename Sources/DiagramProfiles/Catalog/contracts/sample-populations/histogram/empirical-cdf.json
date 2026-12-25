@@ -11,15 +11,11 @@
       "Read and compare exact sample fractions at or below thresholds, with no arbitrary bin edges."
     ],
     "relations": [
-      "sample order",
-      "cumulative fraction",
-      "group comparison"
+      "One row is one observation.",
+      "At every value the curve rises by the share of the observations that have it."
     ]
   },
-  "constraints": [
-    "Each row is one observation; repeated values retained.",
-    "Normalize separately by group, merge tied values, right-continuous step convention; show finite support."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -40,7 +36,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Raw samples; illustrative derivation only; efficient tied-rank implementation and endpoint support pending.",
+  "derivationBoundary": "The caller supplies the observations; the drawing derives the shares.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -68,19 +64,15 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
-        "type": "string"
-      },
-      "weightPolicy": {
-        "description": "Declared weightPolicy",
-        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "unit",
-      "weightPolicy"
+      "unit"
     ],
     "type": "object"
   },
@@ -89,12 +81,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -105,201 +99,72 @@
   "example": {
     "data": [
       {
-        "group": "Before the update",
-        "value": 117
+        "group": "Route 1",
+        "value": 14
       },
       {
-        "group": "Before the update",
-        "value": 163
+        "group": "Route 1",
+        "value": 16
       },
       {
-        "group": "Before the update",
-        "value": 187
+        "group": "Route 1",
+        "value": 17
       },
       {
-        "group": "Before the update",
-        "value": 215
+        "group": "Route 1",
+        "value": 17
       },
       {
-        "group": "Before the update",
-        "value": 217
+        "group": "Route 1",
+        "value": 18
       },
       {
-        "group": "Before the update",
-        "value": 218
+        "group": "Route 1",
+        "value": 20
       },
       {
-        "group": "Before the update",
-        "value": 221
+        "group": "Route 1",
+        "value": 21
       },
       {
-        "group": "Before the update",
-        "value": 224
+        "group": "Route 1",
+        "value": 24
       },
       {
-        "group": "Before the update",
-        "value": 225
+        "group": "Route 2",
+        "value": 18
       },
       {
-        "group": "Before the update",
-        "value": 230
+        "group": "Route 2",
+        "value": 20
       },
       {
-        "group": "Before the update",
-        "value": 236
+        "group": "Route 2",
+        "value": 21
       },
       {
-        "group": "Before the update",
-        "value": 237
+        "group": "Route 2",
+        "value": 23
       },
       {
-        "group": "Before the update",
-        "value": 237
+        "group": "Route 2",
+        "value": 23
       },
       {
-        "group": "Before the update",
-        "value": 251
+        "group": "Route 2",
+        "value": 25
       },
       {
-        "group": "Before the update",
-        "value": 253
+        "group": "Route 2",
+        "value": 28
       },
       {
-        "group": "Before the update",
-        "value": 256
-      },
-      {
-        "group": "Before the update",
-        "value": 268
-      },
-      {
-        "group": "Before the update",
-        "value": 269
-      },
-      {
-        "group": "Before the update",
-        "value": 279
-      },
-      {
-        "group": "Before the update",
-        "value": 283
-      },
-      {
-        "group": "Before the update",
-        "value": 285
-      },
-      {
-        "group": "Before the update",
-        "value": 289
-      },
-      {
-        "group": "Before the update",
-        "value": 307
-      },
-      {
-        "group": "Before the update",
-        "value": 349
-      },
-      {
-        "group": "After the update",
-        "value": 70
-      },
-      {
-        "group": "After the update",
-        "value": 112
-      },
-      {
-        "group": "After the update",
-        "value": 113
-      },
-      {
-        "group": "After the update",
-        "value": 115
-      },
-      {
-        "group": "After the update",
-        "value": 126
-      },
-      {
-        "group": "After the update",
-        "value": 159
-      },
-      {
-        "group": "After the update",
-        "value": 160
-      },
-      {
-        "group": "After the update",
-        "value": 164
-      },
-      {
-        "group": "After the update",
-        "value": 167
-      },
-      {
-        "group": "After the update",
-        "value": 175
-      },
-      {
-        "group": "After the update",
-        "value": 175
-      },
-      {
-        "group": "After the update",
-        "value": 177
-      },
-      {
-        "group": "After the update",
-        "value": 177
-      },
-      {
-        "group": "After the update",
-        "value": 178
-      },
-      {
-        "group": "After the update",
-        "value": 194
-      },
-      {
-        "group": "After the update",
-        "value": 196
-      },
-      {
-        "group": "After the update",
-        "value": 197
-      },
-      {
-        "group": "After the update",
-        "value": 200
-      },
-      {
-        "group": "After the update",
-        "value": 205
-      },
-      {
-        "group": "After the update",
-        "value": 210
-      },
-      {
-        "group": "After the update",
-        "value": 211
-      },
-      {
-        "group": "After the update",
-        "value": 215
-      },
-      {
-        "group": "After the update",
-        "value": 228
-      },
-      {
-        "group": "After the update",
-        "value": 274
+        "group": "Route 2",
+        "value": 33
       }
     ],
     "context": {
-      "unit": "ms",
-      "weightPolicy": "one row one observation"
+      "unit": "journey in minutes"
     },
     "parameters": {}
   }

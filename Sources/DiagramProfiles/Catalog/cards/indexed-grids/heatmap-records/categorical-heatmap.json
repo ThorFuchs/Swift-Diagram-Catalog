@@ -39,7 +39,7 @@
   "related": [
     "indexed-grids/heatmap-records/temporal-heatmap",
     "indexed-grids/raster-grid/continuous-grid-heatmap",
-    "indexed-grids/scatter/ordinal-bubble-matrix",
+    "indexed-grids/heatmap-records/ordinal-bubble-matrix",
     "keyed-measures/bar/grouped-column",
     "indexed-grids/assessment-matrix/criteria-rating-matrix"
   ],

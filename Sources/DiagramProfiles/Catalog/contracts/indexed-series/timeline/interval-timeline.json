@@ -81,13 +81,17 @@
     "additionalProperties": false,
     "properties": {
       "calendar": {
-        "description": "Explicit calendar identity; not inferred from labels or values.",
+        "description": "The calendar of the dates, such as gregorian.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "timeZone": {
-        "description": "Explicit timeZone identity; not inferred from labels or values.",
+        "description": "The time zone of the dates, such as UTC.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -102,19 +106,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showGrid": {
         "default": true,
-        "description": "showGrid; presentation option.",
+        "description": "Draw grid lines.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"

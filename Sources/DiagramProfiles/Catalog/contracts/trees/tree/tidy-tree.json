@@ -4,27 +4,40 @@
   "status": "draft",
   "semantics": {
     "avoidWhen": [
-      "Multiple parents, cycles, or branch-length metrics are essential."
+      "There are hundreds of nodes, or the nodes have amounts."
     ],
-    "purpose": "Show rooted hierarchy as parent–child links with branching depth.",
+    "purpose": "Show a hierarchy as branches that grow from its root.",
     "recommendWhen": [
-      "Show rooted hierarchy as parent–child links with branching depth."
+      "The branching of a small hierarchy matters."
     ],
     "relations": [
-      "ancestry",
-      "depth",
-      "branching"
+      "One row is one node; a line joins it to the one above it.",
+      "The nodes of one depth are aligned."
     ]
   },
   "constraints": [
-    "Unique paths; exactly one root and explicit ancestor paths.",
-    "Literal slash in labels must be escaped upstream; no cycles or multiple parents."
+    "Each node appears once.",
+    "Exactly one row has no parent.",
+    "Every parent is a node of the rows.",
+    "No node is below itself."
   ],
   "roles": [
     {
       "kind": "dimension",
-      "name": "path",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
       "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
       "scale": "nominal"
     }
   ],
@@ -34,63 +47,60 @@
     "labels": "showLabels",
     "width": "width"
   },
-  "derivationBoundary": "Path normalization and tree validation belong to caller; Plot tree layout explicit.",
+  "derivationBoundary": "The caller supplies the parents; the drawing places the nodes.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "path": {
-          "description": "Slash-separated path from unique root",
+        "label": {
+          "description": "The text in the drawing; without it, the node.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "node": {
+          "description": "The node. It has to be unique; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The node above it; the root has none.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         }
       },
       "required": [
-        "path"
+        "node"
       ],
       "type": "object"
     },
+    "maxItems": 1000,
     "minItems": 1,
     "type": "array"
-  },
-  "contextSchema": {
-    "additionalProperties": false,
-    "properties": {
-      "pathDelimiter": {
-        "description": "Explicit pathDelimiter identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
-      "rootIdentity": {
-        "description": "Explicit rootIdentity identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      }
-    },
-    "required": [
-      "pathDelimiter",
-      "rootIdentity"
-    ],
-    "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLabels": {
         "default": true,
-        "description": "showLabels; presentation option.",
+        "description": "Write the names.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -101,27 +111,41 @@
   "example": {
     "data": [
       {
-        "path": "root"
+        "node": "Garden"
       },
       {
-        "path": "root/A"
+        "node": "Vegetables",
+        "parent": "Garden"
       },
       {
-        "path": "root/B"
+        "node": "Fruit",
+        "parent": "Garden"
       },
       {
-        "path": "root/A/a"
+        "node": "Herbs",
+        "parent": "Garden"
       },
       {
-        "path": "root/A/b"
+        "node": "Beans",
+        "parent": "Vegetables"
+      },
+      {
+        "node": "Carrots",
+        "parent": "Vegetables"
+      },
+      {
+        "node": "Apples",
+        "parent": "Fruit"
+      },
+      {
+        "node": "Berries",
+        "parent": "Fruit"
+      },
+      {
+        "node": "Thyme",
+        "parent": "Herbs"
       }
     ],
-    "context": {
-      "pathDelimiter": "/",
-      "rootIdentity": "root"
-    },
-    "parameters": {
-      "showLabels": true
-    }
+    "parameters": {}
   }
 }

@@ -2,8 +2,41 @@
 
 ## Unreleased
 
+**This version changes keys and input formats.** It has 342 types. Requests for 0.1.0 with one of the inputs named below need a change.
+
+### Keys
+
+`DiagramCatalogue.forwards` leads every earlier key to the type of today, and says what else changes in its input. `current(_:)` resolves a key, old or new.
+
+- Ten types that drew the same as another are part of that one: two interval estimates, two roses, the pictorial bar and the isotype, two packed circles, two tile maps, three streamgraphs become one with a `baseline`, two hexbins with groups, two route maps, and the line and the area with gaps, which are a line and an area with `null`.
+- Six types moved to the family whose question they answer: the diverging stripes, the bubble matrix and the correlation matrix to `indexed-grids/heatmap-records`, the period column to `indexed-series/bar`, the stacked dots to `sample-populations/dot`, and the binned bubbles to `sample-populations/hexbin`.
+- `treemap`, `icicle`, `semicircular-seat-map` and `directed-network` lost the word `prepared`, because the drawing computes their layout now.
+
+### Input
+
+- Rows hold what was measured, not where it is drawn. The marimekko, the waffle, the isotype, the waterfall, the rank ribbon, the stem-and-leaf plot, the trees, the treemap, the icicle, the seat map and the networks take values, and the drawing places them.
+- Every tree has one shape: `node`, `parent`, and `value` or `label`.
+- Lists are arrays and numbers are numbers. The context no longer takes either as text with commas.
+- A context no longer asks for a sentence that has only one allowed wording, such as `missingPolicy` or `bearingConvention`.
+- Axes have names instead of numbers in the radar and the parallel coordinates. Groups are called `group` in the interval estimates.
+- `xUnit` and `yUnit` are there wherever two different things are measured.
+- Units and other texts of a context are at most 200 characters on one line.
+
+### Texts
+
+- 70 examples have plausible data with a subject, and at most three categories by colour.
+- 32 more examples, which were small test data until now, show their type with named things, a real unit and enough rows. The numbers are invented; the dates of the philosophers are real.
+- Relations, constraints and boundaries of the older contracts are plain sentences.
+- Families say which question they answer.
+
+### Earlier in this version
+
 - Swift-Diagram-Engine and Swift-Chart-Graphics take their contracts from this package now. The script that imported them is gone, and contracts are edited here only.
-- 103 chart types have a meaningful example now: named things, a real unit and enough rows to show what the type is for. The numbers are invented; the dates of the philosophers and of the terms of office are real. Schemas and constraints are unchanged.
+- `Preparation.by` says who does the work: the caller, whose rows hold the result already, or the drawing, which takes the raw rows. For 17 types with tabular or statistical operations, such as the box plot of samples and the regression, it is the drawing.
+- Preparations no longer name an operation `fit`. A forecast is a `regression` with positions beyond the data, and a distribution to compare with is a `density`. Stacked bars and areas all say that they are stacked.
+- The purpose of a type is the same in the taxonomy and in its contract. For 205 types the taxonomy had another, often older sentence.
+- Ten families that share an id with a family of another model have a name and purpose of their own. The ids stay.
+- 37 cards say what the diagram draws. Among them, the schedule no longer promises arrows, the ROC curve no other tests, and the target chart its capacity instead of ranges.
 
 ## 0.1.0
 

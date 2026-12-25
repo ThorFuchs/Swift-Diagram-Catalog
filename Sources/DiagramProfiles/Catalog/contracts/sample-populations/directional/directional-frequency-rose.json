@@ -4,106 +4,122 @@
   "status": "draft",
   "semantics": {
     "avoidWhen": [
-      "Nominal category shares, unequal angular sectors without correction or signed quantities are primary."
+      "The categories have no direction; use columns."
     ],
-    "purpose": "Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical direction.",
+    "purpose": "Compare how much falls into each range of directions.",
     "recommendWhen": [
-      "Compare counts in equal bearing sectors, interpreting area as magnitude and bearing as physical direction."
+      "Directions, such as those of wind or of journeys, are compared."
     ],
     "relations": [
-      "physical bearing",
-      "sector area",
-      "frequency"
+      "One row is one range of directions; 0 is north and 90 is east.",
+      "A range without a row was not supplied; it is not zero."
     ]
   },
   "constraints": [
-    "Zero north, clockwise degrees, equal-width sectors partition a full circle; one row per bin.",
-    "Radius proportional to square root of count; missing sectors not zero unless explicit.",
-    "At least one positive sector weight; total zero is an unavailable distribution."
+    "Every range ends after it starts.",
+    "All ranges have the same width, and none overlaps another.",
+    "At least one weight is above zero."
   ],
   "roles": [
     {
       "kind": "dimension",
-      "name": "bearing",
+      "name": "endDeg",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "dimension",
+      "name": "startDeg",
       "required": true,
       "scale": "quantitative"
     },
     {
       "kind": "measure",
-      "name": "count",
+      "name": "weight",
       "required": true,
       "scale": "quantitative",
-      "unit": "weightUnit"
+      "unit": "unit"
     }
   ],
-  "options": [],
+  "options": [
+    "encoding"
+  ],
   "presentation": {
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller bins bearings; independently authored planar sector geometry; compass labels and area qualification pending.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "bearing": {
-          "description": "Sector center in degrees",
+        "endDeg": {
+          "description": "Where it ends, in degrees clockwise from north.",
+          "exclusiveMinimum": 0,
+          "maximum": 360,
+          "type": "number"
+        },
+        "startDeg": {
+          "description": "Where the range starts, in degrees clockwise from north.",
           "exclusiveMaximum": 360,
           "minimum": 0,
           "type": "number"
         },
-        "count": {
-          "description": "Sector weight",
+        "weight": {
+          "description": "How much falls into it.",
           "minimum": 0,
           "type": "number"
         }
       },
       "required": [
-        "bearing",
-        "count"
+        "startDeg",
+        "endDeg",
+        "weight"
       ],
       "type": "object"
     },
+    "maxItems": 360,
     "minItems": 1,
     "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "bearingConvention": {
-        "description": "Declared bearingConvention",
+      "unit": {
+        "description": "What the weights count.",
+        "maxLength": 200,
         "minLength": 1,
-        "type": "string"
-      },
-      "sectorWidthDeg": {
-        "description": "Declared sectorWidthDeg",
-        "minLength": 1,
-        "type": "string"
-      },
-      "weightUnit": {
-        "description": "Declared weightUnit",
-        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "bearingConvention",
-      "sectorWidthDeg",
-      "weightUnit"
+      "unit"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
+      "encoding": {
+        "default": "area",
+        "description": "Whether the area or the radius of a sector shows the weight.",
+        "enum": [
+          "area",
+          "radius"
+        ],
+        "type": "string"
+      },
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -114,42 +130,48 @@
   "example": {
     "data": [
       {
-        "bearing": 0,
-        "count": 12
+        "endDeg": 45,
+        "startDeg": 0,
+        "weight": 14
       },
       {
-        "bearing": 45,
-        "count": 7
+        "endDeg": 90,
+        "startDeg": 45,
+        "weight": 9
       },
       {
-        "bearing": 90,
-        "count": 9
+        "endDeg": 135,
+        "startDeg": 90,
+        "weight": 6
       },
       {
-        "bearing": 135,
-        "count": 34
+        "endDeg": 180,
+        "startDeg": 135,
+        "weight": 11
       },
       {
-        "bearing": 180,
-        "count": 96
+        "endDeg": 225,
+        "startDeg": 180,
+        "weight": 18
       },
       {
-        "bearing": 225,
-        "count": 141
+        "endDeg": 270,
+        "startDeg": 225,
+        "weight": 37
       },
       {
-        "bearing": 270,
-        "count": 58
+        "endDeg": 315,
+        "startDeg": 270,
+        "weight": 42
       },
       {
-        "bearing": 315,
-        "count": 19
+        "endDeg": 360,
+        "startDeg": 315,
+        "weight": 23
       }
     ],
     "context": {
-      "bearingConvention": "north clockwise degrees",
-      "sectorWidthDeg": "45",
-      "weightUnit": "birds"
+      "unit": "hours"
     },
     "parameters": {}
   }

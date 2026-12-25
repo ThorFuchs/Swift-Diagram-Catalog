@@ -11,14 +11,12 @@
       "Compare additive totals and component magnitude across named categories."
     ],
     "relations": [
-      "absolute segment length",
-      "additive total",
-      "component identity"
+      "One row is one part of one category.",
+      "The parts add up to the total of the category."
     ]
   },
   "constraints": [
-    "Components are disjoint and share units.",
-    "Each category is an explicitly defined whole; totals equal sum of components."
+    "A part occurs once in a category."
   ],
   "roles": [
     {
@@ -46,7 +44,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies the parts; the drawing stacks them.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +79,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,14 +96,14 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -114,83 +114,53 @@
   "example": {
     "data": [
       {
-        "category": "Schools",
-        "component": "Staff",
-        "value": 620
+        "category": "Bridge",
+        "component": "Labour",
+        "value": 61
       },
       {
-        "category": "Schools",
+        "category": "Bridge",
         "component": "Material",
-        "value": 140
+        "value": 48
       },
       {
-        "category": "Schools",
-        "component": "Services",
-        "value": 95
+        "category": "Bridge",
+        "component": "Transport",
+        "value": 12
       },
       {
-        "category": "Roads",
-        "component": "Staff",
-        "value": 180
+        "category": "Library",
+        "component": "Labour",
+        "value": 44
       },
       {
-        "category": "Roads",
+        "category": "Library",
         "component": "Material",
-        "value": 410
+        "value": 39
       },
       {
-        "category": "Roads",
-        "component": "Services",
-        "value": 130
+        "category": "Library",
+        "component": "Transport",
+        "value": 6
       },
       {
-        "category": "Culture",
-        "component": "Staff",
-        "value": 210
+        "category": "School",
+        "component": "Labour",
+        "value": 72
       },
       {
-        "category": "Culture",
+        "category": "School",
         "component": "Material",
-        "value": 60
+        "value": 51
       },
       {
-        "category": "Culture",
-        "component": "Services",
-        "value": 85
-      },
-      {
-        "category": "Parks",
-        "component": "Staff",
-        "value": 150
-      },
-      {
-        "category": "Parks",
-        "component": "Material",
-        "value": 75
-      },
-      {
-        "category": "Parks",
-        "component": "Services",
-        "value": 40
-      },
-      {
-        "category": "Administration",
-        "component": "Staff",
-        "value": 340
-      },
-      {
-        "category": "Administration",
-        "component": "Material",
-        "value": 30
-      },
-      {
-        "category": "Administration",
-        "component": "Services",
-        "value": 110
+        "category": "School",
+        "component": "Transport",
+        "value": 9
       }
     ],
     "context": {
-      "unit": "thousand euros"
+      "unit": "EUR in thousands"
     },
     "parameters": {}
   }

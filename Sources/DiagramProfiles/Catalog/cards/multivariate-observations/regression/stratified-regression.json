@@ -2,7 +2,7 @@
   "type": "multivariate-observations/regression/stratified-regression",
   "answers": [
     "Is the trend the same in every group?",
-    "Does the overall trend mislead?"
+    "Does it reverse in one of them?"
   ],
   "notFor": [
     {
@@ -14,16 +14,17 @@
       "instead": "multivariate-observations/scatter/grouped-scatter"
     }
   ],
-  "reading": "Each group has its own colour and line. Compare the slopes with each other and with the line for all.",
+  "reading": "Each group has its own colour and line. Compare the slopes with each other.",
   "emphasizes": [
     "Trends that differ or reverse"
   ],
   "hides": [
     "Group sizes",
-    "How certain each line is"
+    "How certain each line is",
+    "The trend over all groups together"
   ],
   "misuse": [
-    "Showing only the overall line though the groups oppose it",
+    "Reading the lines as one trend for everyone",
     "Fitting a line to a group of five"
   ],
   "related": [
@@ -31,6 +32,6 @@
     "multivariate-observations/scatter/grouped-scatter",
     "multivariate-observations/scatter/faceted-scatter"
   ],
-  "caption": "Overall {y} falls with {x}, but within every {group} it rises.",
+  "caption": "{y} rises with {x} in {group}, but falls in {group}.",
   "example": "Bill length and depth of three penguin species."
 }

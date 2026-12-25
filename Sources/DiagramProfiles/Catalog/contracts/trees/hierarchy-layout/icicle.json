@@ -1,0 +1,169 @@
+{
+  "type": "trees/hierarchy-layout/icicle",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "There are many small parts on a deep level."
+    ],
+    "purpose": "Show how a whole divides into parts and those into smaller ones, as bands.",
+    "recommendWhen": [
+      "The levels matter as much as the sizes."
+    ],
+    "relations": [
+      "One row is one part.",
+      "The width of a band is the value of the part, and it lies below the one it belongs to.",
+      "The depth is a level, not a measure."
+    ]
+  },
+  "constraints": [
+    "Every part has a name of its own, and its parent is a part.",
+    "No part is inside itself.",
+    "A part without parts of its own has a value, and the others have none."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies the values of the smallest parts; the drawing adds and places them.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "description": "The name of the part.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "What it is in; the outermost ones are in nothing.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "How much it is.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "node"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "The unit of the values.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "node": "Library"
+      },
+      {
+        "node": "Reading",
+        "parent": "Library"
+      },
+      {
+        "node": "Services",
+        "parent": "Library"
+      },
+      {
+        "node": "Novels",
+        "parent": "Reading",
+        "value": 310
+      },
+      {
+        "node": "Children",
+        "parent": "Reading",
+        "value": 240
+      },
+      {
+        "node": "Comics",
+        "parent": "Reading",
+        "value": 95
+      },
+      {
+        "node": "Workshops",
+        "parent": "Services",
+        "value": 120
+      },
+      {
+        "node": "Copy shop",
+        "parent": "Services",
+        "value": 45
+      },
+      {
+        "node": "Café",
+        "parent": "Services",
+        "value": 80
+      }
+    ],
+    "context": {
+      "unit": "visits per week"
+    },
+    "parameters": {}
+  }
+}

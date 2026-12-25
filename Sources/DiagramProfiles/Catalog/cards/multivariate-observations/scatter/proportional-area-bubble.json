@@ -34,7 +34,7 @@
   ],
   "related": [
     "multivariate-observations/scatter/xy-scatter",
-    "indexed-grids/scatter/ordinal-bubble-matrix",
+    "indexed-grids/heatmap-records/ordinal-bubble-matrix",
     "multivariate-observations/scatter/diverging-color-scatter",
     "geography/symbol-map/proportional-symbol-map"
   ],

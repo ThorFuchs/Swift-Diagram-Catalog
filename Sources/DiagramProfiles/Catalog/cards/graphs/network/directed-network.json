@@ -1,0 +1,42 @@
+{
+  "type": "graphs/network/directed-network",
+  "answers": [
+    "What leads to what?",
+    "Where do ways join, and are there cycles?"
+  ],
+  "notFor": [
+    {
+      "need": "Show amounts",
+      "instead": "graphs/flow-network/prepared-sankey"
+    },
+    {
+      "need": "Show links without direction",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show decisions",
+      "instead": "graphs/workflow/control-flow"
+    }
+  ],
+  "reading": "An arrow leads from one node to the next. Its meaning, such as \"links to\" or \"needs\", stands in the caption.",
+  "emphasizes": [
+    "Direction",
+    "Cycles",
+    "Dead ends"
+  ],
+  "hides": [
+    "Strength of a link, unless drawn"
+  ],
+  "misuse": [
+    "Not saying how to read an arrow",
+    "Two arrows drawn as one line without heads"
+  ],
+  "related": [
+    "graphs/network/force-network",
+    "graphs/state-machine/state-transition",
+    "graphs/network/rank-constrained-network",
+    "graphs/network/weighted-adjacency-matrix"
+  ],
+  "caption": "Every way from {node} to {node} passes {node}.",
+  "example": "Links between the pages of a website."
+}

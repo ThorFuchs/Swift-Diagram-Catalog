@@ -11,14 +11,12 @@
       "Compare signed component magnitudes around a shared zero reference."
     ],
     "relations": [
-      "signed length",
-      "component identity",
-      "net contrast"
+      "One row is one part of one category.",
+      "Parts below zero run to the left, those above to the right."
     ]
   },
   "constraints": [
-    "Common units; signed values may stack only on their own side of zero.",
-    "One row per category/component."
+    "A part occurs once in a category."
   ],
   "roles": [
     {
@@ -47,7 +45,7 @@
     "width": "width",
     "zeroRule": "showZeroRule"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies the parts; the drawing stacks them.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +79,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,19 +96,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showZeroRule": {
         "default": true,
-        "description": "showZeroRule; presentation option.",
+        "description": "Draw a line at zero.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -119,83 +119,38 @@
   "example": {
     "data": [
       {
-        "category": "Meetings are useful",
-        "component": "Disagree",
-        "value": -46
+        "category": "City",
+        "component": "Left",
+        "value": -14
       },
       {
-        "category": "Meetings are useful",
-        "component": "Agree",
-        "value": 38
+        "category": "City",
+        "component": "Arrived",
+        "value": 21
       },
       {
-        "category": "Meetings are useful",
-        "component": "Strongly agree",
+        "category": "Suburb",
+        "component": "Left",
+        "value": -9
+      },
+      {
+        "category": "Suburb",
+        "component": "Arrived",
         "value": 16
       },
       {
-        "category": "My tasks are clear",
-        "component": "Disagree",
-        "value": -18
+        "category": "Village",
+        "component": "Left",
+        "value": -6
       },
       {
-        "category": "My tasks are clear",
-        "component": "Agree",
-        "value": 51
-      },
-      {
-        "category": "My tasks are clear",
-        "component": "Strongly agree",
-        "value": 31
-      },
-      {
-        "category": "I can plan my own day",
-        "component": "Disagree",
-        "value": -22
-      },
-      {
-        "category": "I can plan my own day",
-        "component": "Agree",
-        "value": 43
-      },
-      {
-        "category": "I can plan my own day",
-        "component": "Strongly agree",
-        "value": 35
-      },
-      {
-        "category": "My team shares what it knows",
-        "component": "Disagree",
-        "value": -12
-      },
-      {
-        "category": "My team shares what it knows",
-        "component": "Agree",
-        "value": 52
-      },
-      {
-        "category": "My team shares what it knows",
-        "component": "Strongly agree",
-        "value": 36
-      },
-      {
-        "category": "I would recommend working here",
-        "component": "Disagree",
-        "value": -27
-      },
-      {
-        "category": "I would recommend working here",
-        "component": "Agree",
-        "value": 45
-      },
-      {
-        "category": "I would recommend working here",
-        "component": "Strongly agree",
-        "value": 28
+        "category": "Village",
+        "component": "Arrived",
+        "value": 4
       }
     ],
     "context": {
-      "unit": "answers out of 100"
+      "unit": "residents in thousands"
     },
     "parameters": {
       "showZeroRule": true

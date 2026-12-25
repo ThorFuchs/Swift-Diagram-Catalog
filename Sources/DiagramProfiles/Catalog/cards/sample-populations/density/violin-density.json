@@ -14,7 +14,7 @@
       "instead": "sample-populations/box/grouped-sample-boxplot"
     }
   ],
-  "reading": "A violin is wide where values are dense. Both halves are the same curve, mirrored. A mark inside shows the median.",
+  "reading": "A violin is wide where values are dense. Both halves are the same curve, mirrored.",
   "emphasizes": [
     "Shape per group",
     "Several peaks, which a box hides"
@@ -22,7 +22,8 @@
   "hides": [
     "Single values",
     "Group sizes",
-    "The strength of the smoothing"
+    "The strength of the smoothing",
+    "The median"
   ],
   "misuse": [
     "Drawing violins for small samples",

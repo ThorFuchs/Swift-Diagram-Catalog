@@ -11,14 +11,11 @@
       "Compare a prepared observed density with a reference probability model on the same standardized domain."
     ],
     "relations": [
-      "density shape",
-      "reference model",
-      "deviation"
+      "One row is one position with both densities."
     ]
   },
   "constraints": [
-    "Common increasing standardized x; comparable density units; common evaluation support.",
-    "State empirical bandwidth/model fit and model parameters; finite grid quadrature and tails explicit."
+    "x rises from row to row."
   ],
   "roles": [
     {
@@ -47,7 +44,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller supplies comparable sampled densities and fit parameters; no implicit fitting.",
+  "derivationBoundary": "The caller estimates the density and fits the model.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,18 +78,24 @@
     "additionalProperties": false,
     "properties": {
       "estimator": {
-        "description": "Declared estimator",
+        "description": "How the density was estimated.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "referenceModel": {
-        "description": "Declared referenceModel",
+        "description": "The distribution that the model expects.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -108,12 +111,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -124,175 +129,135 @@
   "example": {
     "data": [
       {
-        "empirical": 0.0024,
-        "reference": 0.0001,
-        "x": -4
-      },
-      {
-        "empirical": 0.0039,
-        "reference": 0.0004,
-        "x": -3.75
-      },
-      {
-        "empirical": 0.0062,
-        "reference": 0.0009,
-        "x": -3.5
-      },
-      {
-        "empirical": 0.0094,
-        "reference": 0.002,
-        "x": -3.25
-      },
-      {
-        "empirical": 0.0139,
+        "empirical": 0.0028,
         "reference": 0.0044,
-        "x": -3
+        "x": -3.0
       },
       {
-        "empirical": 0.02,
+        "empirical": 0.0063,
         "reference": 0.0091,
         "x": -2.75
       },
       {
-        "empirical": 0.0278,
+        "empirical": 0.0132,
         "reference": 0.0175,
         "x": -2.5
       },
       {
-        "empirical": 0.0375,
+        "empirical": 0.0255,
         "reference": 0.0317,
         "x": -2.25
       },
       {
-        "empirical": 0.0497,
+        "empirical": 0.0462,
         "reference": 0.054,
-        "x": -2
+        "x": -2.0
       },
       {
-        "empirical": 0.0654,
+        "empirical": 0.0777,
         "reference": 0.0863,
         "x": -1.75
       },
       {
-        "empirical": 0.088,
+        "empirical": 0.1211,
         "reference": 0.1295,
         "x": -1.5
       },
       {
-        "empirical": 0.1238,
+        "empirical": 0.1754,
         "reference": 0.1826,
         "x": -1.25
       },
       {
-        "empirical": 0.1809,
+        "empirical": 0.236,
         "reference": 0.242,
-        "x": -1
+        "x": -1.0
       },
       {
-        "empirical": 0.2635,
+        "empirical": 0.295,
         "reference": 0.3011,
         "x": -0.75
       },
       {
-        "empirical": 0.362,
+        "empirical": 0.3425,
         "reference": 0.3521,
         "x": -0.5
       },
       {
-        "empirical": 0.4497,
+        "empirical": 0.3694,
         "reference": 0.3867,
         "x": -0.25
       },
       {
-        "empirical": 0.4926,
+        "empirical": 0.371,
         "reference": 0.3989,
-        "x": 0
+        "x": 0.0
       },
       {
-        "empirical": 0.4713,
+        "empirical": 0.3488,
         "reference": 0.3867,
         "x": 0.25
       },
       {
-        "empirical": 0.3948,
+        "empirical": 0.3122,
         "reference": 0.3521,
         "x": 0.5
       },
       {
-        "empirical": 0.2941,
+        "empirical": 0.2747,
         "reference": 0.3011,
         "x": 0.75
       },
       {
-        "empirical": 0.2012,
+        "empirical": 0.2455,
         "reference": 0.242,
-        "x": 1
+        "x": 1.0
       },
       {
-        "empirical": 0.1328,
+        "empirical": 0.2216,
         "reference": 0.1826,
         "x": 1.25
       },
       {
-        "empirical": 0.0892,
+        "empirical": 0.1908,
         "reference": 0.1295,
         "x": 1.5
       },
       {
-        "empirical": 0.0627,
+        "empirical": 0.1459,
         "reference": 0.0863,
         "x": 1.75
       },
       {
-        "empirical": 0.0458,
+        "empirical": 0.094,
         "reference": 0.054,
-        "x": 2
+        "x": 2.0
       },
       {
-        "empirical": 0.0337,
+        "empirical": 0.0498,
         "reference": 0.0317,
         "x": 2.25
       },
       {
-        "empirical": 0.0245,
+        "empirical": 0.0216,
         "reference": 0.0175,
         "x": 2.5
       },
       {
-        "empirical": 0.0174,
+        "empirical": 0.0078,
         "reference": 0.0091,
         "x": 2.75
       },
       {
-        "empirical": 0.012,
+        "empirical": 0.0024,
         "reference": 0.0044,
-        "x": 3
-      },
-      {
-        "empirical": 0.008,
-        "reference": 0.002,
-        "x": 3.25
-      },
-      {
-        "empirical": 0.0051,
-        "reference": 0.0009,
-        "x": 3.5
-      },
-      {
-        "empirical": 0.0032,
-        "reference": 0.0004,
-        "x": 3.75
-      },
-      {
-        "empirical": 0.002,
-        "reference": 0.0001,
-        "x": 4
+        "x": 3.0
       }
     ],
     "context": {
-      "estimator": "kernel density of 2,500 daily returns",
+      "estimator": "kernel estimate, bandwidth 0.3",
       "referenceModel": "standard normal",
-      "unit": "density per standard unit"
+      "unit": "density per standard deviation"
     },
     "parameters": {}
   }

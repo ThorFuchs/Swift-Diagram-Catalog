@@ -11,14 +11,12 @@
       "Compare magnitudes as separate areas without adding their totals."
     ],
     "relations": [
-      "shared baseline",
-      "independent series",
-      "overlap"
+      "One row is one position of one series.",
+      "All areas start at zero and lie on each other; they do not add up."
     ]
   },
   "constraints": [
-    "One observation per x and series; ordered coordinates.",
-    "All magnitudes use common units and a meaningful zero; overlapping areas are not additive."
+    "Each series has a position once, and x rises from row to row."
   ],
   "roles": [
     {
@@ -47,7 +45,7 @@
     "opacity": "opacity",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +79,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,21 +96,21 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "opacity": {
         "default": 0.38,
-        "description": "opacity; numeric drawing or estimator setting.",
+        "description": "How opaque the areas are, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -121,128 +121,78 @@
   "example": {
     "data": [
       {
-        "series": "Imports",
-        "value": 212,
-        "x": 2013
+        "series": "Weekday",
+        "value": 5,
+        "x": 6
       },
       {
-        "series": "Exports",
-        "value": 188,
-        "x": 2013
+        "series": "Weekday",
+        "value": 14,
+        "x": 7
       },
       {
-        "series": "Imports",
-        "value": 224,
-        "x": 2014
+        "series": "Weekday",
+        "value": 32,
+        "x": 8
       },
       {
-        "series": "Exports",
-        "value": 197,
-        "x": 2014
+        "series": "Weekday",
+        "value": 24,
+        "x": 9
       },
       {
-        "series": "Imports",
-        "value": 231,
-        "x": 2015
+        "series": "Weekday",
+        "value": 18,
+        "x": 10
       },
       {
-        "series": "Exports",
-        "value": 215,
-        "x": 2015
+        "series": "Weekday",
+        "value": 16,
+        "x": 11
       },
       {
-        "series": "Imports",
-        "value": 219,
-        "x": 2016
+        "series": "Weekday",
+        "value": 20,
+        "x": 12
       },
       {
-        "series": "Exports",
-        "value": 226,
-        "x": 2016
+        "series": "Weekend",
+        "value": 2,
+        "x": 6
       },
       {
-        "series": "Imports",
-        "value": 238,
-        "x": 2017
+        "series": "Weekend",
+        "value": 4,
+        "x": 7
       },
       {
-        "series": "Exports",
-        "value": 241,
-        "x": 2017
+        "series": "Weekend",
+        "value": 9,
+        "x": 8
       },
       {
-        "series": "Imports",
-        "value": 252,
-        "x": 2018
+        "series": "Weekend",
+        "value": 18,
+        "x": 9
       },
       {
-        "series": "Exports",
-        "value": 249,
-        "x": 2018
+        "series": "Weekend",
+        "value": 27,
+        "x": 10
       },
       {
-        "series": "Imports",
-        "value": 261,
-        "x": 2019
+        "series": "Weekend",
+        "value": 33,
+        "x": 11
       },
       {
-        "series": "Exports",
-        "value": 240,
-        "x": 2019
-      },
-      {
-        "series": "Imports",
-        "value": 247,
-        "x": 2020
-      },
-      {
-        "series": "Exports",
-        "value": 228,
-        "x": 2020
-      },
-      {
-        "series": "Imports",
-        "value": 276,
-        "x": 2021
-      },
-      {
-        "series": "Exports",
-        "value": 262,
-        "x": 2021
-      },
-      {
-        "series": "Imports",
-        "value": 301,
-        "x": 2022
-      },
-      {
-        "series": "Exports",
-        "value": 296,
-        "x": 2022
-      },
-      {
-        "series": "Imports",
-        "value": 322,
-        "x": 2023
-      },
-      {
-        "series": "Exports",
-        "value": 331,
-        "x": 2023
-      },
-      {
-        "series": "Imports",
-        "value": 315,
-        "x": 2024
-      },
-      {
-        "series": "Exports",
-        "value": 342,
-        "x": 2024
+        "series": "Weekend",
+        "value": 30,
+        "x": 12
       }
     ],
     "context": {
-      "unit": "billion euros"
+      "unit": "cyclists per hour in hundreds"
     },
     "parameters": {
       "opacity": 0.38

@@ -32,10 +32,10 @@
     "Leaving out which of the two is used"
   ],
   "related": [
-    "keyed-measures/polar-area/directional-frequency-rose",
+    "sample-populations/directional/directional-frequency-rose",
     "indexed-series/bar/radial-seasonal-bars",
     "keyed-measures/bar/vertical-category-column"
   ],
   "caption": "{measure} peaks in {sector}.",
-  "example": "Deaths by month and cause, as Florence Nightingale drew them."
+  "example": "Swimmers in an outdoor pool, month by month."
 }

@@ -7,7 +7,7 @@
   "notFor": [
     {
       "need": "Show amounts",
-      "instead": "trees/hierarchy-layout/prepared-treemap"
+      "instead": "trees/hierarchy-layout/treemap"
     },
     {
       "need": "Show nodes with several parents",

@@ -11,14 +11,13 @@
       "Compare change between exactly two ordered states for identifiable entities."
     ],
     "relations": [
-      "paired position",
-      "slope",
-      "rank change"
+      "One row is one thing in one of two states.",
+      "The slope is the change."
     ]
   },
   "constraints": [
-    "Exactly two states per entity and a common value unit.",
-    "Order of states must be explicit and identical."
+    "Every thing has one value in each state.",
+    "The rows have exactly the two declared states."
   ],
   "roles": [
     {
@@ -47,7 +46,7 @@
     "markers": "showMarkers",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,13 +80,24 @@
     "additionalProperties": false,
     "properties": {
       "stageOrder": {
-        "description": "Explicit stageOrder identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The state before and the state after.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true,
+        "maxItems": 2
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -102,19 +112,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showMarkers": {
         "default": true,
-        "description": "showMarkers; presentation option.",
+        "description": "Mark every point.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -125,69 +135,42 @@
   "example": {
     "data": [
       {
-        "entity": "Northmark",
-        "stage": "1990",
-        "value": 38
+        "entity": "Reading",
+        "stage": "Before",
+        "value": 61
       },
       {
-        "entity": "Northmark",
-        "stage": "2020",
-        "value": 45
+        "entity": "Reading",
+        "stage": "After",
+        "value": 74
       },
       {
-        "entity": "Lakeland",
-        "stage": "1990",
-        "value": 12
+        "entity": "Writing",
+        "stage": "Before",
+        "value": 58
       },
       {
-        "entity": "Lakeland",
-        "stage": "2020",
-        "value": 36
+        "entity": "Writing",
+        "stage": "After",
+        "value": 62
       },
       {
-        "entity": "Highmoor",
-        "stage": "1990",
-        "value": 7
+        "entity": "Arithmetic",
+        "stage": "Before",
+        "value": 66
       },
       {
-        "entity": "Highmoor",
-        "stage": "2020",
-        "value": 29
-      },
-      {
-        "entity": "Westshore",
-        "stage": "1990",
-        "value": 21
-      },
-      {
-        "entity": "Westshore",
-        "stage": "2020",
-        "value": 24
-      },
-      {
-        "entity": "Midvale",
-        "stage": "1990",
-        "value": 4
-      },
-      {
-        "entity": "Midvale",
-        "stage": "2020",
-        "value": 18
-      },
-      {
-        "entity": "Eastmark",
-        "stage": "1990",
-        "value": 30
-      },
-      {
-        "entity": "Eastmark",
-        "stage": "2020",
-        "value": 41
+        "entity": "Arithmetic",
+        "stage": "After",
+        "value": 60
       }
     ],
     "context": {
-      "stageOrder": "1990,2020",
-      "unit": "% of the seats held by women"
+      "stageOrder": [
+        "Before",
+        "After"
+      ],
+      "unit": "test score in points"
     },
     "parameters": {
       "showMarkers": true

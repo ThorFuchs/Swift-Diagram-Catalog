@@ -4,30 +4,22 @@
   "status": "draft",
   "semantics": {
     "avoidWhen": [
-      "Transition topology requires conserved flow edges rather than continuous bands."
+      "Exact values are compared; use lines."
     ],
-    "purpose": "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position.",
+    "purpose": "Show how amounts and their ranks change, as ribbons that cross.",
     "recommendWhen": [
-      "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position."
+      "Amount and rank matter together."
     ],
     "relations": [
-      "rank path",
-      "band extent",
-      "ordered association"
+      "One row is one series at one position.",
+      "The thickness of a ribbon is the amount.",
+      "At every position the ribbons are stacked by amount, the largest on top; of equal ones, the first."
     ]
   },
   "constraints": [
-    "Unique x/series pair; lower <= upper.",
-    "Caller declares whether thickness is quantitative or constant rank width."
+    "Each series has one value at every position, and at least two of them."
   ],
   "roles": [
-    {
-      "kind": "measure",
-      "name": "lower",
-      "required": true,
-      "scale": "quantitative",
-      "unit": "unit"
-    },
     {
       "kind": "dimension",
       "name": "series",
@@ -36,7 +28,7 @@
     },
     {
       "kind": "measure",
-      "name": "upper",
+      "name": "value",
       "required": true,
       "scale": "quantitative",
       "unit": "unit"
@@ -45,7 +37,8 @@
       "kind": "dimension",
       "name": "x",
       "required": true,
-      "scale": "quantitative"
+      "scale": "quantitative",
+      "unit": "xUnit"
     }
   ],
   "options": [],
@@ -54,37 +47,36 @@
     "opacity": "opacity",
     "width": "width"
   },
-  "derivationBoundary": "Caller computes ordered ribbon boundaries and crossing policy.",
+  "derivationBoundary": "The caller supplies the amounts; the drawing ranks and stacks them.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "lower": {
-          "description": "Lower position",
-          "type": "number"
-        },
         "series": {
-          "description": "Ribbon identity",
+          "description": "The series; one ribbon.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
-        "upper": {
-          "description": "Upper position",
+        "value": {
+          "description": "How much it is.",
+          "minimum": 0,
           "type": "number"
         },
         "x": {
-          "description": "Ordered coordinate",
+          "description": "The position, such as a year.",
           "type": "number"
         }
       },
       "required": [
         "x",
         "series",
-        "lower",
-        "upper"
+        "value"
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -92,13 +84,23 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "unit"
+      "unit",
+      "xUnit"
     ],
     "type": "object"
   },
@@ -107,21 +109,21 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "opacity": {
         "default": 0.7,
-        "description": "opacity; numeric drawing or estimator setting.",
+        "description": "How opaque the areas are, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -132,134 +134,84 @@
   "example": {
     "data": [
       {
-        "lower": 0,
-        "series": "Oil",
-        "upper": 2,
-        "x": 1900
+        "series": "Novels",
+        "value": 52,
+        "x": 2021
       },
       {
-        "lower": 2,
-        "series": "Renewables",
-        "upper": 16,
-        "x": 1900
+        "series": "Comics",
+        "value": 18,
+        "x": 2021
       },
       {
-        "lower": 16,
-        "series": "Coal",
-        "upper": 54,
-        "x": 1900
+        "series": "Travel",
+        "value": 24,
+        "x": 2021
       },
       {
-        "lower": 0,
-        "series": "Oil",
-        "upper": 9,
-        "x": 1920
+        "series": "Novels",
+        "value": 49,
+        "x": 2022
       },
       {
-        "lower": 9,
-        "series": "Renewables",
-        "upper": 21,
-        "x": 1920
+        "series": "Comics",
+        "value": 27,
+        "x": 2022
       },
       {
-        "lower": 21,
-        "series": "Coal",
-        "upper": 67,
-        "x": 1920
+        "series": "Travel",
+        "value": 22,
+        "x": 2022
       },
       {
-        "lower": 0,
-        "series": "Renewables",
-        "upper": 11,
-        "x": 1940
+        "series": "Novels",
+        "value": 44,
+        "x": 2023
       },
       {
-        "lower": 11,
-        "series": "Oil",
-        "upper": 35,
-        "x": 1940
+        "series": "Comics",
+        "value": 39,
+        "x": 2023
       },
       {
-        "lower": 35,
-        "series": "Coal",
-        "upper": 87,
-        "x": 1940
+        "series": "Travel",
+        "value": 31,
+        "x": 2023
       },
       {
-        "lower": 0,
-        "series": "Renewables",
-        "upper": 12,
-        "x": 1960
+        "series": "Novels",
+        "value": 40,
+        "x": 2024
       },
       {
-        "lower": 12,
-        "series": "Oil",
-        "upper": 55,
-        "x": 1960
+        "series": "Comics",
+        "value": 47,
+        "x": 2024
       },
       {
-        "lower": 55,
-        "series": "Coal",
-        "upper": 104,
-        "x": 1960
+        "series": "Travel",
+        "value": 33,
+        "x": 2024
       },
       {
-        "lower": 0,
-        "series": "Renewables",
-        "upper": 16,
-        "x": 1980
+        "series": "Novels",
+        "value": 38,
+        "x": 2025
       },
       {
-        "lower": 16,
-        "series": "Coal",
-        "upper": 49,
-        "x": 1980
+        "series": "Comics",
+        "value": 55,
+        "x": 2025
       },
       {
-        "lower": 49,
-        "series": "Oil",
-        "upper": 96,
-        "x": 1980
-      },
-      {
-        "lower": 0,
-        "series": "Coal",
-        "upper": 18,
-        "x": 2000
-      },
-      {
-        "lower": 18,
-        "series": "Renewables",
-        "upper": 47,
-        "x": 2000
-      },
-      {
-        "lower": 47,
-        "series": "Oil",
-        "upper": 86,
-        "x": 2000
-      },
-      {
-        "lower": 0,
-        "series": "Coal",
-        "upper": 9,
-        "x": 2020
-      },
-      {
-        "lower": 9,
-        "series": "Oil",
-        "upper": 40,
-        "x": 2020
-      },
-      {
-        "lower": 40,
-        "series": "Renewables",
-        "upper": 92,
-        "x": 2020
+        "series": "Travel",
+        "value": 29,
+        "x": 2025
       }
     ],
     "context": {
-      "unit": "TWh, the largest source on top"
+      "unit": "loans in thousands",
+      "xUnit": "year"
     },
     "parameters": {
       "opacity": 0.7

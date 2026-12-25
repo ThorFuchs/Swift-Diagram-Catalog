@@ -11,14 +11,12 @@
       "Show overall frequency and category contributions within common bins."
     ],
     "relations": [
-      "bin interval",
-      "count",
-      "part-to-whole"
+      "One row is one part of one bin.",
+      "The parts of a bin add up to its count."
     ]
   },
   "constraints": [
-    "Shared disjoint equal-width bins; hi > lo.",
-    "Each observation belongs to one component and bin."
+    "All parts have the same bins, which are equally wide and do not overlap."
   ],
   "roles": [
     {
@@ -54,7 +52,7 @@
     "width": "width",
     "zeroRule": "showZeroRule"
   },
-  "derivationBoundary": "Caller supplies aligned counts; no implicit bins.",
+  "derivationBoundary": "The caller counts the observations of each bin.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -93,8 +91,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -108,19 +108,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showZeroRule": {
         "default": true,
-        "description": "showZeroRule; presentation option.",
+        "description": "Draw a line at zero.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -131,134 +131,68 @@
   "example": {
     "data": [
       {
-        "component": "Shop",
-        "count": 38,
-        "hi": 20,
+        "component": "Members",
+        "count": 4,
+        "hi": 10,
         "lo": 0
       },
       {
-        "component": "Online",
+        "component": "Members",
+        "count": 12,
+        "hi": 20,
+        "lo": 10
+      },
+      {
+        "component": "Members",
+        "count": 20,
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "component": "Members",
+        "count": 26,
+        "hi": 40,
+        "lo": 30
+      },
+      {
+        "component": "Members",
+        "count": 17,
+        "hi": 50,
+        "lo": 40
+      },
+      {
+        "component": "Guests",
+        "count": 9,
+        "hi": 10,
+        "lo": 0
+      },
+      {
+        "component": "Guests",
         "count": 21,
         "hi": 20,
-        "lo": 0
+        "lo": 10
       },
       {
-        "component": "Phone",
-        "count": 4,
-        "hi": 20,
-        "lo": 0
-      },
-      {
-        "component": "Shop",
-        "count": 52,
-        "hi": 40,
+        "component": "Guests",
+        "count": 25,
+        "hi": 30,
         "lo": 20
       },
       {
-        "component": "Online",
-        "count": 47,
-        "hi": 40,
-        "lo": 20
-      },
-      {
-        "component": "Phone",
-        "count": 9,
-        "hi": 40,
-        "lo": 20
-      },
-      {
-        "component": "Shop",
-        "count": 31,
-        "hi": 60,
-        "lo": 40
-      },
-      {
-        "component": "Online",
-        "count": 58,
-        "hi": 60,
-        "lo": 40
-      },
-      {
-        "component": "Phone",
-        "count": 12,
-        "hi": 60,
-        "lo": 40
-      },
-      {
-        "component": "Shop",
+        "component": "Guests",
         "count": 14,
-        "hi": 80,
-        "lo": 60
+        "hi": 40,
+        "lo": 30
       },
       {
-        "component": "Online",
-        "count": 39,
-        "hi": 80,
-        "lo": 60
-      },
-      {
-        "component": "Phone",
-        "count": 11,
-        "hi": 80,
-        "lo": 60
-      },
-      {
-        "component": "Shop",
-        "count": 6,
-        "hi": 100,
-        "lo": 80
-      },
-      {
-        "component": "Online",
-        "count": 22,
-        "hi": 100,
-        "lo": 80
-      },
-      {
-        "component": "Phone",
-        "count": 7,
-        "hi": 100,
-        "lo": 80
-      },
-      {
-        "component": "Shop",
-        "count": 3,
-        "hi": 120,
-        "lo": 100
-      },
-      {
-        "component": "Online",
-        "count": 12,
-        "hi": 120,
-        "lo": 100
-      },
-      {
-        "component": "Phone",
-        "count": 4,
-        "hi": 120,
-        "lo": 100
-      },
-      {
-        "component": "Shop",
-        "count": 1,
-        "hi": 140,
-        "lo": 120
-      },
-      {
-        "component": "Online",
-        "count": 5,
-        "hi": 140,
-        "lo": 120
-      },
-      {
-        "component": "Phone",
-        "count": 2,
-        "hi": 140,
-        "lo": 120
+        "component": "Guests",
+        "count": 8,
+        "hi": 50,
+        "lo": 40
       }
     ],
     "context": {
-      "unit": "euros per order"
+      "unit": "age of the visitors in years"
     },
     "parameters": {
       "showZeroRule": true

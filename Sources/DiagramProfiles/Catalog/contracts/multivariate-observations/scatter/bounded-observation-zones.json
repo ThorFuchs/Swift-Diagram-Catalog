@@ -61,18 +61,54 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
+      "xUnit": {
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
       "zone": {
-        "description": "The zone as [least x, least y, largest x, largest y].",
-        "items": {
-          "type": "number"
+        "description": "The rectangle of allowed values.",
+        "additionalProperties": false,
+        "properties": {
+          "xFrom": {
+            "description": "Its left edge.",
+            "type": "number"
+          },
+          "xTo": {
+            "description": "Its right edge.",
+            "type": "number"
+          },
+          "yFrom": {
+            "description": "Its lower edge.",
+            "type": "number"
+          },
+          "yTo": {
+            "description": "Its upper edge.",
+            "type": "number"
+          }
         },
-        "maxItems": 4,
-        "minItems": 4,
-        "type": "array"
+        "required": [
+          "xFrom",
+          "xTo",
+          "yFrom",
+          "yTo"
+        ],
+        "type": "object"
       }
     },
     "required": [
-      "zone"
+      "zone",
+      "xUnit",
+      "yUnit"
     ],
     "type": "object"
   },
@@ -133,12 +169,14 @@
       }
     ],
     "context": {
-      "zone": [
-        20,
-        40,
-        24,
-        60
-      ]
+      "xUnit": "room temperature in °C",
+      "yUnit": "humidity in percent",
+      "zone": {
+        "xFrom": 20,
+        "xTo": 24,
+        "yFrom": 40,
+        "yTo": 60
+      }
     },
     "parameters": {}
   }

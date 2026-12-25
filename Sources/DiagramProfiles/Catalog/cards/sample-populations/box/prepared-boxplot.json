@@ -32,7 +32,7 @@
   ],
   "related": [
     "sample-populations/box/grouped-sample-boxplot",
-    "keyed-measures/dot/point-interval-estimate",
+    "sample-populations/estimate-interval/point-interval-estimate",
     "sample-populations/density/violin-density"
   ],
   "caption": "The median of {group} is {value}, half of the values lie between {lower} and {upper}.",

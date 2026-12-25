@@ -37,7 +37,7 @@
   "related": [
     "indexed-grids/indexed-table/typed-data-table",
     "indexed-grids/heatmap-records/categorical-heatmap",
-    "indexed-grids/scatter/ordinal-bubble-matrix",
+    "indexed-grids/heatmap-records/ordinal-bubble-matrix",
     "multivariate-observations/radar/radar-profile"
   ],
   "caption": "{option} meets {number} of {number} criteria fully but falls short on {criterion}.",

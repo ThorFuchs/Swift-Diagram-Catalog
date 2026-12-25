@@ -7,7 +7,7 @@
   "notFor": [
     {
       "need": "Show the uncertainty of an estimate",
-      "instead": "keyed-measures/dot/point-interval-estimate"
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
     },
     {
       "need": "Show a change with its direction",

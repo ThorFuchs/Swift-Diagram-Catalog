@@ -14,7 +14,7 @@
       "instead": "multivariate-observations/scatter/xy-scatter"
     }
   ],
-  "reading": "Shaded areas are the stated zones. A point inside meets both conditions of its zone.",
+  "reading": "The shaded rectangle is the stated zone. A point inside meets both conditions.",
   "emphasizes": [
     "Inside or outside",
     "Cases near a limit"
@@ -24,7 +24,7 @@
     "Overlapping points"
   ],
   "misuse": [
-    "Drawing zones after seeing the points",
+    "Drawing the zone after seeing the points",
     "Treating a case just outside as very different from one just inside"
   ],
   "related": [
@@ -32,6 +32,6 @@
     "multivariate-observations/scatter/xy-scatter",
     "multivariate-observations/scatter/grouped-scatter"
   ],
-  "caption": "{number} of {total} {cases} lie outside the {zone} zone.",
+  "caption": "{number} of {total} {cases} lie outside the {name} zone.",
   "example": "Temperature and humidity of storerooms, with the zone that suits paper."
 }

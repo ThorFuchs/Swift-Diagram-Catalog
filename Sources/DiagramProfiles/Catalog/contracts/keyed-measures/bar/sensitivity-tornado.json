@@ -132,7 +132,7 @@
     "properties": {
       "grid": {
         "default": true,
-        "description": "Display value-axis grid lines.",
+        "description": "Draw grid lines.",
         "type": "boolean"
       },
       "height": {
@@ -144,7 +144,7 @@
       },
       "showLegend": {
         "default": true,
-        "description": "Display which colour stands for the low and which for the high assumption.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {

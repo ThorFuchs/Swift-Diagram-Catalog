@@ -11,14 +11,13 @@
       "Compare mutually exclusive shares of one whole using angular proportion."
     ],
     "relations": [
-      "angle",
-      "part-to-whole",
-      "category"
+      "One row is one part of the whole.",
+      "The angle of a part is its share; the parts follow one another as the rows do."
     ]
   },
   "constraints": [
-    "Exactly one whole; unique categories, positive total and at least two positive parts in this draft.",
-    "Angles sum to a full turn; order is explicit and zero parts omitted. Donut hole is presentation, not a second statistic."
+    "A category occurs once.",
+    "At least two parts are above zero."
   ],
   "roles": [
     {
@@ -42,7 +41,7 @@
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Independent planar polygon sector composition built from numeric shares. Plot has no native pie/donut mark; runtime/geometry approximation pending.",
+  "derivationBoundary": "The caller supplies the parts; the drawing derives the shares.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -70,20 +69,16 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "order": {
-        "description": "Explicit order identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "unit",
-      "order"
+      "unit"
     ],
     "type": "object"
   },
@@ -92,26 +87,26 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "innerRadius": {
         "default": 0.35,
-        "description": "innerRadius; numeric drawing or estimator setting.",
+        "description": "The radius of the hole, as a share of the whole.",
         "exclusiveMaximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -135,7 +130,6 @@
       }
     ],
     "context": {
-      "order": "declared input order",
       "unit": "votes"
     },
     "parameters": {

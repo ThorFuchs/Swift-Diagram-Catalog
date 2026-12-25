@@ -1,0 +1,173 @@
+{
+  "type": "indexed-series/bar/temporal-period-column",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Periods are nominal labels or durations cannot be compared."
+    ],
+    "purpose": "Compare the amounts of periods of different length along a true time axis.",
+    "recommendWhen": [
+      "Compare interval-specific magnitudes while retaining their actual time extent."
+    ],
+    "relations": [
+      "One row is one period; the end is the first day after it.",
+      "The width of a column is the length of the period, its height the amount."
+    ]
+  },
+  "constraints": [
+    "Every period ends after it starts.",
+    "No two periods overlap."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "end",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "dimension",
+      "name": "start",
+      "required": true,
+      "scale": "temporal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "zeroRule": "showZeroRule"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "description": "Exclusive period end",
+          "format": "date",
+          "type": "string"
+        },
+        "start": {
+          "description": "Inclusive period start",
+          "format": "date",
+          "type": "string"
+        },
+        "value": {
+          "description": "Period measure",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "calendar": {
+        "description": "The calendar of the dates, such as gregorian.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "timeZone": {
+        "description": "The time zone of the dates, such as UTC.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "calendar",
+      "timeZone"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showZeroRule": {
+        "default": true,
+        "description": "Draw a line at zero.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "end": "2026-02-01",
+        "start": "2026-01-01",
+        "value": 9
+      },
+      {
+        "end": "2026-03-01",
+        "start": "2026-02-01",
+        "value": 13
+      },
+      {
+        "end": "2026-04-01",
+        "start": "2026-03-01",
+        "value": 17
+      },
+      {
+        "end": "2026-07-01",
+        "start": "2026-04-01",
+        "value": 41
+      },
+      {
+        "end": "2026-10-01",
+        "start": "2026-07-01",
+        "value": 36
+      }
+    ],
+    "context": {
+      "calendar": "gregorian",
+      "timeZone": "UTC",
+      "unit": "loans in thousands"
+    },
+    "parameters": {
+      "showZeroRule": true
+    }
+  }
+}

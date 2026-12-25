@@ -11,14 +11,13 @@
       "Compare opening and closing values and full range per ordered trading period."
     ],
     "relations": [
-      "open/close change",
-      "range",
-      "temporal order"
+      "One row is one trading period.",
+      "The body runs from the opening to the closing price, the line from the lowest to the highest."
     ]
   },
   "constraints": [
-    "One row per session, high >= max(open,close), low <= min(open,close).",
-    "Consistent quote unit and session ordering."
+    "The high is the highest and the low the lowest price of its row.",
+    "A period occurs once, and the declared order lists exactly the periods of the rows."
   ],
   "roles": [
     {
@@ -62,7 +61,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -105,13 +104,23 @@
     "additionalProperties": false,
     "properties": {
       "sessionOrder": {
-        "description": "Explicit sessionOrder identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The trading periods in their order.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -126,20 +135,20 @@
     "properties": {
       "candleWidthInset": {
         "default": 8,
-        "description": "candleWidthInset; numeric drawing or estimator setting.",
+        "description": "The gap between two candles, in points.",
         "minimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -305,7 +314,30 @@
       }
     ],
     "context": {
-      "sessionOrder": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22",
+      "sessionOrder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ],
       "unit": "euros per share"
     },
     "parameters": {

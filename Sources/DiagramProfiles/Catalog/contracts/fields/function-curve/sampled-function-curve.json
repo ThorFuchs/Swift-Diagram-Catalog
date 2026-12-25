@@ -69,23 +69,31 @@
     "additionalProperties": false,
     "properties": {
       "functionIdentity": {
-        "description": "Explicit functionIdentity identity; not inferred from labels or values.",
+        "description": "The name of the function.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "sampling": {
-        "description": "Explicit sampling identity; not inferred from labels or values.",
+        "description": "At which places it was computed.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "valueUnit": {
-        "description": "Explicit valueUnit identity; not inferred from labels or values.",
+        "description": "What the values measure, with their unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -102,19 +110,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showSampleSites": {
         "default": true,
-        "description": "showSampleSites; presentation option.",
+        "description": "Mark the places at which it was computed.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"

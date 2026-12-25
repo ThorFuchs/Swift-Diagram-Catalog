@@ -2,7 +2,7 @@
   "type": "sample-populations/hexbin/hexbin-size",
   "answers": [
     "Where are the points dense?",
-    "How does one more measure vary with it?"
+    "How many points lie there?"
   ],
   "notFor": [
     {
@@ -14,7 +14,7 @@
       "instead": "multivariate-observations/scatter/xy-scatter"
     }
   ],
-  "reading": "Each symbol sits in the middle of its hexagon, and its area is the number of points there. Colour stays free for a second measure.",
+  "reading": "Each symbol sits in the middle of its hexagon, and its area is the number of points there.",
   "emphasizes": [
     "Dense places"
   ],
@@ -28,7 +28,7 @@
   ],
   "related": [
     "sample-populations/hexbin/hexbin-count",
-    "sample-populations/scatter/rectangular-binned-bubble",
+    "sample-populations/hexbin/rectangular-binned-bubble",
     "geography/geo-density/geographic-hexbin"
   ],
   "caption": "{cases} pile up at {x} and {y}.",

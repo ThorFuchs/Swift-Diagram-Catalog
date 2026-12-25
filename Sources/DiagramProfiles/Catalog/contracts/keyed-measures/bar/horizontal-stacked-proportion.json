@@ -11,13 +11,13 @@
       "Compare the relative composition of one or more category totals regardless of their magnitude."
     ],
     "relations": [
-      "part-to-whole",
-      "normalized segment length"
+      "One row is one part of one category.",
+      "The length of a part is its share of the category; all bars are equally long."
     ]
   },
   "constraints": [
-    "Each category has positive total; parts exhaust a disjoint whole.",
-    "Normalize separately to [0,1]; do not imply equal absolute totals."
+    "A part occurs once in a category.",
+    "Every category has a total above zero."
   ],
   "roles": [
     {
@@ -46,7 +46,7 @@
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Explicit per-category normalization; no implicit missing part.",
+  "derivationBoundary": "The caller supplies the parts; the drawing derives the shares.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +81,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,19 +98,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -119,68 +121,53 @@
   "example": {
     "data": [
       {
-        "category": "Lakeside",
+        "category": "City",
+        "component": "Rail",
+        "value": 38
+      },
+      {
+        "category": "City",
         "component": "Car",
-        "value": 412
+        "value": 21
       },
       {
-        "category": "Lakeside",
-        "component": "Bus and train",
-        "value": 131
+        "category": "City",
+        "component": "Bicycle",
+        "value": 9
       },
       {
-        "category": "Lakeside",
-        "component": "Bicycle and on foot",
-        "value": 257
+        "category": "Suburb",
+        "component": "Rail",
+        "value": 16
       },
       {
-        "category": "Hillford",
+        "category": "Suburb",
         "component": "Car",
-        "value": 538
+        "value": 30
       },
       {
-        "category": "Hillford",
-        "component": "Bus and train",
-        "value": 96
+        "category": "Suburb",
+        "component": "Bicycle",
+        "value": 6
       },
       {
-        "category": "Hillford",
-        "component": "Bicycle and on foot",
-        "value": 118
+        "category": "Village",
+        "component": "Rail",
+        "value": 3
       },
       {
-        "category": "Port Allen",
+        "category": "Village",
         "component": "Car",
-        "value": 287
+        "value": 17
       },
       {
-        "category": "Port Allen",
-        "component": "Bus and train",
-        "value": 342
-      },
-      {
-        "category": "Port Allen",
-        "component": "Bicycle and on foot",
-        "value": 231
-      },
-      {
-        "category": "Marlow",
-        "component": "Car",
-        "value": 455
-      },
-      {
-        "category": "Marlow",
-        "component": "Bus and train",
-        "value": 204
-      },
-      {
-        "category": "Marlow",
-        "component": "Bicycle and on foot",
-        "value": 189
+        "category": "Village",
+        "component": "Bicycle",
+        "value": 4
       }
     ],
     "context": {
-      "unit": "commuters"
+      "unit": "commuters in thousands"
     },
     "parameters": {
       "showLegend": true

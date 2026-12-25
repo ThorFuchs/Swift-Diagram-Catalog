@@ -11,14 +11,13 @@
       "Show the regions assigned to nominal classes on a sampled domain."
     ],
     "relations": [
-      "categorical identity",
-      "spatial neighborhood",
-      "partition"
+      "One row is one sample with its class.",
+      "A place has the class of the nearest sample."
     ]
   },
   "constraints": [
-    "Coordinates finite; declared domain and class palette.",
-    "Categorical interpolation must use nearest/explicit classification, not numerical averaging."
+    "A position occurs once.",
+    "The positions lie on one grid."
   ],
   "roles": [
     {
@@ -48,7 +47,7 @@
     "samples": "showSamples",
     "width": "width"
   },
-  "derivationBoundary": "Caller provides discrete samples and explicit class assignment policy.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,26 +79,24 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "classification": {
-        "description": "Explicit classification identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
       "xUnit",
-      "yUnit",
-      "classification"
+      "yUnit"
     ],
     "type": "object"
   },
@@ -108,19 +105,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showSamples": {
         "default": true,
-        "description": "showSamples; presentation option.",
+        "description": "Mark the samples.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -131,598 +128,162 @@
   "example": {
     "data": [
       {
-        "class": "Beech",
+        "class": "Sand",
         "x": 0,
         "y": 0
       },
       {
-        "class": "Beech",
-        "x": 1,
-        "y": 0
-      },
-      {
-        "class": "Beech",
-        "x": 2,
-        "y": 0
-      },
-      {
-        "class": "Beech",
-        "x": 3,
-        "y": 0
-      },
-      {
-        "class": "Beech",
-        "x": 4,
-        "y": 0
-      },
-      {
-        "class": "Oak",
-        "x": 5,
-        "y": 0
-      },
-      {
-        "class": "Oak",
-        "x": 6,
-        "y": 0
-      },
-      {
-        "class": "Oak",
-        "x": 7,
-        "y": 0
-      },
-      {
-        "class": "Oak",
-        "x": 8,
-        "y": 0
-      },
-      {
-        "class": "Oak",
-        "x": 9,
-        "y": 0
-      },
-      {
-        "class": "Oak",
+        "class": "Sand",
         "x": 10,
         "y": 0
       },
       {
-        "class": "Oak",
-        "x": 11,
+        "class": "Sand",
+        "x": 20,
         "y": 0
       },
       {
-        "class": "Pine",
-        "x": 12,
+        "class": "Clay",
+        "x": 30,
         "y": 0
       },
       {
-        "class": "Beech",
+        "class": "Clay",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "class": "Clay",
+        "x": 50,
+        "y": 0
+      },
+      {
+        "class": "Sand",
         "x": 0,
-        "y": 1
+        "y": 10
       },
       {
-        "class": "Beech",
-        "x": 1,
-        "y": 1
-      },
-      {
-        "class": "Beech",
-        "x": 2,
-        "y": 1
-      },
-      {
-        "class": "Beech",
-        "x": 3,
-        "y": 1
-      },
-      {
-        "class": "Beech",
-        "x": 4,
-        "y": 1
-      },
-      {
-        "class": "Oak",
-        "x": 5,
-        "y": 1
-      },
-      {
-        "class": "Oak",
-        "x": 6,
-        "y": 1
-      },
-      {
-        "class": "Oak",
-        "x": 7,
-        "y": 1
-      },
-      {
-        "class": "Oak",
-        "x": 8,
-        "y": 1
-      },
-      {
-        "class": "Oak",
-        "x": 9,
-        "y": 1
-      },
-      {
-        "class": "Oak",
+        "class": "Sand",
         "x": 10,
-        "y": 1
+        "y": 10
       },
       {
-        "class": "Pine",
-        "x": 11,
-        "y": 1
+        "class": "Sand",
+        "x": 20,
+        "y": 10
       },
       {
-        "class": "Pine",
-        "x": 12,
-        "y": 1
+        "class": "Clay",
+        "x": 30,
+        "y": 10
       },
       {
-        "class": "Beech",
+        "class": "Clay",
+        "x": 40,
+        "y": 10
+      },
+      {
+        "class": "Clay",
+        "x": 50,
+        "y": 10
+      },
+      {
+        "class": "Sand",
         "x": 0,
-        "y": 2
+        "y": 20
       },
       {
-        "class": "Beech",
-        "x": 1,
-        "y": 2
-      },
-      {
-        "class": "Beech",
-        "x": 2,
-        "y": 2
-      },
-      {
-        "class": "Beech",
-        "x": 3,
-        "y": 2
-      },
-      {
-        "class": "Beech",
-        "x": 4,
-        "y": 2
-      },
-      {
-        "class": "Oak",
-        "x": 5,
-        "y": 2
-      },
-      {
-        "class": "Oak",
-        "x": 6,
-        "y": 2
-      },
-      {
-        "class": "Oak",
-        "x": 7,
-        "y": 2
-      },
-      {
-        "class": "Oak",
-        "x": 8,
-        "y": 2
-      },
-      {
-        "class": "Oak",
-        "x": 9,
-        "y": 2
-      },
-      {
-        "class": "Oak",
+        "class": "Sand",
         "x": 10,
-        "y": 2
+        "y": 20
       },
       {
-        "class": "Pine",
-        "x": 11,
-        "y": 2
+        "class": "Clay",
+        "x": 20,
+        "y": 20
       },
       {
-        "class": "Pine",
-        "x": 12,
-        "y": 2
+        "class": "Clay",
+        "x": 30,
+        "y": 20
       },
       {
-        "class": "Beech",
+        "class": "Clay",
+        "x": 40,
+        "y": 20
+      },
+      {
+        "class": "Peat",
+        "x": 50,
+        "y": 20
+      },
+      {
+        "class": "Sand",
         "x": 0,
-        "y": 3
+        "y": 30
       },
       {
-        "class": "Beech",
-        "x": 1,
-        "y": 3
-      },
-      {
-        "class": "Beech",
-        "x": 2,
-        "y": 3
-      },
-      {
-        "class": "Beech",
-        "x": 3,
-        "y": 3
-      },
-      {
-        "class": "Beech",
-        "x": 4,
-        "y": 3
-      },
-      {
-        "class": "Oak",
-        "x": 5,
-        "y": 3
-      },
-      {
-        "class": "Oak",
-        "x": 6,
-        "y": 3
-      },
-      {
-        "class": "Oak",
-        "x": 7,
-        "y": 3
-      },
-      {
-        "class": "Oak",
-        "x": 8,
-        "y": 3
-      },
-      {
-        "class": "Oak",
-        "x": 9,
-        "y": 3
-      },
-      {
-        "class": "Pine",
+        "class": "Clay",
         "x": 10,
-        "y": 3
+        "y": 30
       },
       {
-        "class": "Pine",
-        "x": 11,
-        "y": 3
+        "class": "Clay",
+        "x": 20,
+        "y": 30
       },
       {
-        "class": "Pine",
-        "x": 12,
-        "y": 3
+        "class": "Peat",
+        "x": 30,
+        "y": 30
       },
       {
-        "class": "Beech",
+        "class": "Peat",
+        "x": 40,
+        "y": 30
+      },
+      {
+        "class": "Peat",
+        "x": 50,
+        "y": 30
+      },
+      {
+        "class": "Clay",
         "x": 0,
-        "y": 4
+        "y": 40
       },
       {
-        "class": "Beech",
-        "x": 1,
-        "y": 4
-      },
-      {
-        "class": "Beech",
-        "x": 2,
-        "y": 4
-      },
-      {
-        "class": "Beech",
-        "x": 3,
-        "y": 4
-      },
-      {
-        "class": "Beech",
-        "x": 4,
-        "y": 4
-      },
-      {
-        "class": "Oak",
-        "x": 5,
-        "y": 4
-      },
-      {
-        "class": "Oak",
-        "x": 6,
-        "y": 4
-      },
-      {
-        "class": "Oak",
-        "x": 7,
-        "y": 4
-      },
-      {
-        "class": "Oak",
-        "x": 8,
-        "y": 4
-      },
-      {
-        "class": "Pine",
-        "x": 9,
-        "y": 4
-      },
-      {
-        "class": "Pine",
+        "class": "Clay",
         "x": 10,
-        "y": 4
+        "y": 40
       },
       {
-        "class": "Pine",
-        "x": 11,
-        "y": 4
+        "class": "Peat",
+        "x": 20,
+        "y": 40
       },
       {
-        "class": "Pine",
-        "x": 12,
-        "y": 4
+        "class": "Peat",
+        "x": 30,
+        "y": 40
       },
       {
-        "class": "Beech",
-        "x": 0,
-        "y": 5
+        "class": "Peat",
+        "x": 40,
+        "y": 40
       },
       {
-        "class": "Beech",
-        "x": 1,
-        "y": 5
-      },
-      {
-        "class": "Beech",
-        "x": 2,
-        "y": 5
-      },
-      {
-        "class": "Beech",
-        "x": 3,
-        "y": 5
-      },
-      {
-        "class": "Beech",
-        "x": 4,
-        "y": 5
-      },
-      {
-        "class": "Beech",
-        "x": 5,
-        "y": 5
-      },
-      {
-        "class": "Oak",
-        "x": 6,
-        "y": 5
-      },
-      {
-        "class": "Oak",
-        "x": 7,
-        "y": 5
-      },
-      {
-        "class": "Oak",
-        "x": 8,
-        "y": 5
-      },
-      {
-        "class": "Pine",
-        "x": 9,
-        "y": 5
-      },
-      {
-        "class": "Pine",
-        "x": 10,
-        "y": 5
-      },
-      {
-        "class": "Pine",
-        "x": 11,
-        "y": 5
-      },
-      {
-        "class": "Pine",
-        "x": 12,
-        "y": 5
-      },
-      {
-        "class": "Beech",
-        "x": 0,
-        "y": 6
-      },
-      {
-        "class": "Beech",
-        "x": 1,
-        "y": 6
-      },
-      {
-        "class": "Beech",
-        "x": 2,
-        "y": 6
-      },
-      {
-        "class": "Beech",
-        "x": 3,
-        "y": 6
-      },
-      {
-        "class": "Beech",
-        "x": 4,
-        "y": 6
-      },
-      {
-        "class": "Beech",
-        "x": 5,
-        "y": 6
-      },
-      {
-        "class": "Beech",
-        "x": 6,
-        "y": 6
-      },
-      {
-        "class": "Oak",
-        "x": 7,
-        "y": 6
-      },
-      {
-        "class": "Pine",
-        "x": 8,
-        "y": 6
-      },
-      {
-        "class": "Pine",
-        "x": 9,
-        "y": 6
-      },
-      {
-        "class": "Pine",
-        "x": 10,
-        "y": 6
-      },
-      {
-        "class": "Pine",
-        "x": 11,
-        "y": 6
-      },
-      {
-        "class": "Pine",
-        "x": 12,
-        "y": 6
-      },
-      {
-        "class": "Beech",
-        "x": 0,
-        "y": 7
-      },
-      {
-        "class": "Beech",
-        "x": 1,
-        "y": 7
-      },
-      {
-        "class": "Beech",
-        "x": 2,
-        "y": 7
-      },
-      {
-        "class": "Beech",
-        "x": 3,
-        "y": 7
-      },
-      {
-        "class": "Beech",
-        "x": 4,
-        "y": 7
-      },
-      {
-        "class": "Beech",
-        "x": 5,
-        "y": 7
-      },
-      {
-        "class": "Beech",
-        "x": 6,
-        "y": 7
-      },
-      {
-        "class": "Pine",
-        "x": 7,
-        "y": 7
-      },
-      {
-        "class": "Pine",
-        "x": 8,
-        "y": 7
-      },
-      {
-        "class": "Pine",
-        "x": 9,
-        "y": 7
-      },
-      {
-        "class": "Pine",
-        "x": 10,
-        "y": 7
-      },
-      {
-        "class": "Pine",
-        "x": 11,
-        "y": 7
-      },
-      {
-        "class": "Pine",
-        "x": 12,
-        "y": 7
-      },
-      {
-        "class": "Beech",
-        "x": 0,
-        "y": 8
-      },
-      {
-        "class": "Beech",
-        "x": 1,
-        "y": 8
-      },
-      {
-        "class": "Beech",
-        "x": 2,
-        "y": 8
-      },
-      {
-        "class": "Beech",
-        "x": 3,
-        "y": 8
-      },
-      {
-        "class": "Beech",
-        "x": 4,
-        "y": 8
-      },
-      {
-        "class": "Beech",
-        "x": 5,
-        "y": 8
-      },
-      {
-        "class": "Beech",
-        "x": 6,
-        "y": 8
-      },
-      {
-        "class": "Pine",
-        "x": 7,
-        "y": 8
-      },
-      {
-        "class": "Pine",
-        "x": 8,
-        "y": 8
-      },
-      {
-        "class": "Pine",
-        "x": 9,
-        "y": 8
-      },
-      {
-        "class": "Pine",
-        "x": 10,
-        "y": 8
-      },
-      {
-        "class": "Pine",
-        "x": 11,
-        "y": 8
-      },
-      {
-        "class": "Pine",
-        "x": 12,
-        "y": 8
+        "class": "Peat",
+        "x": 50,
+        "y": 40
       }
     ],
     "context": {
-      "classification": "nearest sample",
-      "xUnit": "10 m to the east",
-      "yUnit": "10 m to the north"
+      "xUnit": "m",
+      "yUnit": "m"
     },
     "parameters": {
-      "showSamples": false
+      "showSamples": true
     }
   }
 }

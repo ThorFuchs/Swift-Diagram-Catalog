@@ -14,21 +14,22 @@
       "instead": "keyed-measures/unit/waffle-composition"
     }
   ],
-  "reading": "Every symbol stands for the same number, named in the legend. Count the symbols, or compare the length of the rows.",
+  "reading": "Every symbol stands for the same number, which the caption names. Count the symbols, or compare the length of the rows.",
   "emphasizes": [
     "That the numbers are people or things",
     "Large differences"
   ],
   "hides": [
-    "Remainders smaller than a symbol"
+    "Exact values between two symbols",
+    "Amounts too large to draw"
   ],
   "misuse": [
-    "Changing the size of the symbols",
+    "Changing the size or the distance of the symbols from row to row",
     "Letting one symbol stand for different numbers",
     "Leaving out what a symbol stands for"
   ],
   "related": [
-    "keyed-measures/bar/pictorial-magnitude-bar",
+    "keyed-measures/bar/horizontal-ranked-bar",
     "keyed-measures/unit/waffle-composition",
     "keyed-measures/unit-subset/count-proportion-unit-strip"
   ],

@@ -11,20 +11,21 @@
       "Compare multivariate records by tracing their values across ordered dimension axes."
     ],
     "relations": [
-      "multivariate profile",
-      "cross-axis association"
+      "One row is one thing on one axis.",
+      "A line joins the values of one thing."
     ]
   },
   "constraints": [
-    "All entities share axis order and set of dimensions.",
-    "Each normalized value has documented original-unit domain and direction."
+    "Every thing has one value on every axis.",
+    "Every axis of the rows is in the declared order."
   ],
   "roles": [
     {
       "kind": "dimension",
       "name": "axis",
       "required": true,
-      "scale": "ordinal"
+      "scale": "nominal",
+      "order": "axisOrder"
     },
     {
       "kind": "dimension",
@@ -45,15 +46,17 @@
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Caller normalizes and expands multivariate records into axis-indexed values.",
+  "derivationBoundary": "The caller brings all measures to a scale from 0 to 1.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
         "axis": {
-          "description": "Dimension order",
-          "minimum": 0,
-          "type": "integer"
+          "description": "The measure; one axis.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
         },
         "entity": {
           "description": "Record identity",
@@ -81,13 +84,23 @@
     "additionalProperties": false,
     "properties": {
       "axisOrder": {
-        "description": "Explicit axisOrder identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The measures in the order of the axes.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
       },
       "normalization": {
-        "description": "Explicit normalization identity; not inferred from labels or values.",
+        "description": "What 0 and 1 mean on the axes.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -102,19 +115,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -125,69 +138,74 @@
   "example": {
     "data": [
       {
-        "axis": 0,
-        "entity": "Small car",
-        "normalized": 0.18
+        "axis": "Price",
+        "entity": "City bike",
+        "normalized": 0.9
       },
       {
-        "axis": 1,
-        "entity": "Small car",
+        "axis": "Range",
+        "entity": "City bike",
+        "normalized": 0.3
+      },
+      {
+        "axis": "Comfort",
+        "entity": "City bike",
+        "normalized": 0.5
+      },
+      {
+        "axis": "Service",
+        "entity": "City bike",
+        "normalized": 0.8
+      },
+      {
+        "axis": "Price",
+        "entity": "Touring bike",
+        "normalized": 0.4
+      },
+      {
+        "axis": "Range",
+        "entity": "Touring bike",
+        "normalized": 0.9
+      },
+      {
+        "axis": "Comfort",
+        "entity": "Touring bike",
+        "normalized": 0.7
+      },
+      {
+        "axis": "Service",
+        "entity": "Touring bike",
+        "normalized": 0.6
+      },
+      {
+        "axis": "Price",
+        "entity": "Cargo bike",
         "normalized": 0.2
       },
       {
-        "axis": 2,
-        "entity": "Small car",
-        "normalized": 0.82
+        "axis": "Range",
+        "entity": "Cargo bike",
+        "normalized": 0.5
       },
       {
-        "axis": 3,
-        "entity": "Small car",
-        "normalized": 0.88
+        "axis": "Comfort",
+        "entity": "Cargo bike",
+        "normalized": 0.4
       },
       {
-        "axis": 0,
-        "entity": "Estate car",
-        "normalized": 0.62
-      },
-      {
-        "axis": 1,
-        "entity": "Estate car",
-        "normalized": 0.48
-      },
-      {
-        "axis": 2,
-        "entity": "Estate car",
-        "normalized": 0.51
-      },
-      {
-        "axis": 3,
-        "entity": "Estate car",
-        "normalized": 0.55
-      },
-      {
-        "axis": 0,
-        "entity": "Sports car",
-        "normalized": 0.45
-      },
-      {
-        "axis": 1,
-        "entity": "Sports car",
-        "normalized": 0.94
-      },
-      {
-        "axis": 2,
-        "entity": "Sports car",
-        "normalized": 0.16
-      },
-      {
-        "axis": 3,
-        "entity": "Sports car",
-        "normalized": 0.08
+        "axis": "Service",
+        "entity": "Cargo bike",
+        "normalized": 0.9
       }
     ],
     "context": {
-      "axisOrder": "Weight,Power,Economy,Low price",
-      "normalization": "0 is the lowest and 1 the highest of 40 cars"
+      "axisOrder": [
+        "Price",
+        "Range",
+        "Comfort",
+        "Service"
+      ],
+      "normalization": "0 is the worst and 1 the best of all models"
     },
     "parameters": {
       "showLegend": true

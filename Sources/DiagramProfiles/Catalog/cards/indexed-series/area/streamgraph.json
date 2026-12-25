@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/area/streamgraph",
+  "answers": [
+    "Which of many layers come and go?",
+    "Where are the great waves?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare values",
+      "instead": "indexed-series/area/stacked-absolute-area"
+    },
+    {
+      "need": "Show shares",
+      "instead": "indexed-series/area/stacked-proportion-area"
+    },
+    {
+      "need": "Show a few series",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    }
+  ],
+  "reading": "The thickness of a layer is its value. The base is shifted so that the layers waver little or lie evenly around the middle, so height means nothing.",
+  "emphasizes": [
+    "Many layers and their waves"
+  ],
+  "hides": [
+    "Exact values",
+    "The total, whose edges both move"
+  ],
+  "misuse": [
+    "Reading the edges as values",
+    "Leaving layers without a name",
+    "Choosing it for its looks where values matter"
+  ],
+  "related": [
+    "indexed-series/area/stacked-absolute-area",
+    "indexed-series/area/stacked-proportion-area",
+    "indexed-series/horizon/folded-horizon-series"
+  ],
+  "caption": "{layer} appears in {period} and has its high point in {period}.",
+  "example": "Popular first names since 1900."
+}

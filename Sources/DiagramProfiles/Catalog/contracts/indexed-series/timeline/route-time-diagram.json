@@ -11,14 +11,12 @@
       "Compare travel trajectories versus time along a declared ordered spatial path."
     ],
     "relations": [
-      "time-distance slope",
-      "intersection",
-      "route progress"
+      "One row is one trip at one place of the route.",
+      "A steep line is fast, a flat one waits."
     ]
   },
   "constraints": [
-    "Time strictly increasing per trip; common route-distance origin and unit.",
-    "Path direction and transfers are not inferred from lines."
+    "The time rises within a trip."
   ],
   "roles": [
     {
@@ -48,7 +46,7 @@
     "stops": "showStops",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -83,18 +81,24 @@
     "additionalProperties": false,
     "properties": {
       "distanceUnit": {
-        "description": "Explicit distanceUnit identity; not inferred from labels or values.",
+        "description": "The unit of distance.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "routeIdentity": {
-        "description": "Explicit routeIdentity identity; not inferred from labels or values.",
+        "description": "The name of the route.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "timeUnit": {
-        "description": "Explicit timeUnit identity; not inferred from labels or values.",
+        "description": "The unit of time.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -110,19 +114,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showStops": {
         "default": true,
-        "description": "showStops; presentation option.",
+        "description": "Mark the stops.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -135,68 +139,98 @@
       {
         "distance": 0,
         "minute": 0,
-        "trip": "Express 1"
+        "trip": "Train 101"
       },
       {
-        "distance": 155,
-        "minute": 58,
-        "trip": "Express 1"
+        "distance": 12,
+        "minute": 14,
+        "trip": "Train 101"
       },
       {
-        "distance": 392,
-        "minute": 118,
-        "trip": "Express 1"
+        "distance": 12,
+        "minute": 17,
+        "trip": "Train 101"
+      },
+      {
+        "distance": 28,
+        "minute": 33,
+        "trip": "Train 101"
+      },
+      {
+        "distance": 28,
+        "minute": 36,
+        "trip": "Train 101"
+      },
+      {
+        "distance": 45,
+        "minute": 52,
+        "trip": "Train 101"
       },
       {
         "distance": 0,
         "minute": 10,
-        "trip": "Regional 7"
+        "trip": "Train 103"
       },
       {
-        "distance": 62,
-        "minute": 47,
-        "trip": "Regional 7"
+        "distance": 12,
+        "minute": 22,
+        "trip": "Train 103"
       },
       {
-        "distance": 118,
-        "minute": 83,
-        "trip": "Regional 7"
+        "distance": 12,
+        "minute": 24,
+        "trip": "Train 103"
       },
       {
-        "distance": 155,
-        "minute": 112,
-        "trip": "Regional 7"
+        "distance": 28,
+        "minute": 38,
+        "trip": "Train 103"
       },
       {
-        "distance": 246,
-        "minute": 176,
-        "trip": "Regional 7"
+        "distance": 28,
+        "minute": 40,
+        "trip": "Train 103"
       },
       {
-        "distance": 392,
-        "minute": 250,
-        "trip": "Regional 7"
+        "distance": 45,
+        "minute": 54,
+        "trip": "Train 103"
       },
       {
         "distance": 0,
-        "minute": 75,
-        "trip": "Express 3"
+        "minute": 30,
+        "trip": "Train 105"
       },
       {
-        "distance": 155,
-        "minute": 133,
-        "trip": "Express 3"
+        "distance": 12,
+        "minute": 44,
+        "trip": "Train 105"
       },
       {
-        "distance": 392,
-        "minute": 193,
-        "trip": "Express 3"
+        "distance": 12,
+        "minute": 47,
+        "trip": "Train 105"
+      },
+      {
+        "distance": 28,
+        "minute": 63,
+        "trip": "Train 105"
+      },
+      {
+        "distance": 28,
+        "minute": 66,
+        "trip": "Train 105"
+      },
+      {
+        "distance": 45,
+        "minute": 82,
+        "trip": "Train 105"
       }
     ],
     "context": {
-      "distanceUnit": "km from Lakeside",
-      "routeIdentity": "Lakeside to Port Allen",
-      "timeUnit": "minutes after 8:00"
+      "distanceUnit": "km",
+      "routeIdentity": "Harbour to Lakeside",
+      "timeUnit": "minutes"
     },
     "parameters": {
       "showStops": true

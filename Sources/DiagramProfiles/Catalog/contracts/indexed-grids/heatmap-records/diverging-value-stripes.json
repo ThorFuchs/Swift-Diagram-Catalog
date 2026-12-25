@@ -1,0 +1,208 @@
+{
+  "type": "indexed-grids/heatmap-records/diverging-value-stripes",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Values are read off; use columns."
+    ],
+    "purpose": "Show the deviations of an ordered series as stripes of colour.",
+    "recommendWhen": [
+      "The broad trend matters, not the values."
+    ],
+    "relations": [
+      "One row is one period with its deviation from the reference.",
+      "Two hues tell above from below; zero is the reference."
+    ]
+  },
+  "constraints": [
+    "A period occurs once.",
+    "The rows are in the order of the periods."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "anomaly",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "anomaly": {
+          "description": "How far it is above or below the reference.",
+          "type": "number"
+        },
+        "period": {
+          "description": "The period.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "period",
+        "anomaly"
+      ],
+      "type": "object"
+    },
+    "maxItems": 10000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "reference": {
+        "description": "What zero stands for.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "reference",
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Show which colour is what.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "anomaly": -0.6,
+        "period": "2005"
+      },
+      {
+        "anomaly": -0.2,
+        "period": "2006"
+      },
+      {
+        "anomaly": 0.1,
+        "period": "2007"
+      },
+      {
+        "anomaly": -0.3,
+        "period": "2008"
+      },
+      {
+        "anomaly": -0.4,
+        "period": "2009"
+      },
+      {
+        "anomaly": 0.2,
+        "period": "2010"
+      },
+      {
+        "anomaly": -0.1,
+        "period": "2011"
+      },
+      {
+        "anomaly": 0.3,
+        "period": "2012"
+      },
+      {
+        "anomaly": 0.1,
+        "period": "2013"
+      },
+      {
+        "anomaly": 0.5,
+        "period": "2014"
+      },
+      {
+        "anomaly": 0.4,
+        "period": "2015"
+      },
+      {
+        "anomaly": 0.7,
+        "period": "2016"
+      },
+      {
+        "anomaly": 0.6,
+        "period": "2017"
+      },
+      {
+        "anomaly": 0.9,
+        "period": "2018"
+      },
+      {
+        "anomaly": 0.8,
+        "period": "2019"
+      },
+      {
+        "anomaly": 1.1,
+        "period": "2020"
+      },
+      {
+        "anomaly": 0.7,
+        "period": "2021"
+      },
+      {
+        "anomaly": 1.3,
+        "period": "2022"
+      },
+      {
+        "anomaly": 1.4,
+        "period": "2023"
+      },
+      {
+        "anomaly": 1.2,
+        "period": "2024"
+      }
+    ],
+    "context": {
+      "reference": "mean of 1991 to 2020",
+      "unit": "temperature difference in °C"
+    },
+    "parameters": {}
+  }
+}

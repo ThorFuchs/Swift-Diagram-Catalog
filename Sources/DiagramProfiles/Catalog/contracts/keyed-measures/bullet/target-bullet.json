@@ -11,13 +11,13 @@
       "Compare actual measure with a target and optional reference capacity."
     ],
     "relations": [
-      "common-baseline length",
-      "target attainment"
+      "One row is one measure.",
+      "The bar is the actual value, the line its target, the light bar the capacity."
     ]
   },
   "constraints": [
-    "Actual and target use the same local unit; shared axis requires common unit.",
-    "Capacity is positive and bounds actual and target."
+    "A category occurs once.",
+    "Actual value and target are at most the capacity."
   ],
   "roles": [
     {
@@ -54,7 +54,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -95,8 +95,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -110,19 +112,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showCapacity": {
         "default": true,
-        "description": "showCapacity; presentation option.",
+        "description": "Draw the capacity.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -133,38 +135,26 @@
   "example": {
     "data": [
       {
-        "actual": 6.8,
-        "capacity": 8,
-        "category": "North",
-        "target": 6
+        "actual": 61,
+        "capacity": 100,
+        "category": "Reading room",
+        "target": 75
       },
       {
-        "actual": 5.1,
-        "capacity": 8,
-        "category": "South",
-        "target": 6.5
+        "actual": 44,
+        "capacity": 60,
+        "category": "Café",
+        "target": 40
       },
       {
-        "actual": 3.9,
-        "capacity": 8,
-        "category": "East",
-        "target": 3.5
-      },
-      {
-        "actual": 6.2,
-        "capacity": 8,
-        "category": "West",
-        "target": 6.2
-      },
-      {
-        "actual": 2.4,
-        "capacity": 8,
-        "category": "Abroad",
-        "target": 4
+        "actual": 18,
+        "capacity": 24,
+        "category": "Workshop",
+        "target": 20
       }
     ],
     "context": {
-      "unit": "million euros"
+      "unit": "visitors at noon"
     },
     "parameters": {
       "showCapacity": true

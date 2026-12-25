@@ -11,15 +11,11 @@
       "Reveal exact sample locations and local concentrations without choosing bins."
     ],
     "relations": [
-      "position",
-      "multiplicity",
-      "density impression"
+      "One row is one observation, drawn as one tick.",
+      "Equal values lie on each other and look like one."
     ]
   },
-  "constraints": [
-    "Retain observations; coincident ticks overplot and must not imply unique values.",
-    "Do not treat tick height as magnitude."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -41,7 +37,7 @@
     "tickOpacity": "tickOpacity",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -69,8 +65,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -84,21 +82,21 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "tickOpacity": {
         "default": 0.8,
-        "description": "tickOpacity; numeric drawing or estimator setting.",
+        "description": "How opaque the ticks are, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -109,132 +107,92 @@
   "example": {
     "data": [
       {
-        "group": "Pump",
-        "value": 1.2
+        "group": "Weekday",
+        "value": 4
       },
       {
-        "group": "Pump",
-        "value": 1.4
+        "group": "Weekday",
+        "value": 5
       },
       {
-        "group": "Pump",
-        "value": 1.5
+        "group": "Weekday",
+        "value": 5.5
       },
       {
-        "group": "Pump",
-        "value": 1.9
+        "group": "Weekday",
+        "value": 6
       },
       {
-        "group": "Pump",
-        "value": 2.1
+        "group": "Weekday",
+        "value": 6.2
       },
       {
-        "group": "Pump",
-        "value": 2.2
+        "group": "Weekday",
+        "value": 6.4
       },
       {
-        "group": "Pump",
-        "value": 2.6
+        "group": "Weekday",
+        "value": 7
       },
       {
-        "group": "Pump",
-        "value": 3.1
+        "group": "Weekday",
+        "value": 7.1
       },
       {
-        "group": "Pump",
-        "value": 14.2
+        "group": "Weekday",
+        "value": 8
       },
       {
-        "group": "Pump",
-        "value": 20.8
-      },
-      {
-        "group": "Fan",
-        "value": 6.8
-      },
-      {
-        "group": "Fan",
-        "value": 8.1
-      },
-      {
-        "group": "Fan",
+        "group": "Weekday",
         "value": 9.5
       },
       {
-        "group": "Fan",
-        "value": 11.9
+        "group": "Weekday",
+        "value": 12
       },
       {
-        "group": "Fan",
+        "group": "Weekend",
+        "value": 9
+      },
+      {
+        "group": "Weekend",
+        "value": 10.5
+      },
+      {
+        "group": "Weekend",
+        "value": 11
+      },
+      {
+        "group": "Weekend",
+        "value": 12
+      },
+      {
+        "group": "Weekend",
         "value": 12.4
       },
       {
-        "group": "Fan",
-        "value": 13.8
+        "group": "Weekend",
+        "value": 13
       },
       {
-        "group": "Fan",
-        "value": 15.1
+        "group": "Weekend",
+        "value": 13.2
       },
       {
-        "group": "Fan",
-        "value": 16.7
+        "group": "Weekend",
+        "value": 14
       },
       {
-        "group": "Fan",
-        "value": 18.2
+        "group": "Weekend",
+        "value": 15.5
       },
       {
-        "group": "Fan",
-        "value": 19.9
-      },
-      {
-        "group": "Fan",
-        "value": 21.3
-      },
-      {
-        "group": "Valve",
-        "value": 7.9
-      },
-      {
-        "group": "Valve",
-        "value": 8.0
-      },
-      {
-        "group": "Valve",
-        "value": 8.1
-      },
-      {
-        "group": "Valve",
-        "value": 8.2
-      },
-      {
-        "group": "Valve",
-        "value": 12.0
-      },
-      {
-        "group": "Valve",
-        "value": 12.1
-      },
-      {
-        "group": "Valve",
-        "value": 12.2
-      },
-      {
-        "group": "Valve",
-        "value": 16.0
-      },
-      {
-        "group": "Valve",
-        "value": 16.1
-      },
-      {
-        "group": "Valve",
-        "value": 16.3
+        "group": "Weekend",
+        "value": 18
       }
     ],
     "context": {
-      "unit": "hour of the day"
+      "unit": "time of the first visit in hours"
     },
     "parameters": {
       "tickOpacity": 0.8

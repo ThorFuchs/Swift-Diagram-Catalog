@@ -11,13 +11,12 @@
       "Compare independent category values by endpoint position anchored to zero."
     ],
     "relations": [
-      "common baseline",
-      "endpoint position",
-      "magnitude"
+      "One row is one category with its value.",
+      "The stem starts at zero."
     ]
   },
   "constraints": [
-    "One value per category; common unit and meaningful zero reference."
+    "A category occurs once."
   ],
   "roles": [
     {
@@ -40,7 +39,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -68,8 +67,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -83,20 +84,20 @@
     "properties": {
       "dotRadius": {
         "default": 5,
-        "description": "dotRadius; numeric drawing or estimator setting.",
+        "description": "The radius of a dot, in points.",
         "exclusiveMinimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -107,48 +108,28 @@
   "example": {
     "data": [
       {
-        "category": "Rowing",
-        "value": 17
+        "category": "Oak",
+        "value": 31
       },
       {
-        "category": "Judo",
-        "value": 14
+        "category": "Beech",
+        "value": 24
       },
       {
-        "category": "Swimming",
+        "category": "Birch",
+        "value": 19
+      },
+      {
+        "category": "Pine",
         "value": 12
       },
       {
-        "category": "Cycling",
-        "value": 11
-      },
-      {
-        "category": "Fencing",
-        "value": 8
-      },
-      {
-        "category": "Sailing",
+        "category": "Larch",
         "value": 7
-      },
-      {
-        "category": "Archery",
-        "value": 5
-      },
-      {
-        "category": "Diving",
-        "value": 4
-      },
-      {
-        "category": "Boxing",
-        "value": 3
-      },
-      {
-        "category": "Tennis",
-        "value": 2
       }
     ],
     "context": {
-      "unit": "medals"
+      "unit": "trees per hectare"
     },
     "parameters": {
       "dotRadius": 5

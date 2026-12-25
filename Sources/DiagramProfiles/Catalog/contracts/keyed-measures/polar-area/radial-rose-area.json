@@ -11,14 +11,12 @@
       "Compare magnitudes across equally sized angular sectors with area proportional to value."
     ],
     "relations": [
-      "cyclic category",
-      "sector area",
-      "magnitude"
+      "One row is one category; all sectors have the same angle.",
+      "The area of a sector is the value."
     ]
   },
   "constraints": [
-    "Unique contiguous angular sectors and common units; at least three categories.",
-    "Equal angle, radius proportional to square root of magnitude; zero values occupy no area."
+    "The rows are in the declared order, which lists exactly their categories."
   ],
   "roles": [
     {
@@ -26,12 +24,6 @@
       "name": "category",
       "required": true,
       "scale": "nominal"
-    },
-    {
-      "kind": "dimension",
-      "name": "sector",
-      "required": true,
-      "scale": "ordinal"
     },
     {
       "kind": "measure",
@@ -47,7 +39,7 @@
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Independent equal-angle planar sector geometry; physical area is approximated by polygon sampling.",
+  "derivationBoundary": "The caller supplies the values; the drawing computes the sectors.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -57,11 +49,6 @@
           "minLength": 1,
           "type": "string"
         },
-        "sector": {
-          "description": "Zero-based sector ordinal",
-          "minimum": 0,
-          "type": "integer"
-        },
         "value": {
           "description": "Nonnegative magnitude",
           "minimum": 0,
@@ -69,7 +56,6 @@
         }
       },
       "required": [
-        "sector",
         "category",
         "value"
       ],
@@ -82,13 +68,23 @@
     "additionalProperties": false,
     "properties": {
       "sectorOrder": {
-        "description": "Explicit sectorOrder identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The categories clockwise, the first at the top.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 3,
+        "type": "array",
+        "uniqueItems": true
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -103,19 +99,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -126,69 +122,40 @@
   "example": {
     "data": [
       {
-        "category": "Jan",
-        "sector": 0,
-        "value": 14
+        "category": "Jan–Feb",
+        "value": 38
       },
       {
-        "category": "Feb",
-        "sector": 1,
-        "value": 11
+        "category": "Mar–Apr",
+        "value": 52
       },
       {
-        "category": "Mar",
-        "sector": 2,
-        "value": 10
+        "category": "May–Jun",
+        "value": 81
       },
       {
-        "category": "Apr",
-        "sector": 3,
-        "value": 6
+        "category": "Jul–Aug",
+        "value": 74
       },
       {
-        "category": "May",
-        "sector": 4,
-        "value": 4
+        "category": "Sep–Oct",
+        "value": 60
       },
       {
-        "category": "Jun",
-        "sector": 5,
-        "value": 2
-      },
-      {
-        "category": "Jul",
-        "sector": 6,
-        "value": 3
-      },
-      {
-        "category": "Aug",
-        "sector": 7,
-        "value": 2
-      },
-      {
-        "category": "Sep",
-        "sector": 8,
-        "value": 5
-      },
-      {
-        "category": "Oct",
-        "sector": 9,
-        "value": 9
-      },
-      {
-        "category": "Nov",
-        "sector": 10,
-        "value": 12
-      },
-      {
-        "category": "Dec",
-        "sector": 11,
-        "value": 15
+        "category": "Nov–Dec",
+        "value": 43
       }
     ],
     "context": {
-      "sectorOrder": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec",
-      "unit": "days with a storm"
+      "sectorOrder": [
+        "Jan–Feb",
+        "Mar–Apr",
+        "May–Jun",
+        "Jul–Aug",
+        "Sep–Oct",
+        "Nov–Dec"
+      ],
+      "unit": "rain in mm"
     },
     "parameters": {
       "showLegend": true

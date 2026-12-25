@@ -14,7 +14,7 @@
     },
     {
       "need": "Show a line network",
-      "instead": "graphs/schematic-route/positioned-routes"
+      "instead": "fields/planar-path/planar-route-paths"
     }
   ],
   "reading": "The position of every node was given and has the stated meaning. Lines show links, not the way in between.",
@@ -32,7 +32,6 @@
   "related": [
     "graphs/network/force-network",
     "fields/planar-path/planar-route-paths",
-    "graphs/schematic-route/positioned-routes",
     "fields/tessellation/delaunay-neighborhood"
   ],
   "caption": "{node} is linked to {number} nodes on the other side of {place}.",

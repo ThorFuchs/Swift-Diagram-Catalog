@@ -11,13 +11,11 @@
       "Read fraction or count at or below a threshold."
     ],
     "relations": [
-      "ordered threshold",
-      "monotone accumulated frequency"
+      "One row is one threshold with the share at or below it."
     ]
   },
   "constraints": [
-    "Thresholds increase; cumulative fractions never decrease.",
-    "Population and normalization denominator fixed."
+    "The thresholds rise from row to row, and the share never falls."
   ],
   "roles": [
     {
@@ -40,7 +38,7 @@
     "markers": "showMarkers",
     "width": "width"
   },
-  "derivationBoundary": "Caller computes ECDF or cumulative bin counts; boundary conventions must be explicit.",
+  "derivationBoundary": "The caller adds the frequencies up.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -69,8 +67,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -84,19 +84,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showMarkers": {
         "default": true,
-        "description": "showMarkers; presentation option.",
+        "description": "Mark every point.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -112,43 +112,35 @@
       },
       {
         "fraction": 0.08,
-        "threshold": 1
-      },
-      {
-        "fraction": 0.31,
-        "threshold": 2
-      },
-      {
-        "fraction": 0.56,
-        "threshold": 3
-      },
-      {
-        "fraction": 0.74,
-        "threshold": 4
-      },
-      {
-        "fraction": 0.86,
         "threshold": 5
       },
       {
-        "fraction": 0.93,
-        "threshold": 6
+        "fraction": 0.27,
+        "threshold": 10
       },
       {
-        "fraction": 0.97,
-        "threshold": 7
+        "fraction": 0.52,
+        "threshold": 15
       },
       {
-        "fraction": 0.99,
-        "threshold": 8
+        "fraction": 0.74,
+        "threshold": 20
+      },
+      {
+        "fraction": 0.88,
+        "threshold": 25
+      },
+      {
+        "fraction": 0.95,
+        "threshold": 30
       },
       {
         "fraction": 1,
-        "threshold": 9
+        "threshold": 40
       }
     ],
     "context": {
-      "unit": "days until delivery"
+      "unit": "waiting time in minutes"
     },
     "parameters": {
       "showMarkers": true

@@ -11,14 +11,13 @@
       "Compare changing composition across ordered wholes arranged in concentric annular bands."
     ],
     "relations": [
-      "within-ring angle",
-      "ordered whole identity",
-      "part-to-whole"
+      "One row is one part of one ring.",
+      "The angle of a part is its share of its ring; a larger ring is not a larger total."
     ]
   },
   "constraints": [
-    "Each ring has positive total, at least two positive parts, common category order and complete membership.",
-    "Arc angle equals within-ring fraction; outer rings have larger area, which does not encode larger totals."
+    "A part occurs once in a ring, and every ring has all parts.",
+    "The declared order lists exactly the rings of the rows."
   ],
   "roles": [
     {
@@ -47,7 +46,7 @@
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Explicit per-whole normalization and independent annular sector geometry, not built-in Plot mark.",
+  "derivationBoundary": "The caller supplies the parts; the drawing derives the shares.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -82,13 +81,23 @@
     "additionalProperties": false,
     "properties": {
       "ringOrder": {
-        "description": "Explicit ringOrder identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The rings from the inside to the outside.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -103,19 +112,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -126,54 +135,42 @@
   "example": {
     "data": [
       {
-        "category": "Town list",
-        "ring": "2016",
-        "value": 4120
+        "category": "Rail",
+        "ring": "2015",
+        "value": 22
       },
       {
-        "category": "Harbour party",
-        "ring": "2016",
-        "value": 3380
+        "category": "Car",
+        "ring": "2015",
+        "value": 61
       },
       {
-        "category": "Independents",
-        "ring": "2016",
-        "value": 1500
+        "category": "Bicycle",
+        "ring": "2015",
+        "value": 9
       },
       {
-        "category": "Town list",
-        "ring": "2020",
-        "value": 3690
+        "category": "Rail",
+        "ring": "2025",
+        "value": 36
       },
       {
-        "category": "Harbour party",
-        "ring": "2020",
-        "value": 3540
+        "category": "Car",
+        "ring": "2025",
+        "value": 42
       },
       {
-        "category": "Independents",
-        "ring": "2020",
-        "value": 2310
-      },
-      {
-        "category": "Town list",
-        "ring": "2024",
-        "value": 3150
-      },
-      {
-        "category": "Harbour party",
-        "ring": "2024",
-        "value": 3820
-      },
-      {
-        "category": "Independents",
-        "ring": "2024",
-        "value": 2940
+        "category": "Bicycle",
+        "ring": "2025",
+        "value": 20
       }
     ],
     "context": {
-      "ringOrder": "2016,2020,2024",
-      "unit": "votes"
+      "ringOrder": [
+        "2015",
+        "2025"
+      ],
+      "unit": "journeys in millions"
     },
     "parameters": {
       "showLegend": true

@@ -11,15 +11,11 @@
       "Compare quantitative relationships across nominal subgroups."
     ],
     "relations": [
-      "position",
-      "categorical membership",
-      "association"
+      "One row is one observation.",
+      "Colour and symbol are the group."
     ]
   },
-  "constraints": [
-    "All x and y values use consistent axis units.",
-    "Groups are nominal, not ordinal."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -48,7 +44,7 @@
     "symbolEncoding": "symbolEncoding",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,13 +77,17 @@
     "additionalProperties": false,
     "properties": {
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -102,19 +102,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "symbolEncoding": {
         "default": true,
-        "description": "symbolEncoding; presentation option.",
+        "description": "Give every group its own symbol.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -125,189 +125,84 @@
   "example": {
     "data": [
       {
-        "group": "Setosa",
-        "x": 1.4,
-        "y": 0.26
+        "group": "Oak",
+        "x": 22,
+        "y": 14
       },
       {
-        "group": "Setosa",
-        "x": 1.4,
-        "y": 0.18
+        "group": "Oak",
+        "x": 31,
+        "y": 18
       },
       {
-        "group": "Setosa",
-        "x": 1.4,
-        "y": 0.13
+        "group": "Oak",
+        "x": 38,
+        "y": 19
       },
       {
-        "group": "Setosa",
-        "x": 1.5,
-        "y": 0.19
+        "group": "Oak",
+        "x": 45,
+        "y": 23
       },
       {
-        "group": "Setosa",
-        "x": 1.6,
-        "y": 0.16
+        "group": "Oak",
+        "x": 52,
+        "y": 24
       },
       {
-        "group": "Setosa",
-        "x": 1.5,
-        "y": 0.24
+        "group": "Birch",
+        "x": 12,
+        "y": 13
       },
       {
-        "group": "Setosa",
-        "x": 1.2,
-        "y": 0.18
+        "group": "Birch",
+        "x": 17,
+        "y": 16
       },
       {
-        "group": "Setosa",
-        "x": 1.5,
-        "y": 0.13
+        "group": "Birch",
+        "x": 21,
+        "y": 18
       },
       {
-        "group": "Setosa",
-        "x": 1.4,
-        "y": 0.21
+        "group": "Birch",
+        "x": 26,
+        "y": 19
       },
       {
-        "group": "Setosa",
-        "x": 1.4,
-        "y": 0.26
+        "group": "Birch",
+        "x": 30,
+        "y": 21
       },
       {
-        "group": "Setosa",
-        "x": 1.6,
-        "y": 0.32
+        "group": "Pine",
+        "x": 18,
+        "y": 11
       },
       {
-        "group": "Setosa",
-        "x": 1.5,
-        "y": 0.33
+        "group": "Pine",
+        "x": 25,
+        "y": 15
       },
       {
-        "group": "Versicolor",
-        "x": 4.6,
-        "y": 1.47
+        "group": "Pine",
+        "x": 33,
+        "y": 20
       },
       {
-        "group": "Versicolor",
-        "x": 3.5,
-        "y": 1.19
+        "group": "Pine",
+        "x": 41,
+        "y": 25
       },
       {
-        "group": "Versicolor",
-        "x": 4.8,
-        "y": 1.48
-      },
-      {
-        "group": "Versicolor",
-        "x": 4.1,
-        "y": 1.49
-      },
-      {
-        "group": "Versicolor",
-        "x": 3.6,
-        "y": 1.19
-      },
-      {
-        "group": "Versicolor",
-        "x": 5.3,
-        "y": 1.54
-      },
-      {
-        "group": "Versicolor",
-        "x": 4.6,
-        "y": 1.62
-      },
-      {
-        "group": "Versicolor",
-        "x": 4.3,
-        "y": 1.39
-      },
-      {
-        "group": "Versicolor",
-        "x": 4.7,
-        "y": 1.37
-      },
-      {
-        "group": "Versicolor",
-        "x": 4.3,
-        "y": 1.37
-      },
-      {
-        "group": "Versicolor",
-        "x": 4.6,
-        "y": 1.44
-      },
-      {
-        "group": "Versicolor",
-        "x": 4.2,
-        "y": 1.22
-      },
-      {
-        "group": "Virginica",
-        "x": 5.4,
-        "y": 2.11
-      },
-      {
-        "group": "Virginica",
-        "x": 5.6,
-        "y": 1.95
-      },
-      {
-        "group": "Virginica",
-        "x": 5.2,
-        "y": 2.27
-      },
-      {
-        "group": "Virginica",
-        "x": 6.1,
-        "y": 2.31
-      },
-      {
-        "group": "Virginica",
-        "x": 4.4,
-        "y": 1.73
-      },
-      {
-        "group": "Virginica",
-        "x": 5.8,
-        "y": 2.35
-      },
-      {
-        "group": "Virginica",
-        "x": 5.8,
-        "y": 2.11
-      },
-      {
-        "group": "Virginica",
-        "x": 5.8,
-        "y": 1.87
-      },
-      {
-        "group": "Virginica",
-        "x": 6.1,
-        "y": 2.25
-      },
-      {
-        "group": "Virginica",
-        "x": 5.3,
-        "y": 2.12
-      },
-      {
-        "group": "Virginica",
-        "x": 6.4,
-        "y": 2.14
-      },
-      {
-        "group": "Virginica",
-        "x": 5.3,
-        "y": 1.99
+        "group": "Pine",
+        "x": 47,
+        "y": 27
       }
     ],
     "context": {
-      "xUnit": "length of the petals in cm",
-      "yUnit": "width of the petals in cm"
+      "xUnit": "trunk diameter in cm",
+      "yUnit": "height in m"
     },
     "parameters": {
       "symbolEncoding": true

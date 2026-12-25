@@ -11,14 +11,13 @@
       "Compare relative change across series with different starting magnitudes."
     ],
     "relations": [
-      "normalized baseline",
-      "relative movement",
-      "time order"
+      "One row is one position of one series.",
+      "A value is how many times that of the base position it is."
     ]
   },
   "constraints": [
-    "Every series has documented nonzero base value and common comparison start.",
-    "Index equals 1 at the common base; ratio interpretation appropriate."
+    "x rises within a series.",
+    "Every series is 1 at the base position."
   ],
   "roles": [
     {
@@ -47,7 +46,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller computes ratios with explicit baseline; percent change is index minus one.",
+  "derivationBoundary": "The caller divides by the value at the base position.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,13 +79,14 @@
     "additionalProperties": false,
     "properties": {
       "baseCoordinate": {
-        "description": "Explicit baseCoordinate identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The x at which every series is 1.",
+        "type": "number"
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -101,19 +101,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showBaseline": {
         "default": true,
-        "description": "showBaseline; presentation option.",
+        "description": "Draw the line of the base.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -125,158 +125,68 @@
     "data": [
       {
         "index": 1,
-        "series": "Rent",
-        "x": 2015
-      },
-      {
-        "index": 1,
-        "series": "Food",
-        "x": 2015
-      },
-      {
-        "index": 1,
-        "series": "Energy",
-        "x": 2015
-      },
-      {
-        "index": 1.02,
-        "series": "Rent",
-        "x": 2016
-      },
-      {
-        "index": 1.01,
-        "series": "Food",
-        "x": 2016
-      },
-      {
-        "index": 0.95,
-        "series": "Energy",
-        "x": 2016
-      },
-      {
-        "index": 1.04,
-        "series": "Rent",
-        "x": 2017
+        "series": "Rents",
+        "x": 2020
       },
       {
         "index": 1.03,
-        "series": "Food",
-        "x": 2017
-      },
-      {
-        "index": 0.98,
-        "series": "Energy",
-        "x": 2017
-      },
-      {
-        "index": 1.06,
-        "series": "Rent",
-        "x": 2018
-      },
-      {
-        "index": 1.05,
-        "series": "Food",
-        "x": 2018
-      },
-      {
-        "index": 1.03,
-        "series": "Energy",
-        "x": 2018
+        "series": "Rents",
+        "x": 2021
       },
       {
         "index": 1.08,
-        "series": "Rent",
-        "x": 2019
+        "series": "Rents",
+        "x": 2022
       },
       {
-        "index": 1.06,
-        "series": "Food",
-        "x": 2019
+        "index": 1.15,
+        "series": "Rents",
+        "x": 2023
       },
       {
-        "index": 1.05,
-        "series": "Energy",
-        "x": 2019
+        "index": 1.21,
+        "series": "Rents",
+        "x": 2024
       },
       {
-        "index": 1.1,
-        "series": "Rent",
-        "x": 2020
-      },
-      {
-        "index": 1.09,
-        "series": "Food",
-        "x": 2020
+        "index": 1.26,
+        "series": "Rents",
+        "x": 2025
       },
       {
         "index": 1,
-        "series": "Energy",
+        "series": "Wages",
         "x": 2020
       },
       {
-        "index": 1.12,
-        "series": "Rent",
+        "index": 1.02,
+        "series": "Wages",
         "x": 2021
       },
       {
-        "index": 1.12,
-        "series": "Food",
-        "x": 2021
+        "index": 1.04,
+        "series": "Wages",
+        "x": 2022
       },
       {
-        "index": 1.11,
-        "series": "Energy",
-        "x": 2021
+        "index": 1.09,
+        "series": "Wages",
+        "x": 2023
       },
       {
         "index": 1.14,
-        "series": "Rent",
-        "x": 2022
-      },
-      {
-        "index": 1.27,
-        "series": "Food",
-        "x": 2022
-      },
-      {
-        "index": 1.52,
-        "series": "Energy",
-        "x": 2022
-      },
-      {
-        "index": 1.17,
-        "series": "Rent",
-        "x": 2023
-      },
-      {
-        "index": 1.41,
-        "series": "Food",
-        "x": 2023
-      },
-      {
-        "index": 1.61,
-        "series": "Energy",
-        "x": 2023
-      },
-      {
-        "index": 1.2,
-        "series": "Rent",
+        "series": "Wages",
         "x": 2024
       },
       {
-        "index": 1.44,
-        "series": "Food",
-        "x": 2024
-      },
-      {
-        "index": 1.54,
-        "series": "Energy",
-        "x": 2024
+        "index": 1.19,
+        "series": "Wages",
+        "x": 2025
       }
     ],
     "context": {
-      "baseCoordinate": "2015",
-      "unit": "price, 1 is the level of 2015"
+      "baseCoordinate": 2020,
+      "unit": "2020 = 1"
     },
     "parameters": {
       "showBaseline": true

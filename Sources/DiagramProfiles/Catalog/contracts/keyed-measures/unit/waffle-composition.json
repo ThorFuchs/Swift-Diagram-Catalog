@@ -6,27 +6,21 @@
     "avoidWhen": [
       "Exact continuous proportions with very small components."
     ],
-    "purpose": "Show part-to-whole in an equal-area finite grid of unit cells.",
+    "purpose": "Show the parts of a whole as equal cells of a grid.",
     "recommendWhen": [
-      "Show part-to-whole in an equal-area finite grid of unit cells."
+      "Shares of one whole shall be counted instead of estimated."
     ],
     "relations": [
-      "part-to-whole",
-      "unit count",
-      "equal area"
+      "One row is one part with its amount.",
+      "Every cell is the same share of the whole.",
+      "Cells go to the parts by largest remainder; of equal ones, the first gets it."
     ]
   },
   "constraints": [
-    "Each grid cell unique and exactly one component.",
-    "Declared grid is completely allocated; approximation/rounding explicit."
+    "A part occurs once.",
+    "At least one amount is above zero."
   ],
   "roles": [
-    {
-      "kind": "layout",
-      "name": "column",
-      "required": true,
-      "scale": "ordinal"
-    },
     {
       "kind": "dimension",
       "name": "component",
@@ -34,87 +28,98 @@
       "scale": "nominal"
     },
     {
-      "kind": "layout",
-      "name": "row",
+      "kind": "measure",
+      "name": "value",
       "required": true,
-      "scale": "ordinal"
+      "scale": "quantitative",
+      "unit": "unit"
     }
   ],
-  "options": [],
+  "options": [
+    "columns",
+    "rows"
+  ],
   "presentation": {
     "height": "height",
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Caller allocates discrete equal units with explicit grid-size and rounding policy.",
+  "derivationBoundary": "The caller supplies the amounts; the drawing divides the cells.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "column": {
-          "description": "Column index",
-          "minimum": 0,
-          "type": "integer"
-        },
         "component": {
-          "description": "Assigned component",
+          "description": "The part.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
-        "row": {
-          "description": "Row index",
+        "value": {
+          "description": "How much it is.",
           "minimum": 0,
-          "type": "integer"
+          "type": "number"
         }
       },
       "required": [
-        "column",
-        "row",
-        "component"
+        "component",
+        "value"
       ],
       "type": "object"
     },
+    "maxItems": 100,
     "minItems": 1,
     "type": "array"
   },
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "allocation": {
-        "description": "Explicit allocation identity; not inferred from labels or values.",
+      "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
-        "type": "string"
-      },
-      "rounding": {
-        "description": "Explicit rounding identity; not inferred from labels or values.",
-        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "allocation",
-      "rounding"
+      "unit"
     ],
     "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
+      "columns": {
+        "default": 10,
+        "description": "How many columns the grid has.",
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer"
+      },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "rows": {
+        "default": 10,
+        "description": "How many rows the grid has.",
+        "maximum": 50,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is which part.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -125,512 +130,21 @@
   "example": {
     "data": [
       {
-        "column": 0,
-        "component": "One car",
-        "row": 0
+        "component": "Forest",
+        "value": 3120
       },
       {
-        "column": 1,
-        "component": "One car",
-        "row": 0
+        "component": "Farmland",
+        "value": 4980
       },
       {
-        "column": 2,
-        "component": "One car",
-        "row": 0
-      },
-      {
-        "column": 3,
-        "component": "One car",
-        "row": 0
-      },
-      {
-        "column": 4,
-        "component": "One car",
-        "row": 0
-      },
-      {
-        "column": 5,
-        "component": "One car",
-        "row": 0
-      },
-      {
-        "column": 6,
-        "component": "One car",
-        "row": 0
-      },
-      {
-        "column": 7,
-        "component": "One car",
-        "row": 0
-      },
-      {
-        "column": 8,
-        "component": "One car",
-        "row": 0
-      },
-      {
-        "column": 9,
-        "component": "One car",
-        "row": 0
-      },
-      {
-        "column": 0,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 1,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 2,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 3,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 4,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 5,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 6,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 7,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 8,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 9,
-        "component": "One car",
-        "row": 1
-      },
-      {
-        "column": 0,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 1,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 2,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 3,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 4,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 5,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 6,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 7,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 8,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 9,
-        "component": "One car",
-        "row": 2
-      },
-      {
-        "column": 0,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 1,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 2,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 3,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 4,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 5,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 6,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 7,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 8,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 9,
-        "component": "One car",
-        "row": 3
-      },
-      {
-        "column": 0,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 1,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 2,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 3,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 4,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 5,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 6,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 7,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 8,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 9,
-        "component": "One car",
-        "row": 4
-      },
-      {
-        "column": 0,
-        "component": "One car",
-        "row": 5
-      },
-      {
-        "column": 1,
-        "component": "One car",
-        "row": 5
-      },
-      {
-        "column": 2,
-        "component": "One car",
-        "row": 5
-      },
-      {
-        "column": 3,
-        "component": "One car",
-        "row": 5
-      },
-      {
-        "column": 4,
-        "component": "One car",
-        "row": 5
-      },
-      {
-        "column": 5,
-        "component": "No car",
-        "row": 5
-      },
-      {
-        "column": 6,
-        "component": "No car",
-        "row": 5
-      },
-      {
-        "column": 7,
-        "component": "No car",
-        "row": 5
-      },
-      {
-        "column": 8,
-        "component": "No car",
-        "row": 5
-      },
-      {
-        "column": 9,
-        "component": "No car",
-        "row": 5
-      },
-      {
-        "column": 0,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 1,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 2,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 3,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 4,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 5,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 6,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 7,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 8,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 9,
-        "component": "No car",
-        "row": 6
-      },
-      {
-        "column": 0,
-        "component": "No car",
-        "row": 7
-      },
-      {
-        "column": 1,
-        "component": "No car",
-        "row": 7
-      },
-      {
-        "column": 2,
-        "component": "No car",
-        "row": 7
-      },
-      {
-        "column": 3,
-        "component": "No car",
-        "row": 7
-      },
-      {
-        "column": 4,
-        "component": "No car",
-        "row": 7
-      },
-      {
-        "column": 5,
-        "component": "No car",
-        "row": 7
-      },
-      {
-        "column": 6,
-        "component": "No car",
-        "row": 7
-      },
-      {
-        "column": 7,
-        "component": "No car",
-        "row": 7
-      },
-      {
-        "column": 8,
-        "component": "Two or more",
-        "row": 7
-      },
-      {
-        "column": 9,
-        "component": "Two or more",
-        "row": 7
-      },
-      {
-        "column": 0,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 1,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 2,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 3,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 4,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 5,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 6,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 7,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 8,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 9,
-        "component": "Two or more",
-        "row": 8
-      },
-      {
-        "column": 0,
-        "component": "Two or more",
-        "row": 9
-      },
-      {
-        "column": 1,
-        "component": "Two or more",
-        "row": 9
-      },
-      {
-        "column": 2,
-        "component": "Two or more",
-        "row": 9
-      },
-      {
-        "column": 3,
-        "component": "Two or more",
-        "row": 9
-      },
-      {
-        "column": 4,
-        "component": "Two or more",
-        "row": 9
-      },
-      {
-        "column": 5,
-        "component": "Two or more",
-        "row": 9
-      },
-      {
-        "column": 6,
-        "component": "Two or more",
-        "row": 9
-      },
-      {
-        "column": 7,
-        "component": "Two or more",
-        "row": 9
-      },
-      {
-        "column": 8,
-        "component": "Two or more",
-        "row": 9
-      },
-      {
-        "column": 9,
-        "component": "Two or more",
-        "row": 9
+        "component": "Settlement",
+        "value": 1430
       }
     ],
     "context": {
-      "allocation": "100 cells, each 1 % of the households",
-      "rounding": "largest remainder with stable order"
+      "unit": "area in km²"
     },
-    "parameters": {
-      "showLegend": true
-    }
+    "parameters": {}
   }
 }

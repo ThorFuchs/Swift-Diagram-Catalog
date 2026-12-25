@@ -15,7 +15,7 @@
     },
     {
       "need": "Show how things follow each other",
-      "instead": "graphs/network/prepared-directed-network"
+      "instead": "graphs/network/directed-network"
     }
   ],
   "reading": "All nodes are equal and stand on a circle. Only the lines matter. The order around the circle is chosen by the author.",

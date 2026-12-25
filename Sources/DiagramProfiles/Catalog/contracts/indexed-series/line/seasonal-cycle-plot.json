@@ -11,14 +11,13 @@
       "Expose recurring seasonal patterns and within-season evolution across repeated periods."
     ],
     "relations": [
-      "season membership",
-      "within-season chronology",
-      "season comparison"
+      "One row is one season of one period.",
+      "Each season has its own line through the periods."
     ]
   },
   "constraints": [
-    "One observation per season/period; common seasonal definition and units.",
-    "Order seasons explicitly, missing periods are not zero; shared value scale."
+    "A season occurs once in a period.",
+    "The declared order lists exactly the seasons of the rows."
   ],
   "roles": [
     {
@@ -46,7 +45,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller provides normalized role data.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,23 +79,37 @@
     "additionalProperties": false,
     "properties": {
       "cycle": {
-        "description": "Declared cycle",
+        "description": "What repeats, such as the seasons.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "period": {
-        "description": "Declared period",
+        "description": "What one round of the cycle is, such as a year.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "seasonOrder": {
-        "description": "Declared seasonOrder",
-        "minLength": 1,
-        "type": "string"
+        "description": "The seasons in their order.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
       },
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -113,12 +126,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -129,371 +144,96 @@
   "example": {
     "data": [
       {
-        "period": 2019,
-        "season": "Jan",
-        "value": 95
-      },
-      {
-        "period": 2020,
-        "season": "Jan",
-        "value": 93
-      },
-      {
-        "period": 2021,
-        "season": "Jan",
-        "value": 88
-      },
-      {
         "period": 2022,
-        "season": "Jan",
-        "value": 85
-      },
-      {
-        "period": 2023,
-        "season": "Jan",
-        "value": 82
-      },
-      {
-        "period": 2024,
-        "season": "Jan",
-        "value": 75
-      },
-      {
-        "period": 2019,
-        "season": "Feb",
-        "value": 95
-      },
-      {
-        "period": 2020,
-        "season": "Feb",
-        "value": 83
-      },
-      {
-        "period": 2021,
-        "season": "Feb",
-        "value": 83
-      },
-      {
-        "period": 2022,
-        "season": "Feb",
-        "value": 76
-      },
-      {
-        "period": 2023,
-        "season": "Feb",
-        "value": 76
-      },
-      {
-        "period": 2024,
-        "season": "Feb",
-        "value": 61
-      },
-      {
-        "period": 2019,
-        "season": "Mar",
-        "value": 72
-      },
-      {
-        "period": 2020,
-        "season": "Mar",
-        "value": 71
-      },
-      {
-        "period": 2021,
-        "season": "Mar",
-        "value": 69
-      },
-      {
-        "period": 2022,
-        "season": "Mar",
-        "value": 71
-      },
-      {
-        "period": 2023,
-        "season": "Mar",
-        "value": 62
-      },
-      {
-        "period": 2024,
-        "season": "Mar",
-        "value": 61
-      },
-      {
-        "period": 2019,
-        "season": "Apr",
-        "value": 51
-      },
-      {
-        "period": 2020,
-        "season": "Apr",
-        "value": 50
-      },
-      {
-        "period": 2021,
-        "season": "Apr",
-        "value": 46
-      },
-      {
-        "period": 2022,
-        "season": "Apr",
+        "season": "Spring",
         "value": 42
       },
       {
         "period": 2023,
-        "season": "Apr",
-        "value": 42
+        "season": "Spring",
+        "value": 45
       },
       {
         "period": 2024,
-        "season": "Apr",
-        "value": 35
+        "season": "Spring",
+        "value": 47
       },
       {
-        "period": 2019,
-        "season": "May",
-        "value": 31
-      },
-      {
-        "period": 2020,
-        "season": "May",
-        "value": 23
-      },
-      {
-        "period": 2021,
-        "season": "May",
-        "value": 25
-      },
-      {
-        "period": 2022,
-        "season": "May",
-        "value": 30
-      },
-      {
-        "period": 2023,
-        "season": "May",
-        "value": 21
-      },
-      {
-        "period": 2024,
-        "season": "May",
-        "value": 21
-      },
-      {
-        "period": 2019,
-        "season": "Jun",
-        "value": 19
-      },
-      {
-        "period": 2020,
-        "season": "Jun",
-        "value": 15
-      },
-      {
-        "period": 2021,
-        "season": "Jun",
-        "value": 12
-      },
-      {
-        "period": 2022,
-        "season": "Jun",
-        "value": 15
-      },
-      {
-        "period": 2023,
-        "season": "Jun",
-        "value": 15
-      },
-      {
-        "period": 2024,
-        "season": "Jun",
-        "value": 15
-      },
-      {
-        "period": 2019,
-        "season": "Jul",
-        "value": 11
-      },
-      {
-        "period": 2020,
-        "season": "Jul",
-        "value": 18
-      },
-      {
-        "period": 2021,
-        "season": "Jul",
-        "value": 17
-      },
-      {
-        "period": 2022,
-        "season": "Jul",
-        "value": 11
-      },
-      {
-        "period": 2023,
-        "season": "Jul",
-        "value": 11
-      },
-      {
-        "period": 2024,
-        "season": "Jul",
-        "value": 9
-      },
-      {
-        "period": 2019,
-        "season": "Aug",
-        "value": 18
-      },
-      {
-        "period": 2020,
-        "season": "Aug",
-        "value": 11
-      },
-      {
-        "period": 2021,
-        "season": "Aug",
-        "value": 15
-      },
-      {
-        "period": 2022,
-        "season": "Aug",
-        "value": 11
-      },
-      {
-        "period": 2023,
-        "season": "Aug",
-        "value": 9
-      },
-      {
-        "period": 2024,
-        "season": "Aug",
-        "value": 13
-      },
-      {
-        "period": 2019,
-        "season": "Sep",
-        "value": 28
-      },
-      {
-        "period": 2020,
-        "season": "Sep",
-        "value": 23
-      },
-      {
-        "period": 2021,
-        "season": "Sep",
-        "value": 20
-      },
-      {
-        "period": 2022,
-        "season": "Sep",
-        "value": 23
-      },
-      {
-        "period": 2023,
-        "season": "Sep",
-        "value": 20
-      },
-      {
-        "period": 2024,
-        "season": "Sep",
-        "value": 20
-      },
-      {
-        "period": 2019,
-        "season": "Oct",
+        "period": 2025,
+        "season": "Spring",
         "value": 52
       },
       {
-        "period": 2020,
-        "season": "Oct",
-        "value": 48
-      },
-      {
-        "period": 2021,
-        "season": "Oct",
-        "value": 41
-      },
-      {
         "period": 2022,
-        "season": "Oct",
-        "value": 48
+        "season": "Summer",
+        "value": 61
       },
       {
         "period": 2023,
-        "season": "Oct",
-        "value": 39
-      },
-      {
-        "period": 2024,
-        "season": "Oct",
-        "value": 39
-      },
-      {
-        "period": 2019,
-        "season": "Nov",
-        "value": 70
-      },
-      {
-        "period": 2020,
-        "season": "Nov",
-        "value": 69
-      },
-      {
-        "period": 2021,
-        "season": "Nov",
+        "season": "Summer",
         "value": 60
       },
       {
-        "period": 2022,
-        "season": "Nov",
-        "value": 68
-      },
-      {
-        "period": 2023,
-        "season": "Nov",
-        "value": 63
-      },
-      {
         "period": 2024,
-        "season": "Nov",
-        "value": 52
+        "season": "Summer",
+        "value": 66
       },
       {
-        "period": 2019,
-        "season": "Dec",
-        "value": 87
-      },
-      {
-        "period": 2020,
-        "season": "Dec",
-        "value": 83
-      },
-      {
-        "period": 2021,
-        "season": "Dec",
-        "value": 87
+        "period": 2025,
+        "season": "Summer",
+        "value": 71
       },
       {
         "period": 2022,
-        "season": "Dec",
-        "value": 78
+        "season": "Autumn",
+        "value": 48
       },
       {
         "period": 2023,
-        "season": "Dec",
-        "value": 75
+        "season": "Autumn",
+        "value": 50
       },
       {
         "period": 2024,
-        "season": "Dec",
-        "value": 70
+        "season": "Autumn",
+        "value": 49
+      },
+      {
+        "period": 2025,
+        "season": "Autumn",
+        "value": 55
+      },
+      {
+        "period": 2022,
+        "season": "Winter",
+        "value": 33
+      },
+      {
+        "period": 2023,
+        "season": "Winter",
+        "value": 31
+      },
+      {
+        "period": 2024,
+        "season": "Winter",
+        "value": 36
+      },
+      {
+        "period": 2025,
+        "season": "Winter",
+        "value": 35
       }
     ],
     "context": {
-      "cycle": "months",
+      "cycle": "seasons",
       "period": "year",
-      "seasonOrder": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec",
-      "unit": "GWh of gas"
+      "seasonOrder": [
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Winter"
+      ],
+      "unit": "overnight stays in thousands"
     },
     "parameters": {}
   }

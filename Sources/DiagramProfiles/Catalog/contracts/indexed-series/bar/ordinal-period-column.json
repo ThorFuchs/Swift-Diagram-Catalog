@@ -11,13 +11,12 @@
       "Compare a measure in equally spaced named periods without encoding elapsed duration."
     ],
     "relations": [
-      "ordinal period order",
-      "common-baseline magnitude"
+      "One row is one period.",
+      "All columns are equally wide, however long the periods are."
     ]
   },
   "constraints": [
-    "One row per named period; explicit chronological order.",
-    "Equal display widths intentionally do not represent exact elapsed duration."
+    "A period occurs once, and the declared order lists exactly the periods of the rows."
   ],
   "roles": [
     {
@@ -40,7 +39,7 @@
     "width": "width",
     "zeroRule": "showZeroRule"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -68,18 +67,30 @@
     "additionalProperties": false,
     "properties": {
       "periodMeaning": {
-        "description": "Explicit periodMeaning identity; not inferred from labels or values.",
+        "description": "What one period is.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "periodOrder": {
-        "description": "Explicit periodOrder identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The periods in their order.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -95,19 +106,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showZeroRule": {
         "default": true,
-        "description": "showZeroRule; presentation option.",
+        "description": "Draw a line at zero.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -152,7 +163,16 @@
     ],
     "context": {
       "periodMeaning": "quarters",
-      "periodOrder": "Q1 23,Q2 23,Q3 23,Q4 23,Q1 24,Q2 24,Q3 24,Q4 24",
+      "periodOrder": [
+        "Q1 23",
+        "Q2 23",
+        "Q3 23",
+        "Q4 23",
+        "Q1 24",
+        "Q2 24",
+        "Q3 24",
+        "Q4 24"
+      ],
       "unit": "thousand euros"
     },
     "parameters": {
