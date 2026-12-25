@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0
+
+Four types have a second form as a parameter. The default is the form they had, so nothing drawn today changes.
+
+- `grouped-column` has `orientation`: its bars may run horizontally.
+- `numeric-line` has `orientation`: x may run down, for a depth or a long time.
+- `overlapping-frequency-histogram` has `mark`: lines through the middles of the bins instead of bars.
+- `temporal-period-column` has `mirrored`: columns as far below zero as above it. Then no value may be below zero.
+
+The cards say how to read them, and their common names are there to search for, such as "frequency polygon".
+
 ## 1.2.0
 
 Three new types, so there are 345.

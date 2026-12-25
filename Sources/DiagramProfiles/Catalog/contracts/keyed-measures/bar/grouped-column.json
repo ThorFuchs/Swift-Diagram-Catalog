@@ -50,6 +50,7 @@
     "grid": "grid",
     "height": "height",
     "legend": "showLegend",
+    "orientation": "orientation",
     "width": "width"
   },
   "derivationBoundary": "none",
@@ -134,6 +135,15 @@
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
+      },
+      "orientation": {
+        "default": "vertical",
+        "description": "Which way the bars run. Horizontal bars leave room for long names; the first category is on top.",
+        "enum": [
+          "vertical",
+          "horizontal"
+        ],
+        "type": "string"
       },
       "showLegend": {
         "default": true,

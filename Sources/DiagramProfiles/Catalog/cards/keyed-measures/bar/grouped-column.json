@@ -18,7 +18,7 @@
       "instead": "indexed-grids/heatmap-records/categorical-heatmap"
     }
   ],
-  "reading": "Columns that stand together belong to one category. All start at zero, so any two can be compared by height.",
+  "reading": "Bars that stand together belong to one category. All start at zero, so any two can be compared by length.",
   "emphasizes": [
     "Differences between subgroups within a category"
   ],

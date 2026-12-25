@@ -12,7 +12,8 @@
     ],
     "relations": [
       "One row is one bin of one group.",
-      "The bars of all groups start at zero and lie on each other."
+      "The bars of all groups start at zero and lie on each other.",
+      "A line joins the counts at the middles of the bins; between them it says nothing."
     ]
   },
   "constraints": [
@@ -49,6 +50,7 @@
   "options": [],
   "presentation": {
     "height": "height",
+    "mark": "mark",
     "opacity": "opacity",
     "width": "width"
   },
@@ -113,9 +115,18 @@
         "minimum": 1,
         "type": "integer"
       },
+      "mark": {
+        "default": "bars",
+        "description": "What shows the counts: translucent bars, or for each group a line through the middles of the bins.",
+        "enum": [
+          "bars",
+          "lines"
+        ],
+        "type": "string"
+      },
       "opacity": {
         "default": 0.4,
-        "description": "How opaque the areas are, from 0 to 1.",
+        "description": "How opaque the areas are, from 0 to 1. Lines are always opaque.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"

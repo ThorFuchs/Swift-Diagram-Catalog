@@ -22,7 +22,7 @@
       "instead": "multivariate-observations/scatter/xy-scatter"
     }
   ],
-  "reading": "The line joins neighbouring measurements. Steep is fast change. Between two points the course is assumed, and where nothing was measured the line has a gap.",
+  "reading": "The line joins neighbouring measurements. Steep is fast change. Between two points the course is assumed, and where nothing was measured the line has a gap. When x runs down, read from top to bottom.",
   "emphasizes": [
     "Trend and turning points"
   ],
