@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+Two more ways to find a diagram. No key, contract or card changes.
+
+- `DiagramCatalogue.questions` holds eleven things people want to show, such as a share, a change or a ranking. `questionsByType` says which of them a type answers, the main one first, and `types(answering:)` lists the types for one. They cross the models: the types for a share come from eight of them.
+- 251 types have a question. Most calendar sheets, color tables, type specimens and cards have none, and neither do tables.
+- `commonNames` holds what people call a type besides its own name, such as "pie chart" for `radial-part-to-whole`. 273 types have at least one.
+
 ## 1.0.0
 
 **This version changes keys and input formats.** It has 342 types. Requests for 0.1.0 with one of the inputs named below need a change.
