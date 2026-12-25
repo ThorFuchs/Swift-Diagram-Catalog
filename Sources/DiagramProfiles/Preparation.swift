@@ -3,7 +3,7 @@
 /// What has to be computed from raw rows before a diagram type can draw them.
 ///
 /// The catalogue only names the work and who does it. Where the caller does
-/// it, Swift-Pivot has the tabular operations.
+/// it, Swift-Pivot has the tabular and statistical operations.
 public struct Preparation: Codable, Hashable, Sendable {
     public enum Kind: String, Codable, Hashable, Sendable, CaseIterable {
         /// Nothing beyond choosing columns, although grouping raw rows first is often useful.

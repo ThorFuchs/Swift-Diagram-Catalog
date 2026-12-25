@@ -93,7 +93,7 @@ Name it in `taxonomy.json` and add its contract, preparation and card. Swift-Dia
 ## Known gaps
 
 - The contracts still carry the engine's `recommendWhen` and `avoidWhen`. For people who choose a diagram, the card counts.
-- Preparations were assigned by reading the contracts. Of the operations they name, Swift-Pivot has `bin`, `count`, `share`, `cumulative`, `rank`, `difference`, `date-part`, `sort`, `complete` and `group` so far. `unpivot`, `pivot`, `normalize`, `allocate`, `ratio`, `sequence`, `window` and all statistical ones are missing.
+- Preparations were assigned by reading the contracts. Swift-Pivot 0.2 has every tabular and statistical operation they name. It has ready-made definitions for only some of the types, in [`Examples/recipes.json`](https://github.com/ThorFuchs/Swift-Pivot/blob/main/Examples/recipes.json), and nothing checks yet that names and data schemas on both sides stay in step.
 - Constraints are prose here. The engine checks them with rules for every type and lists, in `judgements`, what only a person can decide.
 
 ## Development
