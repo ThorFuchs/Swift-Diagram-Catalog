@@ -717,6 +717,11 @@
               "purpose": "Compare a measure in equally spaced named periods without encoding elapsed duration."
             },
             {
+              "id": "period-column-with-line",
+              "name": "Period column with line",
+              "purpose": "Show an amount per period together with a rate that has a unit of its own."
+            },
+            {
               "id": "radial-seasonal-bars",
               "name": "Radial seasonal bars",
               "purpose": "Compare the phases of a cycle around a circle."
@@ -975,6 +980,11 @@
               "id": "interval-timeline",
               "name": "Interval timeline",
               "purpose": "Show when named events or activities begin and end, including overlaps."
+            },
+            {
+              "id": "dated-event-timeline",
+              "name": "Dated event timeline",
+              "purpose": "Show events at their true place in time, with a size where it matters."
             },
             {
               "id": "ordered-event-timeline",
@@ -1816,6 +1826,11 @@
               "id": "geographic-vector-arrows",
               "name": "Geographic vector arrows",
               "purpose": "Indicate local direction and magnitude for georeferenced vector observations."
+            },
+            {
+              "id": "geographic-flow-map",
+              "name": "Geographic flow map",
+              "purpose": "Show how much moves between places on a map."
             }
           ]
         },

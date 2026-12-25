@@ -6,7 +6,11 @@
   ],
   "notFor": [
     {
-      "need": "Show how long things lasted, or true distances in time",
+      "need": "Show true distances in time",
+      "instead": "indexed-series/timeline/dated-event-timeline"
+    },
+    {
+      "need": "Show how long things lasted",
       "instead": "indexed-series/timeline/interval-timeline"
     },
     {
@@ -36,7 +40,8 @@
   "related": [
     "indexed-series/timeline/interval-timeline",
     "indexed-series/timeline/rank-constrained-event-timeline",
-    "civil-temporal-structure/calendar-schedule/calendar.agenda-list"
+    "civil-temporal-structure/calendar-schedule/calendar.agenda-list",
+    "indexed-series/timeline/dated-event-timeline"
   ],
   "caption": "{number} of the {total} events fall into {period}.",
   "example": "Milestones of space travel."

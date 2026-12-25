@@ -16,6 +16,10 @@
     {
       "need": "Compare categories without an order",
       "instead": "keyed-measures/bar/vertical-category-column"
+    },
+    {
+      "need": "Show a rate with another unit beside the amount",
+      "instead": "indexed-series/bar/period-column-with-line"
     }
   ],
   "reading": "Every column is one named period, in the order of time. All start at zero. Equal distances don't promise equal durations.",
@@ -35,7 +39,8 @@
     "indexed-series/bar/temporal-period-column",
     "indexed-series/line/numeric-line",
     "keyed-measures/bar/vertical-category-column",
-    "indexed-series/bar/consecutive-period-change"
+    "indexed-series/bar/consecutive-period-change",
+    "indexed-series/bar/period-column-with-line"
   ],
   "caption": "{measure} is highest in {period} with {value}.",
   "example": "Turnover per quarter."

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+Three new types, so there are 345.
+
+- `indexed-series/bar/period-column-with-line`: an amount per period as columns, with a rate that has a unit of its own as a line.
+- `geography/geo-vector/geographic-flow-map`: how much moves between places, as arrows on a map.
+- `indexed-series/timeline/dated-event-timeline`: events at their true place in time, with an optional size and optional lanes.
+
+Four cards point to them where they serve a need better.
+
 ## 1.1.0
 
 Two more ways to find a diagram. No key, contract or card changes.
