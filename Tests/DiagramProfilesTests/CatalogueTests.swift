@@ -70,6 +70,17 @@ struct CatalogueTests {
         }
     }
 
+    /// An order that isn't called after its field, such as `sectorOrder` for `category`, can only be found through the role.
+    @Test func everyOrderNamesItsField() {
+        for contract in catalogue.contracts.values {
+            let properties = contract.contextSchema?["properties"]?.objectValue.map { $0.map(\.key.string) } ?? []
+            let known = Set(contract.roles.compactMap(\.order) + contract.roles.map { $0.name + "Order" })
+            // The things of a network stand in two fields, source and target.
+            let open = properties.filter { $0 == "order" || $0.hasSuffix("Order") }.filter { $0 != "nodeOrder" && !known.contains($0) }
+            #expect(open.isEmpty, "\(contract.type): \(open)")
+        }
+    }
+
     @Test func violationsNameTheSpot() throws {
         let type = try #require(DiagramType("keyed-measures/bar/grouped-column"))
         let validator = try #require(catalogue.contracts[type]).validator()

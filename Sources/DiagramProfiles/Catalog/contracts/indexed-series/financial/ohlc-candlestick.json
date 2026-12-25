@@ -51,6 +51,7 @@
     {
       "kind": "dimension",
       "name": "period",
+      "order": "sessionOrder",
       "required": true,
       "scale": "ordinal"
     }
