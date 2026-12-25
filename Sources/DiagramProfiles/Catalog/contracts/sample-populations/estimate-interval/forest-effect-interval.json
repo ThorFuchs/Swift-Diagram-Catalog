@@ -11,12 +11,12 @@
       "Several studies measured the same effect."
     ],
     "relations": [
-      "One row is one group with its estimate.",
+      "One row is one study with its effect.",
       "The interval, its kind and its level are supplied; none is computed."
     ]
   },
   "constraints": [
-    "A group occurs once.",
+    "A study occurs once.",
     "The estimate lies within its interval."
   ],
   "roles": [
@@ -29,7 +29,7 @@
     },
     {
       "kind": "dimension",
-      "name": "groupID",
+      "name": "group",
       "required": true,
       "scale": "nominal"
     },
@@ -59,11 +59,12 @@
           "description": "The estimated value.",
           "type": "number"
         },
-        "groupID": {
-          "description": "The number of the group; it is labelled with it.",
-          "maximum": 1000000000,
-          "minimum": 0,
-          "type": "integer"
+        "group": {
+          "description": "The study; its name is written beside it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
         },
         "lower": {
           "description": "The lower end of its interval.",
@@ -75,7 +76,7 @@
         }
       },
       "required": [
-        "groupID",
+        "group",
         "estimate",
         "lower",
         "upper"
@@ -131,31 +132,31 @@
     "data": [
       {
         "estimate": -2.1,
-        "groupID": 1,
+        "group": "Oslo 2014",
         "lower": -4.0,
         "upper": -0.2
       },
       {
         "estimate": -0.8,
-        "groupID": 2,
+        "group": "Porto 2016",
         "lower": -2.9,
         "upper": 1.3
       },
       {
         "estimate": -3.4,
-        "groupID": 3,
+        "group": "Kyoto 2018",
         "lower": -5.1,
         "upper": -1.7
       },
       {
         "estimate": 0.6,
-        "groupID": 4,
+        "group": "Lyon 2020",
         "lower": -1.8,
         "upper": 3.0
       },
       {
         "estimate": -1.6,
-        "groupID": 5,
+        "group": "Quito 2023",
         "lower": -2.5,
         "upper": -0.7
       }

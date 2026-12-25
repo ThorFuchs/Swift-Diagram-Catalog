@@ -126,7 +126,7 @@
       },
       "showLegend": {
         "default": true,
-        "description": "Display what the letters stand for.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {

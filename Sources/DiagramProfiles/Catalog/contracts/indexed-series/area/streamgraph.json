@@ -1,0 +1,393 @@
+{
+  "type": "indexed-series/area/streamgraph",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Values are compared, or some are below zero."
+    ],
+    "purpose": "Show how many layers swell and shrink, stacked without a fixed baseline.",
+    "recommendWhen": [
+      "Many layers are looked at, not measured."
+    ],
+    "relations": [
+      "The thickness of a layer is its value; its height in the drawing has no meaning.",
+      "The layers add up to the thickness of the stream."
+    ]
+  },
+  "constraints": [
+    "Each layer has one value at every x, and at least two of them.",
+    "Every layer is in the declared order, and every declared layer has values."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "series",
+      "order": "seriesOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    }
+  ],
+  "options": [
+    "baseline"
+  ],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies the observations; the drawing derives only what its type names.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "series": {
+          "description": "The layer.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The thickness of the layer there.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "description": "The position along the stream, such as a year.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "series",
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 10000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "seriesOrder": {
+        "description": "The layers in the order in which they are stacked.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "seriesOrder",
+      "unit",
+      "xUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "baseline": {
+        "default": "wiggle",
+        "description": "How the layers lie: wiggle lets them waver as little as possible, center puts them evenly around the middle.",
+        "enum": [
+          "wiggle",
+          "center"
+        ],
+        "type": "string"
+      },
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Show which colour is which layer.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "series": "Rock",
+        "value": 33,
+        "x": 1970
+      },
+      {
+        "series": "Rock",
+        "value": 37,
+        "x": 1975
+      },
+      {
+        "series": "Rock",
+        "value": 41,
+        "x": 1980
+      },
+      {
+        "series": "Rock",
+        "value": 48,
+        "x": 1985
+      },
+      {
+        "series": "Rock",
+        "value": 49,
+        "x": 1990
+      },
+      {
+        "series": "Rock",
+        "value": 47,
+        "x": 1995
+      },
+      {
+        "series": "Rock",
+        "value": 42,
+        "x": 2000
+      },
+      {
+        "series": "Rock",
+        "value": 38,
+        "x": 2005
+      },
+      {
+        "series": "Rock",
+        "value": 34,
+        "x": 2010
+      },
+      {
+        "series": "Rock",
+        "value": 26,
+        "x": 2015
+      },
+      {
+        "series": "Rock",
+        "value": 23,
+        "x": 2020
+      },
+      {
+        "series": "Pop",
+        "value": 40,
+        "x": 1970
+      },
+      {
+        "series": "Pop",
+        "value": 31,
+        "x": 1975
+      },
+      {
+        "series": "Pop",
+        "value": 29,
+        "x": 1980
+      },
+      {
+        "series": "Pop",
+        "value": 23,
+        "x": 1985
+      },
+      {
+        "series": "Pop",
+        "value": 18,
+        "x": 1990
+      },
+      {
+        "series": "Pop",
+        "value": 16,
+        "x": 1995
+      },
+      {
+        "series": "Pop",
+        "value": 18,
+        "x": 2000
+      },
+      {
+        "series": "Pop",
+        "value": 21,
+        "x": 2005
+      },
+      {
+        "series": "Pop",
+        "value": 27,
+        "x": 2010
+      },
+      {
+        "series": "Pop",
+        "value": 32,
+        "x": 2015
+      },
+      {
+        "series": "Pop",
+        "value": 36,
+        "x": 2020
+      },
+      {
+        "series": "Jazz",
+        "value": 12,
+        "x": 1970
+      },
+      {
+        "series": "Jazz",
+        "value": 11,
+        "x": 1975
+      },
+      {
+        "series": "Jazz",
+        "value": 11,
+        "x": 1980
+      },
+      {
+        "series": "Jazz",
+        "value": 11,
+        "x": 1985
+      },
+      {
+        "series": "Jazz",
+        "value": 15,
+        "x": 1990
+      },
+      {
+        "series": "Jazz",
+        "value": 13,
+        "x": 1995
+      },
+      {
+        "series": "Jazz",
+        "value": 17,
+        "x": 2000
+      },
+      {
+        "series": "Jazz",
+        "value": 19,
+        "x": 2005
+      },
+      {
+        "series": "Jazz",
+        "value": 19,
+        "x": 2010
+      },
+      {
+        "series": "Jazz",
+        "value": 22,
+        "x": 2015
+      },
+      {
+        "series": "Jazz",
+        "value": 23,
+        "x": 2020
+      },
+      {
+        "series": "Folk",
+        "value": 19,
+        "x": 1970
+      },
+      {
+        "series": "Folk",
+        "value": 20,
+        "x": 1975
+      },
+      {
+        "series": "Folk",
+        "value": 18,
+        "x": 1980
+      },
+      {
+        "series": "Folk",
+        "value": 16,
+        "x": 1985
+      },
+      {
+        "series": "Folk",
+        "value": 13,
+        "x": 1990
+      },
+      {
+        "series": "Folk",
+        "value": 9,
+        "x": 1995
+      },
+      {
+        "series": "Folk",
+        "value": 10,
+        "x": 2000
+      },
+      {
+        "series": "Folk",
+        "value": 11,
+        "x": 2005
+      },
+      {
+        "series": "Folk",
+        "value": 12,
+        "x": 2010
+      },
+      {
+        "series": "Folk",
+        "value": 14,
+        "x": 2015
+      },
+      {
+        "series": "Folk",
+        "value": 17,
+        "x": 2020
+      }
+    ],
+    "context": {
+      "seriesOrder": [
+        "Rock",
+        "Pop",
+        "Jazz",
+        "Folk"
+      ],
+      "unit": "albums in the shop window",
+      "xUnit": "year"
+    },
+    "parameters": {}
+  }
+}

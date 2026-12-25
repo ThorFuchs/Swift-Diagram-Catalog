@@ -11,14 +11,14 @@
       "Show spatial variation in a sampled continuous field as a color image."
     ],
     "relations": [
-      "field intensity",
-      "local gradient",
-      "domain"
+      "One row is one sample of the field.",
+      "Colour is the value; between samples it is that of the nearest one, or mixed where the parameter says so."
     ]
   },
   "constraints": [
-    "Distinct sample coordinates with declared domain, grid and interpolation.",
-    "Log scale requires positive values; no implicit missing fill."
+    "A position occurs once.",
+    "The positions lie on one grid.",
+    "A logarithmic scale needs values above zero."
   ],
   "roles": [
     {
@@ -51,7 +51,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller supplies sampled scalar field, not user expressions.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -83,23 +83,32 @@
     "additionalProperties": false,
     "properties": {
       "sampling": {
-        "description": "Explicit sampling identity; not inferred from labels or values.",
-        "minLength": 1,
+        "description": "Whether the positions are evenly spaced.",
+        "enum": [
+          "regular grid",
+          "rectilinear grid"
+        ],
         "type": "string"
       },
       "valueUnit": {
-        "description": "Explicit valueUnit identity; not inferred from labels or values.",
+        "description": "What the values measure, with their unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -125,7 +134,7 @@
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -141,7 +150,7 @@
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"

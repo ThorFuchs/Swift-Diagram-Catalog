@@ -11,14 +11,12 @@
       "Compare additive totals and component magnitude across named categories."
     ],
     "relations": [
-      "absolute segment length",
-      "additive total",
-      "component identity"
+      "One row is one part of one category.",
+      "The parts add up to the total of the category."
     ]
   },
   "constraints": [
-    "Components are disjoint and share units.",
-    "Each category is an explicitly defined whole; totals equal sum of components."
+    "A part occurs once in a category."
   ],
   "roles": [
     {
@@ -46,7 +44,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies the parts; the drawing stacks them.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +79,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,14 +96,14 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -114,28 +114,53 @@
   "example": {
     "data": [
       {
-        "category": "Plan A",
-        "component": "labor",
+        "category": "Bridge",
+        "component": "Labour",
+        "value": 61
+      },
+      {
+        "category": "Bridge",
+        "component": "Material",
+        "value": 48
+      },
+      {
+        "category": "Bridge",
+        "component": "Transport",
+        "value": 12
+      },
+      {
+        "category": "Library",
+        "component": "Labour",
+        "value": 44
+      },
+      {
+        "category": "Library",
+        "component": "Material",
+        "value": 39
+      },
+      {
+        "category": "Library",
+        "component": "Transport",
         "value": 6
       },
       {
-        "category": "Plan A",
-        "component": "material",
-        "value": 4
+        "category": "School",
+        "component": "Labour",
+        "value": 72
       },
       {
-        "category": "Plan B",
-        "component": "labor",
-        "value": 4
+        "category": "School",
+        "component": "Material",
+        "value": 51
       },
       {
-        "category": "Plan B",
-        "component": "material",
-        "value": 5
+        "category": "School",
+        "component": "Transport",
+        "value": 9
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "EUR in thousands"
     },
     "parameters": {}
   }

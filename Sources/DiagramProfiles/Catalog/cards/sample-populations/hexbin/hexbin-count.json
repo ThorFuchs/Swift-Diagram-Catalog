@@ -33,7 +33,7 @@
   "related": [
     "sample-populations/hexbin/hexbin-size",
     "multivariate-observations/scatter/xy-scatter",
-    "sample-populations/scatter/rectangular-binned-bubble",
+    "sample-populations/hexbin/rectangular-binned-bubble",
     "sample-populations/density/bivariate-density-contours"
   ],
   "caption": "Most {cases} lie around {x} and {y}.",

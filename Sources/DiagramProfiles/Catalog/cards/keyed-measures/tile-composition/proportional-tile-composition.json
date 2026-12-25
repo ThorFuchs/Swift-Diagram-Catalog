@@ -11,7 +11,7 @@
     },
     {
       "need": "Show nested parts",
-      "instead": "trees/hierarchy-layout/prepared-treemap"
+      "instead": "trees/hierarchy-layout/treemap"
     },
     {
       "need": "Show few parts and simple fractions",
@@ -31,7 +31,7 @@
     "Mixing totals with their own parts"
   ],
   "related": [
-    "trees/hierarchy-layout/prepared-treemap",
+    "trees/hierarchy-layout/treemap",
     "keyed-measures/marimekko/marimekko",
     "keyed-measures/unit/waffle-composition",
     "keyed-measures/bar/horizontal-stacked-composition"

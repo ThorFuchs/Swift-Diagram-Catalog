@@ -4,58 +4,41 @@
   "status": "draft",
   "semantics": {
     "avoidWhen": [
-      "Actual linkage distance must be encoded but is not supplied."
+      "The nodes have amounts, or the depth has to be read exactly."
     ],
-    "purpose": "Show rooted clustering with aligned leaves and branching topology.",
+    "purpose": "Show which groups join to larger ones, with all leaves in one line.",
     "recommendWhen": [
-      "Show rooted clustering with aligned leaves and branching topology."
+      "Things were grouped step by step."
     ],
     "relations": [
-      "cluster membership",
-      "ancestry",
-      "leaf alignment"
+      "One row is one node; a node with others below it is a group of them.",
+      "The leaves are aligned, and the length of a branch has no meaning."
     ]
   },
   "constraints": [
-    "One root, one parent per non-root and no cycles.",
-    "Leaves have common layout x; distance is not a linkage metric unless declared."
+    "Each node appears once.",
+    "Exactly one row has no parent.",
+    "Every parent is a node of the rows.",
+    "No node is below itself."
   ],
   "roles": [
     {
       "kind": "dimension",
-      "name": "child",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
       "required": true,
       "scale": "nominal"
     },
     {
       "kind": "dimension",
       "name": "parent",
-      "required": true,
+      "required": false,
       "scale": "nominal"
-    },
-    {
-      "kind": "layout",
-      "name": "x1",
-      "required": true,
-      "scale": "quantitative"
-    },
-    {
-      "kind": "layout",
-      "name": "x2",
-      "required": true,
-      "scale": "quantitative"
-    },
-    {
-      "kind": "layout",
-      "name": "y1",
-      "required": true,
-      "scale": "quantitative"
-    },
-    {
-      "kind": "layout",
-      "name": "y2",
-      "required": true,
-      "scale": "quantitative"
     }
   ],
   "options": [],
@@ -64,89 +47,60 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller provides aligned, validated cluster layout; no clustering inferred.",
+  "derivationBoundary": "The caller supplies the parents; the drawing places the nodes.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "child": {
-          "description": "Child identity",
+        "label": {
+          "description": "The text in the drawing; without it, the node.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "node": {
+          "description": "The node. It has to be unique; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "parent": {
-          "description": "Parent identity",
+          "description": "The node above it; the root has none.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
-        },
-        "x1": {
-          "description": "Parent layout x",
-          "type": "number"
-        },
-        "x2": {
-          "description": "Child layout x",
-          "type": "number"
-        },
-        "y1": {
-          "description": "Parent layout y",
-          "type": "number"
-        },
-        "y2": {
-          "description": "Child layout y",
-          "type": "number"
         }
       },
       "required": [
-        "parent",
-        "child",
-        "x1",
-        "y1",
-        "x2",
-        "y2"
+        "node"
       ],
       "type": "object"
     },
+    "maxItems": 1000,
     "minItems": 1,
     "type": "array"
-  },
-  "contextSchema": {
-    "additionalProperties": false,
-    "properties": {
-      "branchMeaning": {
-        "description": "Explicit branchMeaning identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
-      "layout": {
-        "description": "Explicit layout identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      }
-    },
-    "required": [
-      "layout",
-      "branchMeaning"
-    ],
-    "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showEndpointDots": {
         "default": true,
-        "description": "showEndpointDots; presentation option.",
+        "description": "Mark the nodes.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -157,44 +111,49 @@
   "example": {
     "data": [
       {
-        "child": "A",
-        "parent": "root",
-        "x1": 0,
-        "x2": 1,
-        "y1": 1,
-        "y2": 0.5
+        "node": "Instruments"
       },
       {
-        "child": "B",
-        "parent": "root",
-        "x1": 0,
-        "x2": 2,
-        "y1": 1,
-        "y2": 1.5
+        "node": "Strings",
+        "parent": "Instruments"
       },
       {
-        "child": "a",
-        "parent": "A",
-        "x1": 1,
-        "x2": 2,
-        "y1": 0.5,
-        "y2": 0
+        "node": "Wind",
+        "parent": "Instruments"
       },
       {
-        "child": "b",
-        "parent": "A",
-        "x1": 1,
-        "x2": 2,
-        "y1": 0.5,
-        "y2": 1
+        "node": "Bowed",
+        "parent": "Strings"
+      },
+      {
+        "node": "Plucked",
+        "parent": "Strings"
+      },
+      {
+        "node": "Violin",
+        "parent": "Bowed"
+      },
+      {
+        "node": "Cello",
+        "parent": "Bowed"
+      },
+      {
+        "node": "Harp",
+        "parent": "Plucked"
+      },
+      {
+        "node": "Guitar",
+        "parent": "Plucked"
+      },
+      {
+        "node": "Flute",
+        "parent": "Wind"
+      },
+      {
+        "node": "Oboe",
+        "parent": "Wind"
       }
     ],
-    "context": {
-      "branchMeaning": "topological depth",
-      "layout": "aligned-leaf"
-    },
-    "parameters": {
-      "showEndpointDots": true
-    }
+    "parameters": {}
   }
 }

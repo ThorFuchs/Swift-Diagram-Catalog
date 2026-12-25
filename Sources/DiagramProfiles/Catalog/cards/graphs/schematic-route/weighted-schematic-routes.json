@@ -6,7 +6,7 @@
   "notFor": [
     {
       "need": "Show the network without amounts",
-      "instead": "graphs/schematic-route/positioned-routes"
+      "instead": "fields/planar-path/planar-route-paths"
     },
     {
       "need": "Show amounts on a real map",
@@ -31,7 +31,7 @@
     "Mixing directions without saying so"
   ],
   "related": [
-    "graphs/schematic-route/positioned-routes",
+    "fields/planar-path/planar-route-paths",
     "geography/geo-vector/geographic-valued-route",
     "graphs/flow-network/prepared-sankey"
   ],

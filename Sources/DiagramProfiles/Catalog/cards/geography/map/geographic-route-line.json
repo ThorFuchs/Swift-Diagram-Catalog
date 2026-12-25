@@ -10,7 +10,7 @@
     },
     {
       "need": "Show a line network",
-      "instead": "graphs/schematic-route/positioned-routes"
+      "instead": "fields/planar-path/planar-route-paths"
     },
     {
       "need": "Show times",
@@ -32,9 +32,8 @@
   ],
   "related": [
     "geography/geo-vector/geographic-valued-route",
-    "graphs/schematic-route/positioned-routes",
-    "geography/map/geographic-point-map",
-    "fields/planar-path/planar-route-paths"
+    "fields/planar-path/planar-route-paths",
+    "geography/map/geographic-point-map"
   ],
   "caption": "The route leads from {place} by way of {place} to {place}.",
   "example": "Magellan's voyage around the world."

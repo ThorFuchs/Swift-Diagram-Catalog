@@ -84,11 +84,13 @@
     "additionalProperties": false,
     "properties": {
       "emSize": {
+        "description": "The size of the letter, in points.",
         "maximum": 512,
         "minimum": 16,
         "type": "number"
       },
       "showCodepoints": {
+        "description": "Write the code points.",
         "type": "boolean"
       }
     },

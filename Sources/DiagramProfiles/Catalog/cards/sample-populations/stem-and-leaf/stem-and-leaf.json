@@ -27,7 +27,7 @@
   ],
   "related": [
     "sample-populations/histogram/sample-frequency-histogram",
-    "sample-populations/unit/stacked-observation-dots",
+    "sample-populations/dot/stacked-observation-dots",
     "indexed-grids/indexed-table/typed-data-table"
   ],
   "caption": "Most {values} fall into the {stem} range, the median is {value}.",

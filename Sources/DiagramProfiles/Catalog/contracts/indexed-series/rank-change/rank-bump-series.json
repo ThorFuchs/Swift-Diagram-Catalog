@@ -11,14 +11,12 @@
       "Reveal rank changes across more than two ordered stages while preserving entity identity."
     ],
     "relations": [
-      "rank",
-      "ordered stage",
-      "trajectory"
+      "One row is one thing at one stage.",
+      "1 is the first rank; a distance between ranks is no amount."
     ]
   },
   "constraints": [
-    "Ranks positive; one rank per entity and stage; tie policy explicit.",
-    "Missing entity/stage requires gap semantics; rank distance not magnitude difference."
+    "A thing has one rank at a stage."
   ],
   "roles": [
     {
@@ -46,7 +44,7 @@
     "markers": "showMarkers",
     "width": "width"
   },
-  "derivationBoundary": "Caller computes ranks under declared tie and missing policy.",
+  "derivationBoundary": "The caller derives the ranks.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,19 +79,15 @@
     "additionalProperties": false,
     "properties": {
       "rankPolicy": {
-        "description": "Explicit rankPolicy identity; not inferred from labels or values.",
+        "description": "How the ranks were given and ties were broken.",
+        "maxLength": 200,
         "minLength": 1,
-        "type": "string"
-      },
-      "stageOrder": {
-        "description": "Explicit stageOrder identity; not inferred from labels or values.",
-        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "rankPolicy",
-      "stageOrder"
+      "rankPolicy"
     ],
     "type": "object"
   },
@@ -102,19 +96,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showMarkers": {
         "default": true,
-        "description": "showMarkers; presentation option.",
+        "description": "Mark every point.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -125,54 +119,83 @@
   "example": {
     "data": [
       {
-        "entity": "A",
+        "entity": "Rowing club",
         "rank": 1,
         "stage": 0
       },
       {
-        "entity": "B",
-        "rank": 2,
-        "stage": 0
-      },
-      {
-        "entity": "C",
-        "rank": 3,
-        "stage": 0
-      },
-      {
-        "entity": "A",
-        "rank": 2,
-        "stage": 1
-      },
-      {
-        "entity": "B",
+        "entity": "Rowing club",
         "rank": 1,
         "stage": 1
       },
       {
-        "entity": "C",
+        "entity": "Rowing club",
+        "rank": 2,
+        "stage": 2
+      },
+      {
+        "entity": "Rowing club",
+        "rank": 3,
+        "stage": 3
+      },
+      {
+        "entity": "Rowing club",
+        "rank": 3,
+        "stage": 4
+      },
+      {
+        "entity": "Swim team",
+        "rank": 2,
+        "stage": 0
+      },
+      {
+        "entity": "Swim team",
         "rank": 3,
         "stage": 1
       },
       {
-        "entity": "A",
-        "rank": 3,
-        "stage": 2
-      },
-      {
-        "entity": "B",
+        "entity": "Swim team",
         "rank": 1,
         "stage": 2
       },
       {
-        "entity": "C",
+        "entity": "Swim team",
+        "rank": 1,
+        "stage": 3
+      },
+      {
+        "entity": "Swim team",
         "rank": 2,
+        "stage": 4
+      },
+      {
+        "entity": "Harbour crew",
+        "rank": 3,
+        "stage": 0
+      },
+      {
+        "entity": "Harbour crew",
+        "rank": 2,
+        "stage": 1
+      },
+      {
+        "entity": "Harbour crew",
+        "rank": 3,
         "stage": 2
+      },
+      {
+        "entity": "Harbour crew",
+        "rank": 2,
+        "stage": 3
+      },
+      {
+        "entity": "Harbour crew",
+        "rank": 1,
+        "stage": 4
       }
     ],
     "context": {
-      "rankPolicy": "unique ranks",
-      "stageOrder": "ascending"
+      "rankPolicy": "by points; no ties"
     },
     "parameters": {
       "showMarkers": true

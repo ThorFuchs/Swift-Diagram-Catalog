@@ -35,7 +35,7 @@
     "indexed-series/area/stacked-proportion-area",
     "indexed-series/line/numeric-multiseries-line",
     "keyed-measures/bar/stacked-absolute-column",
-    "indexed-series/area/centered-streamgraph"
+    "indexed-series/area/streamgraph"
   ],
   "caption": "{measure} rises to {total} in {period}, mainly through {part}.",
   "example": "Electricity generated per year, by source."

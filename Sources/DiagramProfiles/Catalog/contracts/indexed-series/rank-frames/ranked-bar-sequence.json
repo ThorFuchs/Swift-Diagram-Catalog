@@ -11,15 +11,13 @@
       "Show rank and magnitude changes across explicitly selected temporal frames."
     ],
     "relations": [
-      "persistent identity",
-      "ordered frames",
-      "rank and magnitude"
+      "One row is one thing in one frame.",
+      "A frame shows its bars from the largest to the smallest; of equal ones, by name.",
+      "All frames have the same scale."
     ]
   },
   "constraints": [
-    "Each frame has one value per identity; complete identity set for draft; absent and zero distinct.",
-    "Fixed common quantitative domain across frames; descending rank and deterministic identity tie-break.",
-    "Host owns frame changes and reduced-motion behavior; sketch renders one frame only."
+    "Every thing has one value in every frame."
   ],
   "roles": [
     {
@@ -49,7 +47,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Host frame selection and optional animation; Plot renders individual static frames.",
+  "derivationBoundary": "The caller supplies all frames; the drawing sorts the chosen one.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -83,32 +81,16 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "frameSemantics": {
-        "description": "Declared frameSemantics",
-        "minLength": 1,
-        "type": "string"
-      },
-      "missingPolicy": {
-        "description": "Declared missingPolicy",
-        "minLength": 1,
-        "type": "string"
-      },
-      "tiePolicy": {
-        "description": "Declared tiePolicy",
-        "minLength": 1,
-        "type": "string"
-      },
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "unit",
-      "frameSemantics",
-      "tiePolicy",
-      "missingPolicy"
+      "unit"
     ],
     "type": "object"
   },
@@ -117,17 +99,20 @@
     "properties": {
       "frame": {
         "default": 1,
+        "description": "Which frame is drawn.",
         "minimum": 0,
         "type": "integer"
       },
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -169,9 +154,6 @@
       }
     ],
     "context": {
-      "frameSemantics": "ordered snapshots",
-      "missingPolicy": "complete identity set",
-      "tiePolicy": "identity ascending",
       "unit": "units"
     },
     "parameters": {

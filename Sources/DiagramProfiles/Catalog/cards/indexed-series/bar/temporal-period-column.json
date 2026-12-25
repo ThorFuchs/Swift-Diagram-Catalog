@@ -1,0 +1,39 @@
+{
+  "type": "indexed-series/bar/temporal-period-column",
+  "answers": [
+    "How large is the amount in each period, given how long it lasted?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare periods of equal length",
+      "instead": "indexed-series/bar/ordinal-period-column"
+    },
+    {
+      "need": "Show a course",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show density by area",
+      "instead": "sample-populations/histogram/variable-width-density-histogram"
+    }
+  ],
+  "reading": "A column reaches from the start to the end of its period and is as high as its value. Wide columns lasted longer.",
+  "emphasizes": [
+    "True duration",
+    "Gaps between periods"
+  ],
+  "hides": [
+    "Which of height and area is the amount, unless stated"
+  ],
+  "misuse": [
+    "Comparing totals of long and short periods as if they were equal",
+    "Letting the area suggest a total that the height already is"
+  ],
+  "related": [
+    "indexed-series/bar/ordinal-period-column",
+    "indexed-series/timeline/interval-timeline",
+    "sample-populations/histogram/variable-width-density-histogram"
+  ],
+  "caption": "{measure} is highest from {date} to {date}.",
+  "example": "Average growth per term of government."
+}

@@ -11,14 +11,12 @@
       "Show changing total magnitude and additive components across an ordered independent domain."
     ],
     "relations": [
-      "total magnitude",
-      "component contribution",
-      "order"
+      "One row is one position of one part.",
+      "The parts add up to the total."
     ]
   },
   "constraints": [
-    "Aligned increasing coordinates and unique series/x pair.",
-    "Nonnegative, additive, disjoint components; missing cannot silently count as zero."
+    "Every part has a value at every position."
   ],
   "roles": [
     {
@@ -47,7 +45,7 @@
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies the parts; the drawing stacks them.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +79,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,19 +96,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -119,28 +119,98 @@
   "example": {
     "data": [
       {
-        "series": "A",
-        "value": 2,
-        "x": 0
+        "series": "Solar",
+        "value": 12,
+        "x": 2020
       },
       {
-        "series": "B",
-        "value": 3,
-        "x": 0
+        "series": "Solar",
+        "value": 15,
+        "x": 2021
       },
       {
-        "series": "A",
-        "value": 4,
-        "x": 1
+        "series": "Solar",
+        "value": 21,
+        "x": 2022
       },
       {
-        "series": "B",
-        "value": 2,
-        "x": 1
+        "series": "Solar",
+        "value": 29,
+        "x": 2023
+      },
+      {
+        "series": "Solar",
+        "value": 36,
+        "x": 2024
+      },
+      {
+        "series": "Solar",
+        "value": 44,
+        "x": 2025
+      },
+      {
+        "series": "Wind",
+        "value": 30,
+        "x": 2020
+      },
+      {
+        "series": "Wind",
+        "value": 33,
+        "x": 2021
+      },
+      {
+        "series": "Wind",
+        "value": 31,
+        "x": 2022
+      },
+      {
+        "series": "Wind",
+        "value": 38,
+        "x": 2023
+      },
+      {
+        "series": "Wind",
+        "value": 42,
+        "x": 2024
+      },
+      {
+        "series": "Wind",
+        "value": 45,
+        "x": 2025
+      },
+      {
+        "series": "Water",
+        "value": 18,
+        "x": 2020
+      },
+      {
+        "series": "Water",
+        "value": 17,
+        "x": 2021
+      },
+      {
+        "series": "Water",
+        "value": 19,
+        "x": 2022
+      },
+      {
+        "series": "Water",
+        "value": 16,
+        "x": 2023
+      },
+      {
+        "series": "Water",
+        "value": 18,
+        "x": 2024
+      },
+      {
+        "series": "Water",
+        "value": 17,
+        "x": 2025
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "TWh per year"
     },
     "parameters": {
       "showLegend": true

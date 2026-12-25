@@ -303,11 +303,6 @@
       "by": "caller",
       "note": "region join"
     },
-    "geography/choropleth/grid-choropleth": {
-      "kind": "domain",
-      "by": "caller",
-      "note": "region join"
-    },
     "geography/choropleth/region-choropleth": {
       "kind": "domain",
       "by": "caller",
@@ -490,8 +485,8 @@
     },
     "graphs/network/arc-network": {
       "kind": "geometric",
-      "by": "caller",
-      "note": "node order"
+      "by": "drawing",
+      "note": "arcs"
     },
     "graphs/network/circular-network": {
       "kind": "geometric",
@@ -499,6 +494,11 @@
       "note": "graph layout"
     },
     "graphs/network/clustered-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/network/directed-network": {
       "kind": "geometric",
       "by": "drawing",
       "note": "graph layout"
@@ -515,11 +515,6 @@
     },
     "graphs/network/positioned-network": {
       "kind": "none"
-    },
-    "graphs/network/prepared-directed-network": {
-      "kind": "geometric",
-      "by": "caller",
-      "note": "graph layout"
     },
     "graphs/network/radial-network": {
       "kind": "geometric",
@@ -547,9 +542,6 @@
       "kind": "geometric",
       "by": "drawing",
       "note": "graph layout"
-    },
-    "graphs/schematic-route/positioned-routes": {
-      "kind": "none"
     },
     "graphs/schematic-route/weighted-schematic-routes": {
       "kind": "none"
@@ -610,6 +602,19 @@
     "indexed-grids/heatmap-records/categorical-heatmap": {
       "kind": "none"
     },
+    "indexed-grids/heatmap-records/correlation-matrix": {
+      "kind": "statistical",
+      "by": "caller",
+      "operations": [
+        "correlation"
+      ]
+    },
+    "indexed-grids/heatmap-records/diverging-value-stripes": {
+      "kind": "none"
+    },
+    "indexed-grids/heatmap-records/ordinal-bubble-matrix": {
+      "kind": "none"
+    },
     "indexed-grids/heatmap-records/temporal-heatmap": {
       "kind": "none"
     },
@@ -625,28 +630,10 @@
     "indexed-grids/raster-grid/continuous-grid-heatmap": {
       "kind": "none"
     },
-    "indexed-grids/scatter/ordinal-bubble-matrix": {
-      "kind": "none"
-    },
     "indexed-grids/seat-grid/seat-grid": {
       "kind": "none"
     },
-    "indexed-grids/tensor-heatmap/correlation-matrix": {
-      "kind": "statistical",
-      "by": "caller",
-      "operations": [
-        "correlation"
-      ]
-    },
-    "indexed-series/area/centered-streamgraph": {
-      "kind": "geometric",
-      "by": "drawing",
-      "note": "stack offset"
-    },
     "indexed-series/area/faceted-area-series": {
-      "kind": "none"
-    },
-    "indexed-series/area/gapped-area": {
       "kind": "none"
     },
     "indexed-series/area/overlapping-area-series": {
@@ -654,7 +641,7 @@
     },
     "indexed-series/area/rank-ribbon": {
       "kind": "tabular",
-      "by": "caller",
+      "by": "drawing",
       "operations": [
         "rank",
         "cumulative"
@@ -672,7 +659,7 @@
         "share"
       ]
     },
-    "indexed-series/area/wiggle-streamgraph": {
+    "indexed-series/area/streamgraph": {
       "kind": "geometric",
       "by": "drawing",
       "note": "stack offset"
@@ -687,6 +674,9 @@
       "kind": "none"
     },
     "indexed-series/bar/radial-seasonal-bars": {
+      "kind": "none"
+    },
+    "indexed-series/bar/temporal-period-column": {
       "kind": "none"
     },
     "indexed-series/connected-scatter/connected-scatter": {
@@ -763,9 +753,6 @@
     "indexed-series/line/faceted-series": {
       "kind": "none"
     },
-    "indexed-series/line/gapped-line": {
-      "kind": "none"
-    },
     "indexed-series/line/numeric-line": {
       "kind": "none"
     },
@@ -838,9 +825,6 @@
     "indexed-series/state-timing/state-timing-traces": {
       "kind": "none"
     },
-    "indexed-series/tensor-heatmap/diverging-value-stripes": {
-      "kind": "none"
-    },
     "indexed-series/timeline/gantt-task-schedule": {
       "kind": "none"
     },
@@ -858,12 +842,9 @@
     "indexed-series/timeline/route-time-diagram": {
       "kind": "none"
     },
-    "indexed-series/timeline/temporal-period-column": {
-      "kind": "none"
-    },
     "indexed-series/waterfall/waterfall-contributions": {
       "kind": "tabular",
-      "by": "caller",
+      "by": "drawing",
       "operations": [
         "cumulative"
       ]
@@ -898,9 +879,6 @@
       ]
     },
     "keyed-measures/bar/overlapping-category-bars": {
-      "kind": "none"
-    },
-    "keyed-measures/bar/pictorial-magnitude-bar": {
       "kind": "none"
     },
     "keyed-measures/bar/population-pyramid": {
@@ -962,13 +940,6 @@
     "keyed-measures/dot/lollipop-comparison": {
       "kind": "none"
     },
-    "keyed-measures/dot/point-interval-estimate": {
-      "kind": "statistical",
-      "by": "caller",
-      "operations": [
-        "interval"
-      ]
-    },
     "keyed-measures/gauge/bounded-value-gauge": {
       "kind": "none"
     },
@@ -980,18 +951,10 @@
     },
     "keyed-measures/marimekko/marimekko": {
       "kind": "tabular",
-      "by": "caller",
+      "by": "drawing",
       "operations": [
         "share",
         "cumulative"
-      ]
-    },
-    "keyed-measures/polar-area/directional-frequency-rose": {
-      "kind": "tabular",
-      "by": "caller",
-      "operations": [
-        "bin",
-        "count"
       ]
     },
     "keyed-measures/polar-area/radial-rose-area": {
@@ -999,9 +962,9 @@
       "by": "drawing",
       "note": "polar sectors"
     },
-    "keyed-measures/seat-layout/prepared-semicircular-seat-map": {
+    "keyed-measures/seat-layout/semicircular-seat-map": {
       "kind": "geometric",
-      "by": "caller",
+      "by": "drawing",
       "note": "seat layout"
     },
     "keyed-measures/tile-composition/proportional-tile-composition": {
@@ -1018,15 +981,11 @@
       ]
     },
     "keyed-measures/unit/isotype-unit": {
-      "kind": "tabular",
-      "by": "caller",
-      "operations": [
-        "allocate"
-      ]
+      "kind": "none"
     },
     "keyed-measures/unit/waffle-composition": {
       "kind": "tabular",
-      "by": "caller",
+      "by": "drawing",
       "operations": [
         "allocate"
       ]
@@ -1269,6 +1228,13 @@
     "sample-populations/dot/ordinal-strip-plot": {
       "kind": "none"
     },
+    "sample-populations/dot/stacked-observation-dots": {
+      "kind": "tabular",
+      "by": "drawing",
+      "operations": [
+        "count"
+      ]
+    },
     "sample-populations/estimate-interval/forest-effect-interval": {
       "kind": "statistical",
       "by": "caller",
@@ -1291,12 +1257,7 @@
         "interval"
       ]
     },
-    "sample-populations/hexbin/bivariate-hexbin": {
-      "kind": "geometric",
-      "by": "drawing",
-      "note": "hexbin"
-    },
-    "sample-populations/hexbin/grouped-hexbin-overlap": {
+    "sample-populations/hexbin/grouped-hexbin": {
       "kind": "geometric",
       "by": "drawing",
       "note": "hexbin"
@@ -1310,6 +1271,14 @@
       "kind": "geometric",
       "by": "drawing",
       "note": "hexbin"
+    },
+    "sample-populations/hexbin/rectangular-binned-bubble": {
+      "kind": "tabular",
+      "by": "caller",
+      "operations": [
+        "bin",
+        "count"
+      ]
     },
     "sample-populations/histogram/barcode-distribution": {
       "kind": "none"
@@ -1400,17 +1369,9 @@
         "quantile"
       ]
     },
-    "sample-populations/scatter/rectangular-binned-bubble": {
-      "kind": "tabular",
-      "by": "caller",
-      "operations": [
-        "bin",
-        "count"
-      ]
-    },
     "sample-populations/stem-and-leaf/stem-and-leaf": {
       "kind": "tabular",
-      "by": "caller",
+      "by": "drawing",
       "operations": [
         "bin",
         "rank"
@@ -1424,14 +1385,6 @@
       ],
       "note": "one draw per frame"
     },
-    "sample-populations/unit/stacked-observation-dots": {
-      "kind": "tabular",
-      "by": "caller",
-      "operations": [
-        "bin",
-        "rank"
-      ]
-    },
     "trees/cause-effect/ishikawa-cause-effect": {
       "kind": "geometric",
       "by": "drawing",
@@ -1442,22 +1395,17 @@
       "by": "drawing",
       "note": "tree layout"
     },
-    "trees/hierarchy-layout/prepared-circle-packing": {
+    "trees/hierarchy-layout/icicle": {
       "kind": "geometric",
-      "by": "caller",
-      "note": "tree layout"
-    },
-    "trees/hierarchy-layout/prepared-icicle": {
-      "kind": "geometric",
-      "by": "caller",
-      "note": "tree layout"
-    },
-    "trees/hierarchy-layout/prepared-treemap": {
-      "kind": "geometric",
-      "by": "caller",
+      "by": "drawing",
       "note": "tree layout"
     },
     "trees/hierarchy-layout/radial-hierarchy": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "tree layout"
+    },
+    "trees/hierarchy-layout/treemap": {
       "kind": "geometric",
       "by": "drawing",
       "note": "tree layout"
@@ -1484,13 +1432,13 @@
     },
     "trees/tree/cluster-dendrogram": {
       "kind": "geometric",
-      "by": "caller",
+      "by": "drawing",
       "note": "tree layout"
     },
     "trees/tree/indented-tree": {
       "kind": "geometric",
-      "by": "caller",
-      "note": "tree order"
+      "by": "drawing",
+      "note": "tree layout"
     },
     "trees/tree/radial-node-tree": {
       "kind": "geometric",

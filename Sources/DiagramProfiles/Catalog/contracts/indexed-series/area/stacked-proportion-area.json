@@ -11,14 +11,13 @@
       "Track changing composition when total magnitude is intentionally factored out."
     ],
     "relations": [
-      "part-to-whole",
-      "relative share",
-      "ordered change"
+      "One row is one position of one part.",
+      "The height of a part is its share of the total there."
     ]
   },
   "constraints": [
-    "Each x has positive total; all components disjoint and aligned.",
-    "Normalized stack sums to one per coordinate."
+    "Every part has a value at every position.",
+    "Every position has a total above zero."
   ],
   "roles": [
     {
@@ -47,7 +46,7 @@
     "legend": "showLegend",
     "width": "width"
   },
-  "derivationBoundary": "Normalization is explicit and local per coordinate.",
+  "derivationBoundary": "The caller supplies the parts; the drawing derives the shares.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +80,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,19 +97,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLegend": {
         "default": true,
-        "description": "showLegend; presentation option.",
+        "description": "Show which colour is what.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -119,28 +120,98 @@
   "example": {
     "data": [
       {
-        "series": "A",
-        "value": 2,
-        "x": 0
+        "series": "Rail",
+        "value": 22,
+        "x": 2020
       },
       {
-        "series": "B",
-        "value": 3,
-        "x": 0
+        "series": "Rail",
+        "value": 24,
+        "x": 2021
       },
       {
-        "series": "A",
-        "value": 4,
-        "x": 1
+        "series": "Rail",
+        "value": 27,
+        "x": 2022
       },
       {
-        "series": "B",
-        "value": 2,
-        "x": 1
+        "series": "Rail",
+        "value": 31,
+        "x": 2023
+      },
+      {
+        "series": "Rail",
+        "value": 34,
+        "x": 2024
+      },
+      {
+        "series": "Rail",
+        "value": 36,
+        "x": 2025
+      },
+      {
+        "series": "Car",
+        "value": 61,
+        "x": 2020
+      },
+      {
+        "series": "Car",
+        "value": 58,
+        "x": 2021
+      },
+      {
+        "series": "Car",
+        "value": 54,
+        "x": 2022
+      },
+      {
+        "series": "Car",
+        "value": 49,
+        "x": 2023
+      },
+      {
+        "series": "Car",
+        "value": 45,
+        "x": 2024
+      },
+      {
+        "series": "Car",
+        "value": 42,
+        "x": 2025
+      },
+      {
+        "series": "Bicycle",
+        "value": 9,
+        "x": 2020
+      },
+      {
+        "series": "Bicycle",
+        "value": 11,
+        "x": 2021
+      },
+      {
+        "series": "Bicycle",
+        "value": 13,
+        "x": 2022
+      },
+      {
+        "series": "Bicycle",
+        "value": 15,
+        "x": 2023
+      },
+      {
+        "series": "Bicycle",
+        "value": 18,
+        "x": 2024
+      },
+      {
+        "series": "Bicycle",
+        "value": 20,
+        "x": 2025
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "journeys in millions"
     },
     "parameters": {
       "showLegend": true

@@ -1,0 +1,86 @@
+{
+  "forwards": {
+    "geography/choropleth/grid-choropleth": {
+      "to": "fields/tile-map/tile-grid-map",
+      "change": "Rows and columns count from 1; the context has no layout."
+    },
+    "graphs/network/prepared-directed-network": {
+      "to": "graphs/network/directed-network",
+      "change": "Rows have only source and target; the drawing places the things."
+    },
+    "graphs/schematic-route/positioned-routes": {
+      "to": "fields/planar-path/planar-route-paths",
+      "change": "The parameter showStops is true; there is no context."
+    },
+    "indexed-grids/scatter/ordinal-bubble-matrix": {
+      "to": "indexed-grids/heatmap-records/ordinal-bubble-matrix"
+    },
+    "indexed-grids/tensor-heatmap/correlation-matrix": {
+      "to": "indexed-grids/heatmap-records/correlation-matrix"
+    },
+    "indexed-series/area/centered-streamgraph": {
+      "to": "indexed-series/area/streamgraph",
+      "change": "The parameter baseline is center; the context has seriesOrder and xUnit."
+    },
+    "indexed-series/area/gapped-area": {
+      "to": "indexed-series/area/zero-baseline-area",
+      "change": "The context has xUnit and yUnit instead of unit."
+    },
+    "indexed-series/area/wiggle-streamgraph": {
+      "to": "indexed-series/area/streamgraph",
+      "change": "Rows have value instead of y; the context has unit instead of yUnit."
+    },
+    "indexed-series/line/gapped-line": {
+      "to": "indexed-series/line/numeric-line",
+      "change": "The context has xUnit and yUnit instead of unit."
+    },
+    "indexed-series/tensor-heatmap/diverging-value-stripes": {
+      "to": "indexed-grids/heatmap-records/diverging-value-stripes"
+    },
+    "indexed-series/timeline/temporal-period-column": {
+      "to": "indexed-series/bar/temporal-period-column"
+    },
+    "keyed-measures/bar/pictorial-magnitude-bar": {
+      "to": "keyed-measures/unit/isotype-unit"
+    },
+    "keyed-measures/dot/point-interval-estimate": {
+      "to": "sample-populations/estimate-interval/point-interval-estimate",
+      "change": "Rows have group instead of category; the context has interval and, where there is one, level instead of intervalMeaning."
+    },
+    "keyed-measures/polar-area/directional-frequency-rose": {
+      "to": "sample-populations/directional/directional-frequency-rose",
+      "change": "encoding is a parameter."
+    },
+    "keyed-measures/seat-layout/prepared-semicircular-seat-map": {
+      "to": "keyed-measures/seat-layout/semicircular-seat-map",
+      "change": "One row is one group with its seats; the drawing places them."
+    },
+    "sample-populations/hexbin/bivariate-hexbin": {
+      "to": "sample-populations/hexbin/grouped-hexbin",
+      "change": "Rows have group instead of class; the parameter count is majority."
+    },
+    "sample-populations/hexbin/grouped-hexbin-overlap": {
+      "to": "sample-populations/hexbin/grouped-hexbin"
+    },
+    "sample-populations/scatter/rectangular-binned-bubble": {
+      "to": "sample-populations/hexbin/rectangular-binned-bubble",
+      "change": "The widths of the cells are numbers; the context has countUnit instead of weightUnit."
+    },
+    "sample-populations/unit/stacked-observation-dots": {
+      "to": "sample-populations/dot/stacked-observation-dots",
+      "change": "One row is one observation with its value; the drawing stacks equal ones."
+    },
+    "trees/hierarchy-layout/prepared-circle-packing": {
+      "to": "trees/hierarchy-layout/weighted-packed-containment",
+      "change": "Rows have node, parent and value; the drawing places the circles."
+    },
+    "trees/hierarchy-layout/prepared-icicle": {
+      "to": "trees/hierarchy-layout/icicle",
+      "change": "Rows have node, parent and value; the drawing places the bands."
+    },
+    "trees/hierarchy-layout/prepared-treemap": {
+      "to": "trees/hierarchy-layout/treemap",
+      "change": "Rows have node, parent and value; the drawing places the rectangles."
+    }
+  }
+}

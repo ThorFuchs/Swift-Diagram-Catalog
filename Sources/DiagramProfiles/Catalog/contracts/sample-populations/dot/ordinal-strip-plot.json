@@ -11,15 +11,11 @@
       "Expose individual quantitative values within ordered categories."
     ],
     "relations": [
-      "position",
-      "ordinal membership",
-      "dispersion"
+      "One row is one observation.",
+      "The categories stand in the order in which they first occur."
     ]
   },
-  "constraints": [
-    "One row per observation; retain repeated values.",
-    "Category order must be declared by the consumer."
-  ],
+  "constraints": [],
   "roles": [
     {
       "kind": "dimension",
@@ -41,7 +37,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -69,8 +65,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -84,20 +82,20 @@
     "properties": {
       "dotRadius": {
         "default": 3,
-        "description": "dotRadius; numeric drawing or estimator setting.",
+        "description": "The radius of a dot, in points.",
         "exclusiveMinimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -108,24 +106,96 @@
   "example": {
     "data": [
       {
-        "category": "early",
-        "value": 2
+        "category": "Child",
+        "value": 9.1
       },
       {
-        "category": "early",
-        "value": 3
+        "category": "Child",
+        "value": 9.8
       },
       {
-        "category": "later",
-        "value": 5
+        "category": "Child",
+        "value": 10.2
       },
       {
-        "category": "later",
-        "value": 7
+        "category": "Child",
+        "value": 10.4
+      },
+      {
+        "category": "Child",
+        "value": 11.0
+      },
+      {
+        "category": "Teen",
+        "value": 8.0
+      },
+      {
+        "category": "Teen",
+        "value": 8.6
+      },
+      {
+        "category": "Teen",
+        "value": 8.9
+      },
+      {
+        "category": "Teen",
+        "value": 9.2
+      },
+      {
+        "category": "Teen",
+        "value": 9.3
+      },
+      {
+        "category": "Teen",
+        "value": 9.9
+      },
+      {
+        "category": "Adult",
+        "value": 5.9
+      },
+      {
+        "category": "Adult",
+        "value": 6.8
+      },
+      {
+        "category": "Adult",
+        "value": 7.1
+      },
+      {
+        "category": "Adult",
+        "value": 7.2
+      },
+      {
+        "category": "Adult",
+        "value": 7.6
+      },
+      {
+        "category": "Adult",
+        "value": 8.1
+      },
+      {
+        "category": "Senior",
+        "value": 5.2
+      },
+      {
+        "category": "Senior",
+        "value": 5.8
+      },
+      {
+        "category": "Senior",
+        "value": 6.4
+      },
+      {
+        "category": "Senior",
+        "value": 6.6
+      },
+      {
+        "category": "Senior",
+        "value": 7.3
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "hours of sleep"
     },
     "parameters": {
       "dotRadius": 3

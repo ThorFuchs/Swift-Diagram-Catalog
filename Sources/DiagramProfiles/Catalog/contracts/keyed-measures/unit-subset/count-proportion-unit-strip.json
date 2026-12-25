@@ -11,15 +11,14 @@
       "Compare total sizes of groups and individually display the qualifying subset within each group."
     ],
     "relations": [
-      "group width proportional to total",
-      "one dot per qualifying unit",
-      "subset of group"
+      "One row is one group.",
+      "The width of a strip is the size of the group, and each dot is one unit that qualifies.",
+      "The place of a dot in its strip has no meaning."
     ]
   },
   "constraints": [
-    "Integer total and positive; 0 <= positive <= total; total positive for visible group width.",
-    "Group widths proportional to total; one dot per positive; no dots for nonqualifying units.",
-    "Dot placement purely layout (not a measured coordinate); bounded glyph budget and collision disclosure."
+    "A group occurs once.",
+    "No more units qualify than there are."
   ],
   "roles": [
     {
@@ -48,7 +47,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Host supplies validated count/subset and bounded accessible dot placement; no random quantitative encoding.",
+  "derivationBoundary": "The caller supplies the counts; the drawing places the dots.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -84,26 +83,24 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "placement": {
-        "description": "Declared placement",
-        "minLength": 1,
-        "type": "string"
-      },
       "subsetDefinition": {
-        "description": "Declared subsetDefinition",
+        "description": "What a dot says about its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
       "unit",
-      "subsetDefinition",
-      "placement"
+      "subsetDefinition"
     ],
     "type": "object"
   },
@@ -112,12 +109,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -144,7 +143,6 @@
       }
     ],
     "context": {
-      "placement": "deterministic illustrative layout",
       "subsetDefinition": "qualifying units",
       "unit": "items"
     },

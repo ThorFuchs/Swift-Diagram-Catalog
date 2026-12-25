@@ -1,0 +1,42 @@
+{
+  "type": "keyed-measures/seat-layout/semicircular-seat-map",
+  "answers": [
+    "How are the seats divided?",
+    "Which groups together have a majority?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the exact seat numbers",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show who sits where in a room",
+      "instead": "indexed-grids/seat-grid/seat-grid"
+    },
+    {
+      "need": "Show how seats changed",
+      "instead": "indexed-series/rank-change/slope-comparison"
+    }
+  ],
+  "reading": "Every dot is one seat. The groups lie from left to right in their agreed order. The middle of the half circle is the majority.",
+  "emphasizes": [
+    "Blocks and possible majorities",
+    "That seats are countable"
+  ],
+  "hides": [
+    "Exact numbers without labels",
+    "Differences of a few seats"
+  ],
+  "misuse": [
+    "Ordering the groups by an opinion of your own without saying so",
+    "Letting it pass for the real seating plan"
+  ],
+  "related": [
+    "indexed-grids/seat-grid/seat-grid",
+    "keyed-measures/unit/waffle-composition",
+    "keyed-measures/bar/horizontal-stacked-proportion",
+    "keyed-measures/composition/radial-part-to-whole"
+  ],
+  "caption": "{group} and {group} together hold {seats} of {total} seats.",
+  "example": "Seats in a parliament after an election."
+}

@@ -47,7 +47,11 @@
     }
   ],
   "options": [],
-  "presentation": {},
+  "presentation": {
+    "height": "height",
+    "width": "width",
+    "labels": "showLabels"
+  },
   "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
@@ -98,6 +102,19 @@
         "minLength": 1,
         "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
+      },
+      "regions": {
+        "description": "Every region that the map has to show; a missing one is then an error.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
       }
     },
     "required": [
@@ -107,7 +124,27 @@
   },
   "parameterSchema": {
     "additionalProperties": false,
-    "properties": {},
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLabels": {
+        "default": true,
+        "description": "Write the region on its tile.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
     "type": "object"
   },
   "example": {

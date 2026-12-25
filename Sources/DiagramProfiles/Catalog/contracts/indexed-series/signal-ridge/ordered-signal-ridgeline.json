@@ -11,15 +11,13 @@
       "Compare repeated measured profiles without interpreting their shapes as probability densities."
     ],
     "relations": [
-      "ordered position",
-      "signal amplitude",
-      "group baseline"
+      "One row is one sample of one signal.",
+      "Every signal has its own baseline; all have the same scale."
     ]
   },
   "constraints": [
-    "Common independent sample positions and measurement unit; unique positions per profile and declared lane order.",
-    "Fixed additive lane spacing, common amplitude scale; overlap and occlusion disclosed.",
-    "No density fitting, normalization or probability inference."
+    "A signal has one lane, and a lane one signal.",
+    "A signal has a position once."
   ],
   "roles": [
     {
@@ -55,7 +53,7 @@
     "laneSpacing": "laneSpacing",
     "width": "width"
   },
-  "derivationBoundary": "Host supplies ordered aligned measurements and common display offset; no density estimator.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -94,25 +92,23 @@
     "additionalProperties": false,
     "properties": {
       "amplitudeUnit": {
-        "description": "Declared amplitudeUnit",
+        "description": "What the amplitude measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
-        "type": "string"
-      },
-      "offsetPolicy": {
-        "description": "Declared offsetPolicy",
-        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "positionUnit": {
-        "description": "Declared positionUnit",
+        "description": "What the position measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
       "positionUnit",
-      "amplitudeUnit",
-      "offsetPolicy"
+      "amplitudeUnit"
     ],
     "type": "object"
   },
@@ -121,17 +117,20 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "laneSpacing": {
         "default": 0.9,
+        "description": "The distance between two baselines, in units of the amplitude.",
         "minimum": 0,
         "type": "number"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -142,63 +141,350 @@
   "example": {
     "data": [
       {
-        "amplitude": 0,
+        "amplitude": 0.04,
         "lane": 0,
-        "position": 0,
-        "profile": "A"
+        "position": 0.0,
+        "profile": "Sensor 1"
       },
       {
-        "amplitude": 1.3,
+        "amplitude": 0.16,
         "lane": 0,
-        "position": 1,
-        "profile": "A"
+        "position": 0.1,
+        "profile": "Sensor 1"
       },
       {
-        "amplitude": 0.2,
+        "amplitude": 0.44,
         "lane": 0,
-        "position": 2,
-        "profile": "A"
+        "position": 0.2,
+        "profile": "Sensor 1"
       },
       {
-        "amplitude": 0.2,
+        "amplitude": 0.81,
+        "lane": 0,
+        "position": 0.3,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 1.0,
+        "lane": 0,
+        "position": 0.4,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.81,
+        "lane": 0,
+        "position": 0.5,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.44,
+        "lane": 0,
+        "position": 0.6,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.17,
+        "lane": 0,
+        "position": 0.7,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.12,
+        "lane": 0,
+        "position": 0.8,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.23,
+        "lane": 0,
+        "position": 0.9,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.3,
+        "lane": 0,
+        "position": 1.0,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.22,
+        "lane": 0,
+        "position": 1.1,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.09,
+        "lane": 0,
+        "position": 1.2,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.02,
+        "lane": 0,
+        "position": 1.3,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 0,
+        "position": 1.4,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 0,
+        "position": 1.5,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 0,
+        "position": 1.6,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 0,
+        "position": 1.7,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 0,
+        "position": 1.8,
+        "profile": "Sensor 1"
+      },
+      {
+        "amplitude": 0.0,
         "lane": 1,
-        "position": 0,
-        "profile": "B"
+        "position": 0.0,
+        "profile": "Sensor 2"
       },
       {
-        "amplitude": 0.7,
+        "amplitude": 0.0,
         "lane": 1,
-        "position": 1,
-        "profile": "B"
+        "position": 0.1,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.03,
+        "lane": 1,
+        "position": 0.2,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.12,
+        "lane": 1,
+        "position": 0.3,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.35,
+        "lane": 1,
+        "position": 0.4,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.65,
+        "lane": 1,
+        "position": 0.5,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.8,
+        "lane": 1,
+        "position": 0.6,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.65,
+        "lane": 1,
+        "position": 0.7,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.35,
+        "lane": 1,
+        "position": 0.8,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.14,
+        "lane": 1,
+        "position": 0.9,
+        "profile": "Sensor 2"
       },
       {
         "amplitude": 0.1,
         "lane": 1,
-        "position": 2,
-        "profile": "B"
+        "position": 1.0,
+        "profile": "Sensor 2"
       },
       {
-        "amplitude": 0,
-        "lane": 2,
-        "position": 0,
-        "profile": "C"
+        "amplitude": 0.18,
+        "lane": 1,
+        "position": 1.1,
+        "profile": "Sensor 2"
       },
       {
-        "amplitude": 1.1,
-        "lane": 2,
-        "position": 1,
-        "profile": "C"
+        "amplitude": 0.24,
+        "lane": 1,
+        "position": 1.2,
+        "profile": "Sensor 2"
       },
       {
-        "amplitude": 0.4,
+        "amplitude": 0.18,
+        "lane": 1,
+        "position": 1.3,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.07,
+        "lane": 1,
+        "position": 1.4,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.01,
+        "lane": 1,
+        "position": 1.5,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 1,
+        "position": 1.6,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 1,
+        "position": 1.7,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 1,
+        "position": 1.8,
+        "profile": "Sensor 2"
+      },
+      {
+        "amplitude": 0.0,
         "lane": 2,
-        "position": 2,
-        "profile": "C"
+        "position": 0.0,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 2,
+        "position": 0.1,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 2,
+        "position": 0.2,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 2,
+        "position": 0.3,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.02,
+        "lane": 2,
+        "position": 0.4,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.09,
+        "lane": 2,
+        "position": 0.5,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.26,
+        "lane": 2,
+        "position": 0.6,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.49,
+        "lane": 2,
+        "position": 0.7,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.6,
+        "lane": 2,
+        "position": 0.8,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.49,
+        "lane": 2,
+        "position": 0.9,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.26,
+        "lane": 2,
+        "position": 1.0,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.1,
+        "lane": 2,
+        "position": 1.1,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.07,
+        "lane": 2,
+        "position": 1.2,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.14,
+        "lane": 2,
+        "position": 1.3,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.18,
+        "lane": 2,
+        "position": 1.4,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.13,
+        "lane": 2,
+        "position": 1.5,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.05,
+        "lane": 2,
+        "position": 1.6,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.01,
+        "lane": 2,
+        "position": 1.7,
+        "profile": "Sensor 3"
+      },
+      {
+        "amplitude": 0.0,
+        "lane": 2,
+        "position": 1.8,
+        "profile": "Sensor 3"
       }
     ],
     "context": {
       "amplitudeUnit": "volts",
-      "offsetPolicy": "common-additive-baseline",
       "positionUnit": "seconds"
     },
     "parameters": {

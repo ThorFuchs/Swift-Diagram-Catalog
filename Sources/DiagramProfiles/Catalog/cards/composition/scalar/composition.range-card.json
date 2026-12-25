@@ -10,7 +10,7 @@
     },
     {
       "need": "Show uncertainty for several groups",
-      "instead": "keyed-measures/dot/point-interval-estimate"
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
     },
     {
       "need": "Show one value on a dial",

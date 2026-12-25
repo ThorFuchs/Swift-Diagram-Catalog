@@ -11,14 +11,12 @@
       "Show quantitative radial magnitude across true cyclic bearings."
     ],
     "relations": [
-      "physical bearing",
-      "radial distance",
-      "cyclic profile"
+      "One row is one direction; 0 is north and 90 is east.",
+      "The distance from the centre is the value."
     ]
   },
   "constraints": [
-    "Unique ordered bearings; explicit circular wrap closure; no nominal axis normalization.",
-    "Nonnegative magnitude, common meaningful zero; missing sectors break path rather than imply continuity."
+    "A direction occurs once."
   ],
   "roles": [
     {
@@ -40,7 +38,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "Caller supplies comparable directional magnitudes; explicit polar projection and compass guides pending.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -69,26 +67,16 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "bearingConvention": {
-        "description": "Declared bearingConvention",
-        "minLength": 1,
-        "type": "string"
-      },
-      "missingPolicy": {
-        "description": "Declared missingPolicy",
-        "minLength": 1,
-        "type": "string"
-      },
       "unit": {
-        "description": "Declared unit",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "unit",
-      "bearingConvention",
-      "missingPolicy"
+      "unit"
     ],
     "type": "object"
   },
@@ -97,12 +85,14 @@
     "properties": {
       "height": {
         "default": 360,
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -114,25 +104,39 @@
     "data": [
       {
         "bearing": 0,
-        "magnitude": 3
+        "magnitude": 3.1
+      },
+      {
+        "bearing": 45,
+        "magnitude": 2.4
       },
       {
         "bearing": 90,
-        "magnitude": 7
+        "magnitude": 2.0
+      },
+      {
+        "bearing": 135,
+        "magnitude": 3.6
       },
       {
         "bearing": 180,
-        "magnitude": 4
+        "magnitude": 5.8
+      },
+      {
+        "bearing": 225,
+        "magnitude": 7.4
       },
       {
         "bearing": 270,
-        "magnitude": 6
+        "magnitude": 6.9
+      },
+      {
+        "bearing": 315,
+        "magnitude": 4.2
       }
     ],
     "context": {
-      "bearingConvention": "north clockwise degrees",
-      "missingPolicy": "no missing values in fixture",
-      "unit": "speed"
+      "unit": "mean wind speed in m/s"
     },
     "parameters": {}
   }

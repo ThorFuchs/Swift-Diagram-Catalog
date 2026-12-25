@@ -1,0 +1,237 @@
+{
+  "type": "sample-populations/hexbin/rectangular-binned-bubble",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The observations are few enough to be shown."
+    ],
+    "purpose": "Show how many observations fall into each cell of a rectangular grid, as circles.",
+    "recommendWhen": [
+      "The cells were counted before, and their counts shall be compared by size."
+    ],
+    "relations": [
+      "One row is one cell with its count; x and y are its middle.",
+      "The area of a circle is the count.",
+      "A cell without a row has no observations."
+    ]
+  },
+  "constraints": [
+    "A cell occurs once.",
+    "The cells lie on one grid with the declared widths."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "count",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "countUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "dimension",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "How many observations it has.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "description": "The middle of the cell, horizontally.",
+          "type": "number"
+        },
+        "y": {
+          "description": "The middle of the cell, vertically.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "count"
+      ],
+      "type": "object"
+    },
+    "maxItems": 10000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "binWidthX": {
+        "description": "The width of a cell.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "binWidthY": {
+        "description": "The height of a cell.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "countUnit": {
+        "description": "What is counted, in the plural.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "binWidthX",
+      "binWidthY",
+      "countUnit",
+      "xUnit",
+      "yUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "count": 6,
+        "x": 155,
+        "y": 50
+      },
+      {
+        "count": 14,
+        "x": 165,
+        "y": 50
+      },
+      {
+        "count": 5,
+        "x": 175,
+        "y": 50
+      },
+      {
+        "count": 3,
+        "x": 155,
+        "y": 60
+      },
+      {
+        "count": 22,
+        "x": 165,
+        "y": 60
+      },
+      {
+        "count": 31,
+        "x": 175,
+        "y": 60
+      },
+      {
+        "count": 9,
+        "x": 185,
+        "y": 60
+      },
+      {
+        "count": 1,
+        "x": 195,
+        "y": 60
+      },
+      {
+        "count": 8,
+        "x": 165,
+        "y": 70
+      },
+      {
+        "count": 27,
+        "x": 175,
+        "y": 70
+      },
+      {
+        "count": 24,
+        "x": 185,
+        "y": 70
+      },
+      {
+        "count": 6,
+        "x": 195,
+        "y": 70
+      },
+      {
+        "count": 1,
+        "x": 165,
+        "y": 80
+      },
+      {
+        "count": 9,
+        "x": 175,
+        "y": 80
+      },
+      {
+        "count": 15,
+        "x": 185,
+        "y": 80
+      },
+      {
+        "count": 11,
+        "x": 195,
+        "y": 80
+      }
+    ],
+    "context": {
+      "binWidthX": 10,
+      "binWidthY": 10,
+      "countUnit": "students",
+      "xUnit": "height in cm",
+      "yUnit": "weight in kg"
+    },
+    "parameters": {}
+  }
+}

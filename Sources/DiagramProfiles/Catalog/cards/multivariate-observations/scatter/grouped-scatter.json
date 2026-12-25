@@ -11,7 +11,7 @@
     },
     {
       "need": "Show very many points",
-      "instead": "sample-populations/hexbin/grouped-hexbin-overlap"
+      "instead": "sample-populations/hexbin/grouped-hexbin"
     },
     {
       "need": "Show no groups",
@@ -34,7 +34,7 @@
     "multivariate-observations/scatter/xy-scatter",
     "multivariate-observations/scatter/faceted-scatter",
     "multivariate-observations/regression/stratified-regression",
-    "sample-populations/hexbin/bivariate-hexbin"
+    "sample-populations/hexbin/grouped-hexbin"
   ],
   "caption": "{group} separates clearly from {group} by {measure}.",
   "example": "Petal length and width of three iris species."

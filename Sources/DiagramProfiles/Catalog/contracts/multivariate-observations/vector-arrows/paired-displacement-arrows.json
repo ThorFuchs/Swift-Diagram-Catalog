@@ -11,14 +11,12 @@
       "Compare paired initial and final states with signed direction and displacement."
     ],
     "relations": [
-      "endpoint correspondence",
-      "direction",
-      "displacement"
+      "One row is one thing in two states.",
+      "The arrow points to the later state."
     ]
   },
   "constraints": [
-    "Each pair represents the same entity under two conditions.",
-    "Coordinates share axis units per dimension; screen angle is not physical angle unless scales equal."
+    "A name occurs once."
   ],
   "roles": [
     {
@@ -62,7 +60,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -105,18 +103,24 @@
     "additionalProperties": false,
     "properties": {
       "pairMeaning": {
-        "description": "Explicit pairMeaning identity; not inferred from labels or values.",
+        "description": "What the two ends of an arrow are.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -132,20 +136,20 @@
     "properties": {
       "headLength": {
         "default": 8,
-        "description": "headLength; numeric drawing or estimator setting.",
+        "description": "The length of an arrowhead, in points.",
         "exclusiveMinimum": 0,
         "type": "number"
       },
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -156,24 +160,38 @@
   "example": {
     "data": [
       {
-        "id": "A",
-        "x1": 1,
-        "x2": 3,
-        "y1": 2,
-        "y2": 3
+        "id": "Oslo",
+        "x1": 32,
+        "x2": 41,
+        "y1": 58,
+        "y2": 66
       },
       {
-        "id": "B",
-        "x1": 3,
-        "x2": 2,
-        "y1": 5,
-        "y2": 4
+        "id": "Porto",
+        "x1": 24,
+        "x2": 30,
+        "y1": 61,
+        "y2": 72
+      },
+      {
+        "id": "Kyoto",
+        "x1": 45,
+        "x2": 43,
+        "y1": 70,
+        "y2": 78
+      },
+      {
+        "id": "Quito",
+        "x1": 18,
+        "x2": 29,
+        "y1": 44,
+        "y2": 51
       }
     ],
     "context": {
-      "pairMeaning": "before/after",
-      "xUnit": "score",
-      "yUnit": "score"
+      "pairMeaning": "2015 and 2025",
+      "xUnit": "share of green space in percent",
+      "yUnit": "satisfaction in points"
     },
     "parameters": {
       "headLength": 8

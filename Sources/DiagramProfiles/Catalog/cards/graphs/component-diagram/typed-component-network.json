@@ -36,7 +36,7 @@
     "graphs/component-diagram/component-interface",
     "graphs/architecture/architecture-topology",
     "graphs/architecture/c4-container",
-    "graphs/network/prepared-directed-network"
+    "graphs/network/directed-network"
   ],
   "caption": "{number} components depend on {component}.",
   "example": "Packages of an app."

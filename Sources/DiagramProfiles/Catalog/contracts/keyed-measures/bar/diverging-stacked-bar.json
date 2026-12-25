@@ -11,14 +11,12 @@
       "Compare signed component magnitudes around a shared zero reference."
     ],
     "relations": [
-      "signed length",
-      "component identity",
-      "net contrast"
+      "One row is one part of one category.",
+      "Parts below zero run to the left, those above to the right."
     ]
   },
   "constraints": [
-    "Common units; signed values may stack only on their own side of zero.",
-    "One row per category/component."
+    "A part occurs once in a category."
   ],
   "roles": [
     {
@@ -47,7 +45,7 @@
     "width": "width",
     "zeroRule": "showZeroRule"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies the parts; the drawing stacks them.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -81,8 +79,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -96,19 +96,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showZeroRule": {
         "default": true,
-        "description": "showZeroRule; presentation option.",
+        "description": "Draw a line at zero.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -119,28 +119,38 @@
   "example": {
     "data": [
       {
-        "category": "A",
-        "component": "loss",
-        "value": -2
+        "category": "City",
+        "component": "Left",
+        "value": -14
       },
       {
-        "category": "A",
-        "component": "gain",
+        "category": "City",
+        "component": "Arrived",
+        "value": 21
+      },
+      {
+        "category": "Suburb",
+        "component": "Left",
+        "value": -9
+      },
+      {
+        "category": "Suburb",
+        "component": "Arrived",
+        "value": 16
+      },
+      {
+        "category": "Village",
+        "component": "Left",
+        "value": -6
+      },
+      {
+        "category": "Village",
+        "component": "Arrived",
         "value": 4
-      },
-      {
-        "category": "B",
-        "component": "loss",
-        "value": -3
-      },
-      {
-        "category": "B",
-        "component": "gain",
-        "value": 2
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "residents in thousands"
     },
     "parameters": {
       "showZeroRule": true

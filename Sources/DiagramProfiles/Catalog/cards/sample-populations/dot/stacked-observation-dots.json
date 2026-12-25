@@ -1,0 +1,41 @@
+{
+  "type": "sample-populations/dot/stacked-observation-dots",
+  "answers": [
+    "How often does each value occur?",
+    "What does a small sample look like?"
+  ],
+  "notFor": [
+    {
+      "need": "Show hundreds of values",
+      "instead": "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "need": "Compare several groups",
+      "instead": "sample-populations/dot/ordinal-strip-plot"
+    },
+    {
+      "need": "Compare counts of categories",
+      "instead": "keyed-measures/bar/vertical-category-column"
+    }
+  ],
+  "reading": "Every dot is one case. Dots with the same or nearly the same value stand on top of each other, so the height is a count.",
+  "emphasizes": [
+    "Single cases",
+    "Counts that can be checked"
+  ],
+  "hides": [
+    "Exact values, where they were rounded into a column"
+  ],
+  "misuse": [
+    "Leaving out the width of a column",
+    "Letting one dot stand for several cases without saying so"
+  ],
+  "related": [
+    "sample-populations/histogram/sample-frequency-histogram",
+    "sample-populations/density/beeswarm",
+    "sample-populations/stem-and-leaf/stem-and-leaf",
+    "keyed-measures/unit/isotype-unit"
+  ],
+  "caption": "{value} occurs most often, {number} times.",
+  "example": "Number of siblings in a school class."
+}

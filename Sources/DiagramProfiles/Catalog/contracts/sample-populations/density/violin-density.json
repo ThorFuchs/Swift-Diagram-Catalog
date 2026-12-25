@@ -83,10 +83,18 @@
         "minLength": 1,
         "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
+      },
+      "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
       }
     },
     "required": [
-      "normalization"
+      "normalization",
+      "unit"
     ],
     "type": "object"
   },
@@ -414,7 +422,8 @@
       }
     ],
     "context": {
-      "normalization": "the area of each group is 1"
+      "normalization": "the area of each group is 1",
+      "unit": "waiting time in minutes"
     },
     "parameters": {}
   }

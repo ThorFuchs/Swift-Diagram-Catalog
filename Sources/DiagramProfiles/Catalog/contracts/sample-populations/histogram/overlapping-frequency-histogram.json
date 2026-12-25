@@ -11,14 +11,12 @@
       "Compare distribution shapes across groups on common bin boundaries."
     ],
     "relations": [
-      "bin interval",
-      "frequency",
-      "distribution overlap"
+      "One row is one bin of one group.",
+      "The bars of all groups start at zero and lie on each other."
     ]
   },
   "constraints": [
-    "Common fixed equal-width bins, no stacking.",
-    "Counts comparable only for equal sample sizes or explicit normalization."
+    "All groups have the same bins, which are equally wide and do not overlap."
   ],
   "roles": [
     {
@@ -54,7 +52,7 @@
     "opacity": "opacity",
     "width": "width"
   },
-  "derivationBoundary": "Caller supplies aligned bin counts.",
+  "derivationBoundary": "The caller counts the observations of each bin.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -93,8 +91,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -108,21 +108,21 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "opacity": {
         "default": 0.4,
-        "description": "opacity; numeric drawing or estimator setting.",
+        "description": "How opaque the areas are, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -133,32 +133,68 @@
   "example": {
     "data": [
       {
-        "count": 4,
-        "group": "A",
-        "hi": 1,
+        "count": 6,
+        "group": "Bicycle",
+        "hi": 10,
         "lo": 0
       },
       {
+        "count": 18,
+        "group": "Bicycle",
+        "hi": 20,
+        "lo": 10
+      },
+      {
+        "count": 24,
+        "group": "Bicycle",
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "count": 9,
+        "group": "Bicycle",
+        "hi": 40,
+        "lo": 30
+      },
+      {
         "count": 2,
-        "group": "B",
-        "hi": 1,
+        "group": "Bicycle",
+        "hi": 50,
+        "lo": 40
+      },
+      {
+        "count": 1,
+        "group": "Bus",
+        "hi": 10,
         "lo": 0
       },
       {
-        "count": 2,
-        "group": "A",
-        "hi": 2,
-        "lo": 1
+        "count": 7,
+        "group": "Bus",
+        "hi": 20,
+        "lo": 10
       },
       {
-        "count": 5,
-        "group": "B",
-        "hi": 2,
-        "lo": 1
+        "count": 19,
+        "group": "Bus",
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "count": 26,
+        "group": "Bus",
+        "hi": 40,
+        "lo": 30
+      },
+      {
+        "count": 12,
+        "group": "Bus",
+        "hi": 50,
+        "lo": 40
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "journey in minutes"
     },
     "parameters": {
       "opacity": 0.4

@@ -11,14 +11,12 @@
       "Show overall frequency and category contributions within common bins."
     ],
     "relations": [
-      "bin interval",
-      "count",
-      "part-to-whole"
+      "One row is one part of one bin.",
+      "The parts of a bin add up to its count."
     ]
   },
   "constraints": [
-    "Shared disjoint equal-width bins; hi > lo.",
-    "Each observation belongs to one component and bin."
+    "All parts have the same bins, which are equally wide and do not overlap."
   ],
   "roles": [
     {
@@ -54,7 +52,7 @@
     "width": "width",
     "zeroRule": "showZeroRule"
   },
-  "derivationBoundary": "Caller supplies aligned counts; no implicit bins.",
+  "derivationBoundary": "The caller counts the observations of each bin.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -93,8 +91,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -108,19 +108,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showZeroRule": {
         "default": true,
-        "description": "showZeroRule; presentation option.",
+        "description": "Draw a line at zero.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -131,32 +131,68 @@
   "example": {
     "data": [
       {
-        "component": "A",
-        "count": 3,
-        "hi": 1,
-        "lo": 0
-      },
-      {
-        "component": "B",
-        "count": 2,
-        "hi": 1,
-        "lo": 0
-      },
-      {
-        "component": "A",
+        "component": "Members",
         "count": 4,
-        "hi": 2,
-        "lo": 1
+        "hi": 10,
+        "lo": 0
       },
       {
-        "component": "B",
-        "count": 5,
-        "hi": 2,
-        "lo": 1
+        "component": "Members",
+        "count": 12,
+        "hi": 20,
+        "lo": 10
+      },
+      {
+        "component": "Members",
+        "count": 20,
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "component": "Members",
+        "count": 26,
+        "hi": 40,
+        "lo": 30
+      },
+      {
+        "component": "Members",
+        "count": 17,
+        "hi": 50,
+        "lo": 40
+      },
+      {
+        "component": "Guests",
+        "count": 9,
+        "hi": 10,
+        "lo": 0
+      },
+      {
+        "component": "Guests",
+        "count": 21,
+        "hi": 20,
+        "lo": 10
+      },
+      {
+        "component": "Guests",
+        "count": 25,
+        "hi": 30,
+        "lo": 20
+      },
+      {
+        "component": "Guests",
+        "count": 14,
+        "hi": 40,
+        "lo": 30
+      },
+      {
+        "component": "Guests",
+        "count": 8,
+        "hi": 50,
+        "lo": 40
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "age of the visitors in years"
     },
     "parameters": {
       "showZeroRule": true

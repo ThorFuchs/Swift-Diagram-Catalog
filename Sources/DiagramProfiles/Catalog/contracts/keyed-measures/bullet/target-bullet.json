@@ -11,13 +11,13 @@
       "Compare actual measure with a target and optional reference capacity."
     ],
     "relations": [
-      "common-baseline length",
-      "target attainment"
+      "One row is one measure.",
+      "The bar is the actual value, the line its target, the light bar the capacity."
     ]
   },
   "constraints": [
-    "Actual and target use the same local unit; shared axis requires common unit.",
-    "Capacity is positive and bounds actual and target."
+    "A category occurs once.",
+    "Actual value and target are at most the capacity."
   ],
   "roles": [
     {
@@ -54,7 +54,7 @@
     "height": "height",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -95,8 +95,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -110,19 +112,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showCapacity": {
         "default": true,
-        "description": "showCapacity; presentation option.",
+        "description": "Draw the capacity.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -135,18 +137,24 @@
       {
         "actual": 61,
         "capacity": 100,
-        "category": "Intake",
+        "category": "Reading room",
         "target": 75
       },
       {
-        "actual": 82,
-        "capacity": 100,
-        "category": "Review",
-        "target": 80
+        "actual": 44,
+        "capacity": 60,
+        "category": "Café",
+        "target": 40
+      },
+      {
+        "actual": 18,
+        "capacity": 24,
+        "category": "Workshop",
+        "target": 20
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "visitors at noon"
     },
     "parameters": {
       "showCapacity": true

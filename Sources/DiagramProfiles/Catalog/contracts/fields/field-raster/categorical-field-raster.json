@@ -11,14 +11,13 @@
       "Show the regions assigned to nominal classes on a sampled domain."
     ],
     "relations": [
-      "categorical identity",
-      "spatial neighborhood",
-      "partition"
+      "One row is one sample with its class.",
+      "A place has the class of the nearest sample."
     ]
   },
   "constraints": [
-    "Coordinates finite; declared domain and class palette.",
-    "Categorical interpolation must use nearest/explicit classification, not numerical averaging."
+    "A position occurs once.",
+    "The positions lie on one grid."
   ],
   "roles": [
     {
@@ -48,7 +47,7 @@
     "samples": "showSamples",
     "width": "width"
   },
-  "derivationBoundary": "Caller provides discrete samples and explicit class assignment policy.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,26 +79,24 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
-      "classification": {
-        "description": "Explicit classification identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
       "xUnit": {
-        "description": "Explicit xUnit identity; not inferred from labels or values.",
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "yUnit": {
-        "description": "Explicit yUnit identity; not inferred from labels or values.",
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
       "xUnit",
-      "yUnit",
-      "classification"
+      "yUnit"
     ],
     "type": "object"
   },
@@ -108,19 +105,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showSamples": {
         "default": true,
-        "description": "showSamples; presentation option.",
+        "description": "Mark the samples.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -131,28 +128,157 @@
   "example": {
     "data": [
       {
-        "class": "A",
+        "class": "Sand",
         "x": 0,
         "y": 0
       },
       {
-        "class": "B",
-        "x": 1,
+        "class": "Sand",
+        "x": 10,
         "y": 0
       },
       {
-        "class": "A",
-        "x": 0,
-        "y": 1
+        "class": "Sand",
+        "x": 20,
+        "y": 0
       },
       {
-        "class": "C",
-        "x": 1,
-        "y": 1
+        "class": "Clay",
+        "x": 30,
+        "y": 0
+      },
+      {
+        "class": "Clay",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "class": "Clay",
+        "x": 50,
+        "y": 0
+      },
+      {
+        "class": "Sand",
+        "x": 0,
+        "y": 10
+      },
+      {
+        "class": "Sand",
+        "x": 10,
+        "y": 10
+      },
+      {
+        "class": "Sand",
+        "x": 20,
+        "y": 10
+      },
+      {
+        "class": "Clay",
+        "x": 30,
+        "y": 10
+      },
+      {
+        "class": "Clay",
+        "x": 40,
+        "y": 10
+      },
+      {
+        "class": "Clay",
+        "x": 50,
+        "y": 10
+      },
+      {
+        "class": "Sand",
+        "x": 0,
+        "y": 20
+      },
+      {
+        "class": "Sand",
+        "x": 10,
+        "y": 20
+      },
+      {
+        "class": "Clay",
+        "x": 20,
+        "y": 20
+      },
+      {
+        "class": "Clay",
+        "x": 30,
+        "y": 20
+      },
+      {
+        "class": "Clay",
+        "x": 40,
+        "y": 20
+      },
+      {
+        "class": "Peat",
+        "x": 50,
+        "y": 20
+      },
+      {
+        "class": "Sand",
+        "x": 0,
+        "y": 30
+      },
+      {
+        "class": "Clay",
+        "x": 10,
+        "y": 30
+      },
+      {
+        "class": "Clay",
+        "x": 20,
+        "y": 30
+      },
+      {
+        "class": "Peat",
+        "x": 30,
+        "y": 30
+      },
+      {
+        "class": "Peat",
+        "x": 40,
+        "y": 30
+      },
+      {
+        "class": "Peat",
+        "x": 50,
+        "y": 30
+      },
+      {
+        "class": "Clay",
+        "x": 0,
+        "y": 40
+      },
+      {
+        "class": "Clay",
+        "x": 10,
+        "y": 40
+      },
+      {
+        "class": "Peat",
+        "x": 20,
+        "y": 40
+      },
+      {
+        "class": "Peat",
+        "x": 30,
+        "y": 40
+      },
+      {
+        "class": "Peat",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "class": "Peat",
+        "x": 50,
+        "y": 40
       }
     ],
     "context": {
-      "classification": "nearest sample",
       "xUnit": "m",
       "yUnit": "m"
     },

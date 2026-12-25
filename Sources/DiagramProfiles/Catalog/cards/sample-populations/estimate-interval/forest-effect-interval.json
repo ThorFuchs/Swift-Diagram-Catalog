@@ -29,7 +29,6 @@
     "Counting studies on either side as if they were votes"
   ],
   "related": [
-    "keyed-measures/dot/point-interval-estimate",
     "sample-populations/estimate-interval/point-interval-estimate",
     "sample-populations/estimate-interval/mean-error-band"
   ],

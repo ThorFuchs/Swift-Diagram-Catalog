@@ -33,7 +33,7 @@
   "related": [
     "indexed-series/timeline/interval-timeline",
     "geography/map/geographic-route-line",
-    "graphs/schematic-route/positioned-routes"
+    "fields/planar-path/planar-route-paths"
   ],
   "caption": "{vehicle} waits at {station} until {vehicle} has passed.",
   "example": "Trains between Paris and Lyon on one day."

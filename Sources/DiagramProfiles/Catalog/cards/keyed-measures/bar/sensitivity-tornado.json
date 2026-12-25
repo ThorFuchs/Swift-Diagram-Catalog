@@ -15,7 +15,7 @@
     },
     {
       "need": "Show the uncertainty of an estimate",
-      "instead": "keyed-measures/dot/point-interval-estimate"
+      "instead": "sample-populations/estimate-interval/point-interval-estimate"
     },
     {
       "need": "Compare two population groups by age",
@@ -41,7 +41,7 @@
   "related": [
     "keyed-measures/bar/diverging-bar",
     "keyed-measures/dot/category-range-comparison",
-    "keyed-measures/dot/point-interval-estimate",
+    "sample-populations/estimate-interval/point-interval-estimate",
     "indexed-series/waterfall/waterfall-contributions"
   ],
   "caption": "{outcome} depends most on {factor}: between {low} and {high}, it moves from {value} to {value}.",

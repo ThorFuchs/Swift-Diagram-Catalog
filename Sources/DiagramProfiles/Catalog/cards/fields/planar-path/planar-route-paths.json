@@ -2,7 +2,7 @@
   "type": "fields/planar-path/planar-route-paths",
   "answers": [
     "Which way did something take across a surface?",
-    "Where do ways cross or gather?"
+    "Which lines are there, and where do they meet?"
   ],
   "notFor": [
     {
@@ -10,18 +10,22 @@
       "instead": "geography/map/geographic-route-line"
     },
     {
-      "need": "Show a line network without true positions",
-      "instead": "graphs/schematic-route/positioned-routes"
+      "need": "Show amounts on the lines",
+      "instead": "graphs/schematic-route/weighted-schematic-routes"
+    },
+    {
+      "need": "Show when something runs",
+      "instead": "indexed-series/timeline/route-time-diagram"
     },
     {
       "need": "Show a state over time",
       "instead": "indexed-series/connected-scatter/connected-scatter"
     }
   ],
-  "reading": "The surface is drawn to scale. Each line is one path in the order it was travelled, with a mark at its start.",
+  "reading": "Each line is one route in the order of its places, and both axes have the same scale. Where stops are drawn, a larger ring is a place to change.",
   "emphasizes": [
     "Detours",
-    "Places passed often"
+    "Places passed often, and where to change"
   ],
   "hides": [
     "Speed and time",
@@ -29,14 +33,15 @@
   ],
   "misuse": [
     "Smoothing a path so that it runs through walls",
-    "Leaving out the scale"
+    "Not saying whether the distances are true",
+    "Telling lines apart by colour alone"
   ],
   "related": [
     "geography/map/geographic-route-line",
-    "graphs/schematic-route/positioned-routes",
+    "graphs/schematic-route/weighted-schematic-routes",
     "indexed-series/connected-scatter/connected-scatter",
     "fields/planar-region/planar-region-map"
   ],
   "caption": "Most {paths} pass {place} on the way from {start} to {end}.",
-  "example": "Ways of visitors through an exhibition."
+  "example": "Ways of visitors through an exhibition, or the lines of an underground."
 }

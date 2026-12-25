@@ -9,13 +9,17 @@ public struct DiagramCatalogue: Sendable {
     public var contracts: [DiagramType: DiagramContract]
     public var cards: [DiagramType: DiagramCard]
     public var preparations: [DiagramType: Preparation]
+    /// The keys of earlier versions, with the type each of them leads to.
+    public var forwards: [DiagramType: Forward]
 
     public init(models: [DiagramModel], contracts: [DiagramType: DiagramContract] = [:],
-                cards: [DiagramType: DiagramCard] = [:], preparations: [DiagramType: Preparation] = [:]) {
+                cards: [DiagramType: DiagramCard] = [:], preparations: [DiagramType: Preparation] = [:],
+                forwards: [DiagramType: Forward] = [:]) {
         self.models = models
         self.contracts = contracts
         self.cards = cards
         self.preparations = preparations
+        self.forwards = forwards
     }
 
     /// Every type in the catalogue's order.
@@ -29,6 +33,14 @@ public struct DiagramCatalogue: Sendable {
 
     public func profile(_ type: DiagramType) -> DiagramProfile? {
         models.first { $0.id == type.model }?.families.first { $0.id == type.family }?.profiles.first { $0.id == type.profile }
+    }
+
+    /// The type a key stands for today: itself, or the one an earlier key
+    /// leads to. Nil for a key that never was a type.
+    ///
+    /// `forwards[type]?.change` says what else has to change in its input.
+    public func current(_ type: DiagramType) -> DiagramType? {
+        forwards[type]?.to ?? (profile(type) == nil ? nil : type)
     }
 }
 
@@ -65,11 +77,18 @@ extension DiagramCatalogue {
             }
             catalogue.preparations[type] = preparation
         }
+        for (key, forward) in try decode(ForwardFile.self, folder.appending(path: "forwards.json")).forwards {
+            guard let type = DiagramType(key) else {
+                throw LoadingError(file: "forwards.json", message: "\(key) isn't a diagram type.")
+            }
+            catalogue.forwards[type] = forward
+        }
         return catalogue
     }
 
     private struct TaxonomyFile: Decodable { var models: [DiagramModel] }
     private struct PreparationFile: Decodable { var preparations: [String: Preparation] }
+    private struct ForwardFile: Decodable { var forwards: [String: Forward] }
 
     /// Swift-JSON keeps the numbers in schemas and examples exact.
     private static func decode<Value: Decodable>(_ type: Value.Type, _ file: URL) throws -> Value {

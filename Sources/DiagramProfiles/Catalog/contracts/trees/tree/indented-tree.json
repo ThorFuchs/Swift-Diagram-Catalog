@@ -4,33 +4,28 @@
   "status": "draft",
   "semantics": {
     "avoidWhen": [
-      "Branching geometry or quantitative link weights matter more than labels."
+      "The shape of the whole tree matters."
     ],
-    "purpose": "Reveal ancestry and depth in a readable ordered outline.",
+    "purpose": "Show a hierarchy as an outline that is read from top to bottom.",
     "recommendWhen": [
-      "Reveal ancestry and depth in a readable ordered outline."
+      "Names are long, or the outline is read line by line."
     ],
     "relations": [
-      "hierarchical indentation",
-      "preorder",
-      "identity"
+      "One row is one line of the outline.",
+      "The indentation is the depth; the nodes below one node stand in the order of the rows."
     ]
   },
   "constraints": [
-    "Root depth zero; parent precedes children; depth increments by one.",
-    "Unique ID and preorder, no cycles."
+    "Each node appears once.",
+    "Exactly one row has no parent.",
+    "Every parent is a node of the rows.",
+    "No node is below itself."
   ],
   "roles": [
     {
       "kind": "dimension",
-      "name": "depth",
-      "required": true,
-      "scale": "ordinal"
-    },
-    {
-      "kind": "dimension",
       "name": "label",
-      "required": true,
+      "required": false,
       "scale": "nominal"
     },
     {
@@ -42,14 +37,8 @@
     {
       "kind": "dimension",
       "name": "parent",
-      "required": true,
+      "required": false,
       "scale": "nominal"
-    },
-    {
-      "kind": "layout",
-      "name": "row",
-      "required": true,
-      "scale": "ordinal"
     }
   ],
   "options": [],
@@ -58,87 +47,60 @@
     "labels": "showLabels",
     "width": "width"
   },
-  "derivationBoundary": "Caller supplies validated preorder and depth.",
+  "derivationBoundary": "The caller supplies the parents; the drawing places the nodes.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "depth": {
-          "description": "Hierarchy depth",
-          "minimum": 0,
-          "type": "integer"
-        },
         "label": {
-          "description": "Node label",
+          "description": "The text in the drawing; without it, the node.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "node": {
-          "description": "Unique node ID",
+          "description": "The node. It has to be unique; label can repeat.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "parent": {
-          "description": "Parent ID or root sentinel",
+          "description": "The node above it; the root has none.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
-        },
-        "row": {
-          "description": "Preorder row",
-          "minimum": 0,
-          "type": "integer"
         }
       },
       "required": [
-        "node",
-        "parent",
-        "depth",
-        "row",
-        "label"
+        "node"
       ],
       "type": "object"
     },
+    "maxItems": 1000,
     "minItems": 1,
     "type": "array"
-  },
-  "contextSchema": {
-    "additionalProperties": false,
-    "properties": {
-      "rootSentinel": {
-        "description": "Explicit rootSentinel identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      },
-      "rowOrder": {
-        "description": "Explicit rowOrder identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
-      }
-    },
-    "required": [
-      "rootSentinel",
-      "rowOrder"
-    ],
-    "type": "object"
   },
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showLabels": {
         "default": true,
-        "description": "showLabels; presentation option.",
+        "description": "Write the names.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -149,40 +111,37 @@
   "example": {
     "data": [
       {
-        "depth": 0,
-        "label": "Project",
-        "node": "root",
-        "parent": "ROOT",
-        "row": 0
+        "node": "Exhibition"
       },
       {
-        "depth": 1,
-        "label": "Design",
-        "node": "a",
-        "parent": "root",
-        "row": 1
+        "node": "Concept",
+        "parent": "Exhibition"
       },
       {
-        "depth": 2,
-        "label": "Sketches",
-        "node": "b",
-        "parent": "a",
-        "row": 2
+        "node": "Research",
+        "parent": "Concept"
       },
       {
-        "depth": 1,
-        "label": "Build",
-        "node": "c",
-        "parent": "root",
-        "row": 3
+        "node": "Room plan",
+        "parent": "Concept"
+      },
+      {
+        "node": "Loans",
+        "parent": "Exhibition"
+      },
+      {
+        "node": "Contracts",
+        "parent": "Loans"
+      },
+      {
+        "node": "Transport",
+        "parent": "Loans"
+      },
+      {
+        "node": "Opening",
+        "parent": "Exhibition"
       }
     ],
-    "context": {
-      "rootSentinel": "ROOT",
-      "rowOrder": "preorder"
-    },
-    "parameters": {
-      "showLabels": true
-    }
+    "parameters": {}
   }
 }

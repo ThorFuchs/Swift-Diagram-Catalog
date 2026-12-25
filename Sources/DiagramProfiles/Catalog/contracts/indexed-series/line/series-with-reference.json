@@ -11,14 +11,11 @@
       "Compare observed evolution with an independently defined plan or trend."
     ],
     "relations": [
-      "time order",
-      "trajectory",
-      "deviation from benchmark"
+      "One row is one position with the actual and the reference value."
     ]
   },
   "constraints": [
-    "Same x grid, common unit, explicit method and provenance of reference.",
-    "Do not infer the benchmark from the display."
+    "x rises from row to row."
   ],
   "roles": [
     {
@@ -48,7 +45,7 @@
     "reference": "showReference",
     "width": "width"
   },
-  "derivationBoundary": "Caller supplies target/trend including moving window policy if applicable.",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -80,13 +77,17 @@
     "additionalProperties": false,
     "properties": {
       "referenceMethod": {
-        "description": "Explicit referenceMethod identity; not inferred from labels or values.",
+        "description": "What the reference is.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -101,19 +102,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showReference": {
         "default": true,
-        "description": "showReference; presentation option.",
+        "description": "Draw the reference.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -124,24 +125,49 @@
   "example": {
     "data": [
       {
-        "actual": 10,
-        "reference": 10,
+        "actual": 60,
+        "reference": 60,
         "x": 0
       },
       {
-        "actual": 8,
-        "reference": 7,
+        "actual": 55,
+        "reference": 52,
         "x": 1
       },
       {
-        "actual": 5,
-        "reference": 4,
+        "actual": 52,
+        "reference": 44,
         "x": 2
+      },
+      {
+        "actual": 43,
+        "reference": 36,
+        "x": 3
+      },
+      {
+        "actual": 38,
+        "reference": 28,
+        "x": 4
+      },
+      {
+        "actual": 31,
+        "reference": 20,
+        "x": 5
+      },
+      {
+        "actual": 20,
+        "reference": 12,
+        "x": 6
+      },
+      {
+        "actual": 14,
+        "reference": 4,
+        "x": 7
       }
     ],
     "context": {
-      "referenceMethod": "declared plan",
-      "unit": "count"
+      "referenceMethod": "planned course",
+      "unit": "open tasks"
     },
     "parameters": {
       "showReference": true

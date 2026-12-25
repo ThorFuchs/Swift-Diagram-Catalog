@@ -11,14 +11,12 @@
       "Show accumulated positive or negative increments from a declared starting value."
     ],
     "relations": [
-      "running total",
-      "ordered contribution",
-      "net change"
+      "One row is one change.",
+      "The line is the sum of all changes so far, from the declared start."
     ]
   },
   "constraints": [
-    "Each step unique and ordered; all increments additive under a common unit.",
-    "A declared initial total anchors accumulation; missing increments cannot be silently ignored."
+    "The steps rise from row to row."
   ],
   "roles": [
     {
@@ -41,7 +39,7 @@
     "markers": "showMarkers",
     "width": "width"
   },
-  "derivationBoundary": "Explicit cumulative sum from initial value zero for this fixture.",
+  "derivationBoundary": "The caller supplies the changes; the drawing adds them up.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -69,13 +67,14 @@
     "additionalProperties": false,
     "properties": {
       "initialTotal": {
-        "description": "Explicit initialTotal identity; not inferred from labels or values.",
-        "minLength": 1,
-        "type": "string"
+        "description": "The sum before the first row.",
+        "type": "number"
       },
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -90,19 +89,19 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "showMarkers": {
         "default": true,
-        "description": "showMarkers; presentation option.",
+        "description": "Mark every point.",
         "type": "boolean"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -113,25 +112,33 @@
   "example": {
     "data": [
       {
-        "delta": 5,
-        "step": 0
-      },
-      {
-        "delta": -2,
+        "delta": 14,
         "step": 1
       },
       {
-        "delta": 6,
+        "delta": -6,
         "step": 2
       },
       {
-        "delta": -1,
+        "delta": 22,
         "step": 3
+      },
+      {
+        "delta": 9,
+        "step": 4
+      },
+      {
+        "delta": -11,
+        "step": 5
+      },
+      {
+        "delta": 17,
+        "step": 6
       }
     ],
     "context": {
-      "initialTotal": "0",
-      "unit": "count"
+      "initialTotal": 120,
+      "unit": "members"
     },
     "parameters": {
       "showMarkers": true

@@ -1,0 +1,193 @@
+{
+  "type": "sample-populations/dot/stacked-observation-dots",
+  "origin": "Swift-Diagram-Engine",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Nearly every value is different; use a beeswarm or a histogram."
+    ],
+    "purpose": "Show every observation as one dot, with equal ones stacked.",
+    "recommendWhen": [
+      "Up to a few hundred observations have few different values."
+    ],
+    "relations": [
+      "One row is one observation, and one dot.",
+      "Equal values lie on each other, so the height of a stack is how often the value occurs."
+    ]
+  },
+  "constraints": [],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "dotRadius": "dotRadius",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies the observations; the drawing stacks equal ones.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "The observed value.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "unit": {
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "dotRadius": {
+        "default": 5,
+        "description": "The radius of a dot, in points.",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "value": 0
+      },
+      {
+        "value": 0
+      },
+      {
+        "value": 0
+      },
+      {
+        "value": 1
+      },
+      {
+        "value": 1
+      },
+      {
+        "value": 1
+      },
+      {
+        "value": 1
+      },
+      {
+        "value": 1
+      },
+      {
+        "value": 1
+      },
+      {
+        "value": 1
+      },
+      {
+        "value": 2
+      },
+      {
+        "value": 2
+      },
+      {
+        "value": 2
+      },
+      {
+        "value": 2
+      },
+      {
+        "value": 2
+      },
+      {
+        "value": 2
+      },
+      {
+        "value": 2
+      },
+      {
+        "value": 2
+      },
+      {
+        "value": 2
+      },
+      {
+        "value": 3
+      },
+      {
+        "value": 3
+      },
+      {
+        "value": 3
+      },
+      {
+        "value": 3
+      },
+      {
+        "value": 3
+      },
+      {
+        "value": 4
+      },
+      {
+        "value": 4
+      },
+      {
+        "value": 4
+      },
+      {
+        "value": 4
+      },
+      {
+        "value": 5
+      },
+      {
+        "value": 7
+      }
+    ],
+    "context": {
+      "unit": "books read in a month"
+    },
+    "parameters": {}
+  }
+}

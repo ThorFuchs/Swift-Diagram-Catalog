@@ -20,7 +20,7 @@ struct CatalogueTests {
 
     @Test func typesAreUnique() {
         let types = catalogue.types
-        #expect(types.count >= 348)
+        #expect(types.count >= 342)
         #expect(Set(types).count == types.count)
         #expect(types.allSatisfy { catalogue.profile($0)?.purpose.isEmpty == false })
     }
@@ -107,6 +107,18 @@ struct CatalogueTests {
                 }
             }
         }
+    }
+
+    /// A request saved with an earlier version still finds its diagram.
+    @Test func earlierKeysLeadToTypes() throws {
+        let types = Set(catalogue.types)
+        #expect(types.isDisjoint(with: catalogue.forwards.keys), "a type that leads elsewhere")
+        #expect(catalogue.forwards.values.allSatisfy { types.contains($0.to) && $0.change?.isEmpty != true })
+        let bubbles = try #require(DiagramType("indexed-grids/scatter/ordinal-bubble-matrix"))
+        let moved = try #require(DiagramType("indexed-grids/heatmap-records/ordinal-bubble-matrix"))
+        #expect(catalogue.current(bubbles) == moved)
+        #expect(catalogue.current(moved) == moved)
+        #expect(DiagramType("no/such/type").flatMap(catalogue.current) == nil)
     }
 
     @Test func typeKeys() {

@@ -32,7 +32,7 @@
   ],
   "related": [
     "trees/tree/tidy-tree",
-    "graphs/network/prepared-directed-network",
+    "graphs/network/directed-network",
     "indexed-series/timeline/rank-constrained-event-timeline",
     "graphs/workflow/process-chain"
   ],

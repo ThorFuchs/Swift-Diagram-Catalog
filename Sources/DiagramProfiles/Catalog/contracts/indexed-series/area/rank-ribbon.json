@@ -4,30 +4,22 @@
   "status": "draft",
   "semantics": {
     "avoidWhen": [
-      "Transition topology requires conserved flow edges rather than continuous bands."
+      "Exact values are compared; use lines."
     ],
-    "purpose": "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position.",
+    "purpose": "Show how amounts and their ranks change, as ribbons that cross.",
     "recommendWhen": [
-      "Reveal changing ordered rank or category allocation as a continuous ribbon with variable position."
+      "Amount and rank matter together."
     ],
     "relations": [
-      "rank path",
-      "band extent",
-      "ordered association"
+      "One row is one series at one position.",
+      "The thickness of a ribbon is the amount.",
+      "At every position the ribbons are stacked by amount, the largest on top; of equal ones, the first."
     ]
   },
   "constraints": [
-    "Unique x/series pair; lower <= upper.",
-    "Caller declares whether thickness is quantitative or constant rank width."
+    "Each series has one value at every position, and at least two of them."
   ],
   "roles": [
-    {
-      "kind": "measure",
-      "name": "lower",
-      "required": true,
-      "scale": "quantitative",
-      "unit": "unit"
-    },
     {
       "kind": "dimension",
       "name": "series",
@@ -36,7 +28,7 @@
     },
     {
       "kind": "measure",
-      "name": "upper",
+      "name": "value",
       "required": true,
       "scale": "quantitative",
       "unit": "unit"
@@ -45,7 +37,8 @@
       "kind": "dimension",
       "name": "x",
       "required": true,
-      "scale": "quantitative"
+      "scale": "quantitative",
+      "unit": "xUnit"
     }
   ],
   "options": [],
@@ -54,37 +47,36 @@
     "opacity": "opacity",
     "width": "width"
   },
-  "derivationBoundary": "Caller computes ordered ribbon boundaries and crossing policy.",
+  "derivationBoundary": "The caller supplies the amounts; the drawing ranks and stacks them.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
-        "lower": {
-          "description": "Lower position",
-          "type": "number"
-        },
         "series": {
-          "description": "Ribbon identity",
+          "description": "The series; one ribbon.",
+          "maxLength": 200,
           "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
-        "upper": {
-          "description": "Upper position",
+        "value": {
+          "description": "How much it is.",
+          "minimum": 0,
           "type": "number"
         },
         "x": {
-          "description": "Ordered coordinate",
+          "description": "The position, such as a year.",
           "type": "number"
         }
       },
       "required": [
         "x",
         "series",
-        "lower",
-        "upper"
+        "value"
       ],
       "type": "object"
     },
+    "maxItems": 10000,
     "minItems": 1,
     "type": "array"
   },
@@ -92,13 +84,23 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
     "required": [
-      "unit"
+      "unit",
+      "xUnit"
     ],
     "type": "object"
   },
@@ -107,21 +109,21 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "opacity": {
         "default": 0.7,
-        "description": "opacity; numeric drawing or estimator setting.",
+        "description": "How opaque the areas are, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -132,32 +134,84 @@
   "example": {
     "data": [
       {
-        "lower": 0,
-        "series": "A",
-        "upper": 1,
-        "x": 0
+        "series": "Novels",
+        "value": 52,
+        "x": 2021
       },
       {
-        "lower": 1,
-        "series": "A",
-        "upper": 2,
-        "x": 1
+        "series": "Comics",
+        "value": 18,
+        "x": 2021
       },
       {
-        "lower": 1,
-        "series": "B",
-        "upper": 2,
-        "x": 0
+        "series": "Travel",
+        "value": 24,
+        "x": 2021
       },
       {
-        "lower": 0,
-        "series": "B",
-        "upper": 1,
-        "x": 1
+        "series": "Novels",
+        "value": 49,
+        "x": 2022
+      },
+      {
+        "series": "Comics",
+        "value": 27,
+        "x": 2022
+      },
+      {
+        "series": "Travel",
+        "value": 22,
+        "x": 2022
+      },
+      {
+        "series": "Novels",
+        "value": 44,
+        "x": 2023
+      },
+      {
+        "series": "Comics",
+        "value": 39,
+        "x": 2023
+      },
+      {
+        "series": "Travel",
+        "value": 31,
+        "x": 2023
+      },
+      {
+        "series": "Novels",
+        "value": 40,
+        "x": 2024
+      },
+      {
+        "series": "Comics",
+        "value": 47,
+        "x": 2024
+      },
+      {
+        "series": "Travel",
+        "value": 33,
+        "x": 2024
+      },
+      {
+        "series": "Novels",
+        "value": 38,
+        "x": 2025
+      },
+      {
+        "series": "Comics",
+        "value": 55,
+        "x": 2025
+      },
+      {
+        "series": "Travel",
+        "value": 29,
+        "x": 2025
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "loans in thousands",
+      "xUnit": "year"
     },
     "parameters": {
       "opacity": 0.7

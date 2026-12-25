@@ -28,7 +28,7 @@
   ],
   "related": [
     "sample-populations/hexbin/hexbin-count",
-    "sample-populations/scatter/rectangular-binned-bubble",
+    "sample-populations/hexbin/rectangular-binned-bubble",
     "geography/geo-density/geographic-hexbin"
   ],
   "caption": "{cases} pile up at {x} and {y}.",

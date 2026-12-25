@@ -11,14 +11,12 @@
       "Compare two independent non-additive group magnitudes per category through overlapping common-baseline bars."
     ],
     "relations": [
-      "common baseline",
-      "overlap",
-      "within-category comparison"
+      "One row is one category in one of two groups.",
+      "Both bars start at zero and lie on each other; they do not add up."
     ]
   },
   "constraints": [
-    "One value per category/group; groups must not be interpreted as additive components.",
-    "Use a stable layer order, transparency and common baseline."
+    "A category has one value in each group."
   ],
   "roles": [
     {
@@ -47,7 +45,7 @@
     "opacity": "opacity",
     "width": "width"
   },
-  "derivationBoundary": "none",
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
@@ -82,8 +80,10 @@
     "additionalProperties": false,
     "properties": {
       "unit": {
-        "description": "Explicit unit identity; not inferred from labels or values.",
+        "description": "What is measured, with its unit.",
+        "maxLength": 200,
         "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
       }
     },
@@ -97,21 +97,21 @@
     "properties": {
       "height": {
         "default": 360,
-        "description": "Plot outer height in pixels.",
+        "description": "Outer height in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
       },
       "opacity": {
         "default": 0.4,
-        "description": "opacity; numeric drawing or estimator setting.",
+        "description": "How opaque the areas are, from 0 to 1.",
         "maximum": 1,
         "minimum": 0,
         "type": "number"
       },
       "width": {
         "default": 640,
-        "description": "Plot outer width in pixels.",
+        "description": "Outer width in points.",
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
@@ -122,28 +122,48 @@
   "example": {
     "data": [
       {
-        "category": "A",
+        "category": "North",
         "group": "Plan",
-        "value": 5
+        "value": 80
       },
       {
-        "category": "A",
+        "category": "North",
         "group": "Actual",
-        "value": 7
+        "value": 95
       },
       {
-        "category": "B",
+        "category": "Centre",
         "group": "Plan",
-        "value": 8
+        "value": 120
       },
       {
-        "category": "B",
+        "category": "Centre",
         "group": "Actual",
-        "value": 3
+        "value": 88
+      },
+      {
+        "category": "South",
+        "group": "Plan",
+        "value": 60
+      },
+      {
+        "category": "South",
+        "group": "Actual",
+        "value": 64
+      },
+      {
+        "category": "Harbour",
+        "group": "Plan",
+        "value": 40
+      },
+      {
+        "category": "Harbour",
+        "group": "Actual",
+        "value": 22
       }
     ],
     "context": {
-      "unit": "declared-common-unit"
+      "unit": "trees planted"
     },
     "parameters": {
       "opacity": 0.4
