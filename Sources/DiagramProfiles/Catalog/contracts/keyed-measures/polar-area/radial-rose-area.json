@@ -22,6 +22,7 @@
     {
       "kind": "dimension",
       "name": "category",
+      "order": "sectorOrder",
       "required": true,
       "scale": "nominal"
     },
