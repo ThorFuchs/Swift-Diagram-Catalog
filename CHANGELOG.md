@@ -2,18 +2,16 @@
 
 ## Unreleased
 
-- `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take both, two types of lines take the arrow. In a line or a share a cut would show a wrong shape.
-- A column of `typed-data-table` has `display` and `maximum`: a rating or progress as a circle that fills up in steps, with or without the number.
-
-## Unreleased
-
-Three new types show what a statement rests on, so there are 348. No key, contract or card changes.
+Three new types show what a statement rests on, so there are 348. No key changes.
 
 - `role-structured/argument/strategy-house`: a goal, the pillars that support it and the base they stand on.
 - `role-structured/argument/equal-points`: a few points of equal rank.
 - `role-structured/argument/argument-steps`: steps that build on each other, as arrows, stairs, a pyramid or rows.
 
 Every point can have a short wording for a small drawing, so that no drawing has to cut a text.
+
+- `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take both, two types of lines take the arrow. In a line or a share a cut would show a wrong shape.
+- A column of `typed-data-table` has `display` and `maximum`: a rating or progress as a circle that fills up in steps, with or without the number.
 
 ## 1.3.0
 
