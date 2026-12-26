@@ -223,6 +223,17 @@ struct CatalogueTests {
         #expect(try violations(#"{"step": "2024", "kind": "total", "part": 1, "value": 3}"#) > 0)
     }
 
+    @Test func onlyATableHasATotal() throws {
+        let contracts = try DiagramCatalogue.bundled().contracts
+        let tables = contracts.values.filter { $0.accepts?.contains(.dataTable) == true }
+        #expect(tables.count == 38)
+        // An index, an interval or a quartile is no part of a whole.
+        for contract in contracts.values where contract.accepts?.contains(.dataTableTotal) == true {
+            #expect(contract.accepts?.contains(.dataTable) == true, "\(contract.type)")
+            #expect(!["/index/", "interval", "/box/", "waterfall"].contains { contract.type.description.contains($0) }, "\(contract.type)")
+        }
+    }
+
     @Test func aTableColumnCanBeFilledCircles() throws {
         let type = try #require(DiagramType("indexed-grids/indexed-table/typed-data-table"))
         let validator = try #require(DiagramCatalogue.bundled().contracts[type]).validator()

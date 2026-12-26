@@ -42,6 +42,7 @@ Also new:
 - **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with what each takes and its default, and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
 - The tests compute every example and check it against the contract, so operations and data schemas stay in step. Only the tests need Swift-Pivot.
 - `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, `valueLine`, a line at a mean, a median or a target, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take all three, two types of lines take the arrow and the line. In a line or a share a cut would show a wrong shape.
+- `accepts` has `dataTable`, the numbers as a table that shares the places of the marks, for 38 types, and `dataTableTotal`, its sum, for those whose values can add up.
 - `waterfall-contributions` has the optional role `part`: a step can consist of several parts, such as regions or products.
 - A column of `typed-data-table` has `display` and `maximum`: a rating or progress as a circle that fills up in steps, with or without the number.
 

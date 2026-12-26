@@ -49,6 +49,9 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "dataTable"
+  ],
   "presentation": {
     "capacity": "showCapacity",
     "height": "height",
