@@ -15,6 +15,10 @@
     {
       "need": "Compare several pictures",
       "instead": "composition/multi-figure/composition.multi-panel-figure"
+    },
+    {
+      "need": "Put a message and remarks beside a diagram of any type",
+      "instead": "composition/editorial/composition.message-figure"
     }
   ],
   "reading": "The figure comes first. Each explanation names one thing in it and says what it means, best read in order.",

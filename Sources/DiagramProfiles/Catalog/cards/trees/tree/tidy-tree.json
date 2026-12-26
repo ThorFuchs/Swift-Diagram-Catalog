@@ -20,6 +20,10 @@
     {
       "need": "Show roles and pictures of people",
       "instead": "trees/tree/organization-chart"
+    },
+    {
+      "need": "Show how a value is calculated from others",
+      "instead": "role-structured/outline/driver-tree"
     }
   ],
   "reading": "The root is at one end. Each level is one step away from it, children sit next to their parent. The length of a line means nothing.",

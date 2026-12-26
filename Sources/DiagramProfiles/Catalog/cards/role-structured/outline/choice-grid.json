@@ -1,0 +1,37 @@
+{
+  "type": "role-structured/outline/choice-grid",
+  "answers": [
+    "What was decided, and what else was possible?",
+    "Which questions are still open?"
+  ],
+  "notFor": [
+    {
+      "need": "Rate options by criteria",
+      "instead": "indexed-grids/assessment-matrix/criteria-rating-matrix"
+    },
+    {
+      "need": "Describe options by the same aspects",
+      "instead": "role-structured/outline/statement-matrix"
+    }
+  ],
+  "reading": "Every line is one question with its options. The marked ones are chosen. A line without a mark is open.",
+  "emphasizes": [
+    "The chosen options",
+    "The room for decisions"
+  ],
+  "hides": [
+    "Why an option was chosen",
+    "Which options go together"
+  ],
+  "misuse": [
+    "Adding options that nobody considered",
+    "Reading a column as one plan"
+  ],
+  "related": [
+    "role-structured/outline/statement-matrix",
+    "indexed-grids/assessment-matrix/criteria-rating-matrix",
+    "role-structured/outline/question-tree"
+  ],
+  "caption": "{questions} with their options, the chosen ones marked.",
+  "example": "The decisions of a café for next year."
+}

@@ -1,0 +1,280 @@
+{
+  "type": "composition/editorial/composition.message-figure",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A diagram and its title say it all; use the diagram alone.",
+      "Many areas are watched on one page; use a dashboard board."
+    ],
+    "purpose": "Show a message with the diagrams that carry it and the words that explain them.",
+    "recommendWhen": [
+      "One statement rests on one or a few diagrams, and a number, a remark or a quote adds to it."
+    ],
+    "relations": [
+      "One row is one part: a diagram, a number, a point or a quote.",
+      "Every diagram supports the message. It keeps its own scale and is read on its own.",
+      "Diagrams and words each stand in the order of the rows."
+    ]
+  },
+  "constraints": [
+    "1 to 4 rows are diagrams, and up to 8 are numbers, points or quotes.",
+    "A diagram has a diagram and a text that says what it shows; it can have a title.",
+    "A number has a value and a text.",
+    "A point has a text and can have a title.",
+    "A quote has a text and can have a speaker.",
+    "No part has any other member.",
+    "A diagram is valid for the contract of its own type, and it is not a message figure."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "diagram",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "part",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "speaker",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "value",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement",
+    "emphasis": "emphasis"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "diagram": {
+          "additionalProperties": false,
+          "description": "A diagram of any other type of this catalogue, with its own input.",
+          "properties": {
+            "context": {
+              "description": "The context that the contract of the type describes.",
+              "type": "object"
+            },
+            "data": {
+              "description": "The data that the contract of the type describes."
+            },
+            "parameters": {
+              "description": "The parameters that the contract of the type describes.",
+              "type": "object"
+            },
+            "type": {
+              "description": "The type, as model/family/profile.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "data"
+          ],
+          "type": "object"
+        },
+        "part": {
+          "description": "What the row is.",
+          "enum": [
+            "diagram",
+            "number",
+            "point",
+            "quote"
+          ],
+          "type": "string"
+        },
+        "speaker": {
+          "description": "Who says it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What the diagram shows for people who can't see it, what the number counts, the remark, or what is said, without quotation marks.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "title": {
+          "description": "The heading of a diagram or a point.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The number as it should be written, with its unit.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "text"
+      ],
+      "type": "object"
+    },
+    "maxItems": 12,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the figure says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "source": {
+        "description": "Where the data comes from.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "title": {
+        "description": "A line above the message, such as the subject.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "required": [
+      "message"
+    ]
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "description": "The words beside the diagrams, below them, or everything below each other. Without it, they stand beside a single diagram and below several.",
+        "enum": [
+          "beside",
+          "below",
+          "rows"
+        ],
+        "type": "string"
+      },
+      "emphasis": {
+        "default": "none",
+        "description": "All diagrams of the same size, or the first larger than the others beside it.",
+        "enum": [
+          "none",
+          "first"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "part": "diagram",
+        "title": "Loans per day",
+        "text": "Loans per day: 410 on Monday, rising to 731 on Saturday",
+        "diagram": {
+          "type": "keyed-measures/bar/vertical-category-column",
+          "data": [
+            {
+              "category": "Mon",
+              "value": 410
+            },
+            {
+              "category": "Tue",
+              "value": 455
+            },
+            {
+              "category": "Wed",
+              "value": 502
+            },
+            {
+              "category": "Thu",
+              "value": 480
+            },
+            {
+              "category": "Fri",
+              "value": 560
+            },
+            {
+              "category": "Sat",
+              "value": 731
+            }
+          ],
+          "context": {
+            "categoryOrder": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri",
+              "Sat"
+            ],
+            "unit": "Loans"
+          },
+          "parameters": {
+            "order": "input"
+          }
+        }
+      },
+      {
+        "part": "number",
+        "value": "731",
+        "text": "loans on Saturday, 30 percent more than on Friday"
+      },
+      {
+        "part": "point",
+        "title": "Families",
+        "text": "They come when both parents are free"
+      },
+      {
+        "part": "quote",
+        "text": "On Saturday I need two more hands.",
+        "speaker": "Head of the lending desk"
+      }
+    ],
+    "context": {
+      "title": "Library in April",
+      "message": "Saturday carries the week",
+      "source": "Loan system, average of four weeks"
+    },
+    "parameters": {}
+  }
+}

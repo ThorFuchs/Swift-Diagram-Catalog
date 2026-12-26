@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+Eleven new types, so there are 371. No key of an existing type changes, and new members of existing contracts are optional.
+
+- `role-structured/outline/statement-matrix`: several things described by the same aspects, in words.
+- `role-structured/outline/shifts`: what changes, each with how it was and how it will be.
+- `role-structured/outline/lane-roadmap`: plans and events in lanes over rough periods.
+- `role-structured/outline/portfolio-map`: things placed by two judgements, and by their size.
+- `role-structured/outline/linked-statements` and `reasons-and-conclusion`: how one statement leads to the next, and what several reasons lead to.
+- `role-structured/outline/choice-grid`: the options for each question, and which are chosen.
+- `role-structured/outline/driver-tree` and `question-tree`: what a value comes from, and which questions answer a larger one.
+- `role-structured/outline/steps-and-support`: steps, and what carries all of them.
+- `composition/editorial/composition.message-figure`: a message with diagrams of any type, and beside them numbers, points and quotes. A diagram is a row with the type and the input of its own contract.
+
+Four types can say more:
+
+- `strategy-house`: `details` below each pillar, and the arrangements `layers` and `rows`.
+- `equal-points`: a large `figure` for each point, and `ranked` for the most important first.
+- `argument-steps`: `details` in each step, `currentStep` and `targetStep`, and a `valley` that turns at `turnStep`.
+- `grouped-points`: `stressed` points, and `numbered` through all groups.
+
+The cards of neighbouring types point to the new ones.
+
 ## 1.5.0
 
 Twelve new types, so there are 360. No key of an existing type changes. They show points in words by how they belong together, each from one list of rows:

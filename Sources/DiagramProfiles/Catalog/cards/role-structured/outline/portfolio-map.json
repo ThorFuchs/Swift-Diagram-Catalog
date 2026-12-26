@@ -1,0 +1,43 @@
+{
+  "type": "role-structured/outline/portfolio-map",
+  "answers": [
+    "Which things are good in both respects?",
+    "What should come first?"
+  ],
+  "notFor": [
+    {
+      "need": "Show two measured values",
+      "instead": "multivariate-observations/scatter/proportional-area-bubble"
+    },
+    {
+      "need": "Show points in four fields without places",
+      "instead": "role-structured/outline/four-fields"
+    },
+    {
+      "need": "Rate by more than two criteria",
+      "instead": "indexed-grids/assessment-matrix/criteria-rating-matrix"
+    }
+  ],
+  "reading": "Every circle is one thing. The further right and up, the higher both judgements. The area shows the size, if there is one.",
+  "emphasizes": [
+    "What stands apart in both respects",
+    "The field that stands out"
+  ],
+  "hides": [
+    "How sure the judgements are",
+    "Who judged",
+    "What depends on what"
+  ],
+  "misuse": [
+    "Passing off judgements as measurements",
+    "Reading small distances",
+    "Putting everything into the best field"
+  ],
+  "related": [
+    "role-structured/outline/four-fields",
+    "multivariate-observations/scatter/proportional-area-bubble",
+    "indexed-grids/assessment-matrix/criteria-rating-matrix"
+  ],
+  "caption": "{things} by {x} and {y}.",
+  "example": "What a café could do next."
+}

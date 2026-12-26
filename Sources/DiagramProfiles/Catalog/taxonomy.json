@@ -1206,6 +1206,56 @@
               "id": "described-milestones",
               "name": "Described milestones",
               "purpose": "Show events in their order, each with a time and a short statement."
+            },
+            {
+              "id": "statement-matrix",
+              "name": "Statement matrix",
+              "purpose": "Describe several things by the same aspects, in words."
+            },
+            {
+              "id": "shifts",
+              "name": "Shifts",
+              "purpose": "Show what changes, each with how it was and how it will be."
+            },
+            {
+              "id": "lane-roadmap",
+              "name": "Lane roadmap",
+              "purpose": "Show plans and events in lanes over rough periods."
+            },
+            {
+              "id": "portfolio-map",
+              "name": "Portfolio map",
+              "purpose": "Place named things by two judgements, and show their size if they have one."
+            },
+            {
+              "id": "linked-statements",
+              "name": "Linked statements",
+              "purpose": "Show how one statement leads to the next."
+            },
+            {
+              "id": "reasons-and-conclusion",
+              "name": "Reasons and conclusion",
+              "purpose": "Show several reasons that carry one conclusion together."
+            },
+            {
+              "id": "choice-grid",
+              "name": "Choice grid",
+              "purpose": "Show the options for each question, and which are chosen."
+            },
+            {
+              "id": "driver-tree",
+              "name": "Driver tree",
+              "purpose": "Show which quantities a quantity comes from."
+            },
+            {
+              "id": "question-tree",
+              "name": "Question tree",
+              "purpose": "Break a question into smaller ones, and show which are answered."
+            },
+            {
+              "id": "steps-and-support",
+              "name": "Steps and support",
+              "purpose": "Show steps, and below them what carries all of them."
             }
           ]
         },
@@ -2904,6 +2954,11 @@
               "id": "composition.explanatory-figure",
               "name": "Explanatory figure",
               "purpose": "Explain one figure with a few notes."
+            },
+            {
+              "id": "composition.message-figure",
+              "name": "Message figure",
+              "purpose": "Show a message with the diagrams that carry it and the words that explain them."
             }
           ]
         },

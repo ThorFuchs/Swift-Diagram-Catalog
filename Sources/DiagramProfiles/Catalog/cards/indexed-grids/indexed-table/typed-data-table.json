@@ -20,6 +20,10 @@
     {
       "need": "Compare options by ratings on several criteria",
       "instead": "indexed-grids/assessment-matrix/criteria-rating-matrix"
+    },
+    {
+      "need": "Compare things in words by the same aspects",
+      "instead": "role-structured/outline/statement-matrix"
     }
   ],
   "reading": "Each row is one case, each column one property with its unit. Numbers align at the decimal point so that they can be compared. A circle that fills up shows a rating or progress at a glance.",

@@ -15,6 +15,10 @@
     {
       "need": "Show only facts",
       "instead": "composition/editorial/composition.fact-board"
+    },
+    {
+      "need": "Show the diagrams that carry a message",
+      "instead": "composition/editorial/composition.message-figure"
     }
   ],
   "reading": "Read the title first: it says the result. The figures support it, and the last lines say what to do.",

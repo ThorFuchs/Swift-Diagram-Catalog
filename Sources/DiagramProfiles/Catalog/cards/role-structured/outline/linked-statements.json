@@ -1,0 +1,40 @@
+{
+  "type": "role-structured/outline/linked-statements",
+  "answers": [
+    "Why does that follow?",
+    "What does the observation mean for us?"
+  ],
+  "notFor": [
+    {
+      "need": "Show steps in time",
+      "instead": "role-structured/argument/argument-steps"
+    },
+    {
+      "need": "Show several reasons for one conclusion",
+      "instead": "role-structured/outline/reasons-and-conclusion"
+    },
+    {
+      "need": "Show a network of causes",
+      "instead": "graphs/network/directed-network"
+    }
+  ],
+  "reading": "Read from the first statement to the last. The words between two of them say how one leads to the other.",
+  "emphasizes": [
+    "The reasoning",
+    "The last statement"
+  ],
+  "hides": [
+    "Other explanations",
+    "How well each statement is supported"
+  ],
+  "misuse": [
+    "Writing “therefore” where only a guess follows",
+    "Leaving out the step that people will doubt"
+  ],
+  "related": [
+    "role-structured/outline/reasons-and-conclusion",
+    "role-structured/argument/argument-steps"
+  ],
+  "caption": "From {first statement} to {last statement}.",
+  "example": "Why a café opens earlier."
+}

@@ -1,0 +1,138 @@
+{
+  "type": "role-structured/outline/shifts",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The change is an amount; use an arrow chart or before and after values.",
+      "There are more than two states; use a statement matrix."
+    ],
+    "purpose": "Show what changes, each with how it was and how it will be.",
+    "recommendWhen": [
+      "A change of habits, roles or rules has a few parts that can each be said in a sentence."
+    ],
+    "relations": [
+      "One row is one change.",
+      "before and after speak about the same subject.",
+      "The changes have no order among each other."
+    ]
+  },
+  "constraints": [
+    "beforeName and afterName come together or not at all."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "after",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "before",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "subject",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "description": "How it will be, or how it is now.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "before": {
+          "description": "How it was, or how it is now.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "subject": {
+          "description": "What changes, in a few words.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "after",
+        "before"
+      ],
+      "type": "object"
+    },
+    "maxItems": 10,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "afterName": {
+        "description": "The name above the new state. Without it, a word for “to” in the language of the drawing.",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "beforeName": {
+        "description": "The name above the old state. Without it, a word for “from” in the language of the drawing.",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "subject": "Orders",
+        "before": "Everyone orders what is missing",
+        "after": "One person orders for all"
+      },
+      {
+        "subject": "Shifts",
+        "before": "The plan comes on Friday",
+        "after": "The plan is ready four weeks ahead"
+      },
+      {
+        "subject": "New ideas",
+        "before": "When there is time",
+        "after": "One trial every month"
+      }
+    ],
+    "context": {
+      "message": "Fewer surprises for the team"
+    },
+    "parameters": {}
+  }
+}

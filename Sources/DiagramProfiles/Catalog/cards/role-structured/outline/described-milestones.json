@@ -16,6 +16,10 @@
     {
       "need": "Show only names of events in order",
       "instead": "indexed-series/timeline/ordered-event-timeline"
+    },
+    {
+      "need": "Show plans of several areas side by side",
+      "instead": "role-structured/outline/lane-roadmap"
     }
   ],
   "reading": "Follow the line from the first event to the last. The time stands on one side of the line and the words on the other, or both by turns above and below it. The distances are all alike.",

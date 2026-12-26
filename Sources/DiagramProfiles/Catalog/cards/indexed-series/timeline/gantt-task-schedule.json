@@ -16,6 +16,10 @@
     {
       "need": "Show the state of work",
       "instead": "role-structured/kanban/kanban-workflow"
+    },
+    {
+      "need": "Show plans by quarter or season, without dates",
+      "instead": "role-structured/outline/lane-roadmap"
     }
   ],
   "reading": "Every bar is a task from its first to its last day. A diamond is a date without duration. Marked tasks would delay the whole plan.",

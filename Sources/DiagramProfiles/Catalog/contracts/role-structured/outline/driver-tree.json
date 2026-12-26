@@ -1,0 +1,178 @@
+{
+  "type": "role-structured/outline/driver-tree",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The parts of a whole should be compared by size; use a treemap or bars.",
+      "The change between two amounts matters; use a waterfall chart."
+    ],
+    "purpose": "Show which quantities a quantity comes from.",
+    "recommendWhen": [
+      "A result such as profit can be worked out from others, and the reader should see where to start."
+    ],
+    "relations": [
+      "One row is one quantity.",
+      "parent is the quantity that it is part of.",
+      "combine says how the quantities below give the value: the first stands before the sign."
+    ]
+  },
+  "constraints": [
+    "Each driver appears once.",
+    "Every parent is a driver of the rows, and no driver stands above itself.",
+    "Only a driver with at least two others below it has a combine, and divide needs exactly two.",
+    "The values fit together. The drawing doesn't calculate."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "combine",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "driver",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "value",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "combine": {
+          "description": "How the drivers below give the value of this one.",
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide"
+          ],
+          "type": "string"
+        },
+        "driver": {
+          "description": "Name of the quantity.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The driver above it. Without it, the driver stands at the top.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The value as it should be written, with its unit.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "driver"
+      ],
+      "type": "object"
+    },
+    "maxItems": 40,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "A tree from left to right, or a list with what belongs together below each other.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "driver": "Profit",
+        "value": "€60,000",
+        "combine": "subtract"
+      },
+      {
+        "driver": "Sales",
+        "parent": "Profit",
+        "value": "€480,000",
+        "combine": "multiply"
+      },
+      {
+        "driver": "Cost",
+        "parent": "Profit",
+        "value": "€420,000",
+        "combine": "add"
+      },
+      {
+        "driver": "Guests",
+        "parent": "Sales",
+        "value": "60,000 a year"
+      },
+      {
+        "driver": "Per guest",
+        "parent": "Sales",
+        "value": "€8"
+      },
+      {
+        "driver": "Fixed cost",
+        "parent": "Cost",
+        "value": "€250,000"
+      },
+      {
+        "driver": "Goods",
+        "parent": "Cost",
+        "value": "€170,000"
+      }
+    ],
+    "context": {
+      "message": "What the profit of the café comes from"
+    },
+    "parameters": {
+      "arrangement": "columns"
+    }
+  }
+}

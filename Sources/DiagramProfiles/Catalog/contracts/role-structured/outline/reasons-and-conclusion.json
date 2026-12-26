@@ -1,0 +1,130 @@
+{
+  "type": "role-structured/outline/reasons-and-conclusion",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "One statement leads to the next; use linked statements.",
+      "There are reasons against it as well; use pros and cons."
+    ],
+    "purpose": "Show several reasons that carry one conclusion together.",
+    "recommendWhen": [
+      "Two to eight reasons of the same kind lead to one decision or insight."
+    ],
+    "relations": [
+      "One row is one reason.",
+      "The reasons carry the conclusion together. Their order says nothing."
+    ]
+  },
+  "constraints": [
+    "Each reason appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "reason",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "description": "The reason, in a few words or a sentence.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "type": "object"
+    },
+    "maxItems": 8,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "conclusion": {
+        "description": "What follows from all reasons.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "conclusion"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "Side by side or below each other.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "reason": "Demand",
+        "text": "400 new flats nearby"
+      },
+      {
+        "reason": "Cost",
+        "text": "The kitchen is idle at noon"
+      },
+      {
+        "reason": "Team",
+        "text": "Two trained cooks are already here"
+      }
+    ],
+    "context": {
+      "conclusion": "We serve lunch from March on",
+      "message": "The café is ready for lunch"
+    },
+    "parameters": {
+      "arrangement": "columns"
+    }
+  }
+}

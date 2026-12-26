@@ -19,6 +19,10 @@
     {
       "need": "List what speaks for and against",
       "instead": "role-structured/outline/pros-and-cons"
+    },
+    {
+      "need": "Describe several things by the same aspects",
+      "instead": "role-structured/outline/statement-matrix"
     }
   ],
   "reading": "Two fields stand next to each other, each with its numbers, courses and notes. Unless stated, their scales needn't be equal.",

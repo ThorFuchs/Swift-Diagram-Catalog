@@ -36,6 +36,12 @@
     },
     {
       "kind": "dimension",
+      "name": "stressed",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
       "name": "text",
       "required": false,
       "scale": "nominal"
@@ -64,6 +70,10 @@
           "minLength": 1,
           "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
+        },
+        "stressed": {
+          "description": "Whether the point stands out.",
+          "type": "boolean"
         },
         "text": {
           "description": "What there is to say about the point.",
@@ -102,6 +112,11 @@
         "minLength": 1,
         "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
+      },
+      "numbered": {
+        "default": false,
+        "description": "Whether the points are counted through all groups, so that people can talk about them by number.",
+        "type": "boolean"
       }
     },
     "required": [],
