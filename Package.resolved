@@ -1,13 +1,22 @@
 {
-  "originHash" : "568bda4dbd4872282ec70129323e5d47132b259826327bacc374ab8571086a0c",
+  "originHash" : "a0e588c4fa1fb2b33487d2682db747ddd5c6dde83eda0e50b8949b0369f3e826",
   "pins" : [
     {
       "identity" : "swift-json",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
       "state" : {
-        "revision" : "c88c9d070bd10121c0c618d2d7bd8df2c8dc8b77",
-        "version" : "2.0.2"
+        "revision" : "9e7511b1bf9d2cf7ac2eeb66976d4d7f0a752612",
+        "version" : "2.1.0"
+      }
+    },
+    {
+      "identity" : "swift-pivot",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-Pivot.git",
+      "state" : {
+        "revision" : "da8efff2365513a53d3e990b2ce3f44280eecc79",
+        "version" : "1.0.0"
       }
     }
   ],

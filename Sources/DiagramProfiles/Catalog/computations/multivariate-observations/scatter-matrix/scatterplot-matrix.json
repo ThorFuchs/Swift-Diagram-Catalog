@@ -1,0 +1,31 @@
+{
+  "type": "multivariate-observations/scatter-matrix/scatterplot-matrix",
+  "title": "One row per measured value",
+  "inputs": [
+    {"name": "id", "kind": "dimension", "title": "What was observed"},
+    {"name": "axes", "kind": "measure", "title": "The quantities to compare", "many": true}
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "unpivot": {"columns": [{"$input": "axes"}], "name": "dimension", "value": "value"},
+          "select": [{"$input": "id"}, "dimension", "value"],
+          "output": [{"column": {"$input": "id"}, "as": "id"}, "dimension", "value"]
+        }
+      }
+    ]
+  },
+  "example": {
+    "columns": {"id": ["car"], "axes": ["speed", "range", "noise"]},
+    "context": {"observation": "car"},
+    "rows": [
+      {"car": "Astra", "speed": 180, "range": 400, "noise": 60},
+      {"car": "Birch", "speed": 240, "range": 300, "noise": 72},
+      {"car": "Comet", "speed": 205, "range": 520, "noise": 64},
+      {"car": "Dune", "speed": 160, "range": 450, "noise": 58},
+      {"car": "Elm", "speed": 220, "range": 380, "noise": 69}
+    ]
+  }
+}

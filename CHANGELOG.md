@@ -2,17 +2,34 @@
 
 ## Unreleased
 
-Three new types show what a statement rests on, so there are 348. No key changes.
+Twelve new types, so there are 360. No key of an existing type changes. They show points in words by how they belong together, each from one list of rows:
+
+- `role-structured/outline/level-pyramid` and `core-rings`: levels on each other, and rings around a core.
+- `role-structured/outline/four-fields`, `grouped-points` and `pros-and-cons`: points in four fields, in groups, on two sides.
+- `role-structured/outline/hub-and-spokes` and `described-cycle`: points around a subject, with icons if there are any, and steps that start over.
+- `role-structured/outline/people-cards` and `described-milestones`: people with pictures and roles, and events with a sentence.
+- `role-structured/outline/quotes`: what several people say, each with their name.
+- `trees/tree/organization-chart` and `trees/containment-layout/nested-blocks`: reporting lines with assistants and named levels, and a hierarchy as blocks.
+
+The cards of `tidy-tree`, `process-cycle`, `ordered-event-timeline`, `composition.side-by-side` and `composition.quotation-card` point to them.
+
+- `equal-points` and `argument-steps` take an optional `icon` for each point.
+
+- **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with their defaults and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
+- The tests compute every example and check it against the contract, so operations and data schemas stay in step. Only the tests need Swift-Pivot.
+- `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, `valueLine`, a line at a mean, a median or a target, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take all three, two types of lines take the arrow and the line. In a line or a share a cut would show a wrong shape.
+- `waterfall-contributions` has the optional role `part`: a step can consist of several parts, such as regions or products.
+- A column of `typed-data-table` has `display` and `maximum`: a rating or progress as a circle that fills up in steps, with or without the number.
+
+## 1.4.0
+
+Three new types show what a statement rests on, so there are 348. No key, contract or card changes.
 
 - `role-structured/argument/strategy-house`: a goal, the pillars that support it and the base they stand on.
 - `role-structured/argument/equal-points`: a few points of equal rank.
 - `role-structured/argument/argument-steps`: steps that build on each other, as arrows, stairs, a pyramid or rows.
 
 Every point can have a short wording for a small drawing, so that no drawing has to cut a text.
-
-- `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, `valueLine`, a line at a mean, a median or a target, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take all three, two types of lines take the arrow and the line. In a line or a share a cut would show a wrong shape.
-- `waterfall-contributions` has the optional role `part`: a step can consist of several parts, such as regions or products.
-- A column of `typed-data-table` has `display` and `maximum`: a rating or progress as a circle that fills up in steps, with or without the number.
 
 ## 1.3.0
 

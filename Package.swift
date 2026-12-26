@@ -10,6 +10,8 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
+        // Only the tests evaluate the computations. Whoever uses this package doesn't load it.
+        .package(url: "https://github.com/ThorFuchs/Swift-Pivot.git", from: "1.0.0"),
     ],
     targets: [
         .target(
@@ -23,7 +25,9 @@ let package = Package(
         .testTarget(
             name: "DiagramProfilesTests",
             dependencies: ["DiagramProfiles", .product(name: "JSON", package: "Swift-JSON"),
-                           .product(name: "JSONSchema", package: "Swift-JSON")]
+                           .product(name: "JSONSchema", package: "Swift-JSON"),
+                           .product(name: "Pivot", package: "Swift-Pivot"),
+                           .product(name: "PivotStatistics", package: "Swift-Pivot")]
         ),
     ],
     swiftLanguageModes: [.v6]
