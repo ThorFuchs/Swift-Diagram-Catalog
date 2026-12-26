@@ -1,0 +1,172 @@
+{
+  "type": "role-structured/outline/grouped-points",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The points move through stages; use a Kanban board.",
+      "There is only one group; use equal points."
+    ],
+    "purpose": "Show a few groups with the points that belong to each.",
+    "recommendWhen": [
+      "Two to eight groups, each with a few short points."
+    ],
+    "relations": [
+      "One row is one point of one group.",
+      "The order of groups and points is only the order of reading."
+    ]
+  },
+  "constraints": [
+    "The rows name two to eight groups.",
+    "groupOrder lists exactly the groups of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "order": "groupOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "point",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement",
+    "headings": "headings"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "The group that the point belongs to.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "point": {
+          "description": "The point, in a few words or a sentence.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about the point.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "group",
+        "point"
+      ],
+      "type": "object"
+    },
+    "maxItems": 60,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "groupOrder": {
+        "description": "The groups in the order they are read. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "The groups side by side or below each other.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      },
+      "headings": {
+        "default": "plain",
+        "description": "The names of the groups in bold above their points, or in a tinted bar.",
+        "enum": [
+          "plain",
+          "bar"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "Spring",
+        "point": "Turn the soil"
+      },
+      {
+        "group": "Spring",
+        "point": "Sow beans and peas"
+      },
+      {
+        "group": "Summer",
+        "point": "Water in the evening"
+      },
+      {
+        "group": "Summer",
+        "point": "Share the first harvest"
+      },
+      {
+        "group": "Summer",
+        "point": "Collect seeds"
+      },
+      {
+        "group": "Autumn",
+        "point": "Plant bulbs"
+      },
+      {
+        "group": "Autumn",
+        "point": "Cover the beds"
+      }
+    ],
+    "context": {
+      "message": "Every season has its work"
+    },
+    "parameters": {
+      "arrangement": "columns"
+    }
+  }
+}

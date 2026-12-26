@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+Thirteen new types, so there are 361. No key of an existing type changes. Twelve show points in words by how they belong together, each from one list of rows:
+
+- `role-structured/outline/level-pyramid` and `core-rings`: levels on each other, and rings around a core.
+- `role-structured/outline/four-fields`, `grouped-points` and `pros-and-cons`: points in four fields, in groups, on two sides.
+- `role-structured/outline/hub-and-spokes` and `described-cycle`: points around a subject, with icons if there are any, and steps that start over.
+- `role-structured/outline/people-cards` and `described-milestones`: people with pictures and roles, and events with a sentence.
+- `role-structured/outline/quotes`: what several people say, each with their name.
+- `trees/tree/organization-chart` and `trees/containment-layout/nested-blocks`: reporting lines with assistants and named levels, and a hierarchy as blocks.
+
+The cards of `tidy-tree`, `process-cycle`, `ordered-event-timeline`, `composition.side-by-side` and `composition.quotation-card` point to them.
+
+- `equal-points` and `argument-steps` take an optional `icon` for each point.
+
+- **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with their defaults and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
+- The tests compute every example and check it against the contract, so operations and data schemas stay in step. Only the tests need Swift-Pivot.
 - New type `trees/tree/family-tree`: a family over generations, with both parents of every child. "Family tree" is no longer a common name of `tidy-tree`, where a node has one parent.
 - `graphs/workflow/control-flow` has optional `groups` in its context, and `group` for a node: frames around steps that belong together, also inside each other. Release this only when the renderers know them, or they would leave the frames out.
 

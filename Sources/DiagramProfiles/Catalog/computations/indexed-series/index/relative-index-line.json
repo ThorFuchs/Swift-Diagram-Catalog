@@ -1,0 +1,48 @@
+{
+  "type": "indexed-series/index/relative-index-line",
+  "title": "Each series relative to a common base",
+  "inputs": [
+    {"name": "series", "kind": "dimension", "title": "What is compared"},
+    {"name": "x", "kind": "dimension", "title": "Time or position", "scale": "quantitative"},
+    {"name": "value", "kind": "measure", "title": "Observed values"}
+  ],
+  "settings": [{"name": "base", "title": "The position where every series is 1"}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "select": [{"$input": "series"}, {"$input": "x"}, {"$input": "value"}],
+          "calculate": [
+            {
+              "as": "_index",
+              "op": "ratio",
+              "column": {"$input": "value"},
+              "to": {"row": {"column": {"$input": "x"}, "op": "equals", "value": {"$setting": "base"}}},
+              "within": [{"$input": "series"}]
+            }
+          ],
+          "output": [
+            {"column": {"$input": "series"}, "as": "series"},
+            {"column": {"$input": "x"}, "as": "x"},
+            {"column": "_index", "as": "index"}
+          ]
+        }
+      }
+    ]
+  },
+  "context": {"baseCoordinate": {"$setting": "base"}},
+  "example": {
+    "columns": {"series": ["product"], "x": ["year"], "value": ["sold"]},
+    "settings": {"base": 2024},
+    "context": {"unit": "2024 = 1"},
+    "rows": [
+      {"product": "Tea", "year": 2024, "sold": 50},
+      {"product": "Tea", "year": 2025, "sold": 55},
+      {"product": "Tea", "year": 2026, "sold": 60},
+      {"product": "Coffee", "year": 2024, "sold": 80},
+      {"product": "Coffee", "year": 2025, "sold": 76},
+      {"product": "Coffee", "year": 2026, "sold": 92}
+    ]
+  }
+}

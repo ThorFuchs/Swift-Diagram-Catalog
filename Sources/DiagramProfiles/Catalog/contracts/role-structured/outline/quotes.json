@@ -1,0 +1,156 @@
+{
+  "type": "role-structured/outline/quotes",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "There is only one quote; use a quotation card.",
+      "The point is how many people say something; count the answers and use a bar chart."
+    ],
+    "purpose": "Show what several people say, each with their name.",
+    "recommendWhen": [
+      "Two to twelve voices together give a picture, such as customers or people from interviews."
+    ],
+    "relations": [
+      "One row is one quote.",
+      "The order says nothing about weight."
+    ]
+  },
+  "constraints": [
+    "The wording is that of the person."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "person",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "picture",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "quote",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "role",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement",
+    "crop": "crop"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "person": {
+          "description": "Who says it: a name, or a description such as Customer, 34.",
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "picture": {
+          "description": "Name of a picture that the caller hands over with the data. Without one, the initials are shown.",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+          "type": "string"
+        },
+        "quote": {
+          "description": "What the person says, without quotation marks.",
+          "maxLength": 600,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "role": {
+          "description": "What the person does, or how they are involved.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "person",
+        "quote"
+      ],
+      "type": "object"
+    },
+    "maxItems": 12,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "Cards side by side or below each other.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      },
+      "crop": {
+        "default": "round",
+        "description": "Shape of the pictures.",
+        "enum": [
+          "round",
+          "square"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "person": "Anna Berg",
+        "role": "Regular guest",
+        "quote": "Since the new menu, I come twice a week."
+      },
+      {
+        "person": "Marek Nowak",
+        "role": "Neighbour",
+        "quote": "Breakfast is good, but on Saturdays you wait too long for a table."
+      },
+      {
+        "person": "Elif Demir",
+        "role": "Student",
+        "quote": "At last a café that welcomes my dog."
+      }
+    ],
+    "context": {
+      "message": "Guests like the food, not the wait"
+    },
+    "parameters": {}
+  }
+}
