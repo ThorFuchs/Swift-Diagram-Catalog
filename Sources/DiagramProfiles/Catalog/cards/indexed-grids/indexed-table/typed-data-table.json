@@ -22,7 +22,7 @@
       "instead": "indexed-grids/assessment-matrix/criteria-rating-matrix"
     }
   ],
-  "reading": "Each row is one case, each column one property with its unit. Numbers align at the decimal point so that they can be compared.",
+  "reading": "Each row is one case, each column one property with its unit. Numbers align at the decimal point so that they can be compared. A circle that fills up shows a rating or progress at a glance.",
   "emphasizes": [
     "Exact values",
     "Several units side by side"
@@ -34,7 +34,8 @@
   "misuse": [
     "Showing more decimals than were measured",
     "Leaving out units",
-    "Centring numbers"
+    "Centring numbers",
+    "Filled circles where the exact value matters"
   ],
   "related": [
     "indexed-grids/indexed-table/hierarchical-index-table",
