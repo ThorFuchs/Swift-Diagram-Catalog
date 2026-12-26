@@ -1,0 +1,159 @@
+{
+  "type": "graphs/network/bipartite-network",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Amounts flow from one side to the other; use a Sankey diagram.",
+      "Things of the same kind are linked too; use a force network."
+    ],
+    "purpose": "Show which things of one kind belong to which of another.",
+    "recommendWhen": [
+      "Links only run between two kinds of things, such as people and projects."
+    ],
+    "relations": [
+      "One row is one link from the left to the right side.",
+      "The same name on both sides means two different nodes."
+    ]
+  },
+  "constraints": [
+    "Each link appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "left",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "right",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "weight",
+      "required": false,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "description": "The thing on the left side.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "right": {
+          "description": "The thing on the right side.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "weight": {
+          "description": "How strong the link is; the width of its line.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "titles": {
+        "additionalProperties": false,
+        "properties": {
+          "left": {
+            "description": "What stands on the left, such as People.",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "right": {
+            "description": "What stands on the right, such as Projects.",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "left",
+          "right"
+        ],
+        "type": "object",
+        "description": "The kinds of things."
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "left": "Ana",
+        "right": "Website"
+      },
+      {
+        "left": "Ana",
+        "right": "Survey"
+      },
+      {
+        "left": "Ben",
+        "right": "Website"
+      },
+      {
+        "left": "Chloe",
+        "right": "Survey"
+      },
+      {
+        "left": "Chloe",
+        "right": "Archive"
+      },
+      {
+        "left": "Dev",
+        "right": "Archive"
+      },
+      {
+        "left": "Dev",
+        "right": "Website"
+      },
+      {
+        "left": "Eli",
+        "right": "Fair"
+      }
+    ],
+    "context": {
+      "titles": {
+        "left": "People",
+        "right": "Projects"
+      }
+    },
+    "parameters": {}
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "type": "graphs/network/valued-network",
+  "answers": [
+    "Who is large, and who is strongly linked?",
+    "Which groups are there, and what joins them?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the links alone",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Compare values exactly",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show a dense network",
+      "instead": "graphs/network/weighted-adjacency-matrix"
+    }
+  ],
+  "reading": "The area of a circle is its value, the width of a line its strength, and the color its group. Position means nothing beyond a short way between linked nodes.",
+  "emphasizes": [
+    "Large nodes",
+    "Strong links",
+    "Groups"
+  ],
+  "hides": [
+    "Exact values",
+    "Small differences in size"
+  ],
+  "misuse": [
+    "Reading distances as measurements",
+    "Coloring more than eight groups"
+  ],
+  "related": [
+    "graphs/network/force-network",
+    "graphs/network/clustered-network",
+    "graphs/network/weighted-adjacency-matrix"
+  ],
+  "caption": "{node} is the largest in {group} and most strongly linked with {node}.",
+  "example": "Authors by number of papers, and how many they wrote together."
+}

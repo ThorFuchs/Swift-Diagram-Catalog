@@ -1,0 +1,187 @@
+{
+  "type": "trees/tree/decision-tree",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Nothing is left to chance; a control flow shows the questions in their order."
+    ],
+    "purpose": "Show choices, what can happen after each and what comes out of it.",
+    "recommendWhen": [
+      "A decision under uncertainty is weighed with probabilities and values."
+    ],
+    "relations": [
+      "One row is one point with the branch that leads to it.",
+      "A decision is chosen, a chance happens, and a result ends a branch."
+    ]
+  },
+  "constraints": [
+    "Each node appears once.",
+    "Exactly one row has no parent.",
+    "Every parent is a node of the rows, and no node is below itself.",
+    "Only results have no branches below them.",
+    "Every branch after a chance has a probability, and these add up to 1.",
+    "Every result has a value."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "branch",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "kind",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "probability",
+      "required": false,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": false,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [
+    "best"
+  ],
+  "presentation": {},
+  "derivationBoundary": "The drawing computes the expected values from the results back to the first decision.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "description": "What the branch stands for, such as low demand.",
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Whether someone chooses, chance decides or a branch ends.",
+          "enum": [
+            "decision",
+            "chance",
+            "result"
+          ],
+          "type": "string"
+        },
+        "node": {
+          "description": "The point. It has to be unique.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The point before it; the first one has none.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "probability": {
+          "description": "How likely the branch is after a chance.",
+          "minimum": 0,
+          "maximum": 1,
+          "type": "number"
+        },
+        "value": {
+          "description": "What a result is worth, or what a branch costs or brings on the way.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "node"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "best": {
+        "default": "highest",
+        "description": "Whether the highest value is the best one, as with gains, or the lowest, as with costs.",
+        "enum": [
+          "highest",
+          "lowest"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "node": "start",
+        "kind": "decision"
+      },
+      {
+        "node": "new",
+        "kind": "chance",
+        "parent": "start",
+        "branch": "New product",
+        "value": -40
+      },
+      {
+        "node": "strong",
+        "kind": "result",
+        "parent": "new",
+        "branch": "strong demand",
+        "probability": 0.6,
+        "value": 200
+      },
+      {
+        "node": "weak",
+        "kind": "result",
+        "parent": "new",
+        "branch": "weak demand",
+        "probability": 0.4,
+        "value": 50
+      },
+      {
+        "node": "old",
+        "kind": "result",
+        "parent": "start",
+        "branch": "Keep the old one",
+        "value": 70
+      }
+    ],
+    "context": {},
+    "parameters": {
+      "best": "highest"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "type": "graphs/network/concept-map",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Topics only branch from one idea; use a mind map."
+    ],
+    "purpose": "Show what terms have to do with each other, in words on the links.",
+    "recommendWhen": [
+      "The kind of each link matters as much as the link, as in teaching."
+    ],
+    "relations": [
+      "One row is one statement: source, label and target read as a sentence."
+    ]
+  },
+  "constraints": [
+    "Each statement appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "The words on the link, such as consists of.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "source": {
+          "description": "The term the sentence starts with.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The term it ends with.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Plants",
+        "label": "need",
+        "target": "Light"
+      },
+      {
+        "source": "Plants",
+        "label": "take up",
+        "target": "Water"
+      },
+      {
+        "source": "Plants",
+        "label": "produce",
+        "target": "Oxygen"
+      },
+      {
+        "source": "Animals",
+        "label": "breathe",
+        "target": "Oxygen"
+      },
+      {
+        "source": "Animals",
+        "label": "eat",
+        "target": "Plants"
+      },
+      {
+        "source": "Animals",
+        "label": "exhale",
+        "target": "Carbon dioxide"
+      },
+      {
+        "source": "Plants",
+        "label": "absorb",
+        "target": "Carbon dioxide"
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

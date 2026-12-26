@@ -1,0 +1,41 @@
+{
+  "type": "graphs/workflow/data-lineage",
+  "answers": [
+    "Where does this number come from?",
+    "What is affected if a column changes?"
+  ],
+  "notFor": [
+    {
+      "need": "Show keys and numbers of records",
+      "instead": "graphs/entity-relationship/entity-relationship"
+    },
+    {
+      "need": "Show the steps of a process",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Show amounts that flow",
+      "instead": "graphs/flow-network/prepared-sankey"
+    }
+  ],
+  "reading": "Data runs from left to right. A line joins the column that is read with the column that is written.",
+  "emphasizes": [
+    "Origin of each column",
+    "Columns that much depends on"
+  ],
+  "hides": [
+    "How values are computed",
+    "Times and amounts"
+  ],
+  "misuse": [
+    "Listing columns without links",
+    "Mixing planned and existing ways"
+  ],
+  "related": [
+    "graphs/entity-relationship/entity-relationship",
+    "graphs/workflow/control-flow",
+    "graphs/network/directed-network"
+  ],
+  "caption": "{column} in {dataset} comes from {column} in {dataset}.",
+  "example": "How the revenue in a report comes from orders and customers."
+}

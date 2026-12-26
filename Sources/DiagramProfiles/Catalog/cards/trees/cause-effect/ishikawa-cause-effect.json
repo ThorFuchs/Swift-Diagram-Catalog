@@ -11,11 +11,15 @@
     },
     {
       "need": "Show loops of cause and effect",
-      "instead": "graphs/network/directed-network"
+      "instead": "graphs/network/causal-loop"
     },
     {
       "need": "Collect ideas without a problem",
       "instead": "trees/mindmap/mindmap"
+    },
+    {
+      "need": "Show whether one cause is enough",
+      "instead": "trees/cause-effect/fault-tree"
     }
   ],
   "reading": "The problem is at the head. The large bones are kinds of causes, the small ones possible causes within them.",

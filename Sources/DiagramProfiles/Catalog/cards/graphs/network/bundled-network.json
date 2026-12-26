@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/bundled-network",
+  "answers": [
+    "Between which groups do many links run?",
+    "Which parts depend on almost everything?"
+  ],
+  "notFor": [
+    {
+      "need": "Follow single links",
+      "instead": "graphs/network/weighted-adjacency-matrix"
+    },
+    {
+      "need": "Show how much flows between groups",
+      "instead": "graphs/flow-network/chord-flow"
+    },
+    {
+      "need": "Show few links",
+      "instead": "graphs/network/circular-network"
+    }
+  ],
+  "reading": "A thick strand means many links between two groups. Lines inside of a strand can't be told apart.",
+  "emphasizes": [
+    "Dependencies between groups",
+    "Groups with few links"
+  ],
+  "hides": [
+    "Single links",
+    "Strength of a link"
+  ],
+  "misuse": [
+    "Counting lines in a strand",
+    "Leaving out the groups"
+  ],
+  "related": [
+    "graphs/network/circular-network",
+    "graphs/flow-network/chord-flow",
+    "graphs/network/clustered-network"
+  ],
+  "caption": "Most links of {group} lead to {group}.",
+  "example": "Which modules of a program use which others."
+}

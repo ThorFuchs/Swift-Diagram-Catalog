@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+Twelve new types, so there are 372. No key of an existing type changes.
+
+- Networks: `valued-network` with sizes, weights and groups, `ring-network`, `bipartite-network`, `concept-map`, `neural-network`, `bundled-network` and `causal-loop`, all in `graphs/network`.
+- `graphs/workflow/data-lineage`: from which columns of which data sets a result comes.
+- Decisions and risks: `trees/tree/decision-tree`, `trees/cause-effect/fault-tree` and `bow-tie`. The drawing computes expected values and probabilities.
 - New type `trees/tree/family-tree`: a family over generations, with both parents of every child. "Family tree" is no longer a common name of `tidy-tree`, where a node has one parent.
 - `graphs/workflow/control-flow` has optional `groups` in its context, and `group` for a node: frames around steps that belong together, also inside each other. Release this only when the renderers know them, or they would leave the frames out.
 
