@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
 
 Twelve new types, so there are 360. No key of an existing type changes. They show points in words by how they belong together, each from one list of rows:
 
@@ -13,8 +13,9 @@ Twelve new types, so there are 360. No key of an existing type changes. They sho
 
 The cards of `tidy-tree`, `process-cycle`, `ordered-event-timeline`, `composition.side-by-side` and `composition.quotation-card` point to them.
 
-- `equal-points` and `argument-steps` take an optional `icon` for each point.
+Also new:
 
+- `equal-points` and `argument-steps` take an optional `icon` for each point.
 - **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with what each takes and its default, and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
 - The tests compute every example and check it against the contract, so operations and data schemas stay in step. Only the tests need Swift-Pivot.
 - `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, `valueLine`, a line at a mean, a median or a target, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take all three, two types of lines take the arrow and the line. In a line or a share a cut would show a wrong shape.
