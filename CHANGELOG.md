@@ -8,7 +8,7 @@ Twelve new types, so there are 360. No key of an existing type changes. They sho
 - `role-structured/outline/four-fields`, `grouped-points` and `pros-and-cons`: points in four fields, in groups, on two sides.
 - `role-structured/outline/hub-and-spokes` and `described-cycle`: points around a subject, with icons if there are any, and steps that start over.
 - `role-structured/outline/people-cards` and `described-milestones`: people with pictures and roles, and events with a sentence.
-- `role-structured/outline/quotes`: what several people say, each with their name.
+- `role-structured/outline/quotes`: what several people say, each with their name. `locale` chooses the quotation marks.
 - `trees/tree/organization-chart` and `trees/containment-layout/nested-blocks`: reporting lines with assistants and named levels, and a hierarchy as blocks.
 
 The cards of `tidy-tree`, `process-cycle`, `ordered-event-timeline`, `composition.side-by-side` and `composition.quotation-card` point to them.
