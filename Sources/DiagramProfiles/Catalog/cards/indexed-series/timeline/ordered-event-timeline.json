@@ -20,6 +20,10 @@
     {
       "need": "Place appointments in a month",
       "instead": "civil-temporal-structure/calendar-period-grid/calendar.month-grid"
+    },
+    {
+      "need": "Say what each event means",
+      "instead": "role-structured/outline/described-milestones"
     }
   ],
   "reading": "Periods stand in the order of time, each with its events. The distance between two periods is not a duration.",

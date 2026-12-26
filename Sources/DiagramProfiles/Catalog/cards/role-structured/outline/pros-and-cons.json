@@ -1,0 +1,40 @@
+{
+  "type": "role-structured/outline/pros-and-cons",
+  "answers": [
+    "What speaks for it, and what against?",
+    "What are the two sides?"
+  ],
+  "notFor": [
+    {
+      "need": "Rate several options by the same criteria",
+      "instead": "indexed-grids/assessment-matrix/criteria-rating-matrix"
+    },
+    {
+      "need": "Show two pictures or cards next to each other",
+      "instead": "composition/comparison/composition.side-by-side"
+    },
+    {
+      "need": "Show two opposites at once",
+      "instead": "role-structured/outline/four-fields"
+    }
+  ],
+  "reading": "Read one side from top to bottom, then the other. The number of points says nothing about their weight.",
+  "emphasizes": [
+    "The two sides",
+    "The single points"
+  ],
+  "hides": [
+    "How much each point weighs",
+    "Points that belong to both sides"
+  ],
+  "misuse": [
+    "Letting the longer list win",
+    "Signs where neither side is good or bad"
+  ],
+  "related": [
+    "role-structured/outline/four-fields",
+    "role-structured/outline/grouped-points"
+  ],
+  "caption": "{Number} points speak for it, {number} against.",
+  "example": "Whether an office should move."
+}
