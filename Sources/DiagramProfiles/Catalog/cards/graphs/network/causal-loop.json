@@ -15,7 +15,7 @@
     },
     {
       "need": "Show measured relations",
-      "instead": "indexed-series/connected-scatter/connected-scatter"
+      "instead": "multivariate-observations/scatter/xy-scatter"
     }
   ],
   "reading": "A plus at the arrowhead means that the effect follows the cause, a minus that it goes the other way. R marks a loop that strengthens a change, B one that holds it back.",
