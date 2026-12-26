@@ -13,7 +13,7 @@ What every diagram type says, which data it takes, and what has to be computed f
 | Taxonomy: `model/family/profile` | 348 |
 | Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 348 |
 | Preparation: what has to be computed from raw rows, and whether the caller or the drawing does it | 348 |
-| Computation: a pipeline that turns raw rows into the rows of the contract | 37 |
+| Computation: a pipeline that turns raw rows into the rows of the contract | 39 |
 | Card: what the diagram says and what it is not for | 348 |
 | Question: what someone wants to show with it | 257 |
 | Common names, such as "pie chart" | 279 |
@@ -146,7 +146,7 @@ Name it in `taxonomy.json` and add its contract, preparation, card, questions an
 ## Known gaps
 
 - The contracts still carry the engine's `recommendWhen` and `avoidWhen`. For people who choose a diagram, the card counts.
-- Three of the 40 types whose rows the caller computes have no computation yet: the ROC curve, UpSet intersections and the weighted Venn diagram.
+- One of the 40 types whose rows the caller computes has no computation yet: UpSet intersections, because a pipeline can't repeat a step for any number of sets. The one for the weighted Venn diagram takes three sets.
 - Constraints are prose here. The engine checks them with rules for every type and lists, in `judgements`, what only a person can decide.
 
 ## Inspiration

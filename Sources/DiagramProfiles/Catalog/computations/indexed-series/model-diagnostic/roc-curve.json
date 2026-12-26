@@ -1,0 +1,71 @@
+{
+  "type": "indexed-series/model-diagnostic/roc-curve",
+  "title": "Both rates at every threshold of a score",
+  "inputs": [
+    {"name": "score", "kind": "measure", "title": "Score, higher for a likelier hit"},
+    {"name": "label", "kind": "dimension", "title": "What each case really is"}
+  ],
+  "settings": [{"name": "positive", "title": "Which label counts as a hit"}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "statistics": {
+          "op": "roc",
+          "score": {"$input": "score"},
+          "label": {"$input": "label"},
+          "positive": {"$setting": "positive"},
+          "output": ["order", {"column": "false-positive-rate", "as": "fpr"}, {"column": "true-positive-rate", "as": "tpr"}]
+        }
+      }
+    ]
+  },
+  "context": {"positiveLabel": {"$text": "positive"}},
+  "example": {
+    "columns": {"score": ["score"], "label": ["kind"]},
+    "settings": {"positive": "spam"},
+    "context": {"population": "mails that were kept back for the test"},
+    "rows": [
+      {"score": 0.69, "kind": "spam"},
+      {"score": 0.58, "kind": "spam"},
+      {"score": 0.79, "kind": "spam"},
+      {"score": 0.83, "kind": "spam"},
+      {"score": 0.67, "kind": "spam"},
+      {"score": 0.99, "kind": "spam"},
+      {"score": 0.76, "kind": "spam"},
+      {"score": 0.7, "kind": "spam"},
+      {"score": 0.79, "kind": "spam"},
+      {"score": 0.64, "kind": "spam"},
+      {"score": 0.74, "kind": "spam"},
+      {"score": 0.64, "kind": "spam"},
+      {"score": 0.92, "kind": "spam"},
+      {"score": 0.68, "kind": "spam"},
+      {"score": 0.97, "kind": "spam"},
+      {"score": 0.94, "kind": "spam"},
+      {"score": 0.53, "kind": "mail"},
+      {"score": 0.5, "kind": "mail"},
+      {"score": 0.54, "kind": "mail"},
+      {"score": 0.25, "kind": "mail"},
+      {"score": 0.45, "kind": "mail"},
+      {"score": 0.31, "kind": "mail"},
+      {"score": 0.31, "kind": "mail"},
+      {"score": 0.68, "kind": "mail"},
+      {"score": 0.27, "kind": "mail"},
+      {"score": 0.56, "kind": "mail"},
+      {"score": 0.66, "kind": "mail"},
+      {"score": 0.41, "kind": "mail"},
+      {"score": 0.14, "kind": "mail"},
+      {"score": 0.38, "kind": "mail"},
+      {"score": 0.09, "kind": "mail"},
+      {"score": 0.22, "kind": "mail"},
+      {"score": 0.37, "kind": "mail"},
+      {"score": 0.29, "kind": "mail"},
+      {"score": 0.3, "kind": "mail"},
+      {"score": 0.48, "kind": "mail"},
+      {"score": 0.12, "kind": "mail"},
+      {"score": 0.18, "kind": "mail"},
+      {"score": 0.35, "kind": "mail"},
+      {"score": 0.3, "kind": "mail"}
+    ]
+  }
+}

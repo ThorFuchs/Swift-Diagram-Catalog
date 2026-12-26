@@ -13,12 +13,9 @@ struct ComputationTests {
 
     static let types = (try? CatalogueTests.shared.get().computations.keys.map(\.description).sorted()) ?? []
 
-    /// The types whose rows a caller computes, but no pipeline can yet: a ROC
-    /// curve starts at 0 before the first row, the others need combinations of sets.
-    static let withoutComputation: Set<String> = [
-        "indexed-series/model-diagnostic/roc-curve", "role-structured/set-intersections/upset-intersections",
-        "role-structured/venn/venn-weighted-overlap",
-    ]
+    /// The types whose rows a caller computes, but no pipeline can yet: it would
+    /// have to repeat a step for each of any number of sets.
+    static let withoutComputation: Set<String> = ["role-structured/set-intersections/upset-intersections"]
 
     @Test func everyComputedTypeHasOne() {
         let expected = catalogue.preparations.filter { $1.by == .caller && [.tabular, .statistical].contains($1.kind) }.keys
