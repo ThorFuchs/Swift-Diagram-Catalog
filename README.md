@@ -161,6 +161,17 @@ Swift 6.2 or later. The only dependency is [Swift-JSON](https://github.com/ThorF
 swift test
 ```
 
+To see what `main` would add to the last release, compare the two. The result lists types, contracts, cards, preparations, computations, questions, names and forwards, and every new option of an existing contract. The check *Contents since the last release* does the same for a pull request merged into `main`.
+
+```sh
+python3 Scripts/compare-catalogues.py 1.5.0 HEAD --check          # counts and new options
+python3 Scripts/compare-catalogues.py 1.5.0 HEAD > difference.json
+```
+
+A new option of an existing contract reaches every package that takes this one with `from:`, also versions that are already released. So first release the renderers and the engine that draw it or refuse it with a message. New types have no such effect: an engine that doesn't know a type refuses it.
+
+A release holds everything that is on `main` at that moment, not only the pull request that changes `VERSION`. So merge what isn't ready for a release after it.
+
 To release, merge a pull request that changes `VERSION` and adds the section to `CHANGELOG.md`. The workflow *Release* then creates the tag and the GitHub release. Tags are never moved or deleted.
 
 Apache License 2.0.
