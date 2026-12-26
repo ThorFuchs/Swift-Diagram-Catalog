@@ -1127,6 +1127,9 @@
     "role-structured/outline/hub-and-spokes": {
       "kind": "none"
     },
+    "role-structured/outline/lane-roadmap": {
+      "kind": "none"
+    },
     "role-structured/outline/level-pyramid": {
       "kind": "none"
     },
@@ -1137,6 +1140,12 @@
       "kind": "none"
     },
     "role-structured/outline/quotes": {
+      "kind": "none"
+    },
+    "role-structured/outline/shifts": {
+      "kind": "none"
+    },
+    "role-structured/outline/statement-matrix": {
       "kind": "none"
     },
     "role-structured/packet/packet-layout": {

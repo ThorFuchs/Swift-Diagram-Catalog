@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+Three new types, so there are 363. No key of an existing type changes. They belong to the family `outline`:
+
+- `role-structured/outline/statement-matrix`: several things described by the same aspects, in words.
+- `role-structured/outline/shifts`: what changes, each with how it was and how it will be.
+- `role-structured/outline/lane-roadmap`: plans and events in lanes over rough periods.
+
+The cards of `gantt-task-schedule`, `described-milestones`, `composition.before-after`, `composition.side-by-side` and `typed-data-table` point to them.
+
 ## 1.5.0
 
 Twelve new types, so there are 360. No key of an existing type changes. They show points in words by how they belong together, each from one list of rows:

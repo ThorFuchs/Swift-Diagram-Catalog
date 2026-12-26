@@ -1,0 +1,187 @@
+{
+  "type": "role-structured/outline/statement-matrix",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The cells are numbers or are looked up one by one; use a data table.",
+      "The cells are ratings; use a criteria matrix."
+    ],
+    "purpose": "Describe several things by the same aspects, in words.",
+    "recommendWhen": [
+      "Options, phases or groups differ in a few aspects, and each difference needs some words."
+    ],
+    "relations": [
+      "One row is one statement about one aspect of one thing.",
+      "Several statements about the same place form a list.",
+      "A place without a statement stays empty. That says nothing about the thing."
+    ]
+  },
+  "constraints": [
+    "The rows name 1 to 7 things and up to 16 aspects.",
+    "thingOrder lists exactly the things of the rows, and aspectOrder exactly the aspects.",
+    "highlight is one of the things."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "aspect",
+      "order": "aspectOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "statement",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "thing",
+      "order": "thingOrder",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect": {
+          "description": "What the statement is about, such as the team or the cost.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "statement": {
+          "description": "What there is to say, in a few words.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "thing": {
+          "description": "The option, phase or group that is described.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "aspect",
+        "statement",
+        "thing"
+      ],
+      "type": "object"
+    },
+    "maxItems": 80,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "aspectOrder": {
+        "description": "The aspects from top to bottom. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "highlight": {
+        "description": "The thing that stands out, such as the recommended option.",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "thingOrder": {
+        "description": "The things from left to right. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "thing": "Yesterday",
+        "aspect": "Guests",
+        "statement": "People passing by"
+      },
+      {
+        "thing": "Today",
+        "aspect": "Guests",
+        "statement": "Regulars from the street"
+      },
+      {
+        "thing": "Tomorrow",
+        "aspect": "Guests",
+        "statement": "Offices nearby"
+      },
+      {
+        "thing": "Yesterday",
+        "aspect": "Menu",
+        "statement": "Coffee and cake"
+      },
+      {
+        "thing": "Today",
+        "aspect": "Menu",
+        "statement": "Lunch as well"
+      },
+      {
+        "thing": "Tomorrow",
+        "aspect": "Menu",
+        "statement": "Breakfast delivered to the office"
+      },
+      {
+        "thing": "Yesterday",
+        "aspect": "Team",
+        "statement": "Two people"
+      },
+      {
+        "thing": "Today",
+        "aspect": "Team",
+        "statement": "Six people"
+      },
+      {
+        "thing": "Tomorrow",
+        "aspect": "Team",
+        "statement": "Six people and an own bakery"
+      }
+    ],
+    "context": {
+      "highlight": "Tomorrow",
+      "message": "From a corner shop to the kitchen of the quarter"
+    },
+    "parameters": {}
+  }
+}

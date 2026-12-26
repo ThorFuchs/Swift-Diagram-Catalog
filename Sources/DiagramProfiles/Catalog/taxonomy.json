@@ -1206,6 +1206,21 @@
               "id": "described-milestones",
               "name": "Described milestones",
               "purpose": "Show events in their order, each with a time and a short statement."
+            },
+            {
+              "id": "statement-matrix",
+              "name": "Statement matrix",
+              "purpose": "Describe several things by the same aspects, in words."
+            },
+            {
+              "id": "shifts",
+              "name": "Shifts",
+              "purpose": "Show what changes, each with how it was and how it will be."
+            },
+            {
+              "id": "lane-roadmap",
+              "name": "Lane roadmap",
+              "purpose": "Show plans and events in lanes over rough periods."
             }
           ]
         },
