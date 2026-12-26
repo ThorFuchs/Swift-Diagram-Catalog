@@ -10,6 +10,10 @@
       "instead": "trees/hierarchy-layout/treemap"
     },
     {
+      "need": "Show both parents of every child",
+      "instead": "trees/tree/family-tree"
+    },
+    {
       "need": "Show nodes with several parents",
       "instead": "graphs/network/rank-constrained-network"
     },
@@ -36,7 +40,8 @@
     "trees/tree/radial-node-tree",
     "trees/tree/cluster-dendrogram",
     "trees/work-breakdown/work-breakdown",
-    "trees/mindmap/mindmap"
+    "trees/mindmap/mindmap",
+    "trees/tree/family-tree"
   ],
   "caption": "{node} has {number} children, among them {child}.",
   "example": "Organization of a company."

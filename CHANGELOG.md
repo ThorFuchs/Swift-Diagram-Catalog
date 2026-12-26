@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New type `trees/tree/family-tree`: a family over generations, with both parents of every child. "Family tree" is no longer a common name of `tidy-tree`, where a node has one parent.
+- `graphs/workflow/control-flow` has optional `groups` in its context, and `group` for a node: frames around steps that belong together, also inside each other. Release this only when the renderers know them, or they would leave the frames out.
+
 ## 1.4.0
 
 Three new types show what a statement rests on, so there are 348. No key, contract or card changes.

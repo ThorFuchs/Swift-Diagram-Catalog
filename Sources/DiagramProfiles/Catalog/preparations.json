@@ -1453,6 +1453,11 @@
       "by": "drawing",
       "note": "tree layout"
     },
+    "trees/tree/family-tree": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "layered layout"
+    },
     "trees/tree/indented-tree": {
       "kind": "geometric",
       "by": "drawing",

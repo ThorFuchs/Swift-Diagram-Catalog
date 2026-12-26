@@ -18,7 +18,7 @@
       "instead": "graphs/workflow/process-chain"
     }
   ],
-  "reading": "Boxes are steps, diamonds are questions with one labelled exit per answer. Follow the arrows from start to end.",
+  "reading": "Boxes are steps, diamonds are questions with one labelled exit per answer. Follow the arrows from start to end. A frame holds steps that belong together.",
   "emphasizes": [
     "Decisions",
     "Loops",
