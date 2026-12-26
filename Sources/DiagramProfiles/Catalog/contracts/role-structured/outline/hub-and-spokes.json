@@ -41,7 +41,8 @@
   ],
   "options": [],
   "presentation": {
-    "arrows": "arrows"
+    "arrows": "arrows",
+    "headings": "headings"
   },
   "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
   "dataSchema": {
@@ -110,6 +111,15 @@
           "none",
           "in",
           "out"
+        ],
+        "type": "string"
+      },
+      "headings": {
+        "default": "plain",
+        "description": "The names of the points in bold above their texts, or in a tinted bar.",
+        "enum": [
+          "plain",
+          "bar"
         ],
         "type": "string"
       }
