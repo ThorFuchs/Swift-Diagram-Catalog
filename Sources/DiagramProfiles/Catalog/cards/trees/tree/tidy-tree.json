@@ -16,6 +16,10 @@
     {
       "need": "Show hundreds of names",
       "instead": "trees/tree/indented-tree"
+    },
+    {
+      "need": "Show roles and pictures of people",
+      "instead": "trees/tree/organization-chart"
     }
   ],
   "reading": "The root is at one end. Each level is one step away from it, children sit next to their parent. The length of a line means nothing.",

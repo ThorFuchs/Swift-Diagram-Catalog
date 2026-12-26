@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/outline/hub-and-spokes",
+  "answers": [
+    "What belongs to the subject?",
+    "What comes from it, or goes to it?"
+  ],
+  "notFor": [
+    {
+      "need": "Show links between the points",
+      "instead": "graphs/network/force-network"
+    },
+    {
+      "need": "Show points that branch further",
+      "instead": "trees/mindmap/mindmap"
+    },
+    {
+      "need": "Show steps that start over",
+      "instead": "role-structured/outline/described-cycle"
+    }
+  ],
+  "reading": "Start in the middle and go round clockwise. Arrows say whether something goes to the middle or comes from it.",
+  "emphasizes": [
+    "The shared subject",
+    "That the points are of equal rank"
+  ],
+  "hides": [
+    "Links between the points",
+    "How much each point weighs"
+  ],
+  "misuse": [
+    "Reading the way round as an order",
+    "Points that belong to another subject"
+  ],
+  "related": [
+    "trees/mindmap/mindmap",
+    "role-structured/outline/described-cycle",
+    "role-structured/argument/equal-points"
+  ],
+  "caption": "{Number} points belong to {centre}, among them {point}.",
+  "example": "The areas that work for a café."
+}

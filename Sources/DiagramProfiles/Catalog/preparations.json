@@ -1097,6 +1097,15 @@
     "multivariate-observations/vector-arrows/paired-displacement-arrows": {
       "kind": "none"
     },
+    "role-structured/argument/argument-steps": {
+      "kind": "none"
+    },
+    "role-structured/argument/equal-points": {
+      "kind": "none"
+    },
+    "role-structured/argument/strategy-house": {
+      "kind": "none"
+    },
     "role-structured/categorical-flow/prepared-parallel-sets": {
       "kind": "geometric",
       "by": "drawing",
@@ -1119,6 +1128,36 @@
       "kind": "none"
     },
     "role-structured/kanban/kanban-workflow": {
+      "kind": "none"
+    },
+    "role-structured/outline/core-rings": {
+      "kind": "none"
+    },
+    "role-structured/outline/described-cycle": {
+      "kind": "none"
+    },
+    "role-structured/outline/described-milestones": {
+      "kind": "none"
+    },
+    "role-structured/outline/four-fields": {
+      "kind": "none"
+    },
+    "role-structured/outline/grouped-points": {
+      "kind": "none"
+    },
+    "role-structured/outline/hub-and-spokes": {
+      "kind": "none"
+    },
+    "role-structured/outline/level-pyramid": {
+      "kind": "none"
+    },
+    "role-structured/outline/people-cards": {
+      "kind": "none"
+    },
+    "role-structured/outline/pros-and-cons": {
+      "kind": "none"
+    },
+    "role-structured/outline/quotes": {
       "kind": "none"
     },
     "role-structured/packet/packet-layout": {
@@ -1420,6 +1459,9 @@
       "by": "drawing",
       "note": "tree layout"
     },
+    "trees/containment-layout/nested-blocks": {
+      "kind": "none"
+    },
     "trees/containment-layout/packed-containment": {
       "kind": "geometric",
       "by": "drawing",
@@ -1469,6 +1511,9 @@
       "kind": "geometric",
       "by": "drawing",
       "note": "tree layout"
+    },
+    "trees/tree/organization-chart": {
+      "kind": "none"
     },
     "trees/tree/radial-node-tree": {
       "kind": "geometric",

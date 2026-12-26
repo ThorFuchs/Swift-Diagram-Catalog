@@ -1,0 +1,41 @@
+{
+  "type": "trees/containment-layout/nested-blocks",
+  "answers": [
+    "What consists of what?",
+    "What carries what?"
+  ],
+  "notFor": [
+    {
+      "need": "Show amounts in a hierarchy",
+      "instead": "trees/hierarchy-layout/icicle"
+    },
+    {
+      "need": "Show who reports to whom",
+      "instead": "trees/tree/organization-chart"
+    },
+    {
+      "need": "Show a deep hierarchy",
+      "instead": "trees/tree/indented-tree"
+    }
+  ],
+  "reading": "A block spans everything that belongs to it. With the root at the bottom, each block stands on the one that carries it. The width only says how many parts there are.",
+  "emphasizes": [
+    "What belongs together",
+    "The levels"
+  ],
+  "hides": [
+    "Amounts",
+    "Links across branches"
+  ],
+  "misuse": [
+    "Reading the width as size or budget",
+    "More than four levels"
+  ],
+  "related": [
+    "trees/hierarchy-layout/icicle",
+    "trees/tree/tidy-tree",
+    "role-structured/outline/grouped-points"
+  ],
+  "caption": "{Root} carries {number} areas, among them {area}.",
+  "example": "The parts of an online shop."
+}

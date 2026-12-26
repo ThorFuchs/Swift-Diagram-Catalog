@@ -1,0 +1,155 @@
+{
+  "type": "role-structured/argument/strategy-house",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The parts depend on each other in other ways; use a network.",
+      "The pillars are steps; use argument steps."
+    ],
+    "purpose": "Show the goal, the pillars that support it and the base they stand on.",
+    "recommendWhen": [
+      "Several efforts of equal rank serve one goal."
+    ],
+    "relations": [
+      "One row is one part of the house.",
+      "Every pillar supports the goal, and all pillars have the same rank.",
+      "A base makes possible what stands on it."
+    ]
+  },
+  "constraints": [
+    "Exactly one row is the goal.",
+    "2 to 6 rows are pillars and up to 4 are bases.",
+    "Pillars stand from left to right and bases from top to bottom in the order of the rows.",
+    "Each title appears once.",
+    "Only a row with a statement has a short wording."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "part",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "short",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "statement",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every wording. The drawing may use the short one, and shortens nothing itself.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "description": "Where the row belongs in the house.",
+          "enum": [
+            "goal",
+            "pillar",
+            "base"
+          ],
+          "type": "string"
+        },
+        "short": {
+          "description": "A shorter wording of the statement, for a small drawing.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "statement": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "title": {
+          "description": "The name of a pillar or base, or the goal itself.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "title"
+      ],
+      "type": "object"
+    },
+    "maxItems": 11,
+    "minItems": 3,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "part": "goal",
+        "title": "Half of the guests come at least once a week"
+      },
+      {
+        "part": "pillar",
+        "title": "Menu",
+        "statement": "A new soup every day, bread from the bakery next door",
+        "short": "A new soup every day"
+      },
+      {
+        "part": "pillar",
+        "title": "Place",
+        "statement": "Warm seats by the window and room for prams",
+        "short": "Warm seats by the window"
+      },
+      {
+        "part": "pillar",
+        "title": "People",
+        "statement": "The same faces behind the counter all week",
+        "short": "The same faces all week"
+      },
+      {
+        "part": "base",
+        "title": "Base",
+        "statement": "A lease until 2030"
+      }
+    ],
+    "context": {
+      "message": "Regular guests carry the café through the winter"
+    },
+    "parameters": {}
+  }
+}

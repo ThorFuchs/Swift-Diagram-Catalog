@@ -2,7 +2,23 @@
 
 ## Unreleased
 
-Five new types that Excel, Power BI or Tableau have and the catalogue did not, so there are 350. No key or contract changes.
+Seventeen new types, so there are 365. No key of an existing type changes. Twelve of them show points in words by how they belong together, each from one list of rows:
+
+- `role-structured/outline/level-pyramid` and `core-rings`: levels on each other, and rings around a core.
+- `role-structured/outline/four-fields`, `grouped-points` and `pros-and-cons`: points in four fields, in groups, on two sides.
+- `role-structured/outline/hub-and-spokes` and `described-cycle`: points around a subject, with icons if there are any, and steps that start over.
+- `role-structured/outline/people-cards` and `described-milestones`: people with pictures and roles, and events with a sentence.
+- `role-structured/outline/quotes`: what several people say, each with their name.
+- `trees/tree/organization-chart` and `trees/containment-layout/nested-blocks`: reporting lines with assistants and named levels, and a hierarchy as blocks.
+
+The cards of `tidy-tree`, `process-cycle`, `ordered-event-timeline`, `composition.side-by-side` and `composition.quotation-card` point to them.
+
+- `equal-points` and `argument-steps` take an optional `icon` for each point.
+
+- **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with their defaults and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
+- The tests compute every example and check it against the contract, so operations and data schemas stay in step. Only the tests need Swift-Pivot.
+
+Five more types that Excel, Power BI or Tableau have and the catalogue did not. No key or contract changes.
 
 - `indexed-series/bar/combined-period-series`: any number of series over the same periods as columns, lines or areas, on one scale or two.
 - `multivariate-observations/scatter/grouped-area-bubble`: bubbles with the group as their colour, and a name where there is one.
@@ -10,7 +26,17 @@ Five new types that Excel, Power BI or Tableau have and the catalogue did not, s
 - `indexed-series/financial/price-with-volume`: prices per trading period above the amount traded, with or without opening prices.
 - `indexed-series/financial/high-low-close`: prices per trading period without opening prices.
 
-Five cards point to them where they serve a need better.
+Five cards point to these where they serve a need better.
+
+## 1.4.0
+
+Three new types show what a statement rests on, so there are 348. No key, contract or card changes.
+
+- `role-structured/argument/strategy-house`: a goal, the pillars that support it and the base they stand on.
+- `role-structured/argument/equal-points`: a few points of equal rank.
+- `role-structured/argument/argument-steps`: steps that build on each other, as arrows, stairs, a pyramid or rows.
+
+Every point can have a short wording for a small drawing, so that no drawing has to cut a text.
 
 ## 1.3.0
 

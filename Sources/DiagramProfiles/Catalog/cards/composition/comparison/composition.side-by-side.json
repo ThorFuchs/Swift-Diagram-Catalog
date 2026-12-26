@@ -15,6 +15,10 @@
     {
       "need": "Compare more than two",
       "instead": "composition/multi-figure/composition.small-multiples"
+    },
+    {
+      "need": "List what speaks for and against",
+      "instead": "role-structured/outline/pros-and-cons"
     }
   ],
   "reading": "Two fields stand next to each other, each with its numbers, courses and notes. Unless stated, their scales needn't be equal.",

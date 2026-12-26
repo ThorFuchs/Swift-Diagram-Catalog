@@ -1,0 +1,40 @@
+{
+  "type": "role-structured/outline/people-cards",
+  "answers": [
+    "Who is on the team?",
+    "Who does what?"
+  ],
+  "notFor": [
+    {
+      "need": "Show who reports to whom",
+      "instead": "trees/tree/organization-chart"
+    },
+    {
+      "need": "Show who is responsible for which task",
+      "instead": "role-structured/responsibility/responsibility-assignment-matrix"
+    },
+    {
+      "need": "Show pictures with captions",
+      "instead": "composition/multi-figure/composition.figure-grid"
+    }
+  ],
+  "reading": "Each card is one person: picture or initials, name, role and a few words.",
+  "emphasizes": [
+    "Faces and names",
+    "Roles"
+  ],
+  "hides": [
+    "Who reports to whom",
+    "How people work together"
+  ],
+  "misuse": [
+    "Pictures without consent",
+    "Reading the order as rank"
+  ],
+  "related": [
+    "trees/tree/organization-chart",
+    "composition/multi-figure/composition.figure-grid"
+  ],
+  "caption": "{Number} people, among them {person} as {role}.",
+  "example": "The team of a library."
+}

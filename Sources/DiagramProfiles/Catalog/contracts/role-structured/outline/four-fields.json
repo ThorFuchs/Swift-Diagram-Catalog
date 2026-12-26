@@ -1,0 +1,192 @@
+{
+  "type": "role-structured/outline/four-fields",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Each point has a measured position; use a quadrant scatter plot.",
+      "There are more than two opposites; use grouped points."
+    ],
+    "purpose": "Show points in four fields that come from two opposites.",
+    "recommendWhen": [
+      "Two opposites together make four fields, and each has a few points."
+    ],
+    "relations": [
+      "One row is one point.",
+      "The place of a field says which side of both opposites it is on. The place of a point in its field says nothing."
+    ]
+  },
+  "constraints": [
+    "The rows name exactly four fields.",
+    "fieldOrder lists exactly the fields of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "field",
+      "order": "fieldOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "point",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "headings": "headings"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "description": "The field that the point belongs to.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "point": {
+          "description": "The point, in a few words or a sentence.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "point"
+      ],
+      "type": "object"
+    },
+    "maxItems": 60,
+    "minItems": 4,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "center": {
+        "description": "The subject, for the corner where the fields meet.",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "columnNames": {
+        "description": "What the left and the right column stand for.",
+        "items": {
+          "description": "Name of the column.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "type": "array"
+      },
+      "fieldOrder": {
+        "description": "The four fields, row by row from the top left, in the order they are read. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "rowNames": {
+        "description": "What the upper and the lower row stand for.",
+        "items": {
+          "description": "Name of the row.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "headings": {
+        "default": "plain",
+        "description": "The names of the fields in bold above their points, or in a tinted bar.",
+        "enum": [
+          "plain",
+          "bar"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "field": "Strengths",
+        "point": "Own roastery"
+      },
+      {
+        "field": "Strengths",
+        "point": "Next to the station"
+      },
+      {
+        "field": "Weaknesses",
+        "point": "Only 24 seats"
+      },
+      {
+        "field": "Weaknesses",
+        "point": "No delivery"
+      },
+      {
+        "field": "Opportunities",
+        "point": "400 new flats nearby"
+      },
+      {
+        "field": "Opportunities",
+        "point": "Offices that need catering"
+      },
+      {
+        "field": "Threats",
+        "point": "Dearer beans"
+      },
+      {
+        "field": "Threats",
+        "point": "The lease ends in 2028"
+      }
+    ],
+    "context": {
+      "message": "The place helps, the space limits",
+      "columnNames": [
+        "Helpful",
+        "Harmful"
+      ],
+      "rowNames": [
+        "Inside",
+        "Outside"
+      ]
+    },
+    "parameters": {}
+  }
+}
