@@ -10,13 +10,13 @@ What every diagram type says, which data it takes, and what has to be computed f
 
 | | Types |
 |---|---:|
-| Taxonomy: `model/family/profile` | 372 |
-| Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 372 |
-| Preparation: what has to be computed from raw rows, and whether the caller or the drawing does it | 372 |
+| Taxonomy: `model/family/profile` | 383 |
+| Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 383 |
+| Preparation: what has to be computed from raw rows, and whether the caller or the drawing does it | 383 |
 | Computation: a pipeline that turns raw rows into the rows of the contract | 39 |
-| Card: what the diagram says and what it is not for | 372 |
-| Question: what someone wants to show with it | 281 |
-| Common names, such as "pie chart" | 303 |
+| Card: what the diagram says and what it is not for | 383 |
+| Question: what someone wants to show with it | 291 |
+| Common names, such as "pie chart" | 314 |
 
 ## Same bars, different diagrams
 

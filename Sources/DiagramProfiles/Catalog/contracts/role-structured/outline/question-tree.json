@@ -1,0 +1,158 @@
+{
+  "type": "role-structured/outline/question-tree",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The parts are pieces of work; use a work breakdown.",
+      "The answer decides which question comes next; use a flowchart."
+    ],
+    "purpose": "Break a question into smaller ones, and show which are answered.",
+    "recommendWhen": [
+      "A large question can only be answered through a few smaller ones."
+    ],
+    "relations": [
+      "One row is one question.",
+      "Together, the questions below a question answer it."
+    ]
+  },
+  "constraints": [
+    "Each question appears once.",
+    "Every parent is a question of the rows, and no question stands above itself."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "answer",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "question",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "description": "The answer so far. Without it, nothing is said about the answer.",
+          "enum": [
+            "yes",
+            "no",
+            "open"
+          ],
+          "type": "string"
+        },
+        "parent": {
+          "description": "The question above it. Without it, the question stands at the top.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "question": {
+          "description": "The question.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "The answer or what is known, in a few words.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "type": "object"
+    },
+    "maxItems": 40,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "A tree from left to right, or a list with what belongs together below each other.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "question": "Is a second café worth it?"
+      },
+      {
+        "question": "Are there enough guests?",
+        "parent": "Is a second café worth it?",
+        "answer": "yes",
+        "text": "The count at the station shows it"
+      },
+      {
+        "question": "Do we find the staff?",
+        "parent": "Is a second café worth it?",
+        "answer": "open",
+        "text": "Talks until May"
+      },
+      {
+        "question": "Can we pay for it ourselves?",
+        "parent": "Is a second café worth it?",
+        "answer": "no",
+        "text": "Not without a loan"
+      }
+    ],
+    "context": {
+      "message": "A second café depends on the staff"
+    },
+    "parameters": {
+      "arrangement": "columns"
+    }
+  }
+}

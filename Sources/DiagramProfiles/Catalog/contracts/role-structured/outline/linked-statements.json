@@ -1,0 +1,133 @@
+{
+  "type": "role-structured/outline/linked-statements",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The statements are steps in time; use argument steps.",
+      "Several reasons lead to one conclusion; use reasons and conclusion."
+    ],
+    "purpose": "Show how one statement leads to the next.",
+    "recommendWhen": [
+      "Two to six statements follow from each other, and the reader should see why."
+    ],
+    "relations": [
+      "One row is one statement.",
+      "link says how a statement follows from the one before it."
+    ]
+  },
+  "constraints": [
+    "The first row has no link.",
+    "The statements stand in the order of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "link",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "statement",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "link": {
+          "description": "A few words such as “therefore” or “which means”.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "statement": {
+          "description": "The statement.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "title": {
+          "description": "A few words above the statement.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "type": "object"
+    },
+    "maxItems": 6,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "Side by side or below each other.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "statement": "Two of three guests come before ten"
+      },
+      {
+        "link": "which means",
+        "statement": "The morning carries the whole business"
+      },
+      {
+        "link": "therefore",
+        "statement": "We open an hour earlier"
+      }
+    ],
+    "context": {
+      "message": "Why we open an hour earlier"
+    },
+    "parameters": {
+      "arrangement": "columns"
+    }
+  }
+}

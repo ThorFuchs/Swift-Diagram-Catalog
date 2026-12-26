@@ -47,7 +47,9 @@
   "options": [],
   "accepts": [
     "change",
-    "valueLine"
+    "valueLine",
+    "dataTable",
+    "dataTableTotal"
   ],
   "presentation": {
     "grid": "grid",

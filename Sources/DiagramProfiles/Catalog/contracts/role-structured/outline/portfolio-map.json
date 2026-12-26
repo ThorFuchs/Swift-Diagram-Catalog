@@ -1,0 +1,287 @@
+{
+  "type": "role-structured/outline/portfolio-map",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Both values are measured; use a scatter plot with axes in units.",
+      "There are only four fields of points and no places in between; use four fields."
+    ],
+    "purpose": "Place named things by two judgements, and show their size if they have one.",
+    "recommendWhen": [
+      "Plans, products or risks are judged by two criteria, and the field they fall in says what to do."
+    ],
+    "relations": [
+      "One row is one thing.",
+      "x and y are judgements between the low and the high end of an axis. They have no unit.",
+      "The area of a circle shows the size."
+    ]
+  },
+  "constraints": [
+    "Each thing appears once.",
+    "Either all rows have a size or none, and sizeName says what it is.",
+    "zoneNames has four different names: top left, top right, bottom left, bottom right.",
+    "highlight is one of zoneNames."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "size",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "sizeName"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "thing",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "size": {
+          "description": "How large the thing is, shown as an area.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "thing": {
+          "description": "Name of the thing.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "x": {
+          "description": "The judgement on xAxis, from 0 at its low end to 100 at its high end.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "y": {
+          "description": "The judgement on yAxis, from 0 at its low end to 100 at its high end.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "thing",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "maxItems": 20,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "highlight": {
+        "description": "The field that stands out.",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "sizeName": {
+        "description": "What the size is, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "xAxis": {
+        "additionalProperties": false,
+        "description": "The axis from left to right.",
+        "properties": {
+          "high": {
+            "description": "The name of the high end.",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "low": {
+            "description": "The name of the low end.",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "title": {
+            "description": "What is judged.",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "low",
+          "high"
+        ],
+        "type": "object"
+      },
+      "yAxis": {
+        "additionalProperties": false,
+        "description": "The axis from bottom to top.",
+        "properties": {
+          "high": {
+            "description": "The name of the high end.",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "low": {
+            "description": "The name of the low end.",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "title": {
+            "description": "What is judged.",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "low",
+          "high"
+        ],
+        "type": "object"
+      },
+      "zoneNames": {
+        "description": "The names of the four fields, such as what to do with the things in them: top left, top right, bottom left, bottom right.",
+        "items": {
+          "description": "Name of a field.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "maxItems": 4,
+        "minItems": 4,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "xAxis",
+      "yAxis"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "description": "The names at the circles, or numbers there and a list beside or below the field. Without it, the names stand at the circles unless there are texts.",
+        "enum": [
+          "inside",
+          "beside",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "thing": "Own bakery",
+        "x": 20,
+        "y": 76,
+        "size": 40
+      },
+      {
+        "thing": "Lunch menu",
+        "x": 70,
+        "y": 82,
+        "size": 22
+      },
+      {
+        "thing": "Second café",
+        "x": 34,
+        "y": 26,
+        "size": 60
+      },
+      {
+        "thing": "Shorter menu",
+        "x": 64,
+        "y": 30,
+        "size": 3
+      }
+    ],
+    "context": {
+      "highlight": "Start now",
+      "message": "Lunch is the next step",
+      "sizeName": "Cost in the first year, in thousand euros",
+      "xAxis": {
+        "title": "Feasibility",
+        "low": "hard",
+        "high": "easy"
+      },
+      "yAxis": {
+        "title": "Effect",
+        "low": "small",
+        "high": "large"
+      },
+      "zoneNames": [
+        "Prepare",
+        "Start now",
+        "Leave",
+        "On the side"
+      ]
+    },
+    "parameters": {}
+  }
+}

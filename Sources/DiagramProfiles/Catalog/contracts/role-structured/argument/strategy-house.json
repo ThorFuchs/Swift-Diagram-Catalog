@@ -22,9 +22,16 @@
     "2 to 6 rows are pillars and up to 4 are bases.",
     "Pillars stand from left to right and bases from top to bottom in the order of the rows.",
     "Each title appears once.",
-    "Only a row with a statement has a short wording."
+    "Only a row with a statement has a short wording.",
+    "Only a pillar has details."
   ],
   "roles": [
+    {
+      "kind": "dimension",
+      "name": "details",
+      "required": false,
+      "scale": "nominal"
+    },
     {
       "kind": "dimension",
       "name": "part",
@@ -51,12 +58,27 @@
     }
   ],
   "options": [],
-  "presentation": {},
+  "presentation": {
+    "arrangement": "arrangement"
+  },
   "derivationBoundary": "The caller supplies every wording. The drawing may use the short one, and shortens nothing itself.",
   "dataSchema": {
     "items": {
       "additionalProperties": false,
       "properties": {
+        "details": {
+          "description": "What belongs to a pillar, such as its initiatives, each in a few words.",
+          "items": {
+            "description": "A few words.",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "type": "array"
+        },
         "part": {
           "description": "Where the row belongs in the house.",
           "enum": [
@@ -114,7 +136,18 @@
   },
   "parameterSchema": {
     "additionalProperties": false,
-    "properties": {},
+    "properties": {
+      "arrangement": {
+        "default": "house",
+        "description": "A house with a roof, the same parts in layers without a roof, or everything below each other.",
+        "enum": [
+          "house",
+          "layers",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
     "type": "object"
   },
   "example": {

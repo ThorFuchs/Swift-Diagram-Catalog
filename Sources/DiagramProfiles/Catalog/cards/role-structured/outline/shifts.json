@@ -1,0 +1,42 @@
+{
+  "type": "role-structured/outline/shifts",
+  "answers": [
+    "What changes?",
+    "How was it, and how will it be?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how much a value changes",
+      "instead": "keyed-measures/dot/category-change-arrow"
+    },
+    {
+      "need": "Show the steps in between",
+      "instead": "role-structured/argument/argument-steps"
+    },
+    {
+      "need": "Compare more than two states",
+      "instead": "role-structured/outline/statement-matrix"
+    }
+  ],
+  "reading": "Read each line on its own, from how it was to how it will be.",
+  "emphasizes": [
+    "The new state",
+    "The contrast to the old one"
+  ],
+  "hides": [
+    "How to get there",
+    "How long it takes",
+    "What stays the same"
+  ],
+  "misuse": [
+    "Making the old state look worse than it was",
+    "Letting before and after speak about different things"
+  ],
+  "related": [
+    "role-structured/outline/statement-matrix",
+    "composition/comparison/composition.before-after",
+    "role-structured/outline/pros-and-cons"
+  ],
+  "caption": "From {before} to {after}.",
+  "example": "How a café team works together."
+}

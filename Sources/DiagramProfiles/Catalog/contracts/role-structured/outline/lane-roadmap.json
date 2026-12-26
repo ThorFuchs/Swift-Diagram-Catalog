@@ -1,0 +1,221 @@
+{
+  "type": "role-structured/outline/lane-roadmap",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Exact dates or days matter; use a schedule.",
+      "Work passes from one lane to another; use a swimlane process."
+    ],
+    "purpose": "Show plans and events in lanes over rough periods.",
+    "recommendWhen": [
+      "Plans of several areas are known by quarter, season or phase, not by day."
+    ],
+    "relations": [
+      "One row is one plan or event in one lane.",
+      "A plan lasts from its start period to the end of its end period.",
+      "Plans that overlap don't depend on each other."
+    ]
+  },
+  "constraints": [
+    "start and end are periods of periodOrder, and end is not before start.",
+    "Without an end, a plan stays within its start.",
+    "A milestone has no end.",
+    "The rows name 1 to 10 lanes.",
+    "laneOrder lists exactly the lanes of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "end",
+      "order": "periodOrder",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "lane",
+      "order": "laneOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "milestone",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "plan",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "start",
+      "order": "periodOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "description": "The last period of the plan.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "lane": {
+          "description": "The area, team or subject that the plan belongs to.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "milestone": {
+          "description": "Whether it is an event within its period instead of work that lasts.",
+          "type": "boolean"
+        },
+        "plan": {
+          "description": "Name of the plan or event.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "start": {
+          "description": "The first period of the plan, or the period of the event.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lane",
+        "plan",
+        "start"
+      ],
+      "type": "object"
+    },
+    "maxItems": 60,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "laneOrder": {
+        "description": "The lanes from top to bottom. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "periodOrder": {
+        "description": "All periods from the first to the last, also those in which nothing starts.",
+        "items": {
+          "description": "Name of the period, as it should be written.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "maxItems": 12,
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "periodOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "lane": "Room",
+        "plan": "Rebuild the counter",
+        "start": "Spring",
+        "end": "Summer"
+      },
+      {
+        "lane": "Room",
+        "plan": "Cover the terrace",
+        "start": "Autumn",
+        "end": "Winter"
+      },
+      {
+        "lane": "Menu",
+        "plan": "Try lunch",
+        "text": "Two dishes a day",
+        "start": "Summer",
+        "end": "Autumn"
+      },
+      {
+        "lane": "Menu",
+        "plan": "Decide on lunch",
+        "start": "Autumn",
+        "milestone": true
+      },
+      {
+        "lane": "Team",
+        "plan": "Hire a cook",
+        "start": "Spring"
+      },
+      {
+        "lane": "Team",
+        "plan": "Train the team",
+        "start": "Summer",
+        "end": "Winter"
+      }
+    ],
+    "context": {
+      "message": "First the room, then the menu",
+      "periodOrder": [
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Winter"
+      ]
+    },
+    "parameters": {}
+  }
+}

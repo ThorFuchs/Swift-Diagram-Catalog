@@ -195,6 +195,9 @@
     "composition/editorial/composition.fact-board": {
       "kind": "none"
     },
+    "composition/editorial/composition.message-figure": {
+      "kind": "none"
+    },
     "composition/editorial/composition.profile-sheet": {
       "kind": "none"
     },
@@ -1149,6 +1152,9 @@
     "role-structured/kanban/kanban-workflow": {
       "kind": "none"
     },
+    "role-structured/outline/choice-grid": {
+      "kind": "none"
+    },
     "role-structured/outline/core-rings": {
       "kind": "none"
     },
@@ -1156,6 +1162,9 @@
       "kind": "none"
     },
     "role-structured/outline/described-milestones": {
+      "kind": "none"
+    },
+    "role-structured/outline/driver-tree": {
       "kind": "none"
     },
     "role-structured/outline/four-fields": {
@@ -1167,16 +1176,40 @@
     "role-structured/outline/hub-and-spokes": {
       "kind": "none"
     },
+    "role-structured/outline/lane-roadmap": {
+      "kind": "none"
+    },
     "role-structured/outline/level-pyramid": {
+      "kind": "none"
+    },
+    "role-structured/outline/linked-statements": {
       "kind": "none"
     },
     "role-structured/outline/people-cards": {
       "kind": "none"
     },
+    "role-structured/outline/portfolio-map": {
+      "kind": "none"
+    },
     "role-structured/outline/pros-and-cons": {
       "kind": "none"
     },
+    "role-structured/outline/question-tree": {
+      "kind": "none"
+    },
     "role-structured/outline/quotes": {
+      "kind": "none"
+    },
+    "role-structured/outline/reasons-and-conclusion": {
+      "kind": "none"
+    },
+    "role-structured/outline/shifts": {
+      "kind": "none"
+    },
+    "role-structured/outline/statement-matrix": {
+      "kind": "none"
+    },
+    "role-structured/outline/steps-and-support": {
       "kind": "none"
     },
     "role-structured/packet/packet-layout": {

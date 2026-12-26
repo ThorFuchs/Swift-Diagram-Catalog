@@ -2,7 +2,28 @@
 
 ## Unreleased
 
-Twelve new types, so there are 372. No key of an existing type changes.
+Twenty-three new types, so there are 383. No key of an existing type changes, and new members of existing contracts are optional.
+
+- `role-structured/outline/statement-matrix`: several things described by the same aspects, in words.
+- `role-structured/outline/shifts`: what changes, each with how it was and how it will be.
+- `role-structured/outline/lane-roadmap`: plans and events in lanes over rough periods.
+- `role-structured/outline/portfolio-map`: things placed by two judgements, and by their size.
+- `role-structured/outline/linked-statements` and `reasons-and-conclusion`: how one statement leads to the next, and what several reasons lead to.
+- `role-structured/outline/choice-grid`: the options for each question, and which are chosen.
+- `role-structured/outline/driver-tree` and `question-tree`: what a value comes from, and which questions answer a larger one.
+- `role-structured/outline/steps-and-support`: steps, and what carries all of them.
+- `composition/editorial/composition.message-figure`: a message with diagrams of any type, and beside them numbers, points and quotes. A diagram is a row with the type and the input of its own contract.
+
+Four types can say more:
+
+- `strategy-house`: `details` below each pillar, and the arrangements `layers` and `rows`.
+- `equal-points`: a large `figure` for each point, and `ranked` for the most important first.
+- `argument-steps`: `details` in each step, `currentStep` and `targetStep`, and a `valley` that turns at `turnStep`.
+- `grouped-points`: `stressed` points, and `numbered` through all groups.
+
+The cards of neighbouring types point to the new ones.
+
+Networks, decisions, risks and families:
 
 - Networks: `valued-network` with sizes, weights and groups, `ring-network`, `bipartite-network`, `concept-map`, `neural-network`, `bundled-network` and `causal-loop`, all in `graphs/network`.
 - `graphs/workflow/data-lineage`: from which columns of which data sets a result comes.
@@ -29,6 +50,7 @@ Also new:
 - **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with what each takes and its default, and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
 - The tests compute every example and check it against the contract, so operations and data schemas stay in step. Only the tests need Swift-Pivot.
 - `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, `valueLine`, a line at a mean, a median or a target, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take all three, two types of lines take the arrow and the line. In a line or a share a cut would show a wrong shape.
+- `accepts` has `dataTable`, the numbers as a table that shares the places of the marks, for 38 types, and `dataTableTotal`, its sum, for those whose values can add up.
 - `waterfall-contributions` has the optional role `part`: a step can consist of several parts, such as regions or products.
 - A column of `typed-data-table` has `display` and `maximum`: a rating or progress as a circle that fills up in steps, with or without the number.
 

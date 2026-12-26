@@ -37,7 +37,9 @@
   "accepts": [
     "change",
     "valueLine",
-    "valueBreak"
+    "valueBreak",
+    "dataTable",
+    "dataTableTotal"
   ],
   "presentation": {
     "height": "height",

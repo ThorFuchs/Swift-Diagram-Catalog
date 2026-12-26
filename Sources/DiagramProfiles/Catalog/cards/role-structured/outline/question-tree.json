@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/outline/question-tree",
+  "answers": [
+    "What do we have to know to answer the question?",
+    "What is still open?"
+  ],
+  "notFor": [
+    {
+      "need": "Show pieces of work",
+      "instead": "trees/work-breakdown/work-breakdown"
+    },
+    {
+      "need": "Show causes of a problem",
+      "instead": "trees/cause-effect/ishikawa-cause-effect"
+    },
+    {
+      "need": "Show how a result is calculated",
+      "instead": "role-structured/outline/driver-tree"
+    }
+  ],
+  "reading": "Start with the question on the left. The questions to its right answer it together. A sign says whether the answer is yes, no or open.",
+  "emphasizes": [
+    "What the answer depends on",
+    "What is still open"
+  ],
+  "hides": [
+    "Which question matters most",
+    "Who answers it"
+  ],
+  "misuse": [
+    "Questions that overlap",
+    "Leaving out the question that could turn the answer"
+  ],
+  "related": [
+    "role-structured/outline/driver-tree",
+    "trees/mindmap/mindmap",
+    "trees/work-breakdown/work-breakdown"
+  ],
+  "caption": "{question} and the questions that answer it.",
+  "example": "Whether a second café is worth it."
+}

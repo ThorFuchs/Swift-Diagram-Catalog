@@ -1,0 +1,149 @@
+{
+  "type": "role-structured/outline/steps-and-support",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The support differs by step; use a swimlane process or a statement matrix.",
+      "Nothing carries all steps; use argument steps."
+    ],
+    "purpose": "Show steps, and below them what carries all of them.",
+    "recommendWhen": [
+      "A way of working has a few steps that share people, systems or rules."
+    ],
+    "relations": [
+      "One row is one step or one support.",
+      "Steps follow each other in the order of the rows.",
+      "Every support carries all steps."
+    ]
+  },
+  "constraints": [
+    "2 to 7 rows are steps and 1 to 6 are supports.",
+    "Each title appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "part",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "title",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "description": "Whether the row is a step or carries all steps.",
+          "enum": [
+            "step",
+            "support"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "title": {
+          "description": "Name of the step or the support.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "part",
+        "title"
+      ],
+      "type": "object"
+    },
+    "maxItems": 13,
+    "minItems": 3,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "Side by side or below each other.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "part": "step",
+        "title": "Buy",
+        "text": "Every morning at the market"
+      },
+      {
+        "part": "step",
+        "title": "Bake and cook",
+        "text": "What is in season"
+      },
+      {
+        "part": "step",
+        "title": "Serve",
+        "text": "At the table and to go"
+      },
+      {
+        "part": "support",
+        "title": "Team",
+        "text": "Fixed schedules and good training"
+      },
+      {
+        "part": "support",
+        "title": "Till and orders in one system"
+      }
+    ],
+    "context": {
+      "message": "Three steps stand on the same base"
+    },
+    "parameters": {
+      "arrangement": "columns"
+    }
+  }
+}

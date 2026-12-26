@@ -20,6 +20,10 @@
     {
       "need": "Show whether one cause is enough",
       "instead": "trees/cause-effect/fault-tree"
+    },
+    {
+      "need": "Show which questions lead to an answer",
+      "instead": "role-structured/outline/question-tree"
     }
   ],
   "reading": "The problem is at the head. The large bones are kinds of causes, the small ones possible causes within them.",
