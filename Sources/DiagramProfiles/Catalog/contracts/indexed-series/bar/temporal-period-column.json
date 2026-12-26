@@ -42,6 +42,11 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "change",
+    "valueLine",
+    "valueBreak"
+  ],
   "presentation": {
     "height": "height",
     "mirrored": "mirrored",

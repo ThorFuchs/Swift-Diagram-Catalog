@@ -6,7 +6,10 @@
     {"name": "moment", "kind": "dimension", "title": "When a row was measured"},
     {"name": "value", "kind": "measure", "title": "Amounts that add up"}
   ],
-  "settings": [{"name": "earlier", "title": "The earlier moment"}, {"name": "later", "title": "The later moment"}],
+  "settings": [
+    {"name": "earlier", "title": "The earlier moment", "kind": "value", "of": ["moment"]},
+    {"name": "later", "title": "The later moment", "kind": "value", "of": ["moment"]}
+  ],
   "pipeline": {
     "version": 1,
     "steps": [

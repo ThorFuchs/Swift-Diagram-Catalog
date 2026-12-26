@@ -3,8 +3,8 @@
   "title": "Resamples of the observed values",
   "inputs": [{"name": "value", "kind": "measure", "title": "Observed values"}],
   "settings": [
-    {"name": "frames", "title": "How many resamples", "default": 6},
-    {"name": "seed", "title": "Which resamples: the same number gives the same ones", "default": 1}
+    {"name": "frames", "title": "How many resamples", "kind": "number", "default": 6},
+    {"name": "seed", "title": "Which resamples: the same number gives the same ones", "kind": "number", "default": 1}
   ],
   "pipeline": {
     "version": 1,

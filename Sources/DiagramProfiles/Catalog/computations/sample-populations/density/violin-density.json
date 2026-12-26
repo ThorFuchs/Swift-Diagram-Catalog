@@ -5,7 +5,7 @@
     {"name": "group", "kind": "dimension", "title": "Group"},
     {"name": "value", "kind": "measure", "title": "Observed values"}
   ],
-  "settings": [{"name": "points", "title": "At how many places the density is computed", "default": 64}],
+  "settings": [{"name": "points", "title": "At how many places the density is computed", "kind": "number", "default": 64}],
   "pipeline": {
     "version": 1,
     "steps": [

@@ -38,6 +38,10 @@
   "options": [
     "curve"
   ],
+  "accepts": [
+    "change",
+    "valueLine"
+  ],
   "presentation": {
     "grid": "grid",
     "height": "height",

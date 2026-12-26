@@ -11,21 +11,28 @@
       "Two totals differ, and the reasons are known."
     ],
     "relations": [
-      "One row is one step, in the order of the rows.",
+      "One row is one step, in the order of the rows, or one part of a step.",
       "A change starts where the step before it ended.",
       "A total stands on zero."
     ]
   },
   "constraints": [
-    "A step occurs once.",
-    "Every change has a value.",
-    "A total has a value only in the first row; every other one is the sum so far."
+    "A step occurs once, or once for each of its parts, in rows that follow each other.",
+    "Every change has a value. The parts of one change all add or all take away.",
+    "A total has a value only in the first step; every other one is the sum so far.",
+    "With parts, every row names one, except a later total that shows all parts as one."
   ],
   "roles": [
     {
       "kind": "dimension",
       "name": "kind",
       "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "part",
+      "required": false,
       "scale": "nominal"
     },
     {
@@ -43,6 +50,11 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "change",
+    "valueLine",
+    "valueBreak"
+  ],
   "presentation": {
     "height": "height",
     "width": "width",
@@ -59,6 +71,13 @@
             "change",
             "total"
           ],
+          "type": "string"
+        },
+        "part": {
+          "description": "The part of the step, such as a region or a product. Leave it out for steps without parts.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
           "type": "string"
         },
         "step": {

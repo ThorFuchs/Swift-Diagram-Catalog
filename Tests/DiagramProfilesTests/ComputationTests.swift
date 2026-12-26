@@ -62,6 +62,25 @@ struct ComputationTests {
         #expect(!computation.title.isEmpty && computation.inputs.allSatisfy { !$0.title.isEmpty })
     }
 
+    /// An app offers the values of a column, or a field for a number.
+    @Test(arguments: types)
+    func everySettingSaysWhatItTakes(type: String) throws {
+        let computation = try #require(DiagramType(type).flatMap { catalogue.computations[$0] }), example = computation.example
+        for setting in computation.settings {
+            let value = try #require(example.settings?[setting.name] ?? setting.default)
+            let takesSeveral = setting.kind == .numbers || setting.kind == .values
+            let given = try #require(takesSeveral ? value.arrayValue : [value], "\(setting.name)")
+            switch setting.kind {
+            case .number, .numbers:
+                #expect(setting.inputs.isEmpty && given.allSatisfy { $0.numberValue != nil }, "\(setting.name)")
+            case .value, .values:
+                let columns = setting.inputs.flatMap { example.columns[$0] ?? [] }
+                let known = Set(example.rows.flatMap { row in columns.compactMap { row[$0] } })
+                #expect(!columns.isEmpty && known.isSuperset(of: given), "\(setting.name)")
+            }
+        }
+    }
+
     @Test func columnsAndValuesReplaceThePlaceholders() throws {
         let histogram = try #require(catalogue.computations[DiagramType("sample-populations/histogram/overlapping-frequency-histogram")!])
         let bound = try histogram.bound(to: ["value": ["Dauer"], "group": ["Linie"]], settings: ["width": 5])

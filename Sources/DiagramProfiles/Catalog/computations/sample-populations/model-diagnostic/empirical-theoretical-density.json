@@ -2,7 +2,7 @@
   "type": "sample-populations/model-diagnostic/empirical-theoretical-density",
   "title": "Standardized values against the normal distribution",
   "inputs": [{"name": "value", "kind": "measure", "title": "Observed values"}],
-  "settings": [{"name": "points", "title": "At how many places the density is computed", "default": 65}],
+  "settings": [{"name": "points", "title": "At how many places the density is computed", "kind": "number", "default": 65}],
   "pipeline": {
     "version": 1,
     "steps": [

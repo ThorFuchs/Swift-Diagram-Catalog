@@ -48,7 +48,8 @@
   "options": [],
   "presentation": {
     "arrangement": "arrangement",
-    "crop": "crop"
+    "crop": "crop",
+    "locale": "locale"
   },
   "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
   "dataSchema": {
@@ -124,6 +125,16 @@
         "enum": [
           "round",
           "square"
+        ],
+        "type": "string"
+      },
+      "locale": {
+        "default": "en",
+        "description": "The language of the quotes, for their quotation marks.",
+        "enum": [
+          "en",
+          "de",
+          "fr"
         ],
         "type": "string"
       }

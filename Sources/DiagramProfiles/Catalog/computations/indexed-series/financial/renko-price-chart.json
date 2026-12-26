@@ -5,7 +5,7 @@
     {"name": "time", "kind": "dimension", "title": "When the price was seen", "scale": "temporal"},
     {"name": "price", "kind": "measure", "title": "Price"}
   ],
-  "settings": [{"name": "brickSize", "title": "How far the price moves for one brick"}],
+  "settings": [{"name": "brickSize", "title": "How far the price moves for one brick", "kind": "number"}],
   "pipeline": {
     "version": 1,
     "steps": [

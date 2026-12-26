@@ -18,7 +18,8 @@
   "constraints": [
     "A column occurs once.",
     "A row has a cell for each column.",
-    "A cell is what its column holds: text, a number, or true or false; a percentage is a share, so 0.25 is 25 %."
+    "A cell is what its column holds: text, a number, or true or false; a percentage is a share, so 0.25 is 25 %.",
+    "A filled circle shows a number from 0 to its maximum, or a share from 0 to 1. Only 0 is empty and only the whole is full."
   ],
   "roles": [
     {
@@ -75,6 +76,21 @@
               "description": "Digits after the point; without it, a number is written as it is.",
               "maximum": 6,
               "minimum": 0,
+              "type": "integer"
+            },
+            "display": {
+              "description": "How the values are drawn; a filled circle takes a column of type number or percent.",
+              "enum": [
+                "value",
+                "filledCircle",
+                "filledCircleWithValue"
+              ],
+              "type": "string"
+            },
+            "maximum": {
+              "description": "The steps of a filled circle; four without it.",
+              "maximum": 12,
+              "minimum": 2,
               "type": "integer"
             },
             "name": {
