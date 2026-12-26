@@ -1,0 +1,171 @@
+{
+  "type": "keyed-measures/bar/pareto-column",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The categories have an order of their own, such as months.",
+      "The values do not add up to a meaningful total."
+    ],
+    "purpose": "Show which few categories make up most of a total.",
+    "recommendWhen": [
+      "Causes, products or customers add up to a total, and the question is where to begin."
+    ],
+    "relations": [
+      "One row is one category with its amount.",
+      "The columns stand from the largest to the smallest, the line adds up their shares of the total."
+    ]
+  },
+  "constraints": [
+    "A category occurs once.",
+    "The amounts are not negative, and their total is positive.",
+    "Of equal amounts the earlier row comes first.",
+    "The category for the rest, if the context names one, has a row and comes last whatever its amount."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "category",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    }
+  ],
+  "options": [
+    "reference"
+  ],
+  "presentation": {
+    "height": "height",
+    "legend": "showLegend",
+    "reference": "showReference",
+    "width": "width"
+  },
+  "derivationBoundary": "The drawing sorts the categories and adds up their shares.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "The category.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "Its amount.",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "restCategory": {
+        "description": "The category that gathers the rest, such as “Other”. It comes last.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "unit": {
+        "description": "What the columns measure, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "reference": {
+        "default": 0.8,
+        "description": "The share of the total that the reference line marks. The categories that reach it together are drawn stronger.",
+        "exclusiveMinimum": 0,
+        "maximum": 1,
+        "type": "number"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Say what the columns and the line are.",
+        "type": "boolean"
+      },
+      "showReference": {
+        "default": true,
+        "description": "Draw the reference line.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "category": "Damaged",
+        "value": 124
+      },
+      {
+        "category": "Late",
+        "value": 318
+      },
+      {
+        "category": "Wrong address",
+        "value": 41
+      },
+      {
+        "category": "Lost",
+        "value": 67
+      },
+      {
+        "category": "No notice",
+        "value": 203
+      },
+      {
+        "category": "Rude service",
+        "value": 19
+      },
+      {
+        "category": "Other",
+        "value": 28
+      }
+    ],
+    "context": {
+      "unit": "complaints",
+      "restCategory": "Other"
+    },
+    "parameters": {}
+  }
+}
