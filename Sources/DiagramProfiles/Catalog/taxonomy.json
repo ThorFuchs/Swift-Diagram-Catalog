@@ -1425,6 +1425,11 @@
               "purpose": "Show which groups join to larger ones, with all leaves in one line."
             },
             {
+              "id": "family-tree",
+              "name": "Family tree",
+              "purpose": "Show a family over generations, with both parents of every child."
+            },
+            {
               "id": "indented-tree",
               "name": "Indented tree",
               "purpose": "Show a hierarchy as an outline that is read from top to bottom."

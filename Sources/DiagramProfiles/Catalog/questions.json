@@ -266,6 +266,7 @@
     "trees/structured-data-tree/structured-data-inspection": ["structure"],
     "trees/tournament/tournament-bracket": ["process", "structure"],
     "trees/tree/cluster-dendrogram": ["structure"],
+    "trees/tree/family-tree": ["structure"],
     "trees/tree/indented-tree": ["structure"],
     "trees/tree/radial-node-tree": ["structure"],
     "trees/tree/tidy-tree": ["structure"],
