@@ -1,0 +1,75 @@
+{
+  "type": "indexed-series/sequence-logo/frequency-sequence-logo",
+  "title": "How often each symbol stands at a position",
+  "inputs": [
+    {"name": "position", "kind": "dimension", "title": "Position, as a whole number", "scale": "ordinal"},
+    {"name": "symbol", "kind": "dimension", "title": "Symbol found there"}
+  ],
+  "settings": [{"name": "alphabet", "title": "Every symbol there is"}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "groupBy": [{"$input": "position"}, {"$input": "symbol"}],
+          "measures": [{"as": "_count", "op": "count"}],
+          "complete": [{"$input": "position"}, {"column": {"$input": "symbol"}, "values": {"$setting": "alphabet"}}],
+          "calculate": [{"as": "fraction", "op": "share", "column": "_count", "within": [{"$input": "position"}]}],
+          "output": [
+            {"column": {"$input": "position"}, "as": "position"},
+            {"column": {"$input": "symbol"}, "as": "symbol"},
+            "fraction"
+          ]
+        }
+      }
+    ]
+  },
+  "context": {"alphabet": {"$setting": "alphabet"}},
+  "example": {
+    "columns": {"position": ["site"], "symbol": ["base"]},
+    "settings": {"alphabet": ["A", "C", "G", "T"]},
+    "context": {"positionLabel": "position in the motif"},
+    "rows": [
+      {"site": 1, "base": "T"},
+      {"site": 1, "base": "T"},
+      {"site": 1, "base": "T"},
+      {"site": 1, "base": "T"},
+      {"site": 1, "base": "T"},
+      {"site": 1, "base": "A"},
+      {"site": 1, "base": "T"},
+      {"site": 1, "base": "T"},
+      {"site": 1, "base": "C"},
+      {"site": 1, "base": "T"},
+      {"site": 2, "base": "A"},
+      {"site": 2, "base": "A"},
+      {"site": 2, "base": "A"},
+      {"site": 2, "base": "A"},
+      {"site": 2, "base": "A"},
+      {"site": 2, "base": "A"},
+      {"site": 2, "base": "A"},
+      {"site": 2, "base": "A"},
+      {"site": 2, "base": "A"},
+      {"site": 2, "base": "A"},
+      {"site": 3, "base": "T"},
+      {"site": 3, "base": "T"},
+      {"site": 3, "base": "T"},
+      {"site": 3, "base": "T"},
+      {"site": 3, "base": "C"},
+      {"site": 3, "base": "T"},
+      {"site": 3, "base": "T"},
+      {"site": 3, "base": "T"},
+      {"site": 3, "base": "T"},
+      {"site": 3, "base": "T"},
+      {"site": 4, "base": "A"},
+      {"site": 4, "base": "A"},
+      {"site": 4, "base": "A"},
+      {"site": 4, "base": "A"},
+      {"site": 4, "base": "T"},
+      {"site": 4, "base": "A"},
+      {"site": 4, "base": "A"},
+      {"site": 4, "base": "G"},
+      {"site": 4, "base": "A"},
+      {"site": 4, "base": "A"}
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "type": "graphs/network/weighted-adjacency-matrix",
+  "title": "Count the connections of every pair",
+  "inputs": [
+    {"name": "source", "kind": "dimension", "title": "Where a connection starts"},
+    {"name": "target", "kind": "dimension", "title": "Where it ends"}
+  ],
+  "settings": [{"name": "nodes", "title": "Everything that can be connected, in the order of the matrix"}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "groupBy": [{"$input": "source"}, {"$input": "target"}],
+          "measures": [{"as": "weight", "op": "count"}],
+          "complete": [
+            {"column": {"$input": "source"}, "values": {"$setting": "nodes"}},
+            {"column": {"$input": "target"}, "values": {"$setting": "nodes"}}
+          ],
+          "output": [
+            {"column": {"$input": "source"}, "as": "source"},
+            {"column": {"$input": "target"}, "as": "target"},
+            "weight"
+          ]
+        }
+      }
+    ]
+  },
+  "context": {"nodeOrder": {"$setting": "nodes"}},
+  "example": {
+    "columns": {"source": ["start"], "target": ["stop"]},
+    "settings": {"nodes": ["North", "Centre", "South"]},
+    "context": {"unit": "trips"},
+    "rows": [
+      {"start": "North", "stop": "South"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "Centre", "stop": "South"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "Centre", "stop": "South"},
+      {"start": "Centre", "stop": "North"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "Centre", "stop": "South"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "Centre", "stop": "North"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "Centre", "stop": "North"},
+      {"start": "South", "stop": "North"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "North", "stop": "South"},
+      {"start": "Centre", "stop": "South"},
+      {"start": "South", "stop": "Centre"},
+      {"start": "Centre", "stop": "South"},
+      {"start": "Centre", "stop": "North"},
+      {"start": "South", "stop": "Centre"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "South", "stop": "Centre"},
+      {"start": "North", "stop": "South"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "North", "stop": "Centre"},
+      {"start": "North", "stop": "South"},
+      {"start": "South", "stop": "North"},
+      {"start": "North", "stop": "South"},
+      {"start": "Centre", "stop": "South"}
+    ]
+  }
+}

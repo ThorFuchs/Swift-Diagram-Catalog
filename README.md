@@ -13,6 +13,7 @@ What every diagram type says, which data it takes, and what has to be computed f
 | Taxonomy: `model/family/profile` | 348 |
 | Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 348 |
 | Preparation: what has to be computed from raw rows, and whether the caller or the drawing does it | 348 |
+| Computation: a pipeline that turns raw rows into the rows of the contract | 37 |
 | Card: what the diagram says and what it is not for | 348 |
 | Question: what someone wants to show with it | 257 |
 | Common names, such as "pie chart" | 279 |
@@ -88,7 +89,7 @@ Keep the catalogue and the validators. Compiling a contract's schemas takes far 
 | Models, families, profiles | Which engine draws a type, recipes: Swift-Diagram-Engine |
 | Contracts, constraints, examples | Drawing: Chart Graphics, Graph Graphics and the other renderers |
 | Cards | Styles: Swift-Styles |
-| The names of the operations a type needs | The operations themselves: [Swift-Pivot](https://github.com/ThorFuchs/Swift-Pivot) |
+| The operations a type needs and pipelines of them, as JSON | The arithmetic: [Swift-Pivot](https://github.com/ThorFuchs/Swift-Pivot) |
 
 The module is called `DiagramProfiles` and not `DiagramCatalog`, the name of the engine's module. Both can be linked into one app.
 
@@ -100,6 +101,7 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 - `contracts/<model>/<family>/<profile>.json`
 - `cards/<model>/<family>/<profile>.json`
 - `preparations.json`: with `by`, which is `caller` where the rows hold the result already and `drawing` where the contract asks for raw rows
+- `computations/<model>/<family>/<profile>.json`: for the types with `by: caller` that Swift-Pivot can compute
 - `questions.json`: the questions, and which of them each type answers
 - `names.json`: what people call a type besides its own name
 - `forwards.json`: the keys of earlier versions and where they lead
@@ -107,6 +109,19 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 ### Writing a card
 
 `answers` holds questions a reader could ask. `notFor` names a need and the type that serves it better. `reading` explains the diagram to someone who has never seen it. `emphasizes` and `hides` belong together: a card without a drawback isn't finished. Every type has a card, and the tests fail for a new type without one. `misuse` lists ways to mislead with it, `caption` a sentence with the parts to fill in braces, `example` one typical use. No scores: a number for "supports comparison" can't be checked.
+
+### Writing a computation
+
+A computation is a pipeline of [Swift-Pivot](https://github.com/ThorFuchs/Swift-Pivot) for `inputs` instead of columns. `{"$input": "value"}` stands for the column a person chooses, and in a list for all columns of an input with `many`. `{"$setting": "width"}` stands for a choice. Give a setting a `default` only if it suits any data: a confidence level has one, the width of an interval doesn't. The last step names its columns like the roles of the contract, helper columns begin with `_`. `context` holds what the contract wants to know and the pipeline decides, such as the level.
+
+```swift
+let histogram = catalogue.computations[type]!
+let bound = try histogram.bound(to: ["value": ["minutes"], "group": ["line"]], settings: ["width": 5])
+bound.pipeline   // the part `prepare` of a diagram document
+bound.context    // members of its context
+```
+
+The tests compute every example with Swift-Pivot and check the result against the contract. Swift-Pivot is a dependency of the tests only.
 
 ### Questions and common names
 
@@ -131,7 +146,7 @@ Name it in `taxonomy.json` and add its contract, preparation, card, questions an
 ## Known gaps
 
 - The contracts still carry the engine's `recommendWhen` and `avoidWhen`. For people who choose a diagram, the card counts.
-- Preparations were assigned by reading the contracts. Swift-Pivot 0.2 has every tabular and statistical operation they name. It has ready-made definitions for only some of the types, in [`Examples/recipes.json`](https://github.com/ThorFuchs/Swift-Pivot/blob/main/Examples/recipes.json), and nothing checks yet that names and data schemas on both sides stay in step.
+- Three of the 40 types whose rows the caller computes have no computation yet: the ROC curve, UpSet intersections and the weighted Venn diagram.
 - Constraints are prose here. The engine checks them with rules for every type and lists, in `judgements`, what only a person can decide.
 
 ## Inspiration
@@ -140,7 +155,7 @@ Asking for the question first follows the [Visual Vocabulary](https://github.com
 
 ## Development
 
-Swift 6.2 or later. The only dependency is [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON).
+Swift 6.2 or later. The only dependency is [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON); the tests also use Swift-Pivot.
 
 ```sh
 swift test

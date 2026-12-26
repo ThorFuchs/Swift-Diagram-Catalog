@@ -1,0 +1,44 @@
+{
+  "type": "keyed-measures/dot/category-change-arrow",
+  "title": "Totals of two moments side by side",
+  "inputs": [
+    {"name": "category", "kind": "dimension", "title": "What is compared"},
+    {"name": "moment", "kind": "dimension", "title": "When a row was measured"},
+    {"name": "value", "kind": "measure", "title": "Amounts that add up"}
+  ],
+  "settings": [{"name": "earlier", "title": "The earlier moment"}, {"name": "later", "title": "The later moment"}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "filter": [{"column": {"$input": "moment"}, "op": "in", "values": [{"$setting": "earlier"}, {"$setting": "later"}]}],
+          "groupBy": [{"$input": "category"}, {"$input": "moment"}],
+          "measures": [{"as": "_total", "op": "sum", "column": {"$input": "value"}}],
+          "pivot": {
+            "rows": [{"$input": "category"}],
+            "column": {"$input": "moment"},
+            "value": "_total",
+            "values": [{"value": {"$setting": "earlier"}, "as": "before"}, {"value": {"$setting": "later"}, "as": "after"}]
+          },
+          "output": [{"column": {"$input": "category"}, "as": "category"}, "before", "after"]
+        }
+      }
+    ]
+  },
+  "context": {"earlier": {"$text": "earlier"}, "later": {"$text": "later"}},
+  "example": {
+    "columns": {"category": ["shop"], "moment": ["year"], "value": ["sales"]},
+    "settings": {"earlier": 2025, "later": 2026},
+    "context": {"unit": "thousand euros"},
+    "rows": [
+      {"shop": "North", "year": 2025, "sales": 8},
+      {"shop": "North", "year": 2026, "sales": 5},
+      {"shop": "South", "year": 2025, "sales": 4},
+      {"shop": "South", "year": 2026, "sales": 9},
+      {"shop": "North", "year": 2026, "sales": 6},
+      {"shop": "Harbour", "year": 2025, "sales": 7},
+      {"shop": "Harbour", "year": 2026, "sales": 7}
+    ]
+  }
+}

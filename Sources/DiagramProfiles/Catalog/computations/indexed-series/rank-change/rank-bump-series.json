@@ -1,0 +1,37 @@
+{
+  "type": "indexed-series/rank-change/rank-bump-series",
+  "title": "Places by the largest total",
+  "inputs": [
+    {"name": "entity", "kind": "dimension", "title": "What is ranked"},
+    {"name": "stage", "kind": "dimension", "title": "Stage, as a whole number", "scale": "ordinal"},
+    {"name": "value", "kind": "measure", "title": "Amounts that add up"}
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "groupBy": [{"$input": "entity"}, {"$input": "stage"}],
+          "measures": [{"as": "_total", "op": "sum", "column": {"$input": "value"}}],
+          "calculate": [{"as": "rank", "op": "rank", "column": "_total", "within": [{"$input": "stage"}]}],
+          "output": [{"column": {"$input": "entity"}, "as": "entity"}, {"column": {"$input": "stage"}, "as": "stage"}, "rank"]
+        }
+      }
+    ]
+  },
+  "context": {"rankPolicy": "largest total first; equal totals share a place"},
+  "example": {
+    "columns": {"entity": ["club"], "stage": ["round"], "value": ["points"]},
+    "rows": [
+      {"club": "Rowing", "round": 0, "points": 9},
+      {"club": "Rowing", "round": 1, "points": 14},
+      {"club": "Rowing", "round": 2, "points": 20},
+      {"club": "Swimming", "round": 0, "points": 7},
+      {"club": "Swimming", "round": 1, "points": 16},
+      {"club": "Swimming", "round": 2, "points": 18},
+      {"club": "Chess", "round": 0, "points": 5},
+      {"club": "Chess", "round": 1, "points": 8},
+      {"club": "Chess", "round": 2, "points": 22}
+    ]
+  }
+}

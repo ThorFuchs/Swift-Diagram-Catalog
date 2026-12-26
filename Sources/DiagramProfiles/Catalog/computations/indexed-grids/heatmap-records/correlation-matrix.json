@@ -1,0 +1,30 @@
+{
+  "type": "indexed-grids/heatmap-records/correlation-matrix",
+  "title": "Correlate every pair of columns",
+  "inputs": [{"name": "columns", "kind": "measure", "title": "The quantities to compare", "many": true}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "statistics": {
+          "op": "correlation",
+          "columns": [{"$input": "columns"}],
+          "method": "pearson",
+          "missing": "complete-pairs",
+          "output": ["row", "column", "correlation"]
+        }
+      }
+    ]
+  },
+  "context": {"estimator": "Pearson", "missingData": "left out pair by pair"},
+  "example": {
+    "columns": {"columns": ["speed", "range", "noise"]},
+    "rows": [
+      {"car": "Astra", "speed": 180, "range": 400, "noise": 60},
+      {"car": "Birch", "speed": 240, "range": 300, "noise": 72},
+      {"car": "Comet", "speed": 205, "range": 520, "noise": 64},
+      {"car": "Dune", "speed": 160, "range": 450, "noise": 58},
+      {"car": "Elm", "speed": 220, "range": 380, "noise": 69}
+    ]
+  }
+}
