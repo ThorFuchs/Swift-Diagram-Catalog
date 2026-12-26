@@ -40,6 +40,10 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "change",
+    "valueBreak"
+  ],
   "presentation": {
     "height": "height",
     "width": "width"

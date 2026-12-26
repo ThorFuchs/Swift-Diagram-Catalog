@@ -38,6 +38,9 @@
   "options": [
     "curve"
   ],
+  "accepts": [
+    "change"
+  ],
   "presentation": {
     "grid": "grid",
     "height": "height",

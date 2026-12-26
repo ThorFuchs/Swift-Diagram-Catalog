@@ -45,6 +45,9 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "change"
+  ],
   "presentation": {
     "grid": "grid",
     "height": "height",

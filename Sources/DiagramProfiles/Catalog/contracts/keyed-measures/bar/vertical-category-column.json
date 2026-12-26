@@ -42,6 +42,10 @@
   "options": [
     "order"
   ],
+  "accepts": [
+    "change",
+    "valueBreak"
+  ],
   "presentation": {
     "grid": "grid",
     "height": "height",
