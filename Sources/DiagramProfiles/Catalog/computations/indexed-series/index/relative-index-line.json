@@ -6,7 +6,7 @@
     {"name": "x", "kind": "dimension", "title": "Time or position", "scale": "quantitative"},
     {"name": "value", "kind": "measure", "title": "Observed values"}
   ],
-  "settings": [{"name": "base", "title": "The position where every series is 1"}],
+  "settings": [{"name": "base", "title": "The position where every series is 1", "kind": "value", "of": ["x"]}],
   "pipeline": {
     "version": 1,
     "steps": [

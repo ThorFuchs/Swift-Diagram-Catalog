@@ -5,7 +5,7 @@
     {"name": "score", "kind": "measure", "title": "Score, higher for a likelier hit"},
     {"name": "label", "kind": "dimension", "title": "What each case really is"}
   ],
-  "settings": [{"name": "positive", "title": "Which label counts as a hit"}],
+  "settings": [{"name": "positive", "title": "Which label counts as a hit", "kind": "value", "of": ["label"]}],
   "pipeline": {
     "version": 1,
     "steps": [

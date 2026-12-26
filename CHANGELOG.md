@@ -15,7 +15,7 @@ The cards of `tidy-tree`, `process-cycle`, `ordered-event-timeline`, `compositio
 
 - `equal-points` and `argument-steps` take an optional `icon` for each point.
 
-- **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with their defaults and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
+- **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with what each takes and its default, and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
 - The tests compute every example and check it against the contract, so operations and data schemas stay in step. Only the tests need Swift-Pivot.
 
 ## 1.4.0
