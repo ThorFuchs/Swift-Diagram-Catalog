@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/ring-network",
+  "answers": [
+    "Who is at the center of the network?",
+    "How are the outer nodes linked to the important ones?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the distance from one node",
+      "instead": "graphs/network/radial-network"
+    },
+    {
+      "need": "Rank by value alone",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Find groups",
+      "instead": "graphs/network/force-network"
+    }
+  ],
+  "reading": "The further in a node stands, the more important it is by the stated measure. The angle and the order on a ring mean nothing.",
+  "emphasizes": [
+    "Center and edge",
+    "Links across the rings"
+  ],
+  "hides": [
+    "Exact values",
+    "Order within a ring"
+  ],
+  "misuse": [
+    "Leaving out what the rings measure",
+    "Reading neighbors on a ring as related"
+  ],
+  "related": [
+    "graphs/network/radial-network",
+    "graphs/network/rank-constrained-network",
+    "graphs/network/force-network"
+  ],
+  "caption": "{node} stands in the middle with {value}.",
+  "example": "Institutions of a town by the number of joint projects."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/bipartite-network",
+  "answers": [
+    "What belongs to what?",
+    "Who shares something, and who stands alone?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how much goes from where to where",
+      "instead": "graphs/flow-network/prepared-sankey"
+    },
+    {
+      "need": "Show many links",
+      "instead": "graphs/network/weighted-adjacency-matrix"
+    },
+    {
+      "need": "Show links within one kind",
+      "instead": "graphs/network/force-network"
+    }
+  ],
+  "reading": "Each column holds one kind of thing. A line joins two that belong together; the order in a column only avoids crossings.",
+  "emphasizes": [
+    "Shared partners",
+    "Things with a single link"
+  ],
+  "hides": [
+    "Order within a column",
+    "Amounts, unless lines have a weight"
+  ],
+  "misuse": [
+    "Sorting a column by a value without saying so",
+    "Hundreds of crossing lines"
+  ],
+  "related": [
+    "graphs/flow-network/prepared-sankey",
+    "graphs/network/weighted-adjacency-matrix",
+    "graphs/network/clustered-network"
+  ],
+  "caption": "{left} takes part in {right} and {right}.",
+  "example": "People and the projects they work on."
+}

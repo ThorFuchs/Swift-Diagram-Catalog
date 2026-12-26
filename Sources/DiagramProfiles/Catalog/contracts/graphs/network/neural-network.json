@@ -1,0 +1,113 @@
+{
+  "type": "graphs/network/neural-network",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "A real model has thousands of nodes; name its layers in a process chain."
+    ],
+    "purpose": "Show the layers of a neural network and how many nodes each one has.",
+    "recommendWhen": [
+      "The structure of a small network is explained."
+    ],
+    "relations": [
+      "One row is one layer, in the order the data takes.",
+      "Every node is linked with every node of the next layer."
+    ]
+  },
+  "constraints": [
+    "There are at least two layers.",
+    "Each layer appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "layer",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "nodes",
+      "required": true,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "What stands below the layer; without it, its name.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "layer": {
+          "description": "The layer. It has to be unique; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "nodes": {
+          "description": "How many nodes it has.",
+          "minimum": 1,
+          "maximum": 32,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "layer",
+        "nodes"
+      ],
+      "type": "object"
+    },
+    "maxItems": 12,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "layer": "Input",
+        "nodes": 4
+      },
+      {
+        "layer": "Hidden 1",
+        "nodes": 6
+      },
+      {
+        "layer": "Hidden 2",
+        "nodes": 5
+      },
+      {
+        "layer": "Output",
+        "nodes": 2
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

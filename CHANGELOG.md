@@ -2,7 +2,7 @@
 
 ## 1.6.0
 
-Eleven new types, so there are 371. No key of an existing type changes, and new members of existing contracts are optional.
+Twenty-three new types, so there are 383. No key of an existing type changes, and new members of existing contracts are optional.
 
 - `role-structured/outline/statement-matrix`: several things described by the same aspects, in words.
 - `role-structured/outline/shifts`: what changes, each with how it was and how it will be.
@@ -22,6 +22,14 @@ Four types can say more:
 - `grouped-points`: `stressed` points, and `numbered` through all groups.
 
 The cards of neighbouring types point to the new ones.
+
+Networks, decisions, risks and families:
+
+- Networks: `valued-network` with sizes, weights and groups, `ring-network`, `bipartite-network`, `concept-map`, `neural-network`, `bundled-network` and `causal-loop`, all in `graphs/network`.
+- `graphs/workflow/data-lineage`: from which columns of which data sets a result comes.
+- Decisions and risks: `trees/tree/decision-tree`, `trees/cause-effect/fault-tree` and `bow-tie`. The drawing computes expected values and probabilities.
+- New type `trees/tree/family-tree`: a family over generations, with both parents of every child. "Family tree" is no longer a common name of `tidy-tree`, where a node has one parent.
+- `graphs/workflow/control-flow` has optional `groups` in its context, and `group` for a node: frames around steps that belong together, also inside each other.
 
 Also new:
 

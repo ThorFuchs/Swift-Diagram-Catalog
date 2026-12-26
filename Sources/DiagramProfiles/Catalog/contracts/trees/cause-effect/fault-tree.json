@@ -1,0 +1,150 @@
+{
+  "type": "trees/cause-effect/fault-tree",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Causes are only collected; use a cause and effect diagram."
+    ],
+    "purpose": "Show which failures together, or each alone, lead to one unwanted event.",
+    "recommendWhen": [
+      "The causes of a failure are traced down to parts, and it matters whether one is enough."
+    ],
+    "relations": [
+      "One row is one event; its children are its causes.",
+      "The gate or means that one cause is enough, the gate and means that all of them are needed."
+    ]
+  },
+  "constraints": [
+    "Each node appears once.",
+    "Exactly one row has no parent.",
+    "Every parent is a node of the rows, and no node is below itself.",
+    "An event has a gate if and only if it has causes.",
+    "Only events without causes have a probability, and either all of them or none."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "gate",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "probability",
+      "required": false,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The drawing computes the probabilities of events with causes, as if causes did not depend on each other.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "gate": {
+          "description": "How the causes of the event act together.",
+          "enum": [
+            "and",
+            "or"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "description": "The text in the drawing; without it, the name.",
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "node": {
+          "description": "The event. It has to be unique; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The event it contributes to; the top event has none.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "probability": {
+          "description": "How likely the event is.",
+          "minimum": 0,
+          "maximum": 1,
+          "type": "number"
+        }
+      },
+      "required": [
+        "node"
+      ],
+      "type": "object"
+    },
+    "maxItems": 1000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "node": "No light",
+        "gate": "or"
+      },
+      {
+        "node": "Lamp broken",
+        "parent": "No light",
+        "probability": 0.02
+      },
+      {
+        "node": "No power",
+        "parent": "No light",
+        "gate": "and"
+      },
+      {
+        "node": "Mains fail",
+        "parent": "No power",
+        "probability": 0.05
+      },
+      {
+        "node": "Battery empty",
+        "parent": "No power",
+        "probability": 0.1
+      }
+    ],
+    "context": {},
+    "parameters": {}
+  }
+}

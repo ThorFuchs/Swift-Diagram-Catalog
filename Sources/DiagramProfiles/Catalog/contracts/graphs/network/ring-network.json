@@ -1,0 +1,231 @@
+{
+  "type": "graphs/network/ring-network",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The distance from one chosen node matters; use a radial network."
+    ],
+    "purpose": "Show a network with its most important nodes in the middle.",
+    "recommendWhen": [
+      "A measure of importance, such as the number of links, is known for every node."
+    ],
+    "relations": [
+      "One row is one link.",
+      "A node stands on the ring that its value belongs to; the angle has no meaning."
+    ]
+  },
+  "constraints": [
+    "Each link appears once.",
+    "nodes lists each node once, and every end of a link.",
+    "The limits of the rings fall from the inside to the outside, and the last one lies at or below the smallest value."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "One end of the link.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The other end.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "nodes": {
+        "description": "The nodes with their importance.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "The text in the drawing; without it, the name.",
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "node": {
+              "description": "The node, as links name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "value": {
+              "description": "How important it is.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "node",
+            "value"
+          ],
+          "type": "object"
+        },
+        "maxItems": 1000,
+        "minItems": 1,
+        "type": "array"
+      },
+      "rings": {
+        "description": "The rings from the inside to the outside.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "description": "The smallest value on this ring.",
+              "type": "number"
+            },
+            "label": {
+              "description": "What the ring is called; without it, its limit.",
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from"
+          ],
+          "type": "object"
+        },
+        "maxItems": 8,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "nodes",
+      "rings"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Library",
+        "target": "School"
+      },
+      {
+        "source": "Library",
+        "target": "Museum"
+      },
+      {
+        "source": "Library",
+        "target": "Club"
+      },
+      {
+        "source": "School",
+        "target": "Theatre"
+      },
+      {
+        "source": "School",
+        "target": "Pool"
+      },
+      {
+        "source": "Museum",
+        "target": "Archive"
+      },
+      {
+        "source": "Theatre",
+        "target": "Choir"
+      },
+      {
+        "source": "Library",
+        "target": "Theatre"
+      }
+    ],
+    "context": {
+      "nodes": [
+        {
+          "node": "Library",
+          "value": 42
+        },
+        {
+          "node": "School",
+          "value": 35
+        },
+        {
+          "node": "Museum",
+          "value": 18
+        },
+        {
+          "node": "Theatre",
+          "value": 15
+        },
+        {
+          "node": "Pool",
+          "value": 12
+        },
+        {
+          "node": "Club",
+          "value": 4
+        },
+        {
+          "node": "Choir",
+          "value": 3
+        },
+        {
+          "node": "Archive",
+          "value": 2
+        }
+      ],
+      "rings": [
+        {
+          "from": 30,
+          "label": "over 30 projects"
+        },
+        {
+          "from": 10,
+          "label": "10 to 30"
+        },
+        {
+          "from": 0,
+          "label": "under 10"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

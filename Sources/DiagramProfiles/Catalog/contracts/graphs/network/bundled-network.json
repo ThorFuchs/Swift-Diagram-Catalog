@@ -1,0 +1,235 @@
+{
+  "type": "graphs/network/bundled-network",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Every single link has to be followed; use a matrix."
+    ],
+    "purpose": "Show between which groups many links run.",
+    "recommendWhen": [
+      "Nodes have a hierarchy of groups, and there are too many links for single lines."
+    ],
+    "relations": [
+      "One row is one link.",
+      "Nodes stand on a circle, group by group; links between the same groups run together."
+    ]
+  },
+  "constraints": [
+    "Each link appears once.",
+    "nodes lists each node once, and every end of a link.",
+    "No group is inside itself."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Where the link starts.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "Where it ends.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "groups": {
+        "description": "Groups inside other groups; without it, all groups are on one level.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "group": {
+              "description": "The group, as nodes name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "parent": {
+              "description": "The group around it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "group",
+            "parent"
+          ],
+          "type": "object"
+        },
+        "maxItems": 200,
+        "minItems": 1,
+        "type": "array"
+      },
+      "nodes": {
+        "description": "The nodes in their order around the circle.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "group": {
+              "description": "The innermost group of the node.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "label": {
+              "description": "The text in the drawing; without it, the name.",
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "node": {
+              "description": "The node, as links name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "group",
+            "node"
+          ],
+          "type": "object"
+        },
+        "maxItems": 500,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "nodes"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Cart",
+        "target": "Prices"
+      },
+      {
+        "source": "Cart",
+        "target": "Stock"
+      },
+      {
+        "source": "Search",
+        "target": "Stock"
+      },
+      {
+        "source": "Search",
+        "target": "Prices"
+      },
+      {
+        "source": "Checkout",
+        "target": "Invoices"
+      },
+      {
+        "source": "Checkout",
+        "target": "Taxes"
+      },
+      {
+        "source": "Orders",
+        "target": "Taxes"
+      },
+      {
+        "source": "Orders",
+        "target": "Stock"
+      },
+      {
+        "source": "Reports",
+        "target": "Invoices"
+      },
+      {
+        "source": "Reports",
+        "target": "Orders"
+      }
+    ],
+    "context": {
+      "nodes": [
+        {
+          "node": "Cart",
+          "group": "Shop"
+        },
+        {
+          "node": "Search",
+          "group": "Shop"
+        },
+        {
+          "node": "Checkout",
+          "group": "Shop"
+        },
+        {
+          "node": "Prices",
+          "group": "Goods"
+        },
+        {
+          "node": "Stock",
+          "group": "Goods"
+        },
+        {
+          "node": "Orders",
+          "group": "Goods"
+        },
+        {
+          "node": "Invoices",
+          "group": "Office"
+        },
+        {
+          "node": "Taxes",
+          "group": "Office"
+        },
+        {
+          "node": "Reports",
+          "group": "Office"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

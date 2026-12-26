@@ -1,0 +1,150 @@
+{
+  "type": "trees/cause-effect/bow-tie",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Causes have to come together; use a fault tree."
+    ],
+    "purpose": "Show what can cause an unwanted event, what can follow, and what stands in between.",
+    "recommendWhen": [
+      "The protection against one risk is explained or checked."
+    ],
+    "relations": [
+      "One row is one barrier on the way from a threat to the event, or from the event to a consequence.",
+      "Barriers of one path follow each other in the order of the rows, from left to right."
+    ]
+  },
+  "constraints": [
+    "There is at least one threat and one consequence.",
+    "A path has each barrier once.",
+    "A path without barriers has one row without a barrier."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "barrier",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "path",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "side",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "barrier": {
+          "description": "What stops or softens it; without it, the path is open.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "path": {
+          "description": "The threat or the consequence.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "side": {
+          "description": "Which side of the event it is on.",
+          "enum": [
+            "threat",
+            "consequence"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "side"
+      ],
+      "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "event": {
+        "description": "The unwanted event in the middle.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "hazard": {
+        "description": "What the event belongs to, such as driving in winter.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "event"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "side": "threat",
+        "path": "Skid on ice",
+        "barrier": "Winter tires"
+      },
+      {
+        "side": "threat",
+        "path": "Skid on ice",
+        "barrier": "Lower speed"
+      },
+      {
+        "side": "threat",
+        "path": "Driver tired",
+        "barrier": "Breaks"
+      },
+      {
+        "side": "consequence",
+        "path": "People injured",
+        "barrier": "Seat belt"
+      },
+      {
+        "side": "consequence",
+        "path": "People injured",
+        "barrier": "Airbag"
+      },
+      {
+        "side": "consequence",
+        "path": "Road blocked",
+        "barrier": "Towing service"
+      }
+    ],
+    "context": {
+      "event": "Loss of control",
+      "hazard": "Driving in winter"
+    },
+    "parameters": {}
+  }
+}

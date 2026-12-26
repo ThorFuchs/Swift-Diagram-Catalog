@@ -13,14 +13,17 @@
     ],
     "relations": [
       "One row is one way from a step to the next.",
-      "A label says when a way is taken."
+      "A label says when a way is taken.",
+      "A group frames steps that belong together and changes no way."
     ]
   },
   "constraints": [
     "Each way appears once.",
     "nodes lists each step once, and every source and target.",
     "No way leads into a start or out of an end.",
-    "A decision has at least two ways out, each with its own label."
+    "A decision has at least two ways out, each with its own label.",
+    "groups lists each group once, and every group that a node or another group names.",
+    "No group is inside itself."
   ],
   "roles": [
     {
@@ -85,11 +88,52 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
+      "groups": {
+        "description": "Frames around steps that belong together, such as a phase or a system.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "group": {
+              "description": "The group, as nodes name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
+            "label": {
+              "description": "The title in the drawing; without it, the group.",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "parent": {
+              "description": "The group around it; without it, none.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "group"
+          ],
+          "type": "object"
+        },
+        "maxItems": 64,
+        "type": "array"
+      },
       "nodes": {
         "description": "What the steps are. Without it, every step is an ordinary one under its own name. If it is given, it lists every step.",
         "items": {
           "additionalProperties": false,
           "properties": {
+            "group": {
+              "description": "The innermost group around the step; without it, none.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]+$",
+              "type": "string"
+            },
             "kind": {
               "description": "The role of the step; step if left out.",
               "enum": [
