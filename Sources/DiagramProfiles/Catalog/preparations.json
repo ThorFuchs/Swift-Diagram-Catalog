@@ -195,6 +195,9 @@
     "composition/editorial/composition.fact-board": {
       "kind": "none"
     },
+    "composition/editorial/composition.message-figure": {
+      "kind": "none"
+    },
     "composition/editorial/composition.profile-sheet": {
       "kind": "none"
     },

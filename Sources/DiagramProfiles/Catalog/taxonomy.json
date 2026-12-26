@@ -2919,6 +2919,11 @@
               "id": "composition.explanatory-figure",
               "name": "Explanatory figure",
               "purpose": "Explain one figure with a few notes."
+            },
+            {
+              "id": "composition.message-figure",
+              "name": "Message figure",
+              "purpose": "Show a message with the diagrams that carry it and the words that explain them."
             }
           ]
         },

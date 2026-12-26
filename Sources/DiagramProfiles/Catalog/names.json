@@ -20,6 +20,7 @@
     "composition/collection/composition.metric-strip": ["KPI row"],
     "composition/comparison/composition.scorecard": ["balanced scorecard", "KPI scorecard"],
     "composition/editorial/composition.explanatory-figure": ["infographic"],
+    "composition/editorial/composition.message-figure": ["chart with commentary", "chart with key takeaways", "annotated chart"],
     "composition/multi-figure/composition.dashboard-board": ["dashboard"],
     "composition/multi-figure/composition.small-multiples": ["trellis chart", "panel chart"],
     "composition/scalar/composition.delta-card": ["KPI change", "trend indicator"],

@@ -2,13 +2,14 @@
 
 ## Unreleased
 
-Three new types, so there are 363. No key of an existing type changes. They belong to the family `outline`:
+Four new types, so there are 364. No key of an existing type changes.
 
 - `role-structured/outline/statement-matrix`: several things described by the same aspects, in words.
 - `role-structured/outline/shifts`: what changes, each with how it was and how it will be.
 - `role-structured/outline/lane-roadmap`: plans and events in lanes over rough periods.
+- `composition/editorial/composition.message-figure`: a message with diagrams of any type, and beside them numbers, points and quotes. A diagram is a row with the type and the input of its own contract.
 
-The cards of `gantt-task-schedule`, `described-milestones`, `composition.before-after`, `composition.side-by-side` and `typed-data-table` point to them.
+The cards of `gantt-task-schedule`, `described-milestones`, `composition.before-after`, `composition.side-by-side`, `typed-data-table`, `composition.explanatory-figure` and `composition.executive-summary` point to them.
 
 ## 1.5.0
 
