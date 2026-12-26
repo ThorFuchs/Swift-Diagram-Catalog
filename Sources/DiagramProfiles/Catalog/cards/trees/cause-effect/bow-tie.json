@@ -1,0 +1,40 @@
+{
+  "type": "trees/cause-effect/bow-tie",
+  "answers": [
+    "What prevents the event, and what softens its consequences?",
+    "Which path has no protection?"
+  ],
+  "notFor": [
+    {
+      "need": "Show which failures have to come together",
+      "instead": "trees/cause-effect/fault-tree"
+    },
+    {
+      "need": "Rate risks by likelihood and harm",
+      "instead": "indexed-grids/heatmap-records/categorical-heatmap"
+    },
+    {
+      "need": "Collect possible causes",
+      "instead": "trees/cause-effect/ishikawa-cause-effect"
+    }
+  ],
+  "reading": "Threats are on the left, consequences on the right, the event is in the middle. What stands on a line is a barrier on this path.",
+  "emphasizes": [
+    "Paths without barriers",
+    "Prevention and mitigation side by side"
+  ],
+  "hides": [
+    "How likely a path is",
+    "How well a barrier works"
+  ],
+  "misuse": [
+    "Listing wishes as barriers",
+    "Counting barriers instead of judging them"
+  ],
+  "related": [
+    "trees/cause-effect/fault-tree",
+    "trees/cause-effect/ishikawa-cause-effect"
+  ],
+  "caption": "{barrier} keeps {threat} from leading to {event}.",
+  "example": "How a driver keeps control in winter, and what helps after a crash."
+}

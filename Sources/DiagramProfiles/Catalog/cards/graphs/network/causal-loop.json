@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/causal-loop",
+  "answers": [
+    "Why does something grow faster and faster, or settle down?",
+    "Where does a change come back to its cause?"
+  ],
+  "notFor": [
+    {
+      "need": "Collect possible causes of one problem",
+      "instead": "trees/cause-effect/ishikawa-cause-effect"
+    },
+    {
+      "need": "Show steps that start over",
+      "instead": "graphs/workflow/process-cycle"
+    },
+    {
+      "need": "Show measured relations",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    }
+  ],
+  "reading": "A plus at the arrowhead means that the effect follows the cause, a minus that it goes the other way. R marks a loop that strengthens a change, B one that holds it back.",
+  "emphasizes": [
+    "Feedback",
+    "Direction of effects"
+  ],
+  "hides": [
+    "Strength of effects",
+    "Delays and measured amounts"
+  ],
+  "misuse": [
+    "Reading a plus as good and a minus as bad",
+    "Presenting supposed causes as proven"
+  ],
+  "related": [
+    "trees/cause-effect/ishikawa-cause-effect",
+    "graphs/network/directed-network",
+    "graphs/workflow/process-cycle"
+  ],
+  "caption": "More {cause} leads to more {effect}, which in turn raises {cause}.",
+  "example": "How births, deaths and food limit a population."
+}

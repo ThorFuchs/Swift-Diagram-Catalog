@@ -1443,6 +1443,16 @@
               "id": "ishikawa-cause-effect",
               "name": "Ishikawa cause effect",
               "purpose": "Show the possible causes of one effect, sorted into groups."
+            },
+            {
+              "id": "bow-tie",
+              "name": "Bow-tie diagram",
+              "purpose": "Show what can cause an unwanted event, what can follow, and what stands in between."
+            },
+            {
+              "id": "fault-tree",
+              "name": "Fault tree",
+              "purpose": "Show which failures together, or each alone, lead to one unwanted event."
             }
           ]
         },
@@ -1535,6 +1545,16 @@
               "id": "cluster-dendrogram",
               "name": "Cluster dendrogram",
               "purpose": "Show which groups join to larger ones, with all leaves in one line."
+            },
+            {
+              "id": "decision-tree",
+              "name": "Decision tree",
+              "purpose": "Show choices, what can happen after each and what comes out of it."
+            },
+            {
+              "id": "family-tree",
+              "name": "Family tree",
+              "purpose": "Show a family over generations, with both parents of every child."
             },
             {
               "id": "indented-tree",
@@ -1700,9 +1720,29 @@
               "purpose": "Show links between things in a row, as arcs."
             },
             {
+              "id": "bundled-network",
+              "name": "Bundled network",
+              "purpose": "Show between which groups many links run."
+            },
+            {
+              "id": "causal-loop",
+              "name": "Causal loop diagram",
+              "purpose": "Show how causes act on each other and which loops they form."
+            },
+            {
+              "id": "bipartite-network",
+              "name": "Two-column network",
+              "purpose": "Show which things of one kind belong to which of another."
+            },
+            {
               "id": "circular-network",
               "name": "Circular network",
               "purpose": "Show a cycle or a network of equals on a circle."
+            },
+            {
+              "id": "concept-map",
+              "name": "Concept map",
+              "purpose": "Show what terms have to do with each other, in words on the links."
             },
             {
               "id": "clustered-network",
@@ -1718,6 +1758,11 @@
               "id": "network-topology",
               "name": "Network topology",
               "purpose": "Show which machines are on which computer network."
+            },
+            {
+              "id": "neural-network",
+              "name": "Neural network",
+              "purpose": "Show the layers of a neural network and how many nodes each one has."
             },
             {
               "id": "positioned-network",
@@ -1740,9 +1785,19 @@
               "purpose": "Show a network on given levels."
             },
             {
+              "id": "ring-network",
+              "name": "Ring network",
+              "purpose": "Show a network with its most important nodes in the middle."
+            },
+            {
               "id": "styled-network",
               "name": "Styled network",
               "purpose": "Tell the kinds of links in a network apart by their lines."
+            },
+            {
+              "id": "valued-network",
+              "name": "Network with values",
+              "purpose": "Show who is linked, how large each one is and how strong each link is."
             },
             {
               "id": "weighted-adjacency-matrix",
@@ -1849,6 +1904,11 @@
               "id": "control-flow",
               "name": "Control flow",
               "purpose": "Show the steps of a process and the ways between them."
+            },
+            {
+              "id": "data-lineage",
+              "name": "Data lineage",
+              "purpose": "Show from which columns of which data sets a result comes."
             },
             {
               "id": "process-chain",

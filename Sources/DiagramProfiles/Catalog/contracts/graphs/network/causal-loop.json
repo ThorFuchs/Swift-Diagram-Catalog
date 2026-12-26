@@ -1,0 +1,184 @@
+{
+  "type": "graphs/network/causal-loop",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Causes only lead to one effect; use a cause and effect diagram."
+    ],
+    "purpose": "Show how causes act on each other and which loops they form.",
+    "recommendWhen": [
+      "Effects come back to their cause, as growth or as balance."
+    ],
+    "relations": [
+      "One row is one effect of a cause on something else.",
+      "same means that more leads to more, and less to less; opposite means that more leads to less."
+    ]
+  },
+  "constraints": [
+    "Each pair of cause and effect appears once in one direction.",
+    "The nodes of a loop follow each other along links, and the last one leads back to the first."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "effect",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "description": "Whether the effect goes the same way as the cause.",
+          "enum": [
+            "same",
+            "opposite"
+          ],
+          "type": "string"
+        },
+        "source": {
+          "description": "The cause.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "What it acts on.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "effect",
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 200,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "loops": {
+        "description": "The loops to be marked. Whether one reinforces or balances follows from its effects.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "The name of the loop.",
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "nodes": {
+              "description": "The loop along its links.",
+              "items": {
+                "description": "A node of the rows.",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+                "type": "string"
+              },
+              "maxItems": 20,
+              "minItems": 2,
+              "uniqueItems": true,
+              "type": "array"
+            }
+          },
+          "required": [
+            "nodes"
+          ],
+          "type": "object"
+        },
+        "maxItems": 20,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Births",
+        "target": "Population",
+        "effect": "same"
+      },
+      {
+        "source": "Population",
+        "target": "Births",
+        "effect": "same"
+      },
+      {
+        "source": "Population",
+        "target": "Deaths",
+        "effect": "same"
+      },
+      {
+        "source": "Deaths",
+        "target": "Population",
+        "effect": "opposite"
+      },
+      {
+        "source": "Population",
+        "target": "Food per head",
+        "effect": "opposite"
+      },
+      {
+        "source": "Food per head",
+        "target": "Births",
+        "effect": "same"
+      }
+    ],
+    "context": {
+      "loops": [
+        {
+          "nodes": [
+            "Births",
+            "Population"
+          ],
+          "label": "growth"
+        },
+        {
+          "nodes": [
+            "Population",
+            "Deaths"
+          ],
+          "label": "ageing"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

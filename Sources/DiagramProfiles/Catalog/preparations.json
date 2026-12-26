@@ -494,7 +494,27 @@
       "by": "drawing",
       "note": "arcs"
     },
+    "graphs/network/bundled-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/network/causal-loop": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/network/bipartite-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
     "graphs/network/circular-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/network/concept-map": {
       "kind": "geometric",
       "by": "drawing",
       "note": "graph layout"
@@ -519,6 +539,11 @@
       "by": "drawing",
       "note": "graph layout"
     },
+    "graphs/network/neural-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
     "graphs/network/positioned-network": {
       "kind": "none"
     },
@@ -532,7 +557,17 @@
       "by": "drawing",
       "note": "graph layout"
     },
+    "graphs/network/ring-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
     "graphs/network/styled-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/network/valued-network": {
       "kind": "geometric",
       "by": "drawing",
       "note": "graph layout"
@@ -583,6 +618,11 @@
       "note": "graph layout"
     },
     "graphs/workflow/control-flow": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/workflow/data-lineage": {
       "kind": "geometric",
       "by": "drawing",
       "note": "graph layout"
@@ -1471,6 +1511,16 @@
       "by": "drawing",
       "note": "tree layout"
     },
+    "trees/cause-effect/bow-tie": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "tree layout"
+    },
+    "trees/cause-effect/fault-tree": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "tree layout"
+    },
     "trees/containment-layout/nested-blocks": {
       "kind": "none"
     },
@@ -1518,6 +1568,16 @@
       "kind": "geometric",
       "by": "drawing",
       "note": "tree layout"
+    },
+    "trees/tree/decision-tree": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "tree layout"
+    },
+    "trees/tree/family-tree": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "layered layout"
     },
     "trees/tree/indented-tree": {
       "kind": "geometric",

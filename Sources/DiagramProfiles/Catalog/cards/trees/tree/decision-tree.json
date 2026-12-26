@@ -1,0 +1,41 @@
+{
+  "type": "trees/tree/decision-tree",
+  "answers": [
+    "Which choice is worth most on average?",
+    "What can happen after a choice?"
+  ],
+  "notFor": [
+    {
+      "need": "Show the steps of a process with questions",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Show what can cause a failure",
+      "instead": "trees/cause-effect/fault-tree"
+    },
+    {
+      "need": "Show a hierarchy",
+      "instead": "trees/tree/tidy-tree"
+    }
+  ],
+  "reading": "Read from left to right. A square is a choice, a circle is chance, a triangle an end with its value. The number at a circle is the average of its branches.",
+  "emphasizes": [
+    "The best choice on average",
+    "Risks behind a choice"
+  ],
+  "hides": [
+    "How rarely the average itself occurs",
+    "Uncertainty of the probabilities"
+  ],
+  "misuse": [
+    "Presenting guessed probabilities as measured",
+    "Deciding by the average where a bad outcome can't be borne"
+  ],
+  "related": [
+    "graphs/workflow/control-flow",
+    "trees/cause-effect/fault-tree",
+    "trees/tree/tidy-tree"
+  ],
+  "caption": "{choice} is worth {value} on average, {difference} more than {choice}.",
+  "example": "Whether a company should launch a new product."
+}

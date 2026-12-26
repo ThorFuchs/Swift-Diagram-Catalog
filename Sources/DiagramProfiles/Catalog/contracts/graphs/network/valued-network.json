@@ -1,0 +1,214 @@
+{
+  "type": "graphs/network/valued-network",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Only the links matter; use a force network.",
+      "There are hundreds of links; use a matrix."
+    ],
+    "purpose": "Show who is linked, how large each one is and how strong each link is.",
+    "recommendWhen": [
+      "Nodes and links both have a size, and groups are of interest."
+    ],
+    "relations": [
+      "One row is one link; its weight is the width of the line.",
+      "The value of a node is the area of its circle, and its group is its color and the frame around it."
+    ]
+  },
+  "constraints": [
+    "Each link appears once; without a direction, it is the same link either way round.",
+    "nodes lists each node once, and every end of a link.",
+    "Either all nodes have a value or none, and either all links have a weight or none."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "source",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "target",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "weight",
+      "required": false,
+      "scale": "quantitative"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "One end of the link.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "target": {
+          "description": "The other end.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "weight": {
+          "description": "How strong the link is.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "directed": {
+        "description": "Whether a link leads from its source to its target. Without it, links have no direction.",
+        "type": "boolean"
+      },
+      "nodes": {
+        "description": "The nodes with what is known about them.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "group": {
+              "description": "The group it belongs to, as the legend names it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "label": {
+              "description": "The text in the drawing; without it, the name.",
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "node": {
+              "description": "The node, as links name it.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "value": {
+              "description": "How large it is.",
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "node"
+          ],
+          "type": "object"
+        },
+        "maxItems": 1000,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "nodes"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "source": "Ada",
+        "target": "Ben",
+        "weight": 9
+      },
+      {
+        "source": "Ada",
+        "target": "Cleo",
+        "weight": 6
+      },
+      {
+        "source": "Ben",
+        "target": "Cleo",
+        "weight": 3
+      },
+      {
+        "source": "Cleo",
+        "target": "Dan",
+        "weight": 2
+      },
+      {
+        "source": "Dan",
+        "target": "Eva",
+        "weight": 7
+      },
+      {
+        "source": "Dan",
+        "target": "Finn",
+        "weight": 4
+      },
+      {
+        "source": "Eva",
+        "target": "Finn",
+        "weight": 5
+      }
+    ],
+    "context": {
+      "nodes": [
+        {
+          "node": "Ada",
+          "value": 31,
+          "group": "Biology"
+        },
+        {
+          "node": "Ben",
+          "value": 12,
+          "group": "Biology"
+        },
+        {
+          "node": "Cleo",
+          "value": 17,
+          "group": "Biology"
+        },
+        {
+          "node": "Dan",
+          "value": 24,
+          "group": "Physics"
+        },
+        {
+          "node": "Eva",
+          "value": 15,
+          "group": "Physics"
+        },
+        {
+          "node": "Finn",
+          "value": 9,
+          "group": "Physics"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}
