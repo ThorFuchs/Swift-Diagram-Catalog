@@ -37,6 +37,7 @@
   ],
   "options": [],
   "presentation": {
+    "headings": "headings",
     "signs": "signs"
   },
   "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
@@ -96,6 +97,15 @@
   "parameterSchema": {
     "additionalProperties": false,
     "properties": {
+      "headings": {
+        "default": "plain",
+        "description": "The names of the sides in bold above their points, or in a tinted bar.",
+        "enum": [
+          "plain",
+          "bar"
+        ],
+        "type": "string"
+      },
       "signs": {
         "default": "none",
         "description": "No signs, or a plus for the first side and a minus for the second.",

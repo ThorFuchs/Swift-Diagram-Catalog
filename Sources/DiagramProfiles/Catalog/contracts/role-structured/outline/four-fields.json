@@ -36,7 +36,9 @@
     }
   ],
   "options": [],
-  "presentation": {},
+  "presentation": {
+    "headings": "headings"
+  },
   "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
   "dataSchema": {
     "items": {
@@ -126,7 +128,17 @@
   },
   "parameterSchema": {
     "additionalProperties": false,
-    "properties": {},
+    "properties": {
+      "headings": {
+        "default": "plain",
+        "description": "The names of the fields in bold above their points, or in a tinted bar.",
+        "enum": [
+          "plain",
+          "bar"
+        ],
+        "type": "string"
+      }
+    },
     "type": "object"
   },
   "example": {

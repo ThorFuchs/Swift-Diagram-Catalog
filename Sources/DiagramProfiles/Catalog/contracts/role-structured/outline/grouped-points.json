@@ -43,7 +43,8 @@
   ],
   "options": [],
   "presentation": {
-    "arrangement": "arrangement"
+    "arrangement": "arrangement",
+    "headings": "headings"
   },
   "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
   "dataSchema": {
@@ -115,6 +116,15 @@
         "enum": [
           "columns",
           "rows"
+        ],
+        "type": "string"
+      },
+      "headings": {
+        "default": "plain",
+        "description": "The names of the groups in bold above their points, or in a tinted bar.",
+        "enum": [
+          "plain",
+          "bar"
         ],
         "type": "string"
       }
