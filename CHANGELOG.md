@@ -2,17 +2,7 @@
 
 ## Unreleased
 
-Fifteen new types, so there are 360. No key and no contract changes.
-
-Three types show what a statement rests on:
-
-- `role-structured/argument/strategy-house`: a goal, the pillars that support it and the base they stand on.
-- `role-structured/argument/equal-points`: a few points of equal rank.
-- `role-structured/argument/argument-steps`: steps that build on each other, as arrows, stairs, a pyramid or rows.
-
-Every point can have a short wording for a small drawing, so that no drawing has to cut a text. Equal points and steps can have icons.
-
-Twelve types show points in words by how they belong together, each from one list of rows:
+Twelve new types, so there are 360. No key of an existing type changes. They show points in words by how they belong together, each from one list of rows:
 
 - `role-structured/outline/level-pyramid` and `core-rings`: levels on each other, and rings around a core.
 - `role-structured/outline/four-fields`, `grouped-points` and `pros-and-cons`: points in four fields, in groups, on two sides.
@@ -22,6 +12,21 @@ Twelve types show points in words by how they belong together, each from one lis
 - `trees/tree/organization-chart` and `trees/containment-layout/nested-blocks`: reporting lines with assistants and named levels, and a hierarchy as blocks.
 
 The cards of `tidy-tree`, `process-cycle`, `ordered-event-timeline`, `composition.side-by-side` and `composition.quotation-card` point to them.
+
+- `equal-points` and `argument-steps` take an optional `icon` for each point.
+
+- **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with their defaults and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
+- The tests compute every example and check it against the contract, so operations and data schemas stay in step. Only the tests need Swift-Pivot.
+
+## 1.4.0
+
+Three new types show what a statement rests on, so there are 348. No key, contract or card changes.
+
+- `role-structured/argument/strategy-house`: a goal, the pillars that support it and the base they stand on.
+- `role-structured/argument/equal-points`: a few points of equal rank.
+- `role-structured/argument/argument-steps`: steps that build on each other, as arrows, stairs, a pyramid or rows.
+
+Every point can have a short wording for a small drawing, so that no drawing has to cut a text.
 
 ## 1.3.0
 

@@ -9,6 +9,9 @@ public struct DiagramCatalogue: Sendable {
     public var contracts: [DiagramType: DiagramContract]
     public var cards: [DiagramType: DiagramCard]
     public var preparations: [DiagramType: Preparation]
+    /// How raw rows become the rows of a type's contract, for the types whose
+    /// preparation the caller does and Swift-Pivot can.
+    public var computations: [DiagramType: DiagramComputation]
     /// The keys of earlier versions, with the type each of them leads to.
     public var forwards: [DiagramType: Forward]
     /// What people want to show, in the order to offer it.
@@ -22,12 +25,14 @@ public struct DiagramCatalogue: Sendable {
 
     public init(models: [DiagramModel], contracts: [DiagramType: DiagramContract] = [:],
                 cards: [DiagramType: DiagramCard] = [:], preparations: [DiagramType: Preparation] = [:],
+                computations: [DiagramType: DiagramComputation] = [:],
                 forwards: [DiagramType: Forward] = [:], questions: [DiagramQuestion] = [],
                 questionsByType: [DiagramType: [DiagramQuestion.ID]] = [:], commonNames: [DiagramType: [String]] = [:]) {
         self.models = models
         self.contracts = contracts
         self.cards = cards
         self.preparations = preparations
+        self.computations = computations
         self.forwards = forwards
         self.questions = questions
         self.questionsByType = questionsByType
@@ -88,6 +93,10 @@ extension DiagramCatalogue {
             let card = folder.appending(path: "cards/\(type).json")
             if FileManager.default.fileExists(atPath: card.path) {
                 catalogue.cards[type] = try decode(DiagramCard.self, card)
+            }
+            let computation = folder.appending(path: "computations/\(type).json")
+            if FileManager.default.fileExists(atPath: computation.path) {
+                catalogue.computations[type] = try decode(DiagramComputation.self, computation)
             }
         }
         for (key, preparation) in try decode(PreparationFile.self, folder.appending(path: "preparations.json")).preparations {

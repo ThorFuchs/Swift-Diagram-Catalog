@@ -1,0 +1,53 @@
+{
+  "type": "keyed-measures/bar/sensitivity-tornado",
+  "title": "Outcomes of two runs per factor, widest first",
+  "inputs": [
+    {"name": "factor", "kind": "dimension", "title": "What was varied"},
+    {"name": "side", "kind": "dimension", "title": "Which run a row is from"},
+    {"name": "outcome", "kind": "measure", "title": "Outcome of the run"}
+  ],
+  "settings": [
+    {"name": "low", "title": "The value that marks the low run"},
+    {"name": "high", "title": "The value that marks the high run"},
+    {"name": "baseline", "title": "The outcome without a change"}
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "select": [{"$input": "factor"}, {"$input": "side"}, {"$input": "outcome"}],
+          "pivot": {
+            "rows": [{"$input": "factor"}],
+            "column": {"$input": "side"},
+            "value": {"$input": "outcome"},
+            "values": [
+              {"value": {"$setting": "low"}, "as": "outcomeAtLow"},
+              {"value": {"$setting": "high"}, "as": "outcomeAtHigh"}
+            ]
+          },
+          "calculate": [
+            {"as": "_change", "op": "difference", "column": "outcomeAtHigh", "to": {"column": "outcomeAtLow"}},
+            {"as": "_width", "op": "absolute", "column": "_change"}
+          ],
+          "sort": [{"column": "_width", "order": "descending"}],
+          "output": [{"column": {"$input": "factor"}, "as": "factor"}, "outcomeAtLow", "outcomeAtHigh"]
+        }
+      }
+    ]
+  },
+  "context": {"baseline": {"$setting": "baseline"}},
+  "example": {
+    "columns": {"factor": ["factor"], "side": ["assumption"], "outcome": ["profit"]},
+    "settings": {"low": "low", "high": "high", "baseline": 100},
+    "context": {"unit": "EUR", "outcome": "Profit"},
+    "rows": [
+      {"factor": "Unit cost", "assumption": "low", "profit": 130},
+      {"factor": "Unit cost", "assumption": "high", "profit": 70},
+      {"factor": "Price", "assumption": "low", "profit": 50},
+      {"factor": "Price", "assumption": "high", "profit": 150},
+      {"factor": "Rent", "assumption": "low", "profit": 105},
+      {"factor": "Rent", "assumption": "high", "profit": 95}
+    ]
+  }
+}
