@@ -212,6 +212,17 @@ struct CatalogueTests {
         #expect(contracts.values.allSatisfy { $0.accepts.map { !$0.isEmpty && Set($0).count == $0.count } ?? true })
     }
 
+    @Test func aStepOfAWaterfallCanHaveParts() throws {
+        let type = try #require(DiagramType("indexed-series/waterfall/waterfall-contributions"))
+        let contract = try #require(DiagramCatalogue.bundled().contracts[type])
+        #expect(contract.roles.first { $0.name == "part" }?.required == false)
+        let validator = try contract.validator()
+        func violations(_ row: String) throws -> Int { try validator.violations(data: JSON.parse("[\(row)]"), context: JSON.parse(#"{"unit": "EUR"}"#)).count }
+        #expect(try violations(#"{"step": "2024", "kind": "total", "part": "North", "value": 3}"#) == 0)
+        #expect(try violations(#"{"step": "2024", "kind": "total", "value": 3}"#) == 0)
+        #expect(try violations(#"{"step": "2024", "kind": "total", "part": 1, "value": 3}"#) > 0)
+    }
+
     @Test func aTableColumnCanBeFilledCircles() throws {
         let type = try #require(DiagramType("indexed-grids/indexed-table/typed-data-table"))
         let validator = try #require(DiagramCatalogue.bundled().contracts[type]).validator()

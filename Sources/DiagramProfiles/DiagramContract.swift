@@ -45,6 +45,8 @@ public struct DiagramContract: Codable, Sendable {
 public enum Addition: String, Codable, Hashable, Sendable, CaseIterable {
     /// An arrow between two marks with the change from one to the other, calculated from the data.
     case change
+    /// A line across the plot at the mean, the median or a number of the caller, such as a target.
+    case valueLine
     /// A stretch of the value axis that is left out for an outlier, with a sign on every mark that goes through it.
     case valueBreak
 }

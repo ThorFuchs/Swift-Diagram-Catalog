@@ -36,6 +36,7 @@
   "options": [],
   "accepts": [
     "change",
+    "valueLine",
     "valueBreak"
   ],
   "presentation": {

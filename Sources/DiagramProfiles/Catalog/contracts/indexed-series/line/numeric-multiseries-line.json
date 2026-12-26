@@ -46,7 +46,8 @@
   ],
   "options": [],
   "accepts": [
-    "change"
+    "change",
+    "valueLine"
   ],
   "presentation": {
     "grid": "grid",

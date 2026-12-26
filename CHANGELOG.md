@@ -10,7 +10,8 @@ Three new types show what a statement rests on, so there are 348. No key changes
 
 Every point can have a short wording for a small drawing, so that no drawing has to cut a text.
 
-- `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take both, two types of lines take the arrow. In a line or a share a cut would show a wrong shape.
+- `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, `valueLine`, a line at a mean, a median or a target, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take all three, two types of lines take the arrow and the line. In a line or a share a cut would show a wrong shape.
+- `waterfall-contributions` has the optional role `part`: a step can consist of several parts, such as regions or products.
 - A column of `typed-data-table` has `display` and `maximum`: a rating or progress as a circle that fills up in steps, with or without the number.
 
 ## 1.3.0
