@@ -1,0 +1,43 @@
+{
+  "type": "indexed-series/bar/combined-period-series",
+  "answers": [
+    "How did several amounts and a second measure develop together?",
+    "In which periods does one series leave the pattern of the others?"
+  ],
+  "notFor": [
+    {
+      "need": "Show one amount and one rate",
+      "instead": "indexed-series/bar/period-column-with-line"
+    },
+    {
+      "need": "Compare series that share a unit",
+      "instead": "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "need": "Show whether two measures are related",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    }
+  ],
+  "reading": "Columns and areas are amounts, lines are courses. The legend says which series belong to the right scale. Compare only series of the same scale by height.",
+  "emphasizes": [
+    "The course of every series",
+    "Periods in which the series part"
+  ],
+  "hides": [
+    "That the two scales were chosen separately",
+    "Exact values where many marks lie close together"
+  ],
+  "misuse": [
+    "Choosing the scales so that two curves seem to match",
+    "Mixing so many series that none can be followed",
+    "Leaving open which scale belongs to which series"
+  ],
+  "related": [
+    "indexed-series/bar/period-column-with-line",
+    "indexed-series/line/numeric-multiseries-line",
+    "keyed-measures/bar/grouped-column",
+    "indexed-series/line/faceted-series"
+  ],
+  "caption": "{series} peaked in {period} at {value}, together with {series}.",
+  "example": "Rides per month by kind of bike, with the mean temperature."
+}

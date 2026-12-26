@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Five new types that Excel, Power BI or Tableau have and the catalogue did not, so there are 350. No key or contract changes.
+
+- `indexed-series/bar/combined-period-series`: any number of series over the same periods as columns, lines or areas, on one scale or two.
+- `multivariate-observations/scatter/grouped-area-bubble`: bubbles with the group as their colour, and a name where there is one.
+- `keyed-measures/bar/pareto-column`: categories from the largest to the smallest with the sum of their shares as a line. The drawing sorts and adds up.
+- `indexed-series/financial/price-with-volume`: prices per trading period above the amount traded, with or without opening prices.
+- `indexed-series/financial/high-low-close`: prices per trading period without opening prices.
+
+Five cards point to them where they serve a need better.
+
 ## 1.3.0
 
 Four types have a second form as a parameter. The default is the form they had, so nothing drawn today changes.

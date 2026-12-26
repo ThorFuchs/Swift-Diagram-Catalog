@@ -16,6 +16,14 @@
     {
       "need": "Show price moves without time",
       "instead": "indexed-series/financial/renko-price-chart"
+    },
+    {
+      "need": "Show the amount traded",
+      "instead": "indexed-series/financial/price-with-volume"
+    },
+    {
+      "need": "Show prices without an opening price",
+      "instead": "indexed-series/financial/high-low-close"
     }
   ],
   "reading": "The body reaches from the opening to the closing price, its colour says up or down. The thin line reaches to the highest and lowest price.",
@@ -36,7 +44,9 @@
     "indexed-series/financial/renko-price-chart",
     "indexed-series/difference/interval-range-series",
     "indexed-series/line/numeric-line",
-    "sample-populations/box/prepared-boxplot"
+    "sample-populations/box/prepared-boxplot",
+    "indexed-series/financial/price-with-volume",
+    "indexed-series/financial/high-low-close"
   ],
   "caption": "In {period} the price closes at {value}, after ranging from {lower} to {upper}.",
   "example": "A share price over sixty trading days."

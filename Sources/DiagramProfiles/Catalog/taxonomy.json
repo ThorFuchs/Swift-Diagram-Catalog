@@ -76,6 +76,11 @@
               "id": "sensitivity-tornado",
               "name": "Sensitivity tornado",
               "purpose": "Compare how far each assumption, varied alone, moves a result away from its baseline."
+            },
+            {
+              "id": "pareto-column",
+              "name": "Pareto column",
+              "purpose": "Show which few categories make up most of a total."
             }
           ]
         },
@@ -611,6 +616,11 @@
               "id": "xy-scatter",
               "name": "XY scatter",
               "purpose": "Reveal relationship, clusters and outliers between paired quantitative observations."
+            },
+            {
+              "id": "grouped-area-bubble",
+              "name": "Grouped area bubble",
+              "purpose": "Relate two measures, with a third as the area and the group as the colour of every circle."
             }
           ]
         },
@@ -730,6 +740,11 @@
               "id": "temporal-period-column",
               "name": "Temporal period column",
               "purpose": "Compare the amounts of periods of different length along a true time axis."
+            },
+            {
+              "id": "combined-period-series",
+              "name": "Combined period series",
+              "purpose": "Compare several series over the same periods as columns, lines or areas, on one scale or two."
             }
           ]
         },
@@ -798,6 +813,16 @@
               "id": "renko-price-chart",
               "name": "Renko price chart",
               "purpose": "Expose price changes sampled by fixed price movement instead of clock intervals."
+            },
+            {
+              "id": "price-with-volume",
+              "name": "Price with volume",
+              "purpose": "Show the price range of every trading period above the amount that was traded."
+            },
+            {
+              "id": "high-low-close",
+              "name": "High-low-close",
+              "purpose": "Show the price range and the closing price of every trading period when no opening price is known."
             }
           ]
         },

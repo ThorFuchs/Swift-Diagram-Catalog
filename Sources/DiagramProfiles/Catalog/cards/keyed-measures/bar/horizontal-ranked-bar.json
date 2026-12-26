@@ -16,6 +16,10 @@
     {
       "need": "Follow ranks over time",
       "instead": "indexed-series/rank-change/rank-bump-series"
+    },
+    {
+      "need": "Show how few categories make up most of the total",
+      "instead": "keyed-measures/bar/pareto-column"
     }
   ],
   "reading": "The bars run from the largest value to the smallest. Length from zero is the value, the position is the rank.",
@@ -34,7 +38,8 @@
   "related": [
     "keyed-measures/bar/vertical-category-column",
     "keyed-measures/dot/lollipop-comparison",
-    "keyed-measures/dot/category-dot"
+    "keyed-measures/dot/category-dot",
+    "keyed-measures/bar/pareto-column"
   ],
   "caption": "{category} leads with {value}, ahead of {category} with {value}.",
   "example": "The ten best-selling products."

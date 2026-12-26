@@ -670,6 +670,9 @@
     "indexed-series/area/zero-baseline-area": {
       "kind": "none"
     },
+    "indexed-series/bar/combined-period-series": {
+      "kind": "none"
+    },
     "indexed-series/bar/consecutive-period-change": {
       "kind": "none"
     },
@@ -720,7 +723,13 @@
     "indexed-series/directional/directional-line-profile": {
       "kind": "none"
     },
+    "indexed-series/financial/high-low-close": {
+      "kind": "none"
+    },
     "indexed-series/financial/ohlc-candlestick": {
+      "kind": "none"
+    },
+    "indexed-series/financial/price-with-volume": {
       "kind": "none"
     },
     "indexed-series/financial/renko-price-chart": {
@@ -890,6 +899,15 @@
     "keyed-measures/bar/overlapping-category-bars": {
       "kind": "none"
     },
+    "keyed-measures/bar/pareto-column": {
+      "kind": "tabular",
+      "by": "drawing",
+      "operations": [
+        "sort",
+        "cumulative",
+        "share"
+      ]
+    },
     "keyed-measures/bar/population-pyramid": {
       "kind": "none"
     },
@@ -1043,6 +1061,9 @@
       "kind": "none"
     },
     "multivariate-observations/scatter/faceted-scatter": {
+      "kind": "none"
+    },
+    "multivariate-observations/scatter/grouped-area-bubble": {
       "kind": "none"
     },
     "multivariate-observations/scatter/grouped-scatter": {

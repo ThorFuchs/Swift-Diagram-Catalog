@@ -1,0 +1,42 @@
+{
+  "type": "indexed-series/financial/price-with-volume",
+  "answers": [
+    "How did the price move, and how much was traded?",
+    "Which movements stand on many trades?"
+  ],
+  "notFor": [
+    {
+      "need": "Show prices without the amount traded",
+      "instead": "indexed-series/financial/ohlc-candlestick"
+    },
+    {
+      "need": "Show closing prices only",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show whether two measures are related",
+      "instead": "multivariate-observations/scatter/xy-scatter"
+    }
+  ],
+  "reading": "Above, every mark reaches from the lowest to the highest price, and the body or the tick shows the close. Below, the column shows how much was traded in the same period.",
+  "emphasizes": [
+    "Direction and range of each period",
+    "Periods with much trade"
+  ],
+  "hides": [
+    "The order of events within a period",
+    "Who traded, and why"
+  ],
+  "misuse": [
+    "Letting the columns grow into the prices",
+    "Leaving out which colour means up",
+    "Reading a forecast into shapes"
+  ],
+  "related": [
+    "indexed-series/financial/ohlc-candlestick",
+    "indexed-series/financial/high-low-close",
+    "indexed-series/financial/renko-price-chart"
+  ],
+  "caption": "In {period} the price closes at {value}, with {volume} traded.",
+  "example": "A share price over sixty trading days with the shares traded."
+}

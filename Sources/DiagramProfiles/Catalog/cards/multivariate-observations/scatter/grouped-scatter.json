@@ -16,6 +16,10 @@
     {
       "need": "Show no groups",
       "instead": "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "need": "Show a third measure as size",
+      "instead": "multivariate-observations/scatter/grouped-area-bubble"
     }
   ],
   "reading": "Every point is one case, its colour and shape the group. Look for separate or mixed clouds.",
@@ -34,7 +38,8 @@
     "multivariate-observations/scatter/xy-scatter",
     "multivariate-observations/scatter/faceted-scatter",
     "multivariate-observations/regression/stratified-regression",
-    "sample-populations/hexbin/grouped-hexbin"
+    "sample-populations/hexbin/grouped-hexbin",
+    "multivariate-observations/scatter/grouped-area-bubble"
   ],
   "caption": "{group} separates clearly from {group} by {measure}.",
   "example": "Petal length and width of three iris species."
