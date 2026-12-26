@@ -6,8 +6,8 @@
     {"name": "y", "kind": "measure", "title": "Observed values"}
   ],
   "settings": [
-    {"name": "at", "title": "Positions beyond the data"},
-    {"name": "level", "title": "How often the interval should hold a new value", "default": 0.8}
+    {"name": "at", "title": "Positions beyond the data", "kind": "numbers"},
+    {"name": "level", "title": "How often the interval should hold a new value", "kind": "number", "default": 0.8}
   ],
   "pipeline": {
     "version": 1,

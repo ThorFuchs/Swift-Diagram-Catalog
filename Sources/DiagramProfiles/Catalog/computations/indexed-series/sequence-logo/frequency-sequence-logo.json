@@ -5,7 +5,7 @@
     {"name": "position", "kind": "dimension", "title": "Position, as a whole number", "scale": "ordinal"},
     {"name": "symbol", "kind": "dimension", "title": "Symbol found there"}
   ],
-  "settings": [{"name": "alphabet", "title": "Every symbol there is"}],
+  "settings": [{"name": "alphabet", "title": "Every symbol there is", "kind": "values", "of": ["symbol"]}],
   "pipeline": {
     "version": 1,
     "steps": [

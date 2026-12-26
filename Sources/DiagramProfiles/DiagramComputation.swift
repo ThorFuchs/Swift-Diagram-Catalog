@@ -46,12 +46,39 @@ public struct DiagramComputation: Codable, Sendable {
 
     /// A choice the computation needs, such as the width of an interval.
     public struct Setting: Codable, Hashable, Sendable, Identifiable {
+        public enum Kind: String, Codable, Sendable {
+            case number
+            /// A list of numbers, such as the edges of intervals.
+            case numbers
+            /// One of the values in the columns of ``Setting/inputs``, such as the group to compare with.
+            case value
+            /// Several of these values, in the order that counts.
+            case values
+        }
+
         public var name: String
         public var title: String
+        public var kind: Kind
+        /// Whose columns hold the values to choose from. Empty for numbers.
+        public var inputs: [String]
         /// `nil`: only the data can tell, so somebody has to choose.
         public var `default`: JSON?
 
         public var id: String { name }
+
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            name = try container.decode(String.self, forKey: .name)
+            title = try container.decode(String.self, forKey: .title)
+            kind = try container.decode(Kind.self, forKey: .kind)
+            inputs = try container.decodeIfPresent([String].self, forKey: .inputs) ?? []
+            self.default = try container.decodeIfPresent(JSON.self, forKey: .default)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name, title, kind, `default`
+            case inputs = "of"
+        }
     }
 
     /// Raw rows with everything that is needed to compute and draw them.

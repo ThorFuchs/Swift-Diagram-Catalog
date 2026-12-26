@@ -112,7 +112,7 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 
 ### Writing a computation
 
-A computation is a pipeline of [Swift-Pivot](https://github.com/ThorFuchs/Swift-Pivot) for `inputs` instead of columns. `{"$input": "value"}` stands for the column a person chooses, and in a list for all columns of an input with `many`. `{"$setting": "width"}` stands for a choice. Give a setting a `default` only if it suits any data: a confidence level has one, the width of an interval doesn't. The last step names its columns like the roles of the contract, helper columns begin with `_`. `context` holds what the contract wants to know and the pipeline decides, such as the level.
+A computation is a pipeline of [Swift-Pivot](https://github.com/ThorFuchs/Swift-Pivot) for `inputs` instead of columns. `{"$input": "value"}` stands for the column a person chooses, and in a list for all columns of an input with `many`. `{"$setting": "width"}` stands for a choice. Its `kind` tells an app what to offer: `number`, `numbers`, or `value` and `values` for what the columns of the inputs in `of` hold. Give a setting a `default` only if it suits any data: a confidence level has one, the width of an interval doesn't. The last step names its columns like the roles of the contract, helper columns begin with `_`. `context` holds what the contract wants to know and the pipeline decides, such as the level.
 
 ```swift
 let histogram = catalogue.computations[type]!

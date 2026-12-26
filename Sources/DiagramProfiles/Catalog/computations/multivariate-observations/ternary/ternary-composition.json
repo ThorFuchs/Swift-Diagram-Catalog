@@ -7,9 +7,9 @@
     {"name": "amount", "kind": "measure", "title": "Amount of the part"}
   ],
   "settings": [
-    {"name": "a", "title": "The first part"},
-    {"name": "b", "title": "The second part"},
-    {"name": "c", "title": "The third part"}
+    {"name": "a", "title": "The first part", "kind": "value", "of": ["part"]},
+    {"name": "b", "title": "The second part", "kind": "value", "of": ["part"]},
+    {"name": "c", "title": "The third part", "kind": "value", "of": ["part"]}
   ],
   "pipeline": {
     "version": 1,

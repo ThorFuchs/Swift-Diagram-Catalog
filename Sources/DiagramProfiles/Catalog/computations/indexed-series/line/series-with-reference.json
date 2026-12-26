@@ -5,7 +5,7 @@
     {"name": "x", "kind": "dimension", "title": "Position", "scale": "quantitative"},
     {"name": "value", "kind": "measure", "title": "Observed values"}
   ],
-  "settings": [{"name": "reach", "title": "How many values on each side count", "default": 1}],
+  "settings": [{"name": "reach", "title": "How many values on each side count", "kind": "number", "default": 1}],
   "pipeline": {
     "version": 1,
     "steps": [

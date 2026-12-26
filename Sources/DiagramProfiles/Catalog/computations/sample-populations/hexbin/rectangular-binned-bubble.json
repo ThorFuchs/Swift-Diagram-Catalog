@@ -5,7 +5,10 @@
     {"name": "x", "kind": "measure", "title": "Horizontal quantity"},
     {"name": "y", "kind": "measure", "title": "Vertical quantity"}
   ],
-  "settings": [{"name": "widthX", "title": "Width of a cell"}, {"name": "widthY", "title": "Height of a cell"}],
+  "settings": [
+    {"name": "widthX", "title": "Width of a cell", "kind": "number"},
+    {"name": "widthY", "title": "Height of a cell", "kind": "number"}
+  ],
   "pipeline": {
     "version": 1,
     "steps": [

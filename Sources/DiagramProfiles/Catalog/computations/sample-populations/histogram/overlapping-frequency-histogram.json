@@ -5,7 +5,7 @@
     {"name": "group", "kind": "dimension", "title": "Group"},
     {"name": "value", "kind": "measure", "title": "Observed values"}
   ],
-  "settings": [{"name": "width", "title": "Width of an interval"}],
+  "settings": [{"name": "width", "title": "Width of an interval", "kind": "number"}],
   "pipeline": {
     "version": 1,
     "steps": [
