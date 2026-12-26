@@ -20,9 +20,17 @@
     {
       "need": "Show points without an order",
       "instead": "role-structured/argument/equal-points"
+    },
+    {
+      "need": "Show how one statement follows from another",
+      "instead": "role-structured/outline/linked-statements"
+    },
+    {
+      "need": "Show what carries all steps",
+      "instead": "role-structured/outline/steps-and-support"
     }
   ],
-  "reading": "Read from the first step to the last: along the arrows, up the stairs, or from the bottom layer to the top. The size of a step means nothing.",
+  "reading": "Read from the first step to the last: along the arrows, up the stairs, down into the valley and up again, or from the bottom layer to the top. The size of a step means nothing.",
   "emphasizes": [
     "The order",
     "What each step adds"

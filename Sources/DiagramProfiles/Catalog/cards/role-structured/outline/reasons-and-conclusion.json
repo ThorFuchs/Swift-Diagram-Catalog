@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/outline/reasons-and-conclusion",
+  "answers": [
+    "Why should we do it?",
+    "What follows from all of that?"
+  ],
+  "notFor": [
+    {
+      "need": "Weigh reasons for and against",
+      "instead": "role-structured/outline/pros-and-cons"
+    },
+    {
+      "need": "Show how one statement leads to the next",
+      "instead": "role-structured/outline/linked-statements"
+    },
+    {
+      "need": "Show what several efforts support",
+      "instead": "role-structured/argument/strategy-house"
+    }
+  ],
+  "reading": "Read the reasons, then the conclusion. All reasons have the same rank.",
+  "emphasizes": [
+    "The conclusion",
+    "That it has more than one reason"
+  ],
+  "hides": [
+    "Reasons against it",
+    "Which reason weighs most"
+  ],
+  "misuse": [
+    "Listing reasons that say the same thing twice",
+    "Leaving out what speaks against it"
+  ],
+  "related": [
+    "role-structured/outline/linked-statements",
+    "role-structured/outline/pros-and-cons",
+    "role-structured/argument/equal-points"
+  ],
+  "caption": "{conclusion}, because of {reasons}.",
+  "example": "Why a café starts to serve lunch."
+}

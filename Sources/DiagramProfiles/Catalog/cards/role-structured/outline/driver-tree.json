@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/outline/driver-tree",
+  "answers": [
+    "What does the result come from?",
+    "Where can we change something?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the sizes of parts",
+      "instead": "trees/hierarchy-layout/treemap"
+    },
+    {
+      "need": "Show a hierarchy without calculation",
+      "instead": "trees/tree/tidy-tree"
+    },
+    {
+      "need": "Break a question into smaller ones",
+      "instead": "role-structured/outline/question-tree"
+    }
+  ],
+  "reading": "Start with the result on the left. The quantities to its right give its value, and the sign says how.",
+  "emphasizes": [
+    "How the result is made up",
+    "The quantities at the end that can be changed"
+  ],
+  "hides": [
+    "How much each quantity varies",
+    "How the quantities influence each other"
+  ],
+  "misuse": [
+    "Mixing calculation and mere influence",
+    "Values that don't add up"
+  ],
+  "related": [
+    "role-structured/outline/question-tree",
+    "trees/tree/tidy-tree",
+    "trees/work-breakdown/work-breakdown"
+  ],
+  "caption": "{result} and what it comes from.",
+  "example": "The profit of a café."
+}

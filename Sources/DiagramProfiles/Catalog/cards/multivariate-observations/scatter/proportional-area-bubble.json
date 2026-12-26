@@ -16,6 +16,10 @@
     {
       "need": "Show amounts at places",
       "instead": "geography/symbol-map/proportional-symbol-map"
+    },
+    {
+      "need": "Place things by two judgements without units",
+      "instead": "role-structured/outline/portfolio-map"
     }
   ],
   "reading": "Position gives two measures. The area of the bubble gives the third, so a bubble with twice the value is only about 1.4 times as wide.",

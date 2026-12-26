@@ -1221,6 +1221,41 @@
               "id": "lane-roadmap",
               "name": "Lane roadmap",
               "purpose": "Show plans and events in lanes over rough periods."
+            },
+            {
+              "id": "portfolio-map",
+              "name": "Portfolio map",
+              "purpose": "Place named things by two judgements, and show their size if they have one."
+            },
+            {
+              "id": "linked-statements",
+              "name": "Linked statements",
+              "purpose": "Show how one statement leads to the next."
+            },
+            {
+              "id": "reasons-and-conclusion",
+              "name": "Reasons and conclusion",
+              "purpose": "Show several reasons that carry one conclusion together."
+            },
+            {
+              "id": "choice-grid",
+              "name": "Choice grid",
+              "purpose": "Show the options for each question, and which are chosen."
+            },
+            {
+              "id": "driver-tree",
+              "name": "Driver tree",
+              "purpose": "Show which quantities a quantity comes from."
+            },
+            {
+              "id": "question-tree",
+              "name": "Question tree",
+              "purpose": "Break a question into smaller ones, and show which are answered."
+            },
+            {
+              "id": "steps-and-support",
+              "name": "Steps and support",
+              "purpose": "Show steps, and below them what carries all of them."
             }
           ]
         },

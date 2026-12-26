@@ -16,6 +16,10 @@
     {
       "need": "Show two opposites at once",
       "instead": "role-structured/outline/four-fields"
+    },
+    {
+      "need": "Show only what leads to a conclusion",
+      "instead": "role-structured/outline/reasons-and-conclusion"
     }
   ],
   "reading": "Read one side from top to bottom, then the other. The number of points says nothing about their weight.",

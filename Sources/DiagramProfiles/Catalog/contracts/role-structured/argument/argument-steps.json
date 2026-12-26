@@ -20,9 +20,17 @@
   "constraints": [
     "Each step appears once.",
     "stepOrder lists exactly the steps of the rows.",
-    "Only a row with a statement has a short wording."
+    "Only a row with a statement has a short wording.",
+    "currentStep, targetStep and turnStep are steps of the rows.",
+    "A valley needs turnStep, which is neither the first nor the last step."
   ],
   "roles": [
+    {
+      "kind": "dimension",
+      "name": "details",
+      "required": false,
+      "scale": "nominal"
+    },
     {
       "kind": "dimension",
       "name": "icon",
@@ -58,6 +66,19 @@
     "items": {
       "additionalProperties": false,
       "properties": {
+        "details": {
+          "description": "The parts of the step, each in a few words.",
+          "items": {
+            "description": "A few words.",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "type": "array"
+        },
         "icon": {
           "description": "Name of an icon, such as users or calendar. An unknown one is shown as a neutral sign and reported.",
           "pattern": "^[a-z][a-z0-9-]{0,63}$",
@@ -97,6 +118,13 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
+      "currentStep": {
+        "description": "The step that is reached now.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
       "message": {
         "description": "What the whole graphic says, in one sentence.",
         "maxLength": 200,
@@ -113,6 +141,20 @@
         "minItems": 2,
         "type": "array",
         "uniqueItems": true
+      },
+      "targetStep": {
+        "description": "The step that is aimed at.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "turnStep": {
+        "description": "The lowest step of a valley, where it turns.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
       }
     },
     "required": [],
@@ -123,10 +165,11 @@
     "properties": {
       "arrangement": {
         "default": "phases",
-        "description": "Arrows from left to right, a staircase that goes up, layers with the first step at the bottom, or rows.",
+        "description": "Arrows from left to right, a staircase that goes up, a way down to turnStep and up again, layers with the first step at the bottom, or rows.",
         "enum": [
           "phases",
           "stairs",
+          "valley",
           "pyramid",
           "rows"
         ],

@@ -13,7 +13,7 @@
     ],
     "relations": [
       "One row is one point.",
-      "All points have the same rank. Their place says nothing."
+      "All points have the same rank, and their place says nothing. With ranked, the first is the most important."
     ]
   },
   "constraints": [
@@ -22,6 +22,12 @@
     "Only a row with a statement has a short wording."
   ],
   "roles": [
+    {
+      "kind": "dimension",
+      "name": "figure",
+      "required": false,
+      "scale": "nominal"
+    },
     {
       "kind": "dimension",
       "name": "icon",
@@ -56,6 +62,13 @@
     "items": {
       "additionalProperties": false,
       "properties": {
+        "figure": {
+          "description": "A number that stands large above the point, as it should be written, with its unit.",
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
         "icon": {
           "description": "Name of an icon, such as users or calendar. An unknown one is shown as a neutral sign and reported.",
           "pattern": "^[a-z][a-z0-9-]{0,63}$",
@@ -101,6 +114,11 @@
         "minLength": 1,
         "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
         "type": "string"
+      },
+      "ranked": {
+        "default": false,
+        "description": "Whether the rows stand in the order of importance, the most important first. The points have numbers then.",
+        "type": "boolean"
       }
     },
     "required": [],
