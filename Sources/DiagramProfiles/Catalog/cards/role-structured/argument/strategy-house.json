@@ -1,0 +1,43 @@
+{
+  "type": "role-structured/argument/strategy-house",
+  "answers": [
+    "What is the goal, and what supports it?",
+    "What does it all stand on?"
+  ],
+  "notFor": [
+    {
+      "need": "Show points without a common goal",
+      "instead": "role-structured/argument/equal-points"
+    },
+    {
+      "need": "Show an order",
+      "instead": "role-structured/argument/argument-steps"
+    },
+    {
+      "need": "Show whether targets are met",
+      "instead": "composition/comparison/composition.scorecard"
+    }
+  ],
+  "reading": "The roof is the goal. The pillars below it support it and have the same rank. The base makes the pillars possible.",
+  "emphasizes": [
+    "The common goal",
+    "Equal rank of the pillars"
+  ],
+  "hides": [
+    "How much each pillar contributes",
+    "Conflicts between pillars",
+    "Who does what by when"
+  ],
+  "misuse": [
+    "Putting topics that don't support the goal into pillars",
+    "Letting equal width pass for equal weight",
+    "Filling a pillar only so that the house looks even"
+  ],
+  "related": [
+    "role-structured/argument/equal-points",
+    "trees/mindmap/mindmap",
+    "trees/work-breakdown/work-breakdown"
+  ],
+  "caption": "{pillars} support {goal}.",
+  "example": "The winter plan of a café."
+}

@@ -1,0 +1,43 @@
+{
+  "type": "role-structured/argument/equal-points",
+  "answers": [
+    "Which points make up the statement?",
+    "What is there to say about each?"
+  ],
+  "notFor": [
+    {
+      "need": "Show an order",
+      "instead": "role-structured/argument/argument-steps"
+    },
+    {
+      "need": "Show what the points support together",
+      "instead": "role-structured/argument/strategy-house"
+    },
+    {
+      "need": "Set two things against each other",
+      "instead": "composition/comparison/composition.side-by-side"
+    }
+  ],
+  "reading": "Every box is one point. All look the same, because none is more important and none comes first.",
+  "emphasizes": [
+    "That the points belong together",
+    "Equal rank"
+  ],
+  "hides": [
+    "Overlaps between the points",
+    "Which point weighs more",
+    "What is missing"
+  ],
+  "misuse": [
+    "Placing points of different kinds next to each other",
+    "Hiding an order or a dependency"
+  ],
+  "related": [
+    "role-structured/argument/strategy-house",
+    "role-structured/argument/argument-steps",
+    "trees/mindmap/mindmap",
+    "composition/comparison/composition.side-by-side"
+  ],
+  "caption": "{number} points for {message}.",
+  "example": "Reasons to open a library on Sundays."
+}

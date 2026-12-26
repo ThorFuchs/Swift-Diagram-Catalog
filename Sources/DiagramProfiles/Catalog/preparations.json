@@ -1076,6 +1076,15 @@
     "multivariate-observations/vector-arrows/paired-displacement-arrows": {
       "kind": "none"
     },
+    "role-structured/argument/argument-steps": {
+      "kind": "none"
+    },
+    "role-structured/argument/equal-points": {
+      "kind": "none"
+    },
+    "role-structured/argument/strategy-house": {
+      "kind": "none"
+    },
     "role-structured/categorical-flow/prepared-parallel-sets": {
       "kind": "geometric",
       "by": "drawing",

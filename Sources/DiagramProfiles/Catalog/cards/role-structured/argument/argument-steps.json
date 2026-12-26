@@ -1,0 +1,47 @@
+{
+  "type": "role-structured/argument/argument-steps",
+  "answers": [
+    "Which steps lead there, and in which order?",
+    "What happens in each step?"
+  ],
+  "notFor": [
+    {
+      "need": "Show dates and durations",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    },
+    {
+      "need": "Show steps that wait for several others",
+      "instead": "graphs/workflow/process-chain"
+    },
+    {
+      "need": "Show steps that start over",
+      "instead": "graphs/workflow/process-cycle"
+    },
+    {
+      "need": "Show points without an order",
+      "instead": "role-structured/argument/equal-points"
+    }
+  ],
+  "reading": "Read from the first step to the last: along the arrows, up the stairs, or from the bottom layer to the top. The size of a step means nothing.",
+  "emphasizes": [
+    "The order",
+    "What each step adds"
+  ],
+  "hides": [
+    "How long a step takes",
+    "What happens at the same time",
+    "Setbacks and detours"
+  ],
+  "misuse": [
+    "Letting an order pass for a cause",
+    "Using a pyramid for shares or amounts",
+    "Putting points without an order into steps"
+  ],
+  "related": [
+    "role-structured/argument/equal-points",
+    "graphs/workflow/process-chain",
+    "graphs/workflow/process-cycle"
+  ],
+  "caption": "From {first step} to {last step} in {number} steps.",
+  "example": "How a school garden grows."
+}

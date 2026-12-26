@@ -1,0 +1,159 @@
+{
+  "type": "role-structured/argument/argument-steps",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Dates or durations matter; use a schedule.",
+      "Steps branch or wait for several others; use a process chain."
+    ],
+    "purpose": "Show steps that build on each other, each with a short statement.",
+    "recommendWhen": [
+      "A plan or a development has two to eight steps in one line."
+    ],
+    "relations": [
+      "One row is one step.",
+      "Each step comes after the one before it in stepOrder. That doesn't make one the cause of the next.",
+      "Equal size means neither equal duration nor equal weight."
+    ]
+  },
+  "constraints": [
+    "Each step appears once.",
+    "stepOrder lists exactly the steps of the rows.",
+    "Only a row with a statement has a short wording."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "short",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "statement",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "step",
+      "order": "stepOrder",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing may use the short one, and shortens nothing itself.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "short": {
+          "description": "A shorter wording of the statement, for a small drawing.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "statement": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "step": {
+          "description": "Name of the step.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "type": "object"
+    },
+    "maxItems": 8,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "stepOrder": {
+        "description": "The steps from first to last. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "phases",
+        "description": "Arrows from left to right, a staircase that goes up, layers with the first step at the bottom, or rows.",
+        "enum": [
+          "phases",
+          "stairs",
+          "pyramid",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "step": "Beds",
+        "statement": "Two classes build four raised beds"
+      },
+      {
+        "step": "Harvest",
+        "statement": "The canteen cooks with the first vegetables"
+      },
+      {
+        "step": "Lessons",
+        "statement": "Biology moves outdoors once a week"
+      },
+      {
+        "step": "Street",
+        "statement": "Neighbours take beds of their own"
+      }
+    ],
+    "context": {
+      "message": "How the school garden grows",
+      "stepOrder": [
+        "Beds",
+        "Harvest",
+        "Lessons",
+        "Street"
+      ]
+    },
+    "parameters": {
+      "arrangement": "stairs"
+    }
+  }
+}
