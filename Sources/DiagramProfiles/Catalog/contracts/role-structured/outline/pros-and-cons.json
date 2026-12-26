@@ -1,0 +1,141 @@
+{
+  "type": "role-structured/outline/pros-and-cons",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The sides are compared by the same characteristics; use a criteria matrix.",
+      "There are more than two sides; use grouped points."
+    ],
+    "purpose": "Show the points of two sides against each other.",
+    "recommendWhen": [
+      "A decision or a comparison has two sides with a few points each."
+    ],
+    "relations": [
+      "One row is one point of one side.",
+      "Points at the same height don't answer each other."
+    ]
+  },
+  "constraints": [
+    "The rows name exactly two sides.",
+    "sideOrder lists exactly the sides of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "point",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "side",
+      "order": "sideOrder",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "signs": "signs"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "point": {
+          "description": "The point, in a few words or a sentence.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "side": {
+          "description": "The side that the point belongs to.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "point",
+        "side"
+      ],
+      "type": "object"
+    },
+    "maxItems": 60,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "sideOrder": {
+        "description": "The two sides in the order they are read. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "signs": {
+        "default": "none",
+        "description": "No signs, or a plus for the first side and a minus for the second.",
+        "enum": [
+          "none",
+          "plus-minus"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "side": "For",
+        "point": "Shorter ways for everybody"
+      },
+      {
+        "side": "For",
+        "point": "The rent is 18 percent lower"
+      },
+      {
+        "side": "For",
+        "point": "More daylight"
+      },
+      {
+        "side": "Against",
+        "point": "The move takes three weeks"
+      },
+      {
+        "side": "Against",
+        "point": "No parking of our own"
+      }
+    ],
+    "context": {
+      "message": "The move pays off after a year"
+    },
+    "parameters": {
+      "signs": "plus-minus"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/outline/described-milestones",
+  "answers": [
+    "What happened when, or what is planned?",
+    "What does each event mean?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how much time lies between events",
+      "instead": "indexed-series/timeline/dated-event-timeline"
+    },
+    {
+      "need": "Show how long work takes",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    },
+    {
+      "need": "Show only names of events in order",
+      "instead": "indexed-series/timeline/ordered-event-timeline"
+    }
+  ],
+  "reading": "Follow the line from the first event to the last. The time stands on one side of the line, the words on the other. The distances are all alike.",
+  "emphasizes": [
+    "The turning points",
+    "The order"
+  ],
+  "hides": [
+    "How much time lies between events",
+    "What happens at the same time"
+  ],
+  "misuse": [
+    "Reading the distance as duration",
+    "Leaving out a gap of years without saying so"
+  ],
+  "related": [
+    "indexed-series/timeline/ordered-event-timeline",
+    "indexed-series/timeline/dated-event-timeline",
+    "role-structured/argument/argument-steps"
+  ],
+  "caption": "From {first event} in {time} to {last event} in {time}.",
+  "example": "How a café grows in its first year."
+}

@@ -1,0 +1,122 @@
+{
+  "type": "role-structured/outline/core-rings",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The areas are shares of a whole; use a pie or a treemap.",
+      "The sets overlap only in part; use a Venn diagram."
+    ],
+    "purpose": "Show layers around a core, from the inside out.",
+    "recommendWhen": [
+      "Two to five layers, and each contains the ones inside it."
+    ],
+    "relations": [
+      "One row is one ring, from the core outwards.",
+      "A ring contains all rings inside it. Its area doesn't measure anything."
+    ]
+  },
+  "constraints": [
+    "Each ring appears once.",
+    "ringOrder lists exactly the rings of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "ring",
+      "order": "ringOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "ring": {
+          "description": "Name of the ring; the first is the core.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ring"
+      ],
+      "type": "object"
+    },
+    "maxItems": 5,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "ringOrder": {
+        "description": "The rings, from the core outwards, in the order they are read. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "ring": "Reading",
+        "text": "The reason why people come"
+      },
+      {
+        "ring": "Collection",
+        "text": "Books, films and maps on open shelves"
+      },
+      {
+        "ring": "Rooms",
+        "text": "Quiet desks and places to talk"
+      },
+      {
+        "ring": "Neighbourhood",
+        "text": "Schools, the market and the bus stop"
+      }
+    ],
+    "context": {
+      "message": "Everything in the library is there for reading"
+    },
+    "parameters": {}
+  }
+}

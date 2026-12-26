@@ -1,0 +1,175 @@
+{
+  "type": "trees/tree/organization-chart",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "People report to several others; use a network.",
+      "The reporting lines don't matter; use people cards."
+    ],
+    "purpose": "Show who reports to whom, with names, roles and pictures.",
+    "recommendWhen": [
+      "An organization has up to a few dozen positions."
+    ],
+    "relations": [
+      "One row is one person or position; a line joins it to the one it reports to.",
+      "People of one level can stand at different heights when the lower levels hang in lists."
+    ]
+  },
+  "constraints": [
+    "Each node appears once.",
+    "At least one row has no parent.",
+    "Every parent is a node of the rows.",
+    "No node is below itself."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "picture",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "role",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "crop": "crop"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "The name in the drawing; without it, the node.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "node": {
+          "description": "The node. It has to be unique; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The node it reports to; the top has none.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "picture": {
+          "description": "Name of a picture that the caller hands over with the data. Without one, the initials are shown.",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+          "type": "string"
+        },
+        "role": {
+          "description": "The function or the area.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node"
+      ],
+      "type": "object"
+    },
+    "maxItems": 60,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "crop": {
+        "default": "round",
+        "description": "Shape of the pictures.",
+        "enum": [
+          "round",
+          "square"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "node": "Anna Berg",
+        "role": "Head of the library"
+      },
+      {
+        "node": "Marek Nowak",
+        "role": "Children",
+        "parent": "Anna Berg"
+      },
+      {
+        "node": "Elif Demir",
+        "role": "Collection",
+        "parent": "Anna Berg"
+      },
+      {
+        "node": "Jon Weber",
+        "role": "Events",
+        "parent": "Anna Berg"
+      },
+      {
+        "node": "Lea Brandt",
+        "role": "Books",
+        "parent": "Elif Demir"
+      },
+      {
+        "node": "Tim Vogt",
+        "role": "Films and maps",
+        "parent": "Elif Demir"
+      }
+    ],
+    "context": {
+      "message": "Three areas report to the head"
+    },
+    "parameters": {}
+  }
+}

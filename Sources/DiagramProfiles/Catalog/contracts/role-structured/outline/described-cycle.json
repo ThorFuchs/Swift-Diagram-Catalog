@@ -1,0 +1,130 @@
+{
+  "type": "role-structured/outline/described-cycle",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The process has an end; use argument steps.",
+      "The arrows need names of their own; use a process cycle."
+    ],
+    "purpose": "Show steps that start over after the last one, each with a short statement.",
+    "recommendWhen": [
+      "The last step really leads back to the first, and each step needs a sentence."
+    ],
+    "relations": [
+      "One row is one step.",
+      "Each step leads to the next, the last one to the first.",
+      "The first step is only where reading starts."
+    ]
+  },
+  "constraints": [
+    "Each step appears once.",
+    "stepOrder lists exactly the steps of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "step",
+      "order": "stepOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "description": "Name of the step.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step"
+      ],
+      "type": "object"
+    },
+    "maxItems": 8,
+    "minItems": 3,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "center": {
+        "description": "What the cycle is about, for the middle.",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "stepOrder": {
+        "description": "The steps, beginning where reading starts, in the order they are read. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "step": "Plan",
+        "text": "Choose crops and beds"
+      },
+      {
+        "step": "Sow",
+        "text": "Start small"
+      },
+      {
+        "step": "Tend",
+        "text": "Water, weed and watch"
+      },
+      {
+        "step": "Harvest",
+        "text": "Note what grew well"
+      }
+    ],
+    "context": {
+      "message": "Each harvest improves the next plan"
+    },
+    "parameters": {}
+  }
+}

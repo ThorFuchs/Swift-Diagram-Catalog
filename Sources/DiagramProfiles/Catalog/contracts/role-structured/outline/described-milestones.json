@@ -1,0 +1,153 @@
+{
+  "type": "role-structured/outline/described-milestones",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The distance between dates matters; use a dated timeline.",
+      "Work has a start and an end; use a schedule."
+    ],
+    "purpose": "Show events in their order, each with a time and a short statement.",
+    "recommendWhen": [
+      "A story or a plan has a few turning points, and each needs a sentence."
+    ],
+    "relations": [
+      "One row is one event.",
+      "Events stand at equal distances, whatever time lies between them."
+    ]
+  },
+  "constraints": [
+    "Each event appears once.",
+    "eventOrder lists exactly the events of the rows.",
+    "The rows follow time."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "event",
+      "order": "eventOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "time",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "description": "Name of the event.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "time": {
+          "description": "When it is, as it should be written.",
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event",
+        "time"
+      ],
+      "type": "object"
+    },
+    "maxItems": 16,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "eventOrder": {
+        "description": "The events in the order they are read. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "Along a line from left to right, or down the page.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "time": "January",
+        "event": "Start",
+        "text": "The team and the budget are there"
+      },
+      {
+        "time": "March",
+        "event": "Trial",
+        "text": "Twenty guests test the menu"
+      },
+      {
+        "time": "June",
+        "event": "Opening",
+        "text": "The first café opens its doors"
+      },
+      {
+        "time": "October",
+        "event": "Growth",
+        "text": "Three more places follow"
+      }
+    ],
+    "context": {
+      "message": "From the start to four cafés in ten months"
+    },
+    "parameters": {}
+  }
+}

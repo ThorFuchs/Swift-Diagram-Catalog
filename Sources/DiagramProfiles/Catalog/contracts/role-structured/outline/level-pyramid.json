@@ -1,0 +1,136 @@
+{
+  "type": "role-structured/outline/level-pyramid",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The levels have amounts; use a bar chart or a funnel.",
+      "The levels are steps in time; use argument steps."
+    ],
+    "purpose": "Show levels that stand on each other, from a narrow tip to a wide base.",
+    "recommendWhen": [
+      "Two to eight levels, and each needs the one below it or comes from it."
+    ],
+    "relations": [
+      "One row is one level, from top to bottom.",
+      "A wider level is more basic, more common or earlier. The width doesn't measure anything."
+    ]
+  },
+  "constraints": [
+    "Each level appears once.",
+    "levelOrder lists exactly the levels of the rows."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "level",
+      "order": "levelOrder",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "tip": "tip"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "description": "Name of the level.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "type": "object"
+    },
+    "maxItems": 8,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "levelOrder": {
+        "description": "The levels, from top to bottom, in the order they are read. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "tip": {
+        "default": "top",
+        "description": "Where the narrow end is.",
+        "enum": [
+          "top",
+          "bottom"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "level": "Feast",
+        "text": "Once a month, with guests and dessert"
+      },
+      {
+        "level": "Dinner with friends",
+        "text": "Every weekend"
+      },
+      {
+        "level": "Bread, soup, salad",
+        "text": "Every day, without much thought"
+      },
+      {
+        "level": "Water, fruit, vegetables",
+        "text": "With every meal and in between"
+      }
+    ],
+    "context": {
+      "message": "Daily habits carry the rare occasions"
+    },
+    "parameters": {
+      "tip": "top"
+    }
+  }
+}
