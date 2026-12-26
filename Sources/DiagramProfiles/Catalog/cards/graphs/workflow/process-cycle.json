@@ -16,6 +16,10 @@
     {
       "need": "Compare values across a recurring period",
       "instead": "indexed-series/line/seasonal-cycle-plot"
+    },
+    {
+      "need": "Say what happens in each step",
+      "instead": "role-structured/outline/described-cycle"
     }
   ],
   "reading": "The steps stand on a circle, and each arrow leads to the next. After the last step it starts over. Angles and distances mean nothing.",

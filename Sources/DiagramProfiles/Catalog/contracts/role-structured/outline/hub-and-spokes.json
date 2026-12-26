@@ -1,0 +1,164 @@
+{
+  "type": "role-structured/outline/hub-and-spokes",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The points are linked with each other; use a network.",
+      "The points branch further; use a mind map."
+    ],
+    "purpose": "Show the points around one subject.",
+    "recommendWhen": [
+      "Three to ten points, and all of them belong to the same subject."
+    ],
+    "relations": [
+      "One row is one point, joined to the middle.",
+      "The place of a point around the middle says nothing."
+    ]
+  },
+  "constraints": [
+    "Each point appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "icon",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "point",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrows": "arrows",
+    "headings": "headings"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "icon": {
+          "description": "Name of an icon, such as users or calendar. An unknown one is shown as a neutral sign and reported.",
+          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+          "type": "string"
+        },
+        "point": {
+          "description": "Name of the point.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "point"
+      ],
+      "type": "object"
+    },
+    "maxItems": 10,
+    "minItems": 3,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "center": {
+        "description": "The subject in the middle.",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "center"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrows": {
+        "default": "none",
+        "description": "Plain lines, arrows to the middle, or arrows away from it.",
+        "enum": [
+          "none",
+          "in",
+          "out"
+        ],
+        "type": "string"
+      },
+      "headings": {
+        "default": "plain",
+        "description": "The names of the points in bold above their texts, or in a tinted bar.",
+        "enum": [
+          "plain",
+          "bar"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "point": "Kitchen",
+        "text": "Cooks what is in season"
+      },
+      {
+        "point": "Service",
+        "text": "Knows the guests"
+      },
+      {
+        "point": "Purchasing",
+        "text": "Orders every morning"
+      },
+      {
+        "point": "Bookkeeping",
+        "text": "Pays on time"
+      },
+      {
+        "point": "Marketing",
+        "text": "Tells what is new"
+      },
+      {
+        "point": "Repairs",
+        "text": "Keeps things running"
+      }
+    ],
+    "context": {
+      "message": "Six areas work for one café",
+      "center": "The café"
+    },
+    "parameters": {
+      "arrows": "in"
+    }
+  }
+}

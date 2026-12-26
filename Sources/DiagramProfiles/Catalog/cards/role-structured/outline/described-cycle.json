@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/outline/described-cycle",
+  "answers": [
+    "Which steps repeat?",
+    "What happens in each step?"
+  ],
+  "notFor": [
+    {
+      "need": "Name what leads from one step to the next",
+      "instead": "graphs/workflow/process-cycle"
+    },
+    {
+      "need": "Show steps with an end",
+      "instead": "role-structured/argument/argument-steps"
+    },
+    {
+      "need": "Compare values that return every year",
+      "instead": "indexed-series/line/seasonal-cycle-plot"
+    }
+  ],
+  "reading": "Start at step 1 and follow the arrows clockwise. After the last step it begins again.",
+  "emphasizes": [
+    "That the process starts over",
+    "What each step adds"
+  ],
+  "hides": [
+    "How long a step takes",
+    "Exits and side paths"
+  ],
+  "misuse": [
+    "Closing a process that really ends",
+    "Showing repetition where every round is different"
+  ],
+  "related": [
+    "graphs/workflow/process-cycle",
+    "role-structured/argument/argument-steps",
+    "role-structured/outline/hub-and-spokes"
+  ],
+  "caption": "From {first step} over {number} steps back to the start.",
+  "example": "The year of a garden, from the plan to the harvest."
+}

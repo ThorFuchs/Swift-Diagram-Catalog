@@ -1,0 +1,40 @@
+{
+  "type": "role-structured/outline/core-rings",
+  "answers": [
+    "What is at the core?",
+    "What surrounds it, and in which order?"
+  ],
+  "notFor": [
+    {
+      "need": "Show sets that overlap only in part",
+      "instead": "role-structured/venn/venn-membership-regions"
+    },
+    {
+      "need": "Show shares of a whole",
+      "instead": "trees/hierarchy-layout/treemap"
+    },
+    {
+      "need": "Show levels that carry each other",
+      "instead": "role-structured/outline/level-pyramid"
+    }
+  ],
+  "reading": "Start in the smallest circle and go outwards. Every circle contains the smaller ones. Lines lead from each ring to its words.",
+  "emphasizes": [
+    "The core",
+    "The distance from the core"
+  ],
+  "hides": [
+    "Amounts",
+    "Links between single things"
+  ],
+  "misuse": [
+    "Reading the areas as amounts",
+    "Rings that don't contain each other"
+  ],
+  "related": [
+    "role-structured/outline/level-pyramid",
+    "role-structured/outline/hub-and-spokes"
+  ],
+  "caption": "{Core} is at the centre of {number} rings.",
+  "example": "What a library is about, from the core to its surroundings."
+}

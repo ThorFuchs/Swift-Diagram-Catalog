@@ -2,13 +2,26 @@
 
 ## 1.4.0
 
-Three new types show what a statement rests on, so there are 348. No key, contract or card changes.
+Fifteen new types, so there are 360. No key and no contract changes.
+
+Three types show what a statement rests on:
 
 - `role-structured/argument/strategy-house`: a goal, the pillars that support it and the base they stand on.
 - `role-structured/argument/equal-points`: a few points of equal rank.
 - `role-structured/argument/argument-steps`: steps that build on each other, as arrows, stairs, a pyramid or rows.
 
-Every point can have a short wording for a small drawing, so that no drawing has to cut a text.
+Every point can have a short wording for a small drawing, so that no drawing has to cut a text. Equal points and steps can have icons.
+
+Twelve types show points in words by how they belong together, each from one list of rows:
+
+- `role-structured/outline/level-pyramid` and `core-rings`: levels on each other, and rings around a core.
+- `role-structured/outline/four-fields`, `grouped-points` and `pros-and-cons`: points in four fields, in groups, on two sides.
+- `role-structured/outline/hub-and-spokes` and `described-cycle`: points around a subject, with icons if there are any, and steps that start over.
+- `role-structured/outline/people-cards` and `described-milestones`: people with pictures and roles, and events with a sentence.
+- `role-structured/outline/quotes`: what several people say, each with their name.
+- `trees/tree/organization-chart` and `trees/containment-layout/nested-blocks`: reporting lines with assistants and named levels, and a hierarchy as blocks.
+
+The cards of `tidy-tree`, `process-cycle`, `ordered-event-timeline`, `composition.side-by-side` and `composition.quotation-card` point to them.
 
 ## 1.3.0
 

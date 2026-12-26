@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/outline/grouped-points",
+  "answers": [
+    "Which groups are there?",
+    "What belongs to each of them?"
+  ],
+  "notFor": [
+    {
+      "need": "Show work that moves through stages",
+      "instead": "role-structured/kanban/kanban-workflow"
+    },
+    {
+      "need": "Show points without groups",
+      "instead": "role-structured/argument/equal-points"
+    },
+    {
+      "need": "Show groups within groups",
+      "instead": "trees/containment-layout/nested-blocks"
+    }
+  ],
+  "reading": "Read the name of a group, then its points. The order of the points says nothing about their weight.",
+  "emphasizes": [
+    "What belongs together",
+    "The names of the groups"
+  ],
+  "hides": [
+    "How much each point weighs",
+    "Links between groups"
+  ],
+  "misuse": [
+    "Long texts that belong in a document",
+    "Groups that overlap"
+  ],
+  "related": [
+    "role-structured/outline/four-fields",
+    "role-structured/argument/equal-points",
+    "trees/containment-layout/nested-blocks"
+  ],
+  "caption": "{Group} has {number} points, among them {point}.",
+  "example": "The work in a garden through the seasons."
+}

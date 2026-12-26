@@ -1,0 +1,40 @@
+{
+  "type": "role-structured/outline/four-fields",
+  "answers": [
+    "Which points are in which field?",
+    "Which field has the most to consider?"
+  ],
+  "notFor": [
+    {
+      "need": "Place things by two measured values",
+      "instead": "multivariate-observations/scatter/quadrant-reference-scatter"
+    },
+    {
+      "need": "Show two sides of a decision",
+      "instead": "role-structured/outline/pros-and-cons"
+    },
+    {
+      "need": "Show more or fewer than four groups",
+      "instead": "role-structured/outline/grouped-points"
+    }
+  ],
+  "reading": "The column and the row say what a field stands for. Read each field by itself, then compare neighbours.",
+  "emphasizes": [
+    "The two opposites",
+    "The points of each field"
+  ],
+  "hides": [
+    "How much each point weighs",
+    "Links between fields"
+  ],
+  "misuse": [
+    "Counting points instead of weighing them",
+    "Fields that don't come from two opposites"
+  ],
+  "related": [
+    "role-structured/outline/grouped-points",
+    "role-structured/outline/pros-and-cons"
+  ],
+  "caption": "{Field} has {number} points, among them {point}.",
+  "example": "Strengths, weaknesses, opportunities and threats of a café."
+}

@@ -1,0 +1,41 @@
+{
+  "type": "trees/tree/organization-chart",
+  "answers": [
+    "Who reports to whom?",
+    "Who leads which area?"
+  ],
+  "notFor": [
+    {
+      "need": "Show what descends from what",
+      "instead": "trees/tree/tidy-tree"
+    },
+    {
+      "need": "Introduce people without their rank",
+      "instead": "role-structured/outline/people-cards"
+    },
+    {
+      "need": "Show who is responsible for which task",
+      "instead": "role-structured/responsibility/responsibility-assignment-matrix"
+    }
+  ],
+  "reading": "Start at the top. A line leads from each person to those who report to them. Assistants stand beside the line. In a large chart, the lower levels hang below their area as a list.",
+  "emphasizes": [
+    "Reporting lines",
+    "Areas and their heads"
+  ],
+  "hides": [
+    "How people really work together",
+    "Second reporting lines"
+  ],
+  "misuse": [
+    "Showing vacant positions as people",
+    "Reading the place in a row as rank"
+  ],
+  "related": [
+    "trees/tree/tidy-tree",
+    "role-structured/outline/people-cards",
+    "trees/work-breakdown/work-breakdown"
+  ],
+  "caption": "{Number} areas report to {person}.",
+  "example": "The areas of a library and their heads."
+}
