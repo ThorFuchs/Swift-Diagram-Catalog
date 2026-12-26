@@ -3,20 +3,20 @@
 What every diagram type says, which data it takes, and what has to be computed first. The common ground below the packages that draw diagrams.
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.4.0")
+.package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.5.0")
 ```
 
-**Status:** 1.4, see the [changelog](CHANGELOG.md). A new major version is the only one that takes a key or a field away. [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) and [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics) read their contracts from here.
+**Status:** 1.5, see the [changelog](CHANGELOG.md). A new major version is the only one that takes a key or a field away. [Swift-Diagram-Engine](https://github.com/ThorFuchs/Swift-Diagram-Engine) and [Swift-Chart-Graphics](https://github.com/ThorFuchs/Swift-Chart-Graphics) read their contracts from here.
 
 | | Types |
 |---|---:|
-| Taxonomy: `model/family/profile` | 365 |
-| Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 365 |
-| Preparation: what has to be computed from raw rows, and whether the caller or the drawing does it | 365 |
+| Taxonomy: `model/family/profile` | 388 |
+| Contract: JSON Schemas for data, context and parameters, constraints, roles, an example | 388 |
+| Preparation: what has to be computed from raw rows, and whether the caller or the drawing does it | 388 |
 | Computation: a pipeline that turns raw rows into the rows of the contract | 39 |
-| Card: what the diagram says and what it is not for | 365 |
-| Question: what someone wants to show with it | 274 |
-| Common names, such as "pie chart" | 296 |
+| Card: what the diagram says and what it is not for | 388 |
+| Question: what someone wants to show with it | 296 |
+| Common names, such as "pie chart" | 319 |
 
 ## Same bars, different diagrams
 
@@ -112,7 +112,7 @@ Everything lies as plain JSON in [`Sources/DiagramProfiles/Catalog`](Sources/Dia
 
 ### Writing a computation
 
-A computation is a pipeline of [Swift-Pivot](https://github.com/ThorFuchs/Swift-Pivot) for `inputs` instead of columns. `{"$input": "value"}` stands for the column a person chooses, and in a list for all columns of an input with `many`. `{"$setting": "width"}` stands for a choice. Give a setting a `default` only if it suits any data: a confidence level has one, the width of an interval doesn't. The last step names its columns like the roles of the contract, helper columns begin with `_`. `context` holds what the contract wants to know and the pipeline decides, such as the level.
+A computation is a pipeline of [Swift-Pivot](https://github.com/ThorFuchs/Swift-Pivot) for `inputs` instead of columns. `{"$input": "value"}` stands for the column a person chooses, and in a list for all columns of an input with `many`. `{"$setting": "width"}` stands for a choice. Its `kind` tells an app what to offer: `number`, `numbers`, or `value` and `values` for what the columns of the inputs in `of` hold. Give a setting a `default` only if it suits any data: a confidence level has one, the width of an interval doesn't. The last step names its columns like the roles of the contract, helper columns begin with `_`. `context` holds what the contract wants to know and the pipeline decides, such as the level.
 
 ```swift
 let histogram = catalogue.computations[type]!

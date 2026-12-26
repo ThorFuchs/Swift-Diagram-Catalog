@@ -1,0 +1,39 @@
+{
+  "type": "role-structured/outline/steps-and-support",
+  "answers": [
+    "Which steps are there, and what do they all rest on?"
+  ],
+  "notFor": [
+    {
+      "need": "Show steps alone",
+      "instead": "role-structured/argument/argument-steps"
+    },
+    {
+      "need": "Show who does which step",
+      "instead": "graphs/workflow/swimlane-process"
+    },
+    {
+      "need": "Show what supports a goal",
+      "instead": "role-structured/argument/strategy-house"
+    }
+  ],
+  "reading": "Read the steps from left to right. Each bar below them reaches across all steps, because it carries all of them.",
+  "emphasizes": [
+    "The order of the steps",
+    "What they share"
+  ],
+  "hides": [
+    "How much each step needs the support",
+    "Who does what"
+  ],
+  "misuse": [
+    "Calling something a support that only one step needs"
+  ],
+  "related": [
+    "role-structured/argument/argument-steps",
+    "role-structured/argument/strategy-house",
+    "graphs/workflow/swimlane-process"
+  ],
+  "caption": "{steps}, carried by {supports}.",
+  "example": "How a café works from the market to the table."
+}

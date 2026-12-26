@@ -1,0 +1,36 @@
+{
+  "type": "trees/tree/family-tree",
+  "answers": [
+    "Who are someone's parents and grandparents?",
+    "Who has children with whom?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a hierarchy with one parent for each node",
+      "instead": "trees/tree/tidy-tree"
+    },
+    {
+      "need": "Show other ties between people",
+      "instead": "graphs/network/styled-network"
+    }
+  ],
+  "reading": "The oldest generation is at the top. Two partners stand side by side with a mark between them, and a line leads from the mark down to their children.",
+  "emphasizes": [
+    "Descent from both parents",
+    "Generations"
+  ],
+  "hides": [
+    "Age differences within a generation",
+    "How close people are to each other"
+  ],
+  "misuse": [
+    "Leaving out a parent who is known",
+    "Reading people in one row as people of one age"
+  ],
+  "related": [
+    "trees/tree/tidy-tree",
+    "graphs/network/styled-network"
+  ],
+  "caption": "{Person} is a child of {parent} and {parent}, and a grandchild of {grandparent}.",
+  "example": "Three generations of a family at a reunion."
+}

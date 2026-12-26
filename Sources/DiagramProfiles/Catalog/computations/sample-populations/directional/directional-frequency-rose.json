@@ -6,6 +6,7 @@
     {
       "name": "edges",
       "title": "Where the sectors begin and end",
+      "kind": "numbers",
       "default": [0, 45, 90, 135, 180, 225, 270, 315, 360]
     }
   ],

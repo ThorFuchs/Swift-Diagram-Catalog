@@ -42,6 +42,10 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "dataTable",
+    "dataTableTotal"
+  ],
   "presentation": {
     "height": "height",
     "legend": "showLegend",

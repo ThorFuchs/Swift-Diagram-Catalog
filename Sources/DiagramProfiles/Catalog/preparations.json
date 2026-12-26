@@ -195,6 +195,9 @@
     "composition/editorial/composition.fact-board": {
       "kind": "none"
     },
+    "composition/editorial/composition.message-figure": {
+      "kind": "none"
+    },
     "composition/editorial/composition.profile-sheet": {
       "kind": "none"
     },
@@ -491,7 +494,27 @@
       "by": "drawing",
       "note": "arcs"
     },
+    "graphs/network/bundled-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/network/causal-loop": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/network/bipartite-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
     "graphs/network/circular-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/network/concept-map": {
       "kind": "geometric",
       "by": "drawing",
       "note": "graph layout"
@@ -516,6 +539,11 @@
       "by": "drawing",
       "note": "graph layout"
     },
+    "graphs/network/neural-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
     "graphs/network/positioned-network": {
       "kind": "none"
     },
@@ -529,7 +557,17 @@
       "by": "drawing",
       "note": "graph layout"
     },
+    "graphs/network/ring-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
     "graphs/network/styled-network": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/network/valued-network": {
       "kind": "geometric",
       "by": "drawing",
       "note": "graph layout"
@@ -580,6 +618,11 @@
       "note": "graph layout"
     },
     "graphs/workflow/control-flow": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "graph layout"
+    },
+    "graphs/workflow/data-lineage": {
       "kind": "geometric",
       "by": "drawing",
       "note": "graph layout"
@@ -1130,6 +1173,9 @@
     "role-structured/kanban/kanban-workflow": {
       "kind": "none"
     },
+    "role-structured/outline/choice-grid": {
+      "kind": "none"
+    },
     "role-structured/outline/core-rings": {
       "kind": "none"
     },
@@ -1137,6 +1183,9 @@
       "kind": "none"
     },
     "role-structured/outline/described-milestones": {
+      "kind": "none"
+    },
+    "role-structured/outline/driver-tree": {
       "kind": "none"
     },
     "role-structured/outline/four-fields": {
@@ -1148,16 +1197,40 @@
     "role-structured/outline/hub-and-spokes": {
       "kind": "none"
     },
+    "role-structured/outline/lane-roadmap": {
+      "kind": "none"
+    },
     "role-structured/outline/level-pyramid": {
+      "kind": "none"
+    },
+    "role-structured/outline/linked-statements": {
       "kind": "none"
     },
     "role-structured/outline/people-cards": {
       "kind": "none"
     },
+    "role-structured/outline/portfolio-map": {
+      "kind": "none"
+    },
     "role-structured/outline/pros-and-cons": {
       "kind": "none"
     },
+    "role-structured/outline/question-tree": {
+      "kind": "none"
+    },
     "role-structured/outline/quotes": {
+      "kind": "none"
+    },
+    "role-structured/outline/reasons-and-conclusion": {
+      "kind": "none"
+    },
+    "role-structured/outline/shifts": {
+      "kind": "none"
+    },
+    "role-structured/outline/statement-matrix": {
+      "kind": "none"
+    },
+    "role-structured/outline/steps-and-support": {
       "kind": "none"
     },
     "role-structured/packet/packet-layout": {
@@ -1459,6 +1532,16 @@
       "by": "drawing",
       "note": "tree layout"
     },
+    "trees/cause-effect/bow-tie": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "tree layout"
+    },
+    "trees/cause-effect/fault-tree": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "tree layout"
+    },
     "trees/containment-layout/nested-blocks": {
       "kind": "none"
     },
@@ -1506,6 +1589,16 @@
       "kind": "geometric",
       "by": "drawing",
       "note": "tree layout"
+    },
+    "trees/tree/decision-tree": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "tree layout"
+    },
+    "trees/tree/family-tree": {
+      "kind": "geometric",
+      "by": "drawing",
+      "note": "layered layout"
     },
     "trees/tree/indented-tree": {
       "kind": "geometric",

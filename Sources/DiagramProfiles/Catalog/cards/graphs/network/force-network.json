@@ -6,6 +6,10 @@
   ],
   "notFor": [
     {
+      "need": "Show how large nodes and how strong links are",
+      "instead": "graphs/network/valued-network"
+    },
+    {
       "need": "Show positions with a meaning",
       "instead": "graphs/network/positioned-network"
     },

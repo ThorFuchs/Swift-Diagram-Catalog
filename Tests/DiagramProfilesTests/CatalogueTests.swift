@@ -197,3 +197,51 @@ struct CatalogueTests {
         for text in ["a/b", "a/b/c/d", "a//c", ""] { #expect(DiagramType(text) == nil) }
     }
 }
+
+@Suite struct AdditionTests {
+    @Test func onlyTypesWithLengthsFromZeroTakeABreak() throws {
+        let contracts = try DiagramCatalogue.bundled().contracts
+        let breaks = contracts.values.filter { $0.accepts?.contains(.valueBreak) == true }
+        #expect(!breaks.isEmpty)
+        for contract in breaks {
+            #expect(contract.accepts?.contains(.change) == true, "\(contract.type)")
+            #expect(contract.roles.contains { $0.kind == .measure }, "\(contract.type)")
+            #expect(!contract.type.description.contains("proportion") && !contract.type.description.contains("/line/"), "\(contract.type)")
+        }
+        // An addition is stated once, never as nothing.
+        #expect(contracts.values.allSatisfy { $0.accepts.map { !$0.isEmpty && Set($0).count == $0.count } ?? true })
+    }
+
+    @Test func aStepOfAWaterfallCanHaveParts() throws {
+        let type = try #require(DiagramType("indexed-series/waterfall/waterfall-contributions"))
+        let contract = try #require(DiagramCatalogue.bundled().contracts[type])
+        #expect(contract.roles.first { $0.name == "part" }?.required == false)
+        let validator = try contract.validator()
+        func violations(_ row: String) throws -> Int { try validator.violations(data: JSON.parse("[\(row)]"), context: JSON.parse(#"{"unit": "EUR"}"#)).count }
+        #expect(try violations(#"{"step": "2024", "kind": "total", "part": "North", "value": 3}"#) == 0)
+        #expect(try violations(#"{"step": "2024", "kind": "total", "value": 3}"#) == 0)
+        #expect(try violations(#"{"step": "2024", "kind": "total", "part": 1, "value": 3}"#) > 0)
+    }
+
+    @Test func onlyATableHasATotal() throws {
+        let contracts = try DiagramCatalogue.bundled().contracts
+        let tables = contracts.values.filter { $0.accepts?.contains(.dataTable) == true }
+        #expect(tables.count == 38)
+        // An index, an interval or a quartile is no part of a whole.
+        for contract in contracts.values where contract.accepts?.contains(.dataTableTotal) == true {
+            #expect(contract.accepts?.contains(.dataTable) == true, "\(contract.type)")
+            #expect(!["/index/", "interval", "/box/", "waterfall"].contains { contract.type.description.contains($0) }, "\(contract.type)")
+        }
+    }
+
+    @Test func aTableColumnCanBeFilledCircles() throws {
+        let type = try #require(DiagramType("indexed-grids/indexed-table/typed-data-table"))
+        let validator = try #require(DiagramCatalogue.bundled().contracts[type]).validator()
+        func violations(_ column: String) throws -> Int {
+            try validator.violations(data: JSON.parse(#"[{"cells": [3]}]"#), context: JSON.parse(#"{"columns": [\#(column)]}"#)).count
+        }
+        #expect(try violations(#"{"name": "Speed", "type": "number", "display": "filledCircle", "maximum": 5}"#) == 0)
+        #expect(try violations(#"{"name": "Speed", "type": "number", "display": "pie"}"#) > 0)
+        #expect(try violations(#"{"name": "Speed", "type": "number", "display": "filledCircle", "maximum": 1}"#) > 0)
+    }
+}

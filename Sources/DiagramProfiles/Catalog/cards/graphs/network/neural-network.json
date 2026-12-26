@@ -1,0 +1,34 @@
+{
+  "type": "graphs/network/neural-network",
+  "answers": [
+    "How many layers does the network have, and how wide are they?"
+  ],
+  "notFor": [
+    {
+      "need": "Show other steps of a computation",
+      "instead": "graphs/workflow/process-chain"
+    },
+    {
+      "need": "Show nodes on given levels with their own links",
+      "instead": "graphs/network/rank-constrained-network"
+    }
+  ],
+  "reading": "Data runs from the first layer to the last. A circle is a node, a line a weight between two nodes.",
+  "emphasizes": [
+    "Depth and width of the network",
+    "Full connection between layers"
+  ],
+  "hides": [
+    "Weights",
+    "Kinds of layers"
+  ],
+  "misuse": [
+    "Drawing a few circles for a layer of thousands without saying so"
+  ],
+  "related": [
+    "graphs/network/rank-constrained-network",
+    "graphs/workflow/process-chain"
+  ],
+  "caption": "{n} inputs pass {n} hidden layers and end in {n} outputs.",
+  "example": "A network that tells four measurements of a flower apart into two species."
+}

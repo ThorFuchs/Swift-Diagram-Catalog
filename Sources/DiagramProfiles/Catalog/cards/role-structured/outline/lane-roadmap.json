@@ -1,0 +1,43 @@
+{
+  "type": "role-structured/outline/lane-roadmap",
+  "answers": [
+    "What happens in which area, and roughly when?",
+    "What runs at the same time?"
+  ],
+  "notFor": [
+    {
+      "need": "Show exact dates and durations",
+      "instead": "indexed-series/timeline/gantt-task-schedule"
+    },
+    {
+      "need": "Show a few events in one line",
+      "instead": "role-structured/outline/described-milestones"
+    },
+    {
+      "need": "Show who hands work to whom",
+      "instead": "graphs/workflow/swimlane-process"
+    }
+  ],
+  "reading": "Every lane is one area, and time runs from left to right. A bar covers the periods in which the work lasts. A sign without a bar is an event.",
+  "emphasizes": [
+    "What runs side by side",
+    "The order within a lane"
+  ],
+  "hides": [
+    "Exact dates",
+    "What a plan waits for",
+    "How much work it is"
+  ],
+  "misuse": [
+    "Reading the edge of a bar as a date",
+    "Reading a long bar as much work",
+    "Showing wishes as if they were decided"
+  ],
+  "related": [
+    "indexed-series/timeline/gantt-task-schedule",
+    "role-structured/outline/described-milestones",
+    "role-structured/argument/argument-steps"
+  ],
+  "caption": "{plans} in {lanes}, {first period} to {last period}.",
+  "example": "A year of changes in a café."
+}

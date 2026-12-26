@@ -5,7 +5,14 @@
     {"name": "source", "kind": "dimension", "title": "Where a connection starts"},
     {"name": "target", "kind": "dimension", "title": "Where it ends"}
   ],
-  "settings": [{"name": "nodes", "title": "Everything that can be connected, in the order of the matrix"}],
+  "settings": [
+    {
+      "name": "nodes",
+      "title": "Everything that can be connected, in the order of the matrix",
+      "kind": "values",
+      "of": ["source", "target"]
+    }
+  ],
   "pipeline": {
     "version": 1,
     "steps": [

@@ -42,6 +42,13 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "change",
+    "valueLine",
+    "valueBreak",
+    "dataTable",
+    "dataTableTotal"
+  ],
   "presentation": {
     "height": "height",
     "mirrored": "mirrored",

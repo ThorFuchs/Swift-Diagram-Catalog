@@ -1,0 +1,41 @@
+{
+  "type": "graphs/network/concept-map",
+  "answers": [
+    "How do the terms of a subject hang together?",
+    "What does one term do to another?"
+  ],
+  "notFor": [
+    {
+      "need": "Collect ideas around one topic",
+      "instead": "trees/mindmap/mindmap"
+    },
+    {
+      "need": "Show steps in their order",
+      "instead": "graphs/workflow/control-flow"
+    },
+    {
+      "need": "Show links without words",
+      "instead": "graphs/network/force-network"
+    }
+  ],
+  "reading": "Read along an arrow: term, words on the line, term. Each arrow is one statement.",
+  "emphasizes": [
+    "Statements",
+    "Terms with many links"
+  ],
+  "hides": [
+    "Order",
+    "Importance"
+  ],
+  "misuse": [
+    "Lines without words",
+    "Whole sentences inside the boxes"
+  ],
+  "related": [
+    "trees/mindmap/mindmap",
+    "graphs/network/directed-network",
+    "graphs/network/force-network"
+  ],
+  "caption": "{term} {words} {term}.",
+  "example": "The cycle of matter between plants and animals in a biology lesson."
+}

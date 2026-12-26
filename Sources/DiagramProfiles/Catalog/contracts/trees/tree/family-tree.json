@@ -1,0 +1,237 @@
+{
+  "type": "trees/tree/family-tree",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Every node has one parent; use a tidy tree.",
+      "The family has hundreds of people."
+    ],
+    "purpose": "Show a family over generations, with both parents of every child.",
+    "recommendWhen": [
+      "It matters who the parents of someone are, and who has children with whom."
+    ],
+    "relations": [
+      "One row is one person, with the parents that are known.",
+      "People with a child in common, or listed in partnerships, stand side by side with a mark between them; their children hang from it.",
+      "Children stand below both parents; people of one row belong to one generation, not to one age."
+    ]
+  },
+  "constraints": [
+    "Each person appears once.",
+    "Every parent and every partner is a person of the rows.",
+    "Nobody is their own ancestor, or the partner of an ancestor or of themselves.",
+    "Each partnership appears once, either way round."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "detail",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parents",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "person",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "The caller supplies the parents; the drawing places the generations.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "description": "A quiet line below the name, such as years of birth and death.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "label": {
+          "description": "The name in the drawing; without it, the person.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parents": {
+          "description": "The known parents, one or two; without them, none is known.",
+          "items": {
+            "description": "A person of the rows.",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "person": {
+          "description": "The person. It has to be unique; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "person"
+      ],
+      "type": "object"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "partnerships": {
+        "description": "Partners without children in the rows, and words for the mark between two partners.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "What the mark says, such as the year of the wedding.",
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "partners": {
+              "description": "The two partners.",
+              "items": {
+                "description": "A person of the rows.",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "partners"
+          ],
+          "type": "object"
+        },
+        "maxItems": 500,
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "person": "Karl",
+        "detail": "1931–2004"
+      },
+      {
+        "person": "Greta",
+        "detail": "1935–2019"
+      },
+      {
+        "person": "Hans",
+        "detail": "1929–1998"
+      },
+      {
+        "person": "Lotte",
+        "detail": "1933–2011"
+      },
+      {
+        "person": "Paul",
+        "detail": "born 1958",
+        "parents": [
+          "Karl",
+          "Greta"
+        ]
+      },
+      {
+        "person": "Ruth",
+        "detail": "born 1964",
+        "parents": [
+          "Karl",
+          "Greta"
+        ]
+      },
+      {
+        "person": "Anna",
+        "detail": "born 1961",
+        "parents": [
+          "Hans",
+          "Lotte"
+        ]
+      },
+      {
+        "person": "Mia",
+        "detail": "born 1986",
+        "parents": [
+          "Paul",
+          "Anna"
+        ]
+      },
+      {
+        "person": "Tim",
+        "detail": "born 1989",
+        "parents": [
+          "Paul",
+          "Anna"
+        ]
+      }
+    ],
+    "context": {
+      "partnerships": [
+        {
+          "partners": [
+            "Karl",
+            "Greta"
+          ],
+          "label": "1956"
+        },
+        {
+          "partners": [
+            "Hans",
+            "Lotte"
+          ],
+          "label": "1955"
+        },
+        {
+          "partners": [
+            "Paul",
+            "Anna"
+          ],
+          "label": "1984"
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

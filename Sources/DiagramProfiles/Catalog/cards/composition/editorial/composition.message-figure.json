@@ -1,0 +1,46 @@
+{
+  "type": "composition/editorial/composition.message-figure",
+  "answers": [
+    "What is the message, and which data carries it?",
+    "What should I notice in the diagram?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a diagram without a comment",
+      "instead": "keyed-measures/bar/vertical-category-column"
+    },
+    {
+      "need": "Watch several areas on one page",
+      "instead": "composition/multi-figure/composition.dashboard-board"
+    },
+    {
+      "need": "Show several drawings of equal rank with letters",
+      "instead": "composition/multi-figure/composition.multi-panel-figure"
+    },
+    {
+      "need": "Explain terms in one small card",
+      "instead": "composition/editorial/composition.explanatory-figure"
+    }
+  ],
+  "reading": "Read the message first, then check it against the diagrams. The words beside them say what to notice or add what the data doesn't show.",
+  "emphasizes": [
+    "The one statement",
+    "What to notice in the diagrams"
+  ],
+  "hides": [
+    "Data that speaks against the message",
+    "What else the diagrams show"
+  ],
+  "misuse": [
+    "A message that the diagram doesn't show",
+    "Choosing only the days or places that fit",
+    "Repeating in words what the diagram already says"
+  ],
+  "related": [
+    "composition/editorial/composition.explanatory-figure",
+    "composition/editorial/composition.executive-summary",
+    "composition/multi-figure/composition.multi-panel-figure"
+  ],
+  "caption": "{message}, shown by {diagram}.",
+  "example": "Why a library needs more people on Saturday."
+}

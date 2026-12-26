@@ -31,12 +31,28 @@ public struct DiagramContract: Codable, Sendable {
     /// Parameters that change only the drawing: the general name, such as
     /// `legend`, and the parameter it sets, such as `showLegend`.
     public var presentation: [String: String]
+    /// What can be added to the drawing, whatever its parameters. `nil`: nothing.
+    public var accepts: [Addition]?
     /// Which computation the diagram expects to have happened, in words.
     public var derivationBoundary: String?
     public var dataSchema: JSON
     public var contextSchema: JSON?
     public var parameterSchema: JSON
     public var example: Example
+}
+
+/// Something that a drawing takes besides its parameters, because it means the same for every type.
+public enum Addition: String, Codable, Hashable, Sendable, CaseIterable {
+    /// An arrow between two marks with the change from one to the other, calculated from the data.
+    case change
+    /// A line across the plot at the mean, the median or a number of the caller, such as a target.
+    case valueLine
+    /// A stretch of the value axis that is left out for an outlier, with a sign on every mark that goes through it.
+    case valueBreak
+    /// The numbers as a table whose columns or rows stand at the marks: below columns, lines and areas, beside bars and dots.
+    case dataTable
+    /// The sum in that table, where the values of one place can belong together. The data still has to say that they add up.
+    case dataTableTotal
 }
 
 /// What one data field means.

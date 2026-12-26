@@ -7,9 +7,9 @@
     {"name": "outcome", "kind": "measure", "title": "Outcome of the run"}
   ],
   "settings": [
-    {"name": "low", "title": "The value that marks the low run"},
-    {"name": "high", "title": "The value that marks the high run"},
-    {"name": "baseline", "title": "The outcome without a change"}
+    {"name": "low", "title": "The value that marks the low run", "kind": "value", "of": ["side"]},
+    {"name": "high", "title": "The value that marks the high run", "kind": "value", "of": ["side"]},
+    {"name": "baseline", "title": "The outcome without a change", "kind": "number"}
   ],
   "pipeline": {
     "version": 1,

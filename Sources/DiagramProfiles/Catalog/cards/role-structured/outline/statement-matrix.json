@@ -1,0 +1,42 @@
+{
+  "type": "role-structured/outline/statement-matrix",
+  "answers": [
+    "How do several things differ in the same aspects?",
+    "What is true of each of them?"
+  ],
+  "notFor": [
+    {
+      "need": "Look up exact values",
+      "instead": "indexed-grids/indexed-table/typed-data-table"
+    },
+    {
+      "need": "Rate options by criteria",
+      "instead": "indexed-grids/assessment-matrix/criteria-rating-matrix"
+    },
+    {
+      "need": "Show what changes from before to after",
+      "instead": "role-structured/outline/shifts"
+    }
+  ],
+  "reading": "Every column is one thing and every row one aspect. Read along a row to compare, and down a column to get to know one thing. An empty place says nothing.",
+  "emphasizes": [
+    "The differences within an aspect",
+    "The one thing that stands out"
+  ],
+  "hides": [
+    "Which aspect weighs more",
+    "How large a difference is"
+  ],
+  "misuse": [
+    "Writing about different things within one row",
+    "Leaving a weakness empty without saying so",
+    "Filling cells with whole paragraphs"
+  ],
+  "related": [
+    "role-structured/outline/shifts",
+    "composition/comparison/composition.side-by-side",
+    "indexed-grids/assessment-matrix/criteria-rating-matrix"
+  ],
+  "caption": "{things} by {aspects}.",
+  "example": "A café yesterday, today and tomorrow."
+}

@@ -38,7 +38,8 @@
   ],
   "options": [],
   "presentation": {
-    "headings": "headings"
+    "headings": "headings",
+    "locale": "locale"
   },
   "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
   "dataSchema": {
@@ -109,6 +110,16 @@
         "enum": [
           "plain",
           "bar"
+        ],
+        "type": "string"
+      },
+      "locale": {
+        "default": "en",
+        "description": "The language of the words that say where the cycle starts over, when the steps stand below each other.",
+        "enum": [
+          "en",
+          "de",
+          "fr"
         ],
         "type": "string"
       }

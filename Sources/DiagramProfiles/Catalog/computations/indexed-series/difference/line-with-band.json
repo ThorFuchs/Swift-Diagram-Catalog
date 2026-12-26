@@ -5,7 +5,7 @@
     {"name": "x", "kind": "dimension", "title": "Position", "scale": "quantitative"},
     {"name": "value", "kind": "measure", "title": "Observed values"}
   ],
-  "settings": [{"name": "preceding", "title": "How many values before each one count", "default": 2}],
+  "settings": [{"name": "preceding", "title": "How many values before each one count", "kind": "number", "default": 2}],
   "pipeline": {
     "version": 1,
     "steps": [

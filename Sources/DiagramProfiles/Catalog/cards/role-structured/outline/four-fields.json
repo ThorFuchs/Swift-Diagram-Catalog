@@ -16,6 +16,10 @@
     {
       "need": "Show more or fewer than four groups",
       "instead": "role-structured/outline/grouped-points"
+    },
+    {
+      "need": "Show places between the ends of two axes",
+      "instead": "role-structured/outline/portfolio-map"
     }
   ],
   "reading": "The column and the row say what a field stands for. Read each field by itself, then compare neighbours.",

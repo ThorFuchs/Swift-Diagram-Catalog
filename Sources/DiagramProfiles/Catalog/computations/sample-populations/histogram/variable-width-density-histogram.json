@@ -2,7 +2,7 @@
   "type": "sample-populations/histogram/variable-width-density-histogram",
   "title": "Shares in intervals of your own",
   "inputs": [{"name": "value", "kind": "measure", "title": "Observed values"}],
-  "settings": [{"name": "edges", "title": "Where the intervals begin and end, in rising order"}],
+  "settings": [{"name": "edges", "title": "Where the intervals begin and end, in rising order", "kind": "numbers"}],
   "pipeline": {
     "version": 1,
     "steps": [

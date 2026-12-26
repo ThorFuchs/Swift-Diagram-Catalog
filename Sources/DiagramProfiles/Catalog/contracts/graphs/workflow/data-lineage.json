@@ -1,0 +1,253 @@
+{
+  "type": "graphs/workflow/data-lineage",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "Keys and numbers of records matter; use an entity-relationship diagram."
+    ],
+    "purpose": "Show from which columns of which data sets a result comes.",
+    "recommendWhen": [
+      "Someone asks where a number comes from, or what a changed column breaks."
+    ],
+    "relations": [
+      "One row is one column of a data set.",
+      "A link leads from where data is read to where it is written."
+    ]
+  },
+  "constraints": [
+    "A data set has each column once.",
+    "Links name data sets and columns of the rows.",
+    "Each link appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "column",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "dataset",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {},
+  "derivationBoundary": "none",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "description": "The column.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "dataset": {
+          "description": "The data set, such as a table or a file.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column",
+        "dataset"
+      ],
+      "type": "object"
+    },
+    "maxItems": 2000,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "links": {
+        "description": "Where data goes.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "description": "What happens on the way, such as sum.",
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            "source": {
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "description": "The column; without it, the whole data set.",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+                  "type": "string"
+                },
+                "dataset": {
+                  "description": "The data set, as the rows name it.",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "dataset"
+              ],
+              "type": "object",
+              "description": "Where data is read."
+            },
+            "target": {
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "description": "The column; without it, the whole data set.",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+                  "type": "string"
+                },
+                "dataset": {
+                  "description": "The data set, as the rows name it.",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "dataset"
+              ],
+              "type": "object",
+              "description": "Where it is written."
+            }
+          },
+          "required": [
+            "source",
+            "target"
+          ],
+          "type": "object"
+        },
+        "maxItems": 2000,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "links"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "dataset": "Orders",
+        "column": "id"
+      },
+      {
+        "dataset": "Orders",
+        "column": "amount"
+      },
+      {
+        "dataset": "Orders",
+        "column": "customer"
+      },
+      {
+        "dataset": "Customers",
+        "column": "id"
+      },
+      {
+        "dataset": "Customers",
+        "column": "country"
+      },
+      {
+        "dataset": "Sales",
+        "column": "customer"
+      },
+      {
+        "dataset": "Sales",
+        "column": "country"
+      },
+      {
+        "dataset": "Sales",
+        "column": "amount"
+      },
+      {
+        "dataset": "Report",
+        "column": "country"
+      },
+      {
+        "dataset": "Report",
+        "column": "revenue"
+      }
+    ],
+    "context": {
+      "links": [
+        {
+          "source": {
+            "dataset": "Orders",
+            "column": "customer"
+          },
+          "target": {
+            "dataset": "Sales",
+            "column": "customer"
+          }
+        },
+        {
+          "source": {
+            "dataset": "Orders",
+            "column": "amount"
+          },
+          "target": {
+            "dataset": "Sales",
+            "column": "amount"
+          }
+        },
+        {
+          "source": {
+            "dataset": "Customers",
+            "column": "country"
+          },
+          "target": {
+            "dataset": "Sales",
+            "column": "country"
+          }
+        },
+        {
+          "source": {
+            "dataset": "Sales",
+            "column": "country"
+          },
+          "target": {
+            "dataset": "Report",
+            "column": "country"
+          }
+        },
+        {
+          "source": {
+            "dataset": "Sales",
+            "column": "amount"
+          },
+          "target": {
+            "dataset": "Report",
+            "column": "revenue"
+          }
+        }
+      ]
+    },
+    "parameters": {}
+  }
+}

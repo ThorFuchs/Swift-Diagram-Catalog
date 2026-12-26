@@ -1,0 +1,181 @@
+{
+  "type": "role-structured/outline/choice-grid",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The options are rated by criteria; use a criteria matrix.",
+      "There is only one question; use side by side or a statement matrix."
+    ],
+    "purpose": "Show the options for each question, and which are chosen.",
+    "recommendWhen": [
+      "A plan consists of several decisions, and the options that were not taken matter as well."
+    ],
+    "relations": [
+      "One row is one option for one question.",
+      "The options of a question exclude each other or not, as the author decides.",
+      "A question without a chosen option is still open."
+    ]
+  },
+  "constraints": [
+    "The rows name 1 to 16 questions with 2 to 6 options each.",
+    "questionOrder lists exactly the questions of the rows.",
+    "Options in the same column have nothing in common."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "chosen",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "option",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "question",
+      "order": "questionOrder",
+      "required": true,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "chosen": {
+          "description": "Whether the option is chosen.",
+          "type": "boolean"
+        },
+        "option": {
+          "description": "The option in a few words.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "question": {
+          "description": "What has to be decided.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "option",
+        "question"
+      ],
+      "type": "object"
+    },
+    "maxItems": 80,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "questionOrder": {
+        "description": "The questions from top to bottom. Without it, they follow the order of the rows.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "Side by side or below each other.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "question": "Place",
+        "option": "Stay here"
+      },
+      {
+        "question": "Place",
+        "option": "Second café",
+        "chosen": true
+      },
+      {
+        "question": "Place",
+        "option": "Move"
+      },
+      {
+        "question": "Menu",
+        "option": "With lunch",
+        "chosen": true
+      },
+      {
+        "question": "Menu",
+        "option": "Only coffee"
+      },
+      {
+        "question": "Menu",
+        "option": "Kitchen all day"
+      },
+      {
+        "question": "Bread",
+        "option": "Buy it"
+      },
+      {
+        "question": "Bread",
+        "option": "Bake a part"
+      },
+      {
+        "question": "Bread",
+        "option": "Bake everything",
+        "chosen": true
+      },
+      {
+        "question": "Money",
+        "option": "Own funds"
+      },
+      {
+        "question": "Money",
+        "option": "Loan",
+        "chosen": true
+      }
+    ],
+    "context": {
+      "message": "What we have decided for next year"
+    },
+    "parameters": {
+      "arrangement": "columns"
+    }
+  }
+}

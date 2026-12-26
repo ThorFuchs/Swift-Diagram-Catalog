@@ -1,0 +1,41 @@
+{
+  "type": "trees/cause-effect/fault-tree",
+  "answers": [
+    "What has to go wrong for this to happen?",
+    "Where is a single failure enough?"
+  ],
+  "notFor": [
+    {
+      "need": "Collect possible causes",
+      "instead": "trees/cause-effect/ishikawa-cause-effect"
+    },
+    {
+      "need": "Show what follows and what protects",
+      "instead": "trees/cause-effect/bow-tie"
+    },
+    {
+      "need": "Weigh choices",
+      "instead": "trees/tree/decision-tree"
+    }
+  ],
+  "reading": "The unwanted event is at the top. Below an AND gate all causes have to come together, below an OR gate one is enough.",
+  "emphasizes": [
+    "Single points of failure",
+    "Paths to the event"
+  ],
+  "hides": [
+    "Order in time",
+    "Causes that nobody thought of"
+  ],
+  "misuse": [
+    "Multiplying probabilities of causes that depend on each other",
+    "Reading a complete drawing as a complete analysis"
+  ],
+  "related": [
+    "trees/cause-effect/ishikawa-cause-effect",
+    "trees/cause-effect/bow-tie",
+    "trees/tree/decision-tree"
+  ],
+  "caption": "{event} occurs if {cause} fails, or if {cause} and {cause} fail together.",
+  "example": "Why the emergency light in a stairwell can go out."
+}

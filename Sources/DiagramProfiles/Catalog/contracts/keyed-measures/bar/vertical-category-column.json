@@ -42,6 +42,13 @@
   "options": [
     "order"
   ],
+  "accepts": [
+    "change",
+    "valueLine",
+    "valueBreak",
+    "dataTable",
+    "dataTableTotal"
+  ],
   "presentation": {
     "grid": "grid",
     "height": "height",

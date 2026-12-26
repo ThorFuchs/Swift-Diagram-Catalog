@@ -15,6 +15,10 @@
     {
       "need": "Show the change as a number",
       "instead": "composition/scalar/composition.delta-card"
+    },
+    {
+      "need": "Show in words what changes",
+      "instead": "role-structured/outline/shifts"
     }
   ],
   "reading": "Left is the earlier state, right the later one of the same thing, each with its date.",
