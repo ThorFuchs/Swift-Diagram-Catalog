@@ -1,0 +1,66 @@
+{
+  "type": "multivariate-observations/ternary/ternary-composition",
+  "title": "Three parts as shares of their sum",
+  "inputs": [
+    {"name": "id", "kind": "dimension", "title": "What was analysed"},
+    {"name": "part", "kind": "dimension", "title": "Which part a row holds"},
+    {"name": "amount", "kind": "measure", "title": "Amount of the part"}
+  ],
+  "settings": [
+    {"name": "a", "title": "The first part"},
+    {"name": "b", "title": "The second part"},
+    {"name": "c", "title": "The third part"}
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "filter": [
+            {
+              "column": {"$input": "part"},
+              "op": "in",
+              "values": [{"$setting": "a"}, {"$setting": "b"}, {"$setting": "c"}]
+            }
+          ],
+          "groupBy": [{"$input": "id"}, {"$input": "part"}],
+          "measures": [{"as": "_amount", "op": "sum", "column": {"$input": "amount"}}],
+          "calculate": [{"as": "_share", "op": "share", "column": "_amount", "within": [{"$input": "id"}]}]
+        }
+      },
+      {
+        "pivot": {
+          "select": [{"$input": "id"}, {"$input": "part"}, "_share"],
+          "pivot": {
+            "rows": [{"$input": "id"}],
+            "column": {"$input": "part"},
+            "value": "_share",
+            "values": [
+              {"value": {"$setting": "a"}, "as": "a"},
+              {"value": {"$setting": "b"}, "as": "b"},
+              {"value": {"$setting": "c"}, "as": "c"}
+            ]
+          },
+          "output": [{"column": {"$input": "id"}, "as": "id"}, "a", "b", "c"]
+        }
+      }
+    ]
+  },
+  "context": {"partA": {"$text": "a"}, "partB": {"$text": "b"}, "partC": {"$text": "c"}},
+  "example": {
+    "columns": {"id": ["place"], "part": ["part"], "amount": ["grams"]},
+    "settings": {"a": "Sand", "b": "Silt", "c": "Clay"},
+    "context": {"denominator": "weight of the dry soil"},
+    "rows": [
+      {"place": "Riverbank", "part": "Sand", "grams": 62},
+      {"place": "Riverbank", "part": "Silt", "grams": 25},
+      {"place": "Riverbank", "part": "Clay", "grams": 13},
+      {"place": "Meadow", "part": "Sand", "grams": 80},
+      {"place": "Meadow", "part": "Silt", "grams": 80},
+      {"place": "Meadow", "part": "Clay", "grams": 40},
+      {"place": "Slope", "part": "Sand", "grams": 15},
+      {"place": "Slope", "part": "Silt", "grams": 30},
+      {"place": "Slope", "part": "Clay", "grams": 55}
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/financial/renko-price-chart",
+  "title": "Equal steps of a price",
+  "inputs": [
+    {"name": "time", "kind": "dimension", "title": "When the price was seen", "scale": "temporal"},
+    {"name": "price", "kind": "measure", "title": "Price"}
+  ],
+  "settings": [{"name": "brickSize", "title": "How far the price moves for one brick"}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "select": [{"$input": "time"}, {"$input": "price"}],
+          "sequence": {
+            "column": {"$input": "price"},
+            "order": [{"$input": "time"}],
+            "step": {"$setting": "brickSize"},
+            "reversal": 1,
+            "index": "brick"
+          }
+        }
+      }
+    ]
+  },
+  "context": {"brickSize": {"$setting": "brickSize"}, "reversalRule": "one brick"},
+  "example": {
+    "columns": {"time": ["day"], "price": ["price"]},
+    "settings": {"brickSize": 2},
+    "context": {"unit": "price in EUR", "priceBasis": "closing price"},
+    "rows": [
+      {"day": "2026-03-02", "price": 10},
+      {"day": "2026-03-03", "price": 11},
+      {"day": "2026-03-04", "price": 14.5},
+      {"day": "2026-03-05", "price": 13},
+      {"day": "2026-03-06", "price": 9.5},
+      {"day": "2026-03-09", "price": 8},
+      {"day": "2026-03-10", "price": 12}
+    ]
+  }
+}

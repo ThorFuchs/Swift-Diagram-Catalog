@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Computations** for 39 types whose rows a caller computes, such as grouped histograms, box plots, densities and indexed series. `DiagramCatalogue.computations` holds a pipeline of Swift-Pivot for each, with the inputs to ask for, the settings with their defaults and an example with raw rows. `DiagramComputation.bound(to:settings:)` puts the columns of a table in place.
+- The tests compute every example and check it against the contract, so operations and data schemas stay in step. Only the tests need Swift-Pivot.
+
 ## 1.4.0
 
 Three new types show what a statement rests on, so there are 348. No key, contract or card changes.

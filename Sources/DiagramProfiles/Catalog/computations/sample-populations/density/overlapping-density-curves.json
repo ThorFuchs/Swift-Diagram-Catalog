@@ -1,0 +1,79 @@
+{
+  "type": "sample-populations/density/overlapping-density-curves",
+  "title": "A smooth density for each group",
+  "inputs": [
+    {"name": "group", "kind": "dimension", "title": "Group"},
+    {"name": "value", "kind": "measure", "title": "Observed values"}
+  ],
+  "settings": [{"name": "points", "title": "At how many places the density is computed", "default": 64}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "statistics": {
+          "op": "density",
+          "column": {"$input": "value"},
+          "bandwidth": "silverman",
+          "points": {"$setting": "points"},
+          "within": [{"$input": "group"}],
+          "output": [{"column": {"$input": "group"}, "as": "series"}, "x", "density"]
+        }
+      }
+    ]
+  },
+  "context": {"method": "Gaussian kernel, bandwidth by Silverman's rule"},
+  "example": {
+    "columns": {"value": ["minutes"], "group": ["line"]},
+    "context": {"xUnit": "minutes", "densityUnit": "density per minute"},
+    "rows": [
+      {"line": "Bus", "minutes": 27.7},
+      {"line": "Bus", "minutes": 33.9},
+      {"line": "Bus", "minutes": 23.0},
+      {"line": "Bus", "minutes": 24.5},
+      {"line": "Bus", "minutes": 33.3},
+      {"line": "Bus", "minutes": 27.2},
+      {"line": "Bus", "minutes": 21.7},
+      {"line": "Bus", "minutes": 32.7},
+      {"line": "Bus", "minutes": 35.8},
+      {"line": "Bus", "minutes": 24.3},
+      {"line": "Bus", "minutes": 18.7},
+      {"line": "Bus", "minutes": 26.2},
+      {"line": "Bus", "minutes": 26.1},
+      {"line": "Bus", "minutes": 25.2},
+      {"line": "Bus", "minutes": 35.4},
+      {"line": "Bus", "minutes": 20.8},
+      {"line": "Bus", "minutes": 34.6},
+      {"line": "Bus", "minutes": 19.4},
+      {"line": "Bus", "minutes": 22.3},
+      {"line": "Bus", "minutes": 30.8},
+      {"line": "Bus", "minutes": 33.8},
+      {"line": "Bus", "minutes": 32.2},
+      {"line": "Bus", "minutes": 29.1},
+      {"line": "Bus", "minutes": 27.9},
+      {"line": "Tram", "minutes": 18.9},
+      {"line": "Tram", "minutes": 21.5},
+      {"line": "Tram", "minutes": 16.9},
+      {"line": "Tram", "minutes": 19.7},
+      {"line": "Tram", "minutes": 21.4},
+      {"line": "Tram", "minutes": 18.0},
+      {"line": "Tram", "minutes": 22.6},
+      {"line": "Tram", "minutes": 21.4},
+      {"line": "Tram", "minutes": 30.1},
+      {"line": "Tram", "minutes": 19.9},
+      {"line": "Tram", "minutes": 15.4},
+      {"line": "Tram", "minutes": 15.8},
+      {"line": "Tram", "minutes": 17.9},
+      {"line": "Tram", "minutes": 23.5},
+      {"line": "Tram", "minutes": 16.0},
+      {"line": "Tram", "minutes": 20.3},
+      {"line": "Tram", "minutes": 29.0},
+      {"line": "Tram", "minutes": 2.6},
+      {"line": "Tram", "minutes": 11.3},
+      {"line": "Tram", "minutes": 19.5},
+      {"line": "Tram", "minutes": 20.4},
+      {"line": "Tram", "minutes": 19.4},
+      {"line": "Tram", "minutes": 15.4},
+      {"line": "Tram", "minutes": 21.9}
+    ]
+  }
+}

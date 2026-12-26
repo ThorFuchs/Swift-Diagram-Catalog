@@ -1,0 +1,111 @@
+{
+  "type": "indexed-series/line/seasonal-cycle-plot",
+  "title": "Totals per month, year by year",
+  "inputs": [
+    {"name": "date", "kind": "dimension", "title": "Calendar date", "scale": "temporal"},
+    {"name": "value", "kind": "measure", "title": "Amounts that add up"}
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "derive": [
+            {"as": "_year", "op": "date-part", "column": {"$input": "date"}, "part": "year"},
+            {"as": "_month", "op": "date-part", "column": {"$input": "date"}, "part": "month-of-year"}
+          ],
+          "groupBy": ["_year", "_month"],
+          "measures": [{"as": "value", "op": "sum", "column": {"$input": "value"}}],
+          "sort": ["_month", "_year"]
+        }
+      },
+      {
+        "pivot": {
+          "derive": [
+            {"as": "period", "op": "number", "column": "_year"},
+            {
+              "as": "season",
+              "op": "recode",
+              "column": "_month",
+              "values": [
+                {"from": [1], "as": "January"},
+                {"from": [2], "as": "February"},
+                {"from": [3], "as": "March"},
+                {"from": [4], "as": "April"},
+                {"from": [5], "as": "May"},
+                {"from": [6], "as": "June"},
+                {"from": [7], "as": "July"},
+                {"from": [8], "as": "August"},
+                {"from": [9], "as": "September"},
+                {"from": [10], "as": "October"},
+                {"from": [11], "as": "November"},
+                {"from": [12], "as": "December"}
+              ]
+            }
+          ],
+          "select": ["period", "season", "value"]
+        }
+      }
+    ]
+  },
+  "context": {
+    "cycle": "months",
+    "period": "year",
+    "seasonOrder": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  "example": {
+    "columns": {"date": ["date"], "value": ["nights"]},
+    "context": {"unit": "overnight stays"},
+    "rows": [
+      {"date": "2023-01-15", "nights": 40},
+      {"date": "2023-02-15", "nights": 60},
+      {"date": "2023-03-15", "nights": 80},
+      {"date": "2023-04-15", "nights": 100},
+      {"date": "2023-05-15", "nights": 120},
+      {"date": "2023-06-15", "nights": 140},
+      {"date": "2023-07-15", "nights": 160},
+      {"date": "2023-08-15", "nights": 140},
+      {"date": "2023-09-15", "nights": 120},
+      {"date": "2023-10-15", "nights": 100},
+      {"date": "2023-11-15", "nights": 80},
+      {"date": "2023-12-15", "nights": 60},
+      {"date": "2024-01-15", "nights": 45},
+      {"date": "2024-02-15", "nights": 65},
+      {"date": "2024-03-15", "nights": 85},
+      {"date": "2024-04-15", "nights": 105},
+      {"date": "2024-05-15", "nights": 125},
+      {"date": "2024-06-15", "nights": 145},
+      {"date": "2024-07-15", "nights": 165},
+      {"date": "2024-08-15", "nights": 145},
+      {"date": "2024-09-15", "nights": 125},
+      {"date": "2024-10-15", "nights": 105},
+      {"date": "2024-11-15", "nights": 85},
+      {"date": "2024-12-15", "nights": 65},
+      {"date": "2025-01-15", "nights": 50},
+      {"date": "2025-02-15", "nights": 70},
+      {"date": "2025-03-15", "nights": 90},
+      {"date": "2025-04-15", "nights": 110},
+      {"date": "2025-05-15", "nights": 130},
+      {"date": "2025-06-15", "nights": 150},
+      {"date": "2025-07-15", "nights": 170},
+      {"date": "2025-08-15", "nights": 150},
+      {"date": "2025-09-15", "nights": 130},
+      {"date": "2025-10-15", "nights": 110},
+      {"date": "2025-11-15", "nights": 90},
+      {"date": "2025-12-15", "nights": 70}
+    ]
+  }
+}

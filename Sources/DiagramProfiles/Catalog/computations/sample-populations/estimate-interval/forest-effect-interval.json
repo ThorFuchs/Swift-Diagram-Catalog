@@ -1,0 +1,55 @@
+{
+  "type": "sample-populations/estimate-interval/forest-effect-interval",
+  "title": "Mean effect of each study with its interval",
+  "inputs": [
+    {"name": "group", "kind": "dimension", "title": "Study"},
+    {"name": "value", "kind": "measure", "title": "Effect of each observation"}
+  ],
+  "settings": [{"name": "level", "title": "Confidence level", "default": 0.95}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "statistics": {
+          "op": "interval",
+          "column": {"$input": "value"},
+          "method": "mean-t",
+          "level": {"$setting": "level"},
+          "within": [{"$input": "group"}],
+          "output": [{"column": {"$input": "group"}, "as": "group"}, "estimate", "lower", "upper"]
+        }
+      }
+    ]
+  },
+  "context": {"interval": "confidence", "level": {"$setting": "level"}},
+  "example": {
+    "columns": {"group": ["study"], "value": ["change"]},
+    "context": {"unit": "mmHg", "reference": 0},
+    "rows": [
+      {"study": "Study 1", "change": -2.7},
+      {"study": "Study 1", "change": -4.1},
+      {"study": "Study 1", "change": -3.7},
+      {"study": "Study 1", "change": -4.3},
+      {"study": "Study 1", "change": -3.5},
+      {"study": "Study 1", "change": -1.7},
+      {"study": "Study 1", "change": -3.8},
+      {"study": "Study 1", "change": -5.8},
+      {"study": "Study 2", "change": -5.1},
+      {"study": "Study 2", "change": -2.5},
+      {"study": "Study 2", "change": 1.5},
+      {"study": "Study 2", "change": -0.3},
+      {"study": "Study 2", "change": 0.9},
+      {"study": "Study 2", "change": -3.3},
+      {"study": "Study 2", "change": -0.5},
+      {"study": "Study 2", "change": -3.7},
+      {"study": "Study 3", "change": -4.1},
+      {"study": "Study 3", "change": -9.6},
+      {"study": "Study 3", "change": -5.2},
+      {"study": "Study 3", "change": -5.2},
+      {"study": "Study 3", "change": -10.1},
+      {"study": "Study 3", "change": -6.3},
+      {"study": "Study 3", "change": -5.5},
+      {"study": "Study 3", "change": -8.7}
+    ]
+  }
+}

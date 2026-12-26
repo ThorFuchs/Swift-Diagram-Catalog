@@ -1,0 +1,67 @@
+{
+  "type": "indexed-series/difference/line-with-band",
+  "title": "Median and range of the last values",
+  "inputs": [
+    {"name": "x", "kind": "dimension", "title": "Position", "scale": "quantitative"},
+    {"name": "value", "kind": "measure", "title": "Observed values"}
+  ],
+  "settings": [{"name": "preceding", "title": "How many values before each one count", "default": 2}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "select": [{"$input": "x"}, {"$input": "value"}],
+          "calculate": [
+            {
+              "as": "center",
+              "op": "window",
+              "column": {"$input": "value"},
+              "function": "median",
+              "preceding": {"$setting": "preceding"},
+              "partial": true,
+              "order": [{"$input": "x"}]
+            },
+            {
+              "as": "lower",
+              "op": "window",
+              "column": {"$input": "value"},
+              "function": "min",
+              "preceding": {"$setting": "preceding"},
+              "partial": true,
+              "order": [{"$input": "x"}]
+            },
+            {
+              "as": "upper",
+              "op": "window",
+              "column": {"$input": "value"},
+              "function": "max",
+              "preceding": {"$setting": "preceding"},
+              "partial": true,
+              "order": [{"$input": "x"}]
+            }
+          ],
+          "sort": [{"$input": "x"}],
+          "output": [{"column": {"$input": "x"}, "as": "x"}, "center", "lower", "upper"]
+        }
+      }
+    ]
+  },
+  "context": {"bandMeaning": "lowest to highest value of the moving window"},
+  "example": {
+    "columns": {"x": ["day"], "value": ["visitors"]},
+    "context": {"unit": "visitors"},
+    "rows": [
+      {"day": 1, "visitors": 12},
+      {"day": 2, "visitors": 15},
+      {"day": 3, "visitors": 11},
+      {"day": 4, "visitors": 18},
+      {"day": 5, "visitors": 21},
+      {"day": 6, "visitors": 17},
+      {"day": 7, "visitors": 24},
+      {"day": 8, "visitors": 20},
+      {"day": 9, "visitors": 26},
+      {"day": 10, "visitors": 23}
+    ]
+  }
+}
