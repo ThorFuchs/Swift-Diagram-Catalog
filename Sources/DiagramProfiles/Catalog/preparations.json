@@ -1136,6 +1136,9 @@
     "role-structured/outline/pros-and-cons": {
       "kind": "none"
     },
+    "role-structured/outline/quotes": {
+      "kind": "none"
+    },
     "role-structured/packet/packet-layout": {
       "kind": "none"
     },

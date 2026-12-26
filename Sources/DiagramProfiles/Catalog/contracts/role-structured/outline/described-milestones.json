@@ -111,10 +111,10 @@
     "additionalProperties": false,
     "properties": {
       "arrangement": {
-        "default": "columns",
-        "description": "Along a line from left to right, or down the page.",
+        "description": "Along a line with all texts below it, along a line with the texts by turns above and below it, or down the page. Without it, the texts stand by turns from five events on.",
         "enum": [
           "columns",
+          "alternating",
           "rows"
         ],
         "type": "string"

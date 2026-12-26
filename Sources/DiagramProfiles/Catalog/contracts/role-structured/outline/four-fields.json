@@ -70,6 +70,13 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
+      "center": {
+        "description": "The subject, for the corner where the fields meet.",
+        "maxLength": 80,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
       "columnNames": {
         "description": "What the left and the right column stand for.",
         "items": {

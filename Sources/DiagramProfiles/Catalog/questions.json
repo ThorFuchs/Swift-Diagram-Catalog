@@ -220,6 +220,7 @@
     "role-structured/outline/level-pyramid": ["structure"],
     "role-structured/outline/people-cards": ["structure"],
     "role-structured/outline/pros-and-cons": ["structure"],
+    "role-structured/outline/quotes": ["structure"],
     "role-structured/packet/packet-layout": ["structure"],
     "role-structured/railroad/railroad-grammar": ["structure"],
     "role-structured/railroad/railroad-regex": ["structure"],

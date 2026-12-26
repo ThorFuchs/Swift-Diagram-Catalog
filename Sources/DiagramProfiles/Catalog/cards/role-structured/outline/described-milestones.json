@@ -18,7 +18,7 @@
       "instead": "indexed-series/timeline/ordered-event-timeline"
     }
   ],
-  "reading": "Follow the line from the first event to the last. The time stands on one side of the line, the words on the other. The distances are all alike.",
+  "reading": "Follow the line from the first event to the last. The time stands on one side of the line and the words on the other, or both by turns above and below it. The distances are all alike.",
   "emphasizes": [
     "The turning points",
     "The order"

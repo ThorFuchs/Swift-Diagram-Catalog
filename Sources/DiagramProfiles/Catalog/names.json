@@ -225,6 +225,7 @@
     "role-structured/outline/level-pyramid": ["pyramid diagram", "hierarchy pyramid", "inverted pyramid"],
     "role-structured/outline/people-cards": ["team page", "meet the team", "team overview"],
     "role-structured/outline/pros-and-cons": ["pros and cons list", "for and against", "T-chart"],
+    "role-structured/outline/quotes": ["testimonials", "customer voices", "quote cards"],
     "role-structured/packet/packet-layout": ["packet diagram", "bit field diagram", "byte layout"],
     "role-structured/railroad/railroad-grammar": ["railroad diagram", "syntax diagram", "EBNF diagram"],
     "role-structured/railroad/railroad-regex": ["railroad diagram", "regular expression diagram"],

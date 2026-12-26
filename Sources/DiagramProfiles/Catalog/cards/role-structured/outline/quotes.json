@@ -1,0 +1,41 @@
+{
+  "type": "role-structured/outline/quotes",
+  "answers": [
+    "What do different people say about it?",
+    "Who says what?"
+  ],
+  "notFor": [
+    {
+      "need": "Show a single quote",
+      "instead": "composition/text/composition.quotation-card"
+    },
+    {
+      "need": "Show how many people agree",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Introduce the people themselves",
+      "instead": "role-structured/outline/people-cards"
+    }
+  ],
+  "reading": "Each card is one voice: the words first, then who says them.",
+  "emphasizes": [
+    "Exact words",
+    "Different views side by side"
+  ],
+  "hides": [
+    "How many people think so",
+    "What was asked"
+  ],
+  "misuse": [
+    "Choosing only voices that agree",
+    "Shortening until the sense changes"
+  ],
+  "related": [
+    "composition/text/composition.quotation-card",
+    "role-structured/outline/people-cards",
+    "role-structured/argument/equal-points"
+  ],
+  "caption": "{Person}, {role}, says: {quote}.",
+  "example": "What guests say about a café."
+}

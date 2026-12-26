@@ -18,7 +18,7 @@
       "instead": "role-structured/responsibility/responsibility-assignment-matrix"
     }
   ],
-  "reading": "Start at the top. A line leads from each person to those who report to them. In a large chart, the lower levels hang below their area as a list.",
+  "reading": "Start at the top. A line leads from each person to those who report to them. Assistants stand beside the line. In a large chart, the lower levels hang below their area as a list.",
   "emphasizes": [
     "Reporting lines",
     "Areas and their heads"

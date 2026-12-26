@@ -1198,6 +1198,11 @@
               "purpose": "Show people with a picture, their role and a few words."
             },
             {
+              "id": "quotes",
+              "name": "Quotes",
+              "purpose": "Show what several people say, each with their name."
+            },
+            {
               "id": "described-milestones",
               "name": "Described milestones",
               "purpose": "Show events in their order, each with a time and a short statement."

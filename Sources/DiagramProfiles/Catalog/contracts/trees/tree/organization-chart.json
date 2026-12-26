@@ -13,6 +13,7 @@
     ],
     "relations": [
       "One row is one person or position; a line joins it to the one it reports to.",
+      "An assistant stands beside the line below the person it assists, not among those who report to them.",
       "People of one level can stand at different heights when the lower levels hang in lists."
     ]
   },
@@ -20,9 +21,17 @@
     "Each node appears once.",
     "At least one row has no parent.",
     "Every parent is a node of the rows.",
-    "No node is below itself."
+    "No node is below itself.",
+    "An assistant has a parent, and nobody reports to an assistant.",
+    "levelNames has one name for each level."
   ],
   "roles": [
+    {
+      "kind": "dimension",
+      "name": "assistant",
+      "required": false,
+      "scale": "nominal"
+    },
     {
       "kind": "dimension",
       "name": "label",
@@ -63,6 +72,10 @@
     "items": {
       "additionalProperties": false,
       "properties": {
+        "assistant": {
+          "description": "Whether the position assists the one it reports to, such as an office or a legal adviser. It stands beside the line and belongs to no level.",
+          "type": "boolean"
+        },
         "label": {
           "description": "The name in the drawing; without it, the node.",
           "maxLength": 200,
@@ -109,6 +122,19 @@
   "contextSchema": {
     "additionalProperties": false,
     "properties": {
+      "levelNames": {
+        "description": "The names of the levels from top to bottom.",
+        "items": {
+          "description": "Name of the level.",
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "maxItems": 60,
+        "minItems": 1,
+        "type": "array"
+      },
       "message": {
         "description": "What the whole graphic says, in one sentence.",
         "maxLength": 200,
@@ -142,6 +168,12 @@
         "role": "Head of the library"
       },
       {
+        "node": "Ida Moser",
+        "role": "Office",
+        "parent": "Anna Berg",
+        "assistant": true
+      },
+      {
         "node": "Marek Nowak",
         "role": "Children",
         "parent": "Anna Berg"
@@ -168,7 +200,12 @@
       }
     ],
     "context": {
-      "message": "Three areas report to the head"
+      "message": "Three areas report to the head",
+      "levelNames": [
+        "Head",
+        "Areas",
+        "Desks"
+      ]
     },
     "parameters": {}
   }
