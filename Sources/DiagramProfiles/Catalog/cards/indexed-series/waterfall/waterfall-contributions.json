@@ -18,7 +18,7 @@
       "instead": "keyed-measures/bar/diverging-bar"
     }
   ],
-  "reading": "The first and last columns stand on zero. Those between float: each begins where the one before ended and goes up or down by its contribution.",
+  "reading": "The first and last columns stand on zero. Those between float: each begins where the one before ended and goes up or down by its contribution. A step in several colours shows how much each part contributed.",
   "emphasizes": [
     "The largest contributions",
     "That the sum works out"
@@ -29,6 +29,7 @@
   ],
   "misuse": [
     "Steps that don't add up to the end",
+    "Gains and losses of different parts in one step, where they hide each other",
     "Cutting the axis, which makes the first and last columns meaningless",
     "Lumping much together as \"other\""
   ],

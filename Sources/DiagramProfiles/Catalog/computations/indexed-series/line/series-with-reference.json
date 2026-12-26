@@ -1,0 +1,54 @@
+{
+  "type": "indexed-series/line/series-with-reference",
+  "title": "A centred moving mean as the reference",
+  "inputs": [
+    {"name": "x", "kind": "dimension", "title": "Position", "scale": "quantitative"},
+    {"name": "value", "kind": "measure", "title": "Observed values"}
+  ],
+  "settings": [{"name": "reach", "title": "How many values on each side count", "default": 1}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "select": [{"$input": "x"}, {"$input": "value"}],
+          "calculate": [
+            {
+              "as": "_mean",
+              "op": "window",
+              "column": {"$input": "value"},
+              "function": "mean",
+              "preceding": {"$setting": "reach"},
+              "following": {"$setting": "reach"},
+              "order": [{"$input": "x"}]
+            }
+          ],
+          "having": [{"column": "_mean", "op": "present"}],
+          "sort": [{"$input": "x"}],
+          "output": [
+            {"column": {"$input": "x"}, "as": "x"},
+            {"column": {"$input": "value"}, "as": "actual"},
+            {"column": "_mean", "as": "reference"}
+          ]
+        }
+      }
+    ]
+  },
+  "context": {"referenceMethod": "centred moving mean"},
+  "example": {
+    "columns": {"x": ["day"], "value": ["visitors"]},
+    "context": {"unit": "visitors"},
+    "rows": [
+      {"day": 1, "visitors": 12},
+      {"day": 2, "visitors": 15},
+      {"day": 3, "visitors": 11},
+      {"day": 4, "visitors": 18},
+      {"day": 5, "visitors": 21},
+      {"day": 6, "visitors": 17},
+      {"day": 7, "visitors": 24},
+      {"day": 8, "visitors": 20},
+      {"day": 9, "visitors": 26},
+      {"day": 10, "visitors": 23}
+    ]
+  }
+}

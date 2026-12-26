@@ -1,0 +1,56 @@
+{
+  "type": "sample-populations/estimate-interval/mean-error-band",
+  "title": "Mean at each position with its interval",
+  "inputs": [
+    {"name": "x", "kind": "dimension", "title": "Position", "scale": "quantitative"},
+    {"name": "value", "kind": "measure", "title": "Observed values"}
+  ],
+  "settings": [{"name": "level", "title": "Confidence level", "default": 0.95}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "statistics": {
+          "op": "interval",
+          "column": {"$input": "value"},
+          "method": "mean-t",
+          "level": {"$setting": "level"},
+          "within": [{"$input": "x"}],
+          "output": [{"column": {"$input": "x"}, "as": "x"}, "estimate", "lower", "upper"]
+        }
+      }
+    ]
+  },
+  "context": {"interval": "mean confidence", "level": {"$setting": "level"}},
+  "example": {
+    "columns": {"x": ["minute"], "value": ["pulse"]},
+    "context": {"unit": "beats per minute"},
+    "rows": [
+      {"minute": 0, "pulse": 60.3},
+      {"minute": 0, "pulse": 58.3},
+      {"minute": 0, "pulse": 62.6},
+      {"minute": 0, "pulse": 63.2},
+      {"minute": 0, "pulse": 60.8},
+      {"minute": 1, "pulse": 68.7},
+      {"minute": 1, "pulse": 66.5},
+      {"minute": 1, "pulse": 64.6},
+      {"minute": 1, "pulse": 62.8},
+      {"minute": 1, "pulse": 68.6},
+      {"minute": 2, "pulse": 76.8},
+      {"minute": 2, "pulse": 75.3},
+      {"minute": 2, "pulse": 76.3},
+      {"minute": 2, "pulse": 76.8},
+      {"minute": 2, "pulse": 78.7},
+      {"minute": 3, "pulse": 85.9},
+      {"minute": 3, "pulse": 90.3},
+      {"minute": 3, "pulse": 85.1},
+      {"minute": 3, "pulse": 86.5},
+      {"minute": 3, "pulse": 85.0},
+      {"minute": 4, "pulse": 96.0},
+      {"minute": 4, "pulse": 91.3},
+      {"minute": 4, "pulse": 92.8},
+      {"minute": 4, "pulse": 94.3},
+      {"minute": 4, "pulse": 86.6}
+    ]
+  }
+}

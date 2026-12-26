@@ -1,0 +1,30 @@
+{
+  "type": "multivariate-observations/radar/radar-profile",
+  "title": "Several properties between their smallest and largest value",
+  "inputs": [
+    {"name": "series", "kind": "dimension", "title": "What is compared"},
+    {"name": "axes", "kind": "measure", "title": "The properties, one axis each", "many": true}
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "unpivot": {"columns": [{"$input": "axes"}], "name": "axis", "value": "_raw"},
+          "select": [{"$input": "series"}, "axis", "_raw"],
+          "calculate": [{"as": "_scaled", "op": "normalize", "column": "_raw", "method": "min-max", "within": ["axis"]}],
+          "output": [{"column": {"$input": "series"}, "as": "series"}, "axis", {"column": "_scaled", "as": "value"}]
+        }
+      }
+    ]
+  },
+  "context": {"axisOrder": [{"$input": "axes"}], "normalization": "0 is the smallest and 1 the largest value of each axis"},
+  "example": {
+    "columns": {"series": ["car"], "axes": ["speed", "range", "noise"]},
+    "rows": [
+      {"car": "Astra", "speed": 180, "range": 400, "noise": 60},
+      {"car": "Birch", "speed": 240, "range": 300, "noise": 72},
+      {"car": "Comet", "speed": 205, "range": 520, "noise": 64}
+    ]
+  }
+}

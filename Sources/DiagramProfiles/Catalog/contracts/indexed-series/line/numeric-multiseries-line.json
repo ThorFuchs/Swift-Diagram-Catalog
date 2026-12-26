@@ -47,6 +47,7 @@
   "options": [],
   "accepts": [
     "change",
+    "valueLine",
     "dataTable",
     "dataTableTotal"
   ],

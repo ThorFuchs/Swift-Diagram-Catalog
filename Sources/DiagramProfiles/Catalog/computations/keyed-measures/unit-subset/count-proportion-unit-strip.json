@@ -1,0 +1,57 @@
+{
+  "type": "keyed-measures/unit-subset/count-proportion-unit-strip",
+  "title": "How many of each group qualify",
+  "inputs": [
+    {"name": "group", "kind": "dimension", "title": "Group"},
+    {"name": "outcome", "kind": "dimension", "title": "What decides whether a unit qualifies"}
+  ],
+  "settings": [{"name": "qualifies", "title": "The value of a unit that qualifies"}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "groupBy": [{"$input": "group"}],
+          "measures": [
+            {
+              "as": "positive",
+              "op": "count",
+              "filter": [{"column": {"$input": "outcome"}, "op": "equals", "value": {"$setting": "qualifies"}}]
+            },
+            {"as": "total", "op": "count"}
+          ],
+          "output": [{"column": {"$input": "group"}, "as": "group"}, "positive", "total"]
+        }
+      }
+    ]
+  },
+  "context": {"subsetDefinition": {"$text": "qualifies"}},
+  "example": {
+    "columns": {"group": ["clinic"], "outcome": ["result"]},
+    "settings": {"qualifies": "recovered"},
+    "context": {"unit": "patients"},
+    "rows": [
+      {"clinic": "Riverside", "result": "recovered"},
+      {"clinic": "Riverside", "result": "recovered"},
+      {"clinic": "Riverside", "result": "recovered"},
+      {"clinic": "Riverside", "result": "recovered"},
+      {"clinic": "Riverside", "result": "recovered"},
+      {"clinic": "Riverside", "result": "recovered"},
+      {"clinic": "Riverside", "result": "recovered"},
+      {"clinic": "Riverside", "result": "recovered"},
+      {"clinic": "Riverside", "result": "still ill"},
+      {"clinic": "Riverside", "result": "still ill"},
+      {"clinic": "Riverside", "result": "still ill"},
+      {"clinic": "Riverside", "result": "still ill"},
+      {"clinic": "Hill Clinic", "result": "recovered"},
+      {"clinic": "Hill Clinic", "result": "recovered"},
+      {"clinic": "Hill Clinic", "result": "recovered"},
+      {"clinic": "Hill Clinic", "result": "recovered"},
+      {"clinic": "Hill Clinic", "result": "still ill"},
+      {"clinic": "Hill Clinic", "result": "still ill"},
+      {"clinic": "Hill Clinic", "result": "still ill"},
+      {"clinic": "Hill Clinic", "result": "still ill"},
+      {"clinic": "Hill Clinic", "result": "still ill"}
+    ]
+  }
+}

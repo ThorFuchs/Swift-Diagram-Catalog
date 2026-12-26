@@ -1,0 +1,42 @@
+{
+  "type": "indexed-series/difference/forecast-interval-bands",
+  "title": "Continue a straight line with its interval",
+  "inputs": [
+    {"name": "x", "kind": "dimension", "title": "Time or position", "scale": "quantitative"},
+    {"name": "y", "kind": "measure", "title": "Observed values"}
+  ],
+  "settings": [
+    {"name": "at", "title": "Positions beyond the data"},
+    {"name": "level", "title": "How often the interval should hold a new value", "default": 0.8}
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "statistics": {
+          "op": "regression",
+          "x": {"$input": "x"},
+          "y": {"$input": "y"},
+          "at": {"$setting": "at"},
+          "band": "prediction",
+          "level": {"$setting": "level"},
+          "output": ["x", "estimate", "lower", "upper"]
+        }
+      }
+    ]
+  },
+  "context": {"interval": "prediction", "level": {"$setting": "level"}},
+  "example": {
+    "columns": {"x": ["year"], "y": ["pupils"]},
+    "settings": {"at": [2025, 2026, 2027]},
+    "context": {"unit": "pupils", "reference": 400},
+    "rows": [
+      {"year": 2019, "pupils": 352},
+      {"year": 2020, "pupils": 360},
+      {"year": 2021, "pupils": 371},
+      {"year": 2022, "pupils": 377},
+      {"year": 2023, "pupils": 390},
+      {"year": 2024, "pupils": 396}
+    ]
+  }
+}

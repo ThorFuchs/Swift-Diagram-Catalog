@@ -1,0 +1,124 @@
+{
+  "type": "role-structured/venn/venn-weighted-overlap",
+  "title": "Count three sets and what they share",
+  "inputs": [
+    {"name": "first", "kind": "dimension", "title": "First set: 1 for a member, 0 if not"},
+    {"name": "second", "kind": "dimension", "title": "Second set: 1 for a member, 0 if not"},
+    {"name": "third", "kind": "dimension", "title": "Third set: 1 for a member, 0 if not"}
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "measures": [
+            {"as": "_first", "op": "count", "filter": [{"column": {"$input": "first"}, "op": "equals", "value": 1}]},
+            {"as": "_second", "op": "count", "filter": [{"column": {"$input": "second"}, "op": "equals", "value": 1}]},
+            {"as": "_third", "op": "count", "filter": [{"column": {"$input": "third"}, "op": "equals", "value": 1}]},
+            {
+              "as": "_first_second",
+              "op": "count",
+              "filter": [
+                {"column": {"$input": "first"}, "op": "equals", "value": 1},
+                {"column": {"$input": "second"}, "op": "equals", "value": 1}
+              ]
+            },
+            {
+              "as": "_first_third",
+              "op": "count",
+              "filter": [
+                {"column": {"$input": "first"}, "op": "equals", "value": 1},
+                {"column": {"$input": "third"}, "op": "equals", "value": 1}
+              ]
+            },
+            {
+              "as": "_second_third",
+              "op": "count",
+              "filter": [
+                {"column": {"$input": "second"}, "op": "equals", "value": 1},
+                {"column": {"$input": "third"}, "op": "equals", "value": 1}
+              ]
+            },
+            {
+              "as": "_first_second_third",
+              "op": "count",
+              "filter": [
+                {"column": {"$input": "first"}, "op": "equals", "value": 1},
+                {"column": {"$input": "second"}, "op": "equals", "value": 1},
+                {"column": {"$input": "third"}, "op": "equals", "value": 1}
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "pivot": {
+          "unpivot": {
+            "columns": [
+              {"column": "_first", "as": [{"$input": "first"}]},
+              {"column": "_second", "as": [{"$input": "second"}]},
+              {"column": "_third", "as": [{"$input": "third"}]},
+              {"column": "_first_second", "as": [{"$input": "first"}, {"$input": "second"}]},
+              {"column": "_first_third", "as": [{"$input": "first"}, {"$input": "third"}]},
+              {"column": "_second_third", "as": [{"$input": "second"}, {"$input": "third"}]},
+              {
+                "column": "_first_second_third",
+                "as": [{"$input": "first"}, {"$input": "second"}, {"$input": "third"}]
+              }
+            ],
+            "name": "sets",
+            "value": "size"
+          },
+          "filter": [{"column": "size", "op": "greater", "value": 0}],
+          "select": ["sets", "size"]
+        }
+      }
+    ]
+  },
+  "example": {
+    "columns": {"first": ["tea"], "second": ["coffee"], "third": ["cocoa"]},
+    "context": {"unit": "guests"},
+    "rows": [
+      {"tea": 0, "coffee": 0, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 0},
+      {"tea": 0, "coffee": 0, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 1},
+      {"tea": 0, "coffee": 0, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 1},
+      {"tea": 1, "coffee": 1, "cocoa": 1},
+      {"tea": 1, "coffee": 1, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 1},
+      {"tea": 0, "coffee": 0, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 1},
+      {"tea": 1, "coffee": 0, "cocoa": 1},
+      {"tea": 1, "coffee": 0, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 1},
+      {"tea": 1, "coffee": 1, "cocoa": 1},
+      {"tea": 1, "coffee": 0, "cocoa": 0},
+      {"tea": 1, "coffee": 0, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 1},
+      {"tea": 1, "coffee": 1, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 0},
+      {"tea": 1, "coffee": 1, "cocoa": 1},
+      {"tea": 1, "coffee": 1, "cocoa": 1},
+      {"tea": 1, "coffee": 0, "cocoa": 1},
+      {"tea": 1, "coffee": 0, "cocoa": 1},
+      {"tea": 1, "coffee": 1, "cocoa": 0},
+      {"tea": 1, "coffee": 0, "cocoa": 0},
+      {"tea": 0, "coffee": 1, "cocoa": 1},
+      {"tea": 0, "coffee": 1, "cocoa": 1},
+      {"tea": 0, "coffee": 1, "cocoa": 1},
+      {"tea": 0, "coffee": 0, "cocoa": 0}
+    ]
+  }
+}

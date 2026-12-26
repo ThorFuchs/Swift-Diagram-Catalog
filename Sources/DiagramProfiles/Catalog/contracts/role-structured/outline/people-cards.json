@@ -1,0 +1,159 @@
+{
+  "type": "role-structured/outline/people-cards",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "It matters who reports to whom; use an organization chart.",
+      "There are dozens of people; use a table."
+    ],
+    "purpose": "Show people with a picture, their role and a few words.",
+    "recommendWhen": [
+      "A small team or the speakers of an event are introduced."
+    ],
+    "relations": [
+      "One row is one person.",
+      "The order says nothing about rank."
+    ]
+  },
+  "constraints": [
+    "Each person appears once."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "person",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "picture",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "role",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement",
+    "crop": "crop"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "person": {
+          "description": "Name of the person.",
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "picture": {
+          "description": "Name of a picture that the caller hands over with the data. Without one, the initials are shown.",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}$",
+          "type": "string"
+        },
+        "role": {
+          "description": "What the person does or is responsible for.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "A few words about the person.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "person"
+      ],
+      "type": "object"
+    },
+    "maxItems": 24,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "default": "columns",
+        "description": "Cards side by side, or one row for each person.",
+        "enum": [
+          "columns",
+          "rows"
+        ],
+        "type": "string"
+      },
+      "crop": {
+        "default": "round",
+        "description": "Shape of the pictures.",
+        "enum": [
+          "round",
+          "square"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "person": "Anna Berg",
+        "role": "Head of the library",
+        "text": "Keeps the house open on Sundays"
+      },
+      {
+        "person": "Marek Nowak",
+        "role": "Children",
+        "text": "Reads aloud on Wednesdays"
+      },
+      {
+        "person": "Elif Demir",
+        "role": "Collection",
+        "text": "Buys 900 books a year"
+      },
+      {
+        "person": "Jon Weber",
+        "role": "Events"
+      }
+    ],
+    "context": {
+      "message": "Four people run the library"
+    },
+    "parameters": {}
+  }
+}

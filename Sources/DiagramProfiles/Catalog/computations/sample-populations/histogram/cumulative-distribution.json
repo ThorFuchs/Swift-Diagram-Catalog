@@ -1,0 +1,85 @@
+{
+  "type": "sample-populations/histogram/cumulative-distribution",
+  "title": "Which share lies below each threshold",
+  "inputs": [{"name": "value", "kind": "measure", "title": "Observed values"}],
+  "settings": [{"name": "edges", "title": "Where the intervals begin and end, in rising order"}],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "derive": [
+            {
+              "as": "_bin",
+              "op": "bin",
+              "column": {"$input": "value"},
+              "lower": "_lower",
+              "upper": "_upper",
+              "edges": {"$setting": "edges"}
+            }
+          ],
+          "groupBy": ["_bin"],
+          "measures": [{"as": "_count", "op": "count"}],
+          "complete": ["_bin"],
+          "calculate": [{"as": "fraction", "op": "cumulative", "column": "_count", "function": "share", "order": ["_bin"]}],
+          "output": [{"column": "_upper", "as": "threshold"}, "fraction"]
+        }
+      }
+    ]
+  },
+  "example": {
+    "columns": {"value": ["minutes"]},
+    "settings": {"edges": [0, 10, 15, 20, 25, 30, 35, 50]},
+    "context": {"unit": "waiting time in minutes"},
+    "rows": [
+      {"line": "Bus", "minutes": 27.7},
+      {"line": "Bus", "minutes": 33.9},
+      {"line": "Bus", "minutes": 23.0},
+      {"line": "Bus", "minutes": 24.5},
+      {"line": "Bus", "minutes": 33.3},
+      {"line": "Bus", "minutes": 27.2},
+      {"line": "Bus", "minutes": 21.7},
+      {"line": "Bus", "minutes": 32.7},
+      {"line": "Bus", "minutes": 35.8},
+      {"line": "Bus", "minutes": 24.3},
+      {"line": "Bus", "minutes": 18.7},
+      {"line": "Bus", "minutes": 26.2},
+      {"line": "Bus", "minutes": 26.1},
+      {"line": "Bus", "minutes": 25.2},
+      {"line": "Bus", "minutes": 35.4},
+      {"line": "Bus", "minutes": 20.8},
+      {"line": "Bus", "minutes": 34.6},
+      {"line": "Bus", "minutes": 19.4},
+      {"line": "Bus", "minutes": 22.3},
+      {"line": "Bus", "minutes": 30.8},
+      {"line": "Bus", "minutes": 33.8},
+      {"line": "Bus", "minutes": 32.2},
+      {"line": "Bus", "minutes": 29.1},
+      {"line": "Bus", "minutes": 27.9},
+      {"line": "Tram", "minutes": 18.9},
+      {"line": "Tram", "minutes": 21.5},
+      {"line": "Tram", "minutes": 16.9},
+      {"line": "Tram", "minutes": 19.7},
+      {"line": "Tram", "minutes": 21.4},
+      {"line": "Tram", "minutes": 18.0},
+      {"line": "Tram", "minutes": 22.6},
+      {"line": "Tram", "minutes": 21.4},
+      {"line": "Tram", "minutes": 30.1},
+      {"line": "Tram", "minutes": 19.9},
+      {"line": "Tram", "minutes": 15.4},
+      {"line": "Tram", "minutes": 15.8},
+      {"line": "Tram", "minutes": 17.9},
+      {"line": "Tram", "minutes": 23.5},
+      {"line": "Tram", "minutes": 16.0},
+      {"line": "Tram", "minutes": 20.3},
+      {"line": "Tram", "minutes": 29.0},
+      {"line": "Tram", "minutes": 2.6},
+      {"line": "Tram", "minutes": 11.3},
+      {"line": "Tram", "minutes": 19.5},
+      {"line": "Tram", "minutes": 20.4},
+      {"line": "Tram", "minutes": 19.4},
+      {"line": "Tram", "minutes": 15.4},
+      {"line": "Tram", "minutes": 21.9}
+    ]
+  }
+}

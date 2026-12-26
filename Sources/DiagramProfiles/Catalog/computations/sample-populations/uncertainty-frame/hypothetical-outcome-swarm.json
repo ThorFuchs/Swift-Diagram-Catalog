@@ -1,0 +1,43 @@
+{
+  "type": "sample-populations/uncertainty-frame/hypothetical-outcome-swarm",
+  "title": "Resamples of the observed values",
+  "inputs": [{"name": "value", "kind": "measure", "title": "Observed values"}],
+  "settings": [
+    {"name": "frames", "title": "How many resamples", "default": 6},
+    {"name": "seed", "title": "Which resamples: the same number gives the same ones", "default": 1}
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "statistics": {
+          "op": "sampling",
+          "column": {"$input": "value"},
+          "method": "bootstrap",
+          "frames": {"$setting": "frames"},
+          "seed": {"$setting": "seed"},
+          "output": ["frame", "value"]
+        }
+      }
+    ]
+  },
+  "context": {"model": "bootstrap resamples of the observed values"},
+  "example": {
+    "columns": {"value": ["minutes"]},
+    "context": {"unit": "minutes"},
+    "rows": [
+      {"minutes": 18.2},
+      {"minutes": 25.2},
+      {"minutes": 27.9},
+      {"minutes": 24.0},
+      {"minutes": 21.9},
+      {"minutes": 11.1},
+      {"minutes": 26.4},
+      {"minutes": 19.5},
+      {"minutes": 21.6},
+      {"minutes": 30.7},
+      {"minutes": 28.1},
+      {"minutes": 26.9}
+    ]
+  }
+}

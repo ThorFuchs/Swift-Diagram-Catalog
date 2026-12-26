@@ -1,0 +1,81 @@
+{
+  "type": "sample-populations/directional/directional-frequency-rose",
+  "title": "Count the directions in equal sectors",
+  "inputs": [{"name": "direction", "kind": "measure", "title": "Direction in degrees, from 0 to 360"}],
+  "settings": [
+    {
+      "name": "edges",
+      "title": "Where the sectors begin and end",
+      "default": [0, 45, 90, 135, 180, 225, 270, 315, 360]
+    }
+  ],
+  "pipeline": {
+    "version": 1,
+    "steps": [
+      {
+        "pivot": {
+          "derive": [
+            {
+              "as": "_sector",
+              "op": "bin",
+              "column": {"$input": "direction"},
+              "edges": {"$setting": "edges"},
+              "lower": "startDeg",
+              "upper": "endDeg"
+            }
+          ],
+          "groupBy": ["_sector"],
+          "measures": [{"as": "weight", "op": "count"}],
+          "complete": ["_sector"],
+          "output": ["startDeg", "endDeg", "weight"]
+        }
+      }
+    ]
+  },
+  "example": {
+    "columns": {"direction": ["wind"]},
+    "context": {"unit": "hours"},
+    "rows": [
+      {"wind": 266},
+      {"wind": 206},
+      {"wind": 304},
+      {"wind": 216},
+      {"wind": 287},
+      {"wind": 301},
+      {"wind": 305},
+      {"wind": 307},
+      {"wind": 307},
+      {"wind": 277},
+      {"wind": 47},
+      {"wind": 286},
+      {"wind": 101},
+      {"wind": 200},
+      {"wind": 300},
+      {"wind": 291},
+      {"wind": 314},
+      {"wind": 311},
+      {"wind": 237},
+      {"wind": 237},
+      {"wind": 96},
+      {"wind": 306},
+      {"wind": 109},
+      {"wind": 215},
+      {"wind": 302},
+      {"wind": 242},
+      {"wind": 285},
+      {"wind": 263},
+      {"wind": 302},
+      {"wind": 54},
+      {"wind": 42},
+      {"wind": 255},
+      {"wind": 250},
+      {"wind": 268},
+      {"wind": 94},
+      {"wind": 101},
+      {"wind": 267},
+      {"wind": 250},
+      {"wind": 203},
+      {"wind": 263}
+    ]
+  }
+}

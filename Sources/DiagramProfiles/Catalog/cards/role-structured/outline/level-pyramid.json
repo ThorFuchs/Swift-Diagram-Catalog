@@ -1,0 +1,40 @@
+{
+  "type": "role-structured/outline/level-pyramid",
+  "answers": [
+    "What stands on what?",
+    "What is basic, and what comes on top?"
+  ],
+  "notFor": [
+    {
+      "need": "Show how many are left after each stage",
+      "instead": "indexed-series/funnel/ordered-stage-funnel"
+    },
+    {
+      "need": "Show ages of a population",
+      "instead": "keyed-measures/bar/population-pyramid"
+    },
+    {
+      "need": "Show steps that build on each other",
+      "instead": "role-structured/argument/argument-steps"
+    }
+  ],
+  "reading": "Read from top to bottom. The strongest tint marks the narrow end. The width of a level only says that it is more basic, not how much there is of it.",
+  "emphasizes": [
+    "The base that carries the rest",
+    "The rare or important tip"
+  ],
+  "hides": [
+    "Amounts",
+    "Links that skip a level"
+  ],
+  "misuse": [
+    "Reading the areas as shares",
+    "Stacking points that don't rest on each other"
+  ],
+  "related": [
+    "role-structured/outline/core-rings",
+    "role-structured/argument/argument-steps"
+  ],
+  "caption": "{Tip} rests on {base}, with {number} levels in all.",
+  "example": "What we eat every day and what only now and then."
+}

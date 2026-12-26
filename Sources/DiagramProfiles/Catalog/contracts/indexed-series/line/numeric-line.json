@@ -39,7 +39,8 @@
     "curve"
   ],
   "accepts": [
-    "change"
+    "change",
+    "valueLine"
   ],
   "presentation": {
     "grid": "grid",
