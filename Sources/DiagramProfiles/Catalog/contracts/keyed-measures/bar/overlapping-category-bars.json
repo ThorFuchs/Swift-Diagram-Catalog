@@ -40,6 +40,9 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "dataTable"
+  ],
   "presentation": {
     "height": "height",
     "opacity": "opacity",

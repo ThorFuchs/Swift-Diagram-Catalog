@@ -47,6 +47,10 @@ public enum Addition: String, Codable, Hashable, Sendable, CaseIterable {
     case change
     /// A stretch of the value axis that is left out for an outlier, with a sign on every mark that goes through it.
     case valueBreak
+    /// The numbers as a table whose columns or rows stand at the marks: below columns, lines and areas, beside bars and dots.
+    case dataTable
+    /// The sum in that table, where the values of one place can belong together. The data still has to say that they add up.
+    case dataTableTotal
 }
 
 /// What one data field means.

@@ -45,7 +45,8 @@
   "options": [],
   "accepts": [
     "change",
-    "valueBreak"
+    "valueBreak",
+    "dataTable"
   ],
   "presentation": {
     "height": "height",

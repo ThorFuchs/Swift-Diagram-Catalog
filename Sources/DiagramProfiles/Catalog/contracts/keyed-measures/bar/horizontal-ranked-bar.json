@@ -44,7 +44,9 @@
   ],
   "accepts": [
     "change",
-    "valueBreak"
+    "valueBreak",
+    "dataTable",
+    "dataTableTotal"
   ],
   "presentation": {
     "grid": "grid",

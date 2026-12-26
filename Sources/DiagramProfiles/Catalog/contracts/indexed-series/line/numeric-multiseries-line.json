@@ -46,7 +46,9 @@
   ],
   "options": [],
   "accepts": [
-    "change"
+    "change",
+    "dataTable",
+    "dataTableTotal"
   ],
   "presentation": {
     "grid": "grid",

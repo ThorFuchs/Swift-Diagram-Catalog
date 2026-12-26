@@ -38,6 +38,10 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "dataTable",
+    "dataTableTotal"
+  ],
   "presentation": {
     "grid": "grid",
     "height": "height",

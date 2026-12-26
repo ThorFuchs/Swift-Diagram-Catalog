@@ -11,6 +11,7 @@ Three new types show what a statement rests on, so there are 348. No key changes
 Every point can have a short wording for a small drawing, so that no drawing has to cut a text.
 
 - `DiagramContract.accepts` says what can be added to a drawing besides its parameters: `change`, an arrow with the change from one mark to another, and `valueBreak`, a cut in the value axis for an outlier. Eight types of columns, bars and waterfalls take both, two types of lines take the arrow. In a line or a share a cut would show a wrong shape.
+- `accepts` has `dataTable`, the numbers as a table that shares the places of the marks, for 38 types, and `dataTableTotal`, its sum, for those whose values can add up.
 - A column of `typed-data-table` has `display` and `maximum`: a rating or progress as a circle that fills up in steps, with or without the number.
 
 ## 1.3.0

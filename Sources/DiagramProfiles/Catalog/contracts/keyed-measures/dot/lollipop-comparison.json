@@ -34,6 +34,10 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "dataTable",
+    "dataTableTotal"
+  ],
   "presentation": {
     "dotRadius": "dotRadius",
     "height": "height",

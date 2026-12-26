@@ -42,7 +42,9 @@
   "options": [],
   "accepts": [
     "change",
-    "valueBreak"
+    "valueBreak",
+    "dataTable",
+    "dataTableTotal"
   ],
   "presentation": {
     "height": "height",

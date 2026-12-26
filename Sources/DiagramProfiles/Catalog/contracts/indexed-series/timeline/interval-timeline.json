@@ -41,6 +41,9 @@
     }
   ],
   "options": [],
+  "accepts": [
+    "dataTable"
+  ],
   "presentation": {
     "grid": "showGrid",
     "height": "height",
