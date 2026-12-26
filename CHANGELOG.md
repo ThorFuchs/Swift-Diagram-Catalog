@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+Three new types show what a statement rests on, so there are 348. No key, contract or card changes.
+
+- `role-structured/argument/strategy-house`: a goal, the pillars that support it and the base they stand on.
+- `role-structured/argument/equal-points`: a few points of equal rank.
+- `role-structured/argument/argument-steps`: steps that build on each other, as arrows, stairs, a pyramid or rows.
+
+Every point can have a short wording for a small drawing, so that no drawing has to cut a text.
+
 ## 1.3.0
 
 Four types have a second form as a parameter. The default is the form they had, so nothing drawn today changes.

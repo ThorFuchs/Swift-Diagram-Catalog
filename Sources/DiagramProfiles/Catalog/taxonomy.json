@@ -1131,6 +1131,28 @@
       "selectionBoundary": "Use when roles or relation topology are constitutive of the profile, not merely required measurement fields, arbitrary category labels or fixed array arity. A named four-region framework differs from an ordinary scatterplot with reference lines. Caller-defined frameworks need an explicit role schema. Some profiles (e.g. threshold-classified growth/share) can also accept another semantic model via an explicitly declared projection into the role contract.\n",
       "families": [
         {
+          "id": "argument",
+          "name": "Argument",
+          "purpose": "Show what a statement rests on.",
+          "profiles": [
+            {
+              "id": "strategy-house",
+              "name": "Strategy house",
+              "purpose": "Show the goal, the pillars that support it and the base they stand on."
+            },
+            {
+              "id": "equal-points",
+              "name": "Equal points",
+              "purpose": "Show a few points of equal rank that together make one statement."
+            },
+            {
+              "id": "argument-steps",
+              "name": "Argument steps",
+              "purpose": "Show steps that build on each other, each with a short statement."
+            }
+          ]
+        },
+        {
           "id": "categorical-flow",
           "name": "Categorical Path Flow",
           "purpose": "Compare weighted paths through ordered categorical stages.",

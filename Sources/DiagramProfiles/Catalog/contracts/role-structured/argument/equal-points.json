@@ -1,0 +1,135 @@
+{
+  "type": "role-structured/argument/equal-points",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The points follow each other; use argument steps.",
+      "The points divide into smaller ones; use a tree."
+    ],
+    "purpose": "Show a few points of equal rank that together make one statement.",
+    "recommendWhen": [
+      "A statement has two to eight reasons, features or areas of the same kind."
+    ],
+    "relations": [
+      "One row is one point.",
+      "All points have the same rank. Their place says nothing."
+    ]
+  },
+  "constraints": [
+    "Each point appears once.",
+    "Points are drawn in the order of the rows.",
+    "Only a row with a statement has a short wording."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "point",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "short",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "statement",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "arrangement": "arrangement"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing may use the short one, and shortens nothing itself.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "point": {
+          "description": "The point in a few words.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "short": {
+          "description": "A shorter wording of the statement, for a small drawing.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "statement": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "point"
+      ],
+      "type": "object"
+    },
+    "maxItems": 8,
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "arrangement": {
+        "description": "How the points stand. Without it, up to four stand side by side and more in a grid.",
+        "enum": [
+          "columns",
+          "grid",
+          "rows"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "point": "Families",
+        "statement": "Children and parents are free at the same time"
+      },
+      {
+        "point": "Quiet",
+        "statement": "Students find a desk when the campus is closed"
+      },
+      {
+        "point": "City centre",
+        "statement": "Visitors stay longer and use the cafés nearby"
+      }
+    ],
+    "context": {
+      "message": "Three reasons to open the library on Sundays"
+    },
+    "parameters": {
+      "arrangement": "columns"
+    }
+  }
+}
