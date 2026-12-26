@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0
 
 Three new types show what a statement rests on, so there are 348. No key, contract or card changes.
 
