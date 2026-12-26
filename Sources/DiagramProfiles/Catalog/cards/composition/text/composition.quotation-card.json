@@ -11,6 +11,10 @@
     {
       "need": "Emphasize a message of your own",
       "instead": "composition/text/composition.callout-card"
+    },
+    {
+      "need": "Show what several people say",
+      "instead": "role-structured/outline/quotes"
     }
   ],
   "reading": "The words are those of the named person, unchanged. Three dots mark something left out, brackets something added.",
@@ -29,7 +33,8 @@
   "related": [
     "composition/text/composition.callout-card",
     "composition/text/composition.definition-card",
-    "composition/editorial/composition.profile-sheet"
+    "composition/editorial/composition.profile-sheet",
+    "role-structured/outline/quotes"
   ],
   "caption": "{person} on {topic}, {source}.",
   "example": "A sentence by Marie Curie from a letter."

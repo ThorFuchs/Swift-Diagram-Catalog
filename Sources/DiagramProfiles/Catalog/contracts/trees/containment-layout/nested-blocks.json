@@ -1,0 +1,168 @@
+{
+  "type": "trees/containment-layout/nested-blocks",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The parts have amounts; use an icicle or a treemap.",
+      "A part belongs to several others; use a network."
+    ],
+    "purpose": "Show a small hierarchy as blocks, each as wide as what stands on or below it.",
+    "recommendWhen": [
+      "Few parts on two to four levels, and their names matter."
+    ],
+    "relations": [
+      "One row is one block; it spans its children.",
+      "A block is as wide as the number of its ends. The width doesn't measure anything."
+    ]
+  },
+  "constraints": [
+    "Each node appears once.",
+    "At least one row has no parent.",
+    "Every parent is a node of the rows.",
+    "No node is below itself."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "label",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "node",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "parent",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "text",
+      "required": false,
+      "scale": "nominal"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "root": "root"
+  },
+  "derivationBoundary": "The caller supplies every wording. The drawing shortens nothing: it grows with the text.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "The text in the drawing; without it, the node.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "node": {
+          "description": "The node. It has to be unique; label can repeat.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "parent": {
+          "description": "The node that carries it or that it is part of; the root has none.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "text": {
+          "description": "What there is to say about it.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node"
+      ],
+      "type": "object"
+    },
+    "maxItems": 60,
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "description": "What the whole graphic says, in one sentence.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "root": {
+        "default": "top",
+        "description": "Where the root stands: above its parts, or as the base that carries them.",
+        "enum": [
+          "top",
+          "bottom"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "node": "Platform"
+      },
+      {
+        "node": "Applications",
+        "parent": "Platform"
+      },
+      {
+        "node": "Services",
+        "parent": "Platform"
+      },
+      {
+        "node": "Orders",
+        "parent": "Applications"
+      },
+      {
+        "node": "Checkout",
+        "parent": "Applications"
+      },
+      {
+        "node": "Account",
+        "parent": "Applications"
+      },
+      {
+        "node": "Payment",
+        "parent": "Services"
+      },
+      {
+        "node": "Delivery",
+        "parent": "Services"
+      }
+    ],
+    "context": {
+      "message": "Everything stands on one platform"
+    },
+    "parameters": {
+      "root": "bottom"
+    }
+  }
+}

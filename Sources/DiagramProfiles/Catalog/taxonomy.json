@@ -1153,6 +1153,63 @@
           ]
         },
         {
+          "id": "outline",
+          "name": "Outline",
+          "purpose": "Show points in words by how they belong together.",
+          "profiles": [
+            {
+              "id": "level-pyramid",
+              "name": "Level pyramid",
+              "purpose": "Show levels that stand on each other, from a narrow tip to a wide base."
+            },
+            {
+              "id": "core-rings",
+              "name": "Core and rings",
+              "purpose": "Show layers around a core, from the inside out."
+            },
+            {
+              "id": "four-fields",
+              "name": "Four fields",
+              "purpose": "Show points in four fields that come from two opposites."
+            },
+            {
+              "id": "grouped-points",
+              "name": "Grouped points",
+              "purpose": "Show a few groups with the points that belong to each."
+            },
+            {
+              "id": "hub-and-spokes",
+              "name": "Hub and spokes",
+              "purpose": "Show the points around one subject."
+            },
+            {
+              "id": "described-cycle",
+              "name": "Described cycle",
+              "purpose": "Show steps that start over after the last one, each with a short statement."
+            },
+            {
+              "id": "pros-and-cons",
+              "name": "Pros and cons",
+              "purpose": "Show the points of two sides against each other."
+            },
+            {
+              "id": "people-cards",
+              "name": "People cards",
+              "purpose": "Show people with a picture, their role and a few words."
+            },
+            {
+              "id": "quotes",
+              "name": "Quotes",
+              "purpose": "Show what several people say, each with their name."
+            },
+            {
+              "id": "described-milestones",
+              "name": "Described milestones",
+              "purpose": "Show events in their order, each with a time and a short statement."
+            }
+          ]
+        },
+        {
           "id": "categorical-flow",
           "name": "Categorical Path Flow",
           "purpose": "Compare weighted paths through ordered categorical stages.",
@@ -1348,6 +1405,11 @@
               "id": "packed-containment",
               "name": "Packed containment",
               "purpose": "Show what is inside what, as boxes in boxes."
+            },
+            {
+              "id": "nested-blocks",
+              "name": "Nested blocks",
+              "purpose": "Show a small hierarchy as blocks, each as wide as what stands on or below it."
             }
           ]
         },
@@ -1438,6 +1500,11 @@
               "id": "tidy-tree",
               "name": "Tidy tree",
               "purpose": "Show a hierarchy as branches that grow from its root."
+            },
+            {
+              "id": "organization-chart",
+              "name": "Organization chart",
+              "purpose": "Show who reports to whom, with names, roles and pictures."
             }
           ]
         },
