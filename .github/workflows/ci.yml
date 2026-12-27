@@ -24,3 +24,21 @@ jobs:
           persist-credentials: false
       - run: swift --version
       - run: swift test
+
+  # A pull request is checked out merged into main, so this shows what a merge would release, with
+  # everything that reached main since the branch was cut.
+  contents:
+    name: Contents since the last release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Compare with the newest tag
+        run: |
+          set -euo pipefail
+          base=$(git tag --merged HEAD --sort=-v:refname | head -n 1)
+          python3 Scripts/compare-catalogues.py "$base" HEAD --check | tee contents.txt
+          { echo '```'; cat contents.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
