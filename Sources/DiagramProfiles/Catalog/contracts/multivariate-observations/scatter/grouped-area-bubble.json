@@ -1,0 +1,278 @@
+{
+  "type": "multivariate-observations/scatter/grouped-area-bubble",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "More than about six groups, or circles that cover each other almost everywhere.",
+      "The third measure can be negative."
+    ],
+    "purpose": "Relate two measures, with a third as the area and the group as the colour of every circle.",
+    "recommendWhen": [
+      "Three measures and a group belong to every case, and the relation of the first two matters most."
+    ],
+    "relations": [
+      "One row is one case.",
+      "Position gives two measures, the area of the circle the third, its colour the group."
+    ]
+  },
+  "constraints": [
+    "Area, not radius, is proportional to the size, on one scale for all groups.",
+    "A size of zero has no circle and is reported."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "group",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "dimension",
+      "name": "name",
+      "required": false,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "size",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "sizeUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "x",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "xUnit"
+    },
+    {
+      "kind": "measure",
+      "name": "y",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "yUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "legend": "showLegend",
+    "maximumRadius": "maximumRadius",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "description": "The group of the case, drawn as colour.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "The name of the case, written beside its circle where there is room.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "size": {
+          "description": "The amount that the area of the circle shows.",
+          "type": "number",
+          "minimum": 0
+        },
+        "x": {
+          "description": "The horizontal measure.",
+          "type": "number"
+        },
+        "y": {
+          "description": "The vertical measure.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "group",
+        "x",
+        "y",
+        "size"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "sizeUnit": {
+        "description": "What the area of a circle measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "xUnit": {
+        "description": "What x measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "yUnit": {
+        "description": "What y measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "xUnit",
+      "yUnit",
+      "sizeUnit"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "grid": {
+        "default": true,
+        "description": "Draw grid lines.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maximumRadius": {
+        "default": 24,
+        "description": "Radius of the largest circle, in pixels.",
+        "maximum": 80,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Name the groups.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "group": "Filter",
+        "x": 39,
+        "y": 3.9,
+        "size": 64
+      },
+      {
+        "group": "Filter",
+        "x": 55,
+        "y": 4.1,
+        "size": 48
+      },
+      {
+        "group": "Filter",
+        "x": 79,
+        "y": 4.3,
+        "size": 31
+      },
+      {
+        "group": "Filter",
+        "x": 119,
+        "y": 4.5,
+        "size": 12
+      },
+      {
+        "group": "Filter",
+        "x": 169,
+        "y": 4.6,
+        "size": 7,
+        "name": "Brew Pro"
+      },
+      {
+        "group": "Capsule",
+        "x": 69,
+        "y": 3.6,
+        "size": 92,
+        "name": "Cap One"
+      },
+      {
+        "group": "Capsule",
+        "x": 89,
+        "y": 3.8,
+        "size": 71
+      },
+      {
+        "group": "Capsule",
+        "x": 109,
+        "y": 3.7,
+        "size": 38
+      },
+      {
+        "group": "Capsule",
+        "x": 149,
+        "y": 4.0,
+        "size": 26
+      },
+      {
+        "group": "Capsule",
+        "x": 199,
+        "y": 4.1,
+        "size": 9
+      },
+      {
+        "group": "Espresso",
+        "x": 99,
+        "y": 3.4,
+        "size": 29
+      },
+      {
+        "group": "Espresso",
+        "x": 159,
+        "y": 3.9,
+        "size": 35
+      },
+      {
+        "group": "Espresso",
+        "x": 249,
+        "y": 4.2,
+        "size": 22
+      },
+      {
+        "group": "Espresso",
+        "x": 379,
+        "y": 4.5,
+        "size": 14
+      },
+      {
+        "group": "Espresso",
+        "x": 549,
+        "y": 4.7,
+        "size": 8,
+        "name": "Barista X"
+      }
+    ],
+    "context": {
+      "xUnit": "price in euros",
+      "yUnit": "mean rating in stars",
+      "sizeUnit": "thousand machines sold"
+    },
+    "parameters": {}
+  }
+}

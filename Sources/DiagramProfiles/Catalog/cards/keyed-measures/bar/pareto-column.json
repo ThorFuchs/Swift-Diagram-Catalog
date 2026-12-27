@@ -1,0 +1,42 @@
+{
+  "type": "keyed-measures/bar/pareto-column",
+  "answers": [
+    "Which few categories make up most of the total?",
+    "How many categories does it take to reach 80 %?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare categories without a total",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show the parts of a whole",
+      "instead": "keyed-measures/composition/radial-part-to-whole"
+    },
+    {
+      "need": "Keep a natural order such as months",
+      "instead": "keyed-measures/bar/vertical-category-column"
+    }
+  ],
+  "reading": "The columns run from the largest to the smallest. The line adds up their shares from left to right. Where it crosses the reference line, the columns so far make up that share.",
+  "emphasizes": [
+    "The few large categories",
+    "How fast the total is reached"
+  ],
+  "hides": [
+    "Why a category is large",
+    "Small categories, once they are gathered as the rest"
+  ],
+  "misuse": [
+    "Gathering so much in the rest that it would be one of the largest",
+    "Taking 80 % for a law",
+    "Counting frequent but harmless cases like rare and costly ones"
+  ],
+  "related": [
+    "keyed-measures/bar/horizontal-ranked-bar",
+    "keyed-measures/bar/vertical-category-column",
+    "indexed-series/waterfall/waterfall-contributions"
+  ],
+  "caption": "{count} of {total} categories make up {share} of all {unit}.",
+  "example": "Reasons for complaints about parcels."
+}

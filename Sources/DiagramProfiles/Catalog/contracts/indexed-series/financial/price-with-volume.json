@@ -1,0 +1,393 @@
+{
+  "type": "indexed-series/financial/price-with-volume",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "The amount traded is unknown or comes from another market than the price."
+    ],
+    "purpose": "Show the price range of every trading period above the amount that was traded.",
+    "recommendWhen": [
+      "The reader wants to know whether many or few trades stand behind a price movement."
+    ],
+    "relations": [
+      "One row is one trading period.",
+      "With opening prices the body runs from the opening to the closing price; without them a tick marks the closing price.",
+      "The columns below have a scale of their own."
+    ]
+  },
+  "constraints": [
+    "The high is the highest and the low the lowest price of its row.",
+    "A period occurs once, and the declared order lists exactly the periods of the rows.",
+    "Every row has an opening price, or none has."
+  ],
+  "roles": [
+    {
+      "kind": "measure",
+      "name": "close",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "high",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "low",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "measure",
+      "name": "open",
+      "required": false,
+      "scale": "quantitative",
+      "unit": "unit"
+    },
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal",
+      "order": "sessionOrder"
+    },
+    {
+      "kind": "measure",
+      "name": "volume",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "volumeUnit"
+    }
+  ],
+  "options": [],
+  "presentation": {
+    "candleWidthInset": "candleWidthInset",
+    "height": "height",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "close": {
+          "description": "Closing price",
+          "type": "number"
+        },
+        "high": {
+          "description": "Highest price",
+          "type": "number"
+        },
+        "low": {
+          "description": "Lowest price",
+          "type": "number"
+        },
+        "open": {
+          "description": "Opening price. Every row has one, or none has.",
+          "type": "number"
+        },
+        "period": {
+          "description": "Trading period",
+          "minLength": 1,
+          "type": "string"
+        },
+        "volume": {
+          "description": "Amount traded in the period.",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "period",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "type": "object"
+    },
+    "minItems": 1,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "sessionOrder": {
+        "description": "The trading periods in their order.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "unit": {
+        "description": "What the price measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "volumeUnit": {
+        "description": "What the amount traded measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "unit",
+      "volumeUnit",
+      "sessionOrder"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "candleWidthInset": {
+        "default": 8,
+        "description": "The gap between two candles, in points.",
+        "minimum": 0,
+        "type": "number"
+      },
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "close": 49,
+        "high": 49,
+        "low": 47.7,
+        "open": 48,
+        "period": "1",
+        "volume": 182
+      },
+      {
+        "close": 50.6,
+        "high": 51.1,
+        "low": 48.7,
+        "open": 49.3,
+        "period": "2",
+        "volume": 240
+      },
+      {
+        "close": 51.6,
+        "high": 51.8,
+        "low": 50,
+        "open": 50.6,
+        "period": "3",
+        "volume": 215
+      },
+      {
+        "close": 52.9,
+        "high": 53.1,
+        "low": 50.4,
+        "open": 51.7,
+        "period": "4",
+        "volume": 268
+      },
+      {
+        "close": 53.1,
+        "high": 53.2,
+        "low": 51.7,
+        "open": 53.1,
+        "period": "5",
+        "volume": 190
+      },
+      {
+        "close": 54.2,
+        "high": 54.7,
+        "low": 53,
+        "open": 53,
+        "period": "6",
+        "volume": 226
+      },
+      {
+        "close": 54.4,
+        "high": 54.6,
+        "low": 53.4,
+        "open": 54,
+        "period": "7",
+        "volume": 171
+      },
+      {
+        "close": 54.8,
+        "high": 55.2,
+        "low": 54.2,
+        "open": 54.6,
+        "period": "8",
+        "volume": 158
+      },
+      {
+        "close": 55.1,
+        "high": 55.3,
+        "low": 54.4,
+        "open": 54.8,
+        "period": "9",
+        "volume": 149
+      },
+      {
+        "close": 54.4,
+        "high": 54.9,
+        "low": 53.6,
+        "open": 54.9,
+        "period": "10",
+        "volume": 203
+      },
+      {
+        "close": 52.3,
+        "high": 54.7,
+        "low": 51.9,
+        "open": 54.3,
+        "period": "11",
+        "volume": 356
+      },
+      {
+        "close": 52.5,
+        "high": 52.7,
+        "low": 51.7,
+        "open": 52.4,
+        "period": "12",
+        "volume": 198
+      },
+      {
+        "close": 53.6,
+        "high": 54.2,
+        "low": 52.4,
+        "open": 52.9,
+        "period": "13",
+        "volume": 231
+      },
+      {
+        "close": 51.7,
+        "high": 54,
+        "low": 51.2,
+        "open": 53.6,
+        "period": "14",
+        "volume": 312
+      },
+      {
+        "close": 51.4,
+        "high": 51.8,
+        "low": 50.4,
+        "open": 51.3,
+        "period": "15",
+        "volume": 177
+      },
+      {
+        "close": 50,
+        "high": 51.4,
+        "low": 49.3,
+        "open": 51,
+        "period": "16",
+        "volume": 264
+      },
+      {
+        "close": 50.5,
+        "high": 50.8,
+        "low": 49.6,
+        "open": 50,
+        "period": "17",
+        "volume": 186
+      },
+      {
+        "close": 52.3,
+        "high": 53,
+        "low": 50.5,
+        "open": 50.8,
+        "period": "18",
+        "volume": 342
+      },
+      {
+        "close": 51.1,
+        "high": 52.2,
+        "low": 51,
+        "open": 52.1,
+        "period": "19",
+        "volume": 221
+      },
+      {
+        "close": 49.6,
+        "high": 51.9,
+        "low": 49.6,
+        "open": 51.2,
+        "period": "20",
+        "volume": 297
+      },
+      {
+        "close": 49.4,
+        "high": 49.6,
+        "low": 49,
+        "open": 49.6,
+        "period": "21",
+        "volume": 160
+      },
+      {
+        "close": 50.1,
+        "high": 50.2,
+        "low": 49.2,
+        "open": 49.5,
+        "period": "22",
+        "volume": 174
+      }
+    ],
+    "context": {
+      "sessionOrder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ],
+      "unit": "euros per share",
+      "volumeUnit": "thousand shares traded"
+    },
+    "parameters": {
+      "candleWidthInset": 6
+    }
+  }
+}

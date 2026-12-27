@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Twenty-three new types, so there are 383. No key of an existing type changes, and new members of existing contracts are optional.
+Twenty-eight new types, so there are 388. No key of an existing type changes, and new members of existing contracts are optional.
 
 - `role-structured/outline/statement-matrix`: several things described by the same aspects, in words.
 - `role-structured/outline/shifts`: what changes, each with how it was and how it will be.
@@ -30,6 +30,16 @@ Networks, decisions, risks and families:
 - Decisions and risks: `trees/tree/decision-tree`, `trees/cause-effect/fault-tree` and `bow-tie`. The drawing computes expected values and probabilities.
 - New type `trees/tree/family-tree`: a family over generations, with both parents of every child. "Family tree" is no longer a common name of `tidy-tree`, where a node has one parent.
 - `graphs/workflow/control-flow` has optional `groups` in its context, and `group` for a node: frames around steps that belong together, also inside each other. Release this only when the renderers know them, or they would leave the frames out.
+
+Five types that Excel, Power BI or Tableau have and the catalogue did not. No key or contract changes.
+
+- `indexed-series/bar/combined-period-series`: any number of series over the same periods as columns, lines or areas, on one scale or two.
+- `multivariate-observations/scatter/grouped-area-bubble`: bubbles with the group as their colour, and a name where there is one.
+- `keyed-measures/bar/pareto-column`: categories from the largest to the smallest with the sum of their shares as a line. The drawing sorts and adds up.
+- `indexed-series/financial/price-with-volume`: prices per trading period above the amount traded, with or without opening prices.
+- `indexed-series/financial/high-low-close`: prices per trading period without opening prices.
+
+Five cards point to these where they serve a need better.
 
 ## 1.5.0
 

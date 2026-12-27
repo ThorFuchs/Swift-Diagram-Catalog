@@ -1,0 +1,41 @@
+{
+  "type": "indexed-series/financial/high-low-close",
+  "answers": [
+    "In which range did the price move, and where did it close?",
+    "When did the range widen?"
+  ],
+  "notFor": [
+    {
+      "need": "Show opening prices as well",
+      "instead": "indexed-series/financial/ohlc-candlestick"
+    },
+    {
+      "need": "Show closing prices only",
+      "instead": "indexed-series/line/numeric-line"
+    },
+    {
+      "need": "Show how much was traded",
+      "instead": "indexed-series/financial/price-with-volume"
+    }
+  ],
+  "reading": "Every line reaches from the lowest to the highest price of its period. The tick to the right marks the close.",
+  "emphasizes": [
+    "The range of each period",
+    "Where in its range the price closed"
+  ],
+  "hides": [
+    "Whether a period rose or fell from its opening",
+    "Traded volume"
+  ],
+  "misuse": [
+    "Guessing the opening from the close before",
+    "Reading the line as an error bar"
+  ],
+  "related": [
+    "indexed-series/financial/ohlc-candlestick",
+    "indexed-series/financial/price-with-volume",
+    "indexed-series/difference/interval-range-series"
+  ],
+  "caption": "In {period} the price closes at {value}, after ranging from {lower} to {upper}.",
+  "example": "The daily range and close of a fund."
+}

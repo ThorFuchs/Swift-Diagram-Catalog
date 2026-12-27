@@ -1,0 +1,42 @@
+{
+  "type": "multivariate-observations/scatter/grouped-area-bubble",
+  "answers": [
+    "How do two measures relate, and does that differ between groups?",
+    "Which group holds the large cases?"
+  ],
+  "notFor": [
+    {
+      "need": "Compare the sizes exactly",
+      "instead": "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "need": "Show no groups",
+      "instead": "multivariate-observations/scatter/proportional-area-bubble"
+    },
+    {
+      "need": "Show groups without a third measure",
+      "instead": "multivariate-observations/scatter/grouped-scatter"
+    }
+  ],
+  "reading": "Position gives two measures, colour the group. The area of the circle gives the third measure, so a circle with twice the value is only about 1.4 times as wide.",
+  "emphasizes": [
+    "Large cases",
+    "Where the groups lie"
+  ],
+  "hides": [
+    "Small differences in size",
+    "Circles behind other circles"
+  ],
+  "misuse": [
+    "Mapping the value to the diameter",
+    "Leaving out what the area means",
+    "Using more groups than colours can tell apart"
+  ],
+  "related": [
+    "multivariate-observations/scatter/proportional-area-bubble",
+    "multivariate-observations/scatter/grouped-scatter",
+    "multivariate-observations/scatter/faceted-scatter"
+  ],
+  "caption": "{group} has the largest cases, at {x} and {y}.",
+  "example": "Countries by income and life expectancy, sized by population and coloured by continent."
+}

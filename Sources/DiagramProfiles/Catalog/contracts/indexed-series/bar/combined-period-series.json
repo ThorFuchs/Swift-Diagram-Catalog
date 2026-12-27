@@ -1,0 +1,459 @@
+{
+  "type": "indexed-series/bar/combined-period-series",
+  "origin": "Swift-Diagram-Catalog",
+  "status": "draft",
+  "semantics": {
+    "avoidWhen": [
+      "All series share a unit and a kind of mark; a line chart or grouped columns are simpler.",
+      "The point is whether two measures are related; a scatter plot shows that."
+    ],
+    "purpose": "Compare several series over the same periods as columns, lines or areas, on one scale or two.",
+    "recommendWhen": [
+      "Amounts and a second measure belong to the same periods, and more than one series of a kind is needed."
+    ],
+    "relations": [
+      "One row is one series in one period.",
+      "The context says for every series how it is drawn and on which scale it is read.",
+      "Where marks of different scales meet means nothing."
+    ]
+  },
+  "constraints": [
+    "Every series is listed once in the context, and every listed series has rows.",
+    "A period occurs at most once in a series, and the declared order lists exactly the periods of the rows.",
+    "The right unit is given exactly when a series is read on the right scale. At least one series is read on the left one.",
+    "Stacked columns share one scale.",
+    "A scale with columns or areas starts at zero, and zero lies at the same height on both scales then.",
+    "A line has at least two values that are not null."
+  ],
+  "roles": [
+    {
+      "kind": "dimension",
+      "name": "period",
+      "required": true,
+      "scale": "ordinal",
+      "order": "periodOrder"
+    },
+    {
+      "kind": "dimension",
+      "name": "series",
+      "required": true,
+      "scale": "nominal"
+    },
+    {
+      "kind": "measure",
+      "name": "value",
+      "required": true,
+      "scale": "quantitative",
+      "unit": "leftUnit"
+    }
+  ],
+  "options": [
+    "columns",
+    "leftAxis",
+    "rightAxis"
+  ],
+  "presentation": {
+    "grid": "grid",
+    "height": "height",
+    "legend": "showLegend",
+    "width": "width"
+  },
+  "derivationBoundary": "The caller supplies every value; the drawing derives none.",
+  "dataSchema": {
+    "items": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "description": "The period.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "series": {
+          "description": "The series, as named in the context.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "description": "The value of the series in the period, in the unit of its scale; null where none is known.",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "period",
+        "series",
+        "value"
+      ],
+      "type": "object"
+    },
+    "minItems": 2,
+    "type": "array"
+  },
+  "contextSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "leftUnit": {
+        "description": "What the left scale measures, with its unit.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "periodMeaning": {
+        "description": "What one period is.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "periodOrder": {
+        "description": "The periods in their order.",
+        "items": {
+          "description": "A name.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+          "type": "string"
+        },
+        "minItems": 2,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "rightUnit": {
+        "description": "What the right scale measures, with its unit. Only with a series on that scale.",
+        "maxLength": 200,
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "type": "string"
+      },
+      "series": {
+        "description": "The series in the order of their colours, with their marks and scales.",
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "axis": {
+              "default": "left",
+              "description": "The scale on which the series is read.",
+              "enum": [
+                "left",
+                "right"
+              ],
+              "type": "string"
+            },
+            "mark": {
+              "description": "How the series is drawn.",
+              "enum": [
+                "column",
+                "line",
+                "area"
+              ],
+              "type": "string"
+            },
+            "name": {
+              "description": "The name of the series.",
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "mark"
+          ],
+          "type": "object"
+        },
+        "minItems": 2,
+        "maxItems": 8,
+        "type": "array"
+      }
+    },
+    "required": [
+      "leftUnit",
+      "periodMeaning",
+      "periodOrder",
+      "series"
+    ],
+    "type": "object"
+  },
+  "parameterSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": {
+        "default": "grouped",
+        "description": "Draw the columns of a period beside each other or on each other.",
+        "enum": [
+          "grouped",
+          "stacked"
+        ],
+        "type": "string"
+      },
+      "grid": {
+        "default": true,
+        "description": "Draw the grid lines of the left scale.",
+        "type": "boolean"
+      },
+      "height": {
+        "default": 360,
+        "description": "Outer height in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "leftAxis": {
+        "default": "zero",
+        "description": "Start the left scale at zero, or fit it to the values. Fitting is for a scale that only lines use.",
+        "enum": [
+          "zero",
+          "data"
+        ],
+        "type": "string"
+      },
+      "rightAxis": {
+        "default": "zero",
+        "description": "Start the right scale at zero, or fit it to the values. Fitting is for a scale that only lines use.",
+        "enum": [
+          "zero",
+          "data"
+        ],
+        "type": "string"
+      },
+      "showLegend": {
+        "default": true,
+        "description": "Name the series.",
+        "type": "boolean"
+      },
+      "width": {
+        "default": 640,
+        "description": "Outer width in points.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "example": {
+    "data": [
+      {
+        "period": "Jan",
+        "series": "City bikes",
+        "value": 21
+      },
+      {
+        "period": "Feb",
+        "series": "City bikes",
+        "value": 23
+      },
+      {
+        "period": "Mar",
+        "series": "City bikes",
+        "value": 31
+      },
+      {
+        "period": "Apr",
+        "series": "City bikes",
+        "value": 38
+      },
+      {
+        "period": "May",
+        "series": "City bikes",
+        "value": 47
+      },
+      {
+        "period": "Jun",
+        "series": "City bikes",
+        "value": 52
+      },
+      {
+        "period": "Jul",
+        "series": "City bikes",
+        "value": 55
+      },
+      {
+        "period": "Aug",
+        "series": "City bikes",
+        "value": 53
+      },
+      {
+        "period": "Sep",
+        "series": "City bikes",
+        "value": 46
+      },
+      {
+        "period": "Oct",
+        "series": "City bikes",
+        "value": 37
+      },
+      {
+        "period": "Nov",
+        "series": "City bikes",
+        "value": 27
+      },
+      {
+        "period": "Dec",
+        "series": "City bikes",
+        "value": 20
+      },
+      {
+        "period": "Jan",
+        "series": "E-bikes",
+        "value": 8
+      },
+      {
+        "period": "Feb",
+        "series": "E-bikes",
+        "value": 9
+      },
+      {
+        "period": "Mar",
+        "series": "E-bikes",
+        "value": 14
+      },
+      {
+        "period": "Apr",
+        "series": "E-bikes",
+        "value": 19
+      },
+      {
+        "period": "May",
+        "series": "E-bikes",
+        "value": 26
+      },
+      {
+        "period": "Jun",
+        "series": "E-bikes",
+        "value": 31
+      },
+      {
+        "period": "Jul",
+        "series": "E-bikes",
+        "value": 35
+      },
+      {
+        "period": "Aug",
+        "series": "E-bikes",
+        "value": 34
+      },
+      {
+        "period": "Sep",
+        "series": "E-bikes",
+        "value": 28
+      },
+      {
+        "period": "Oct",
+        "series": "E-bikes",
+        "value": 21
+      },
+      {
+        "period": "Nov",
+        "series": "E-bikes",
+        "value": 13
+      },
+      {
+        "period": "Dec",
+        "series": "E-bikes",
+        "value": 9
+      },
+      {
+        "period": "Jan",
+        "series": "Temperature",
+        "value": 2
+      },
+      {
+        "period": "Feb",
+        "series": "Temperature",
+        "value": 3
+      },
+      {
+        "period": "Mar",
+        "series": "Temperature",
+        "value": 7
+      },
+      {
+        "period": "Apr",
+        "series": "Temperature",
+        "value": 11
+      },
+      {
+        "period": "May",
+        "series": "Temperature",
+        "value": 15
+      },
+      {
+        "period": "Jun",
+        "series": "Temperature",
+        "value": 18
+      },
+      {
+        "period": "Jul",
+        "series": "Temperature",
+        "value": 20
+      },
+      {
+        "period": "Aug",
+        "series": "Temperature",
+        "value": 20
+      },
+      {
+        "period": "Sep",
+        "series": "Temperature",
+        "value": 16
+      },
+      {
+        "period": "Oct",
+        "series": "Temperature",
+        "value": 11
+      },
+      {
+        "period": "Nov",
+        "series": "Temperature",
+        "value": 6
+      },
+      {
+        "period": "Dec",
+        "series": "Temperature",
+        "value": 3
+      }
+    ],
+    "context": {
+      "leftUnit": "thousand rides",
+      "rightUnit": "mean temperature in °C",
+      "periodMeaning": "calendar months",
+      "periodOrder": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "series": [
+        {
+          "name": "City bikes",
+          "mark": "column"
+        },
+        {
+          "name": "E-bikes",
+          "mark": "column"
+        },
+        {
+          "name": "Temperature",
+          "mark": "line",
+          "axis": "right"
+        }
+      ]
+    },
+    "parameters": {
+      "columns": "stacked"
+    }
+  }
+}

@@ -16,6 +16,10 @@
     {
       "need": "Show one amount per period",
       "instead": "indexed-series/bar/ordinal-period-column"
+    },
+    {
+      "need": "Show several amounts or lines",
+      "instead": "indexed-series/bar/combined-period-series"
     }
   ],
   "reading": "The columns belong to the left scale, the line to the right one. Compare each with itself over time. Where the line crosses the columns means nothing.",
@@ -36,7 +40,8 @@
     "indexed-series/bar/ordinal-period-column",
     "indexed-series/connected-scatter/connected-scatter",
     "multivariate-observations/scatter/xy-scatter",
-    "indexed-series/line/faceted-series"
+    "indexed-series/line/faceted-series",
+    "indexed-series/bar/combined-period-series"
   ],
   "caption": "{amount} rose to {value}, while {rate} stayed at {value}.",
   "example": "Overnight stays per year and the share of occupied beds."

@@ -18,6 +18,10 @@
       "instead": "geography/symbol-map/proportional-symbol-map"
     },
     {
+      "need": "Tell groups apart",
+      "instead": "multivariate-observations/scatter/grouped-area-bubble"
+    },
+    {
       "need": "Place things by two judgements without units",
       "instead": "role-structured/outline/portfolio-map"
     }
@@ -40,7 +44,8 @@
     "multivariate-observations/scatter/xy-scatter",
     "indexed-grids/heatmap-records/ordinal-bubble-matrix",
     "multivariate-observations/scatter/diverging-color-scatter",
-    "geography/symbol-map/proportional-symbol-map"
+    "geography/symbol-map/proportional-symbol-map",
+    "multivariate-observations/scatter/grouped-area-bubble"
   ],
   "caption": "{cases} with high {x} have high {y}; the largest is {case}.",
   "example": "Countries by income and life expectancy, sized by population."
