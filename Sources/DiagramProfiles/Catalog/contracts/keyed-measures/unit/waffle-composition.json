@@ -39,6 +39,12 @@
     "columns",
     "rows"
   ],
+  "others": [
+    {
+      "role": "component",
+      "limit": 6
+    }
+  ],
   "presentation": {
     "height": "height",
     "legend": "showLegend",

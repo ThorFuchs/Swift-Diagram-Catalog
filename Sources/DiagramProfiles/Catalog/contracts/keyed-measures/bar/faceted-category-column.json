@@ -41,6 +41,16 @@
     }
   ],
   "options": [],
+  "others": [
+    {
+      "role": "category",
+      "limit": 12
+    },
+    {
+      "role": "panel",
+      "limit": 12
+    }
+  ],
   "presentation": {},
   "derivationBoundary": "The caller supplies every value; the drawing derives none.",
   "dataSchema": {

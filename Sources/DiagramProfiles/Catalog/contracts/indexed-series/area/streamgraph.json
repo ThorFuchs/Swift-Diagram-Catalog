@@ -45,6 +45,12 @@
   "options": [
     "baseline"
   ],
+  "others": [
+    {
+      "role": "series",
+      "limit": 6
+    }
+  ],
   "presentation": {
     "height": "height",
     "legend": "showLegend",

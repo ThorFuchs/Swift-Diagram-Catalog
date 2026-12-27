@@ -33,6 +33,8 @@ public struct DiagramContract: Codable, Sendable {
     public var presentation: [String: String]
     /// What can be added to the drawing, whatever its parameters. `nil`: nothing.
     public var accepts: [Addition]?
+    /// Whose smallest members can be gathered into one, such as “Other”. The first is meant if nobody names one. `nil`: none.
+    public var others: [Others]?
     /// Which computation the diagram expects to have happened, in words.
     public var derivationBoundary: String?
     public var dataSchema: JSON
@@ -53,6 +55,14 @@ public enum Addition: String, Codable, Hashable, Sendable, CaseIterable {
     case dataTable
     /// The sum in that table, where the values of one place can belong together. The data still has to say that they add up.
     case dataTableTotal
+}
+
+/// A role whose smallest members can be gathered into one, because the values of the type add up.
+public struct Others: Codable, Hashable, Sendable {
+    /// The name of a ``DataRole``.
+    public var role: String
+    /// The recommended largest number of members, the gathered one included.
+    public var limit: Int
 }
 
 /// What one data field means.

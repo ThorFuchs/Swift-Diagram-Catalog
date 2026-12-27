@@ -34,6 +34,12 @@
     }
   ],
   "options": [],
+  "others": [
+    {
+      "role": "category",
+      "limit": 6
+    }
+  ],
   "presentation": {
     "height": "height",
     "values": "showValues",

@@ -234,6 +234,26 @@ struct CatalogueTests {
         }
     }
 
+    @Test func whatIsGatheredHasNamesAndAddsUp() throws {
+        let types = try DiagramCatalogue.bundled().contracts.values.filter { $0.others != nil }
+        #expect(!types.isEmpty)
+        for contract in types {
+            let others = try #require(contract.others)
+            #expect(!others.isEmpty && Set(others.map(\.role)).count == others.count, "\(contract.type)")
+            // One measure, so that there is one size to rank by.
+            #expect(contract.roles.filter { $0.kind == .measure }.count == 1, "\(contract.type)")
+            for other in others {
+                let role = try #require(contract.roles.first { $0.name == other.role }, "\(contract.type)")
+                // A place on a scale or in a sequence can't move to the end.
+                #expect(role.kind == .dimension && role.scale == .nominal && role.required, "\(contract.type)")
+                // The gathered one and at least one more.
+                #expect(other.limit >= 2, "\(contract.type)")
+            }
+        }
+        let stack = try #require(types.first { $0.type.description == "keyed-measures/bar/stacked-absolute-column" })
+        #expect(stack.others == [Others(role: "segment", limit: 6), Others(role: "category", limit: 12)])
+    }
+
     @Test func aTableColumnCanBeFilledCircles() throws {
         let type = try #require(DiagramType("indexed-grids/indexed-table/typed-data-table"))
         let validator = try #require(DiagramCatalogue.bundled().contracts[type]).validator()

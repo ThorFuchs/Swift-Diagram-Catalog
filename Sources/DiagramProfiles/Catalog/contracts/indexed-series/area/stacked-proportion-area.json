@@ -45,6 +45,12 @@
     "dataTable",
     "dataTableTotal"
   ],
+  "others": [
+    {
+      "role": "series",
+      "limit": 6
+    }
+  ],
   "presentation": {
     "height": "height",
     "legend": "showLegend",

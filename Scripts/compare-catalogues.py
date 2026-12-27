@@ -119,8 +119,8 @@ class Catalogue:
             return self.files(name)
         if name == "examples":
             return {key: value["example"] for key, value in self.files("contracts").items()}
-        if name == "accepts":
-            return {key: value["accepts"] for key, value in self.files("contracts").items() if "accepts" in value}
+        if name in ("accepts", "others"):
+            return {key: value[name] for key, value in self.files("contracts").items() if name in value}
         if name == "questions":
             return self.data.get("questions", {}).get("types", {})
         if name == "names":
@@ -135,7 +135,7 @@ class Catalogue:
                 "releaseNotes": self.notes is not None, "unreleasedNotes": self.unreleased is not None}
 
 
-PARTS = ["contracts", "examples", "accepts", "cards", "preparations", "computations", "questions", "names", "forwards"]
+PARTS = ["contracts", "examples", "accepts", "others", "cards", "preparations", "computations", "questions", "names", "forwards"]
 
 
 def compare(old, new):
@@ -151,7 +151,7 @@ def compare(old, new):
         for key in sorted(a.keys() & b.keys()):
             x, y = a[key], b[key]
             if name == "contracts":
-                x, y = ({k: v for k, v in c.items() if k not in ("example", "accepts")} for c in (x, y))
+                x, y = ({k: v for k, v in c.items() if k not in ("example", "accepts", "others")} for c in (x, y))
             if x != y:
                 changed[key] = changes(x, y)
         result[name] = {"added": sorted(b.keys() - a.keys()), "removed": sorted(a.keys() - b.keys()), "changed": changed}

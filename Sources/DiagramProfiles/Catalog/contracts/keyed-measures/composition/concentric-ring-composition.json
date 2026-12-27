@@ -41,6 +41,16 @@
     }
   ],
   "options": [],
+  "others": [
+    {
+      "role": "category",
+      "limit": 6
+    },
+    {
+      "role": "ring",
+      "limit": 6
+    }
+  ],
   "presentation": {
     "height": "height",
     "legend": "showLegend",
