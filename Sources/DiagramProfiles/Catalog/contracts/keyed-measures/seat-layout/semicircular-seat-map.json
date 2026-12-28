@@ -36,6 +36,12 @@
     }
   ],
   "options": [],
+  "others": [
+    {
+      "role": "group",
+      "limit": 6
+    }
+  ],
   "presentation": {
     "height": "height",
     "width": "width"

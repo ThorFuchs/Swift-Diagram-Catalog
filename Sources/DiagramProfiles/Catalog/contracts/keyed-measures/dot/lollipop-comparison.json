@@ -38,6 +38,12 @@
     "dataTable",
     "dataTableTotal"
   ],
+  "others": [
+    {
+      "role": "category",
+      "limit": 12
+    }
+  ],
   "presentation": {
     "dotRadius": "dotRadius",
     "height": "height",

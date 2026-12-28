@@ -41,6 +41,12 @@
     "dataTable",
     "dataTableTotal"
   ],
+  "others": [
+    {
+      "role": "category",
+      "limit": 12
+    }
+  ],
   "presentation": {
     "glyphSize": "glyphSize",
     "height": "height",

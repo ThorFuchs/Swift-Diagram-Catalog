@@ -35,6 +35,12 @@
     }
   ],
   "options": [],
+  "others": [
+    {
+      "role": "category",
+      "limit": 6
+    }
+  ],
   "presentation": {
     "height": "height",
     "innerRadius": "innerRadius",

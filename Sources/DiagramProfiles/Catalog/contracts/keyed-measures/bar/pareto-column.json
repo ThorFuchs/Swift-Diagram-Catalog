@@ -40,6 +40,12 @@
   "options": [
     "reference"
   ],
+  "others": [
+    {
+      "role": "category",
+      "limit": 12
+    }
+  ],
   "presentation": {
     "height": "height",
     "legend": "showLegend",

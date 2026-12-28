@@ -50,6 +50,16 @@
     "dataTable",
     "dataTableTotal"
   ],
+  "others": [
+    {
+      "role": "segment",
+      "limit": 6
+    },
+    {
+      "role": "category",
+      "limit": 12
+    }
+  ],
   "presentation": {
     "grid": "grid",
     "height": "height",

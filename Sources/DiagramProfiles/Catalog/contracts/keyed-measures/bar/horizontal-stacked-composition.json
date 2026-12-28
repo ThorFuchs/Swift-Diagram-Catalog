@@ -47,6 +47,16 @@
     "dataTable",
     "dataTableTotal"
   ],
+  "others": [
+    {
+      "role": "component",
+      "limit": 6
+    },
+    {
+      "role": "category",
+      "limit": 12
+    }
+  ],
   "presentation": {
     "height": "height",
     "width": "width"
