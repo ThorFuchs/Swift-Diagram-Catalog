@@ -41,6 +41,7 @@
   ],
   "options": [],
   "presentation": {
+    "cellLabels": "showCellLabels",
     "height": "height",
     "legend": "showLegend",
     "width": "width"
@@ -100,6 +101,11 @@
         "maximum": 8192,
         "minimum": 1,
         "type": "integer"
+      },
+      "showCellLabels": {
+        "default": false,
+        "description": "Write the value into its cell.",
+        "type": "boolean"
       },
       "showLegend": {
         "default": true,

@@ -28,6 +28,7 @@ struct OptionTests {
     static let points = "role-structured/argument/equal-points", steps = "role-structured/argument/argument-steps"
     static let house = "role-structured/argument/strategy-house", groups = "role-structured/outline/grouped-points"
     static let flow = "graphs/workflow/control-flow", table = "indexed-grids/indexed-table/typed-data-table"
+    static let heatmap = "indexed-grids/heatmap-records/categorical-heatmap", crossing = #"[{"row": "A", "column": "N", "value": 5}]"#
     static let twoSteps = #"[{"step": "One"}, {"step": "Two"}]"#, way = #"[{"source": "a", "target": "b"}]"#
 
     @Test(arguments: [
@@ -38,6 +39,7 @@ struct OptionTests {
         Case(type: flow, data: way),
         Case(type: flow, data: way, context: #"{"nodes": [{"node": "a"}, {"node": "b", "kind": "end"}]}"#),
         Case(type: table, data: #"[{"cells": [3]}]"#, context: #"{"columns": [{"name": "Rating", "type": "number"}]}"#),
+        Case(type: heatmap, data: crossing, context: #"{"unit": "visitors"}"#, parameters: #"{"showLegend": true}"#),
     ])
     func requestsWithoutThemStayValid(item: Case) throws {
         #expect(try violations(item).isEmpty)
@@ -51,6 +53,7 @@ struct OptionTests {
              parameters: #"{"arrangement": "layers"}"#),
         Case(type: groups, data: #"[{"group": "A", "point": "p", "stressed": true}, {"group": "B", "point": "q"}]"#, context: #"{"numbered": true}"#),
         Case(type: flow, data: way, context: #"{"nodes": [{"node": "a", "group": "In"}, {"node": "b"}], "groups": [{"group": "Out"}, {"group": "In", "parent": "Out", "label": "Inner"}]}"#),
+        Case(type: heatmap, data: crossing, context: #"{"unit": "visitors"}"#, parameters: #"{"showCellLabels": true}"#),
     ])
     func requestsWithThemAreValid(item: Case) throws {
         #expect(try violations(item).isEmpty)
@@ -69,6 +72,7 @@ struct OptionTests {
         Case(type: flow, data: way, context: #"{"groups": [{"group": "A", "colour": "red"}]}"#, refused: "context/groups/0"),
         Case(type: table, data: #"[{"cells": [3]}]"#, context: #"{"columns": [{"name": "Rating", "type": "number", "display": "star"}]}"#,
              refused: "context/columns/0/display: enum"),
+        Case(type: heatmap, data: crossing, context: #"{"unit": "visitors"}"#, parameters: #"{"showCellLabels": "yes"}"#, refused: "parameters/showCellLabels: type"),
     ])
     func wrongOnesAreRefusedAtTheirPlace(item: Case) throws {
         let found = try violations(item).map(\.description), expected = try #require(item.refused)
