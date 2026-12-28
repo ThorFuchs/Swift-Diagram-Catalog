@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.8.0
 
 - `indexed-grids/heatmap-records/categorical-heatmap` has the optional parameter `showCellLabels`, which writes the value into each cell, as `correlation-matrix` does. Without it nothing is written, so existing requests mean the same drawing.
 
