@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.7.0
 
 - `DiagramContract.others` says whose smallest members can be gathered into one, such as “Other”, and from how many members on that is recommended. 22 types have it: parts of a whole, one value per category, stacks and layers. The gathering itself happens before the drawing.
 
